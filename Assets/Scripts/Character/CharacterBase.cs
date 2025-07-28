@@ -1,13 +1,17 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public abstract class CharacterBase : MonoBehaviour, IPlayable
 {
-    public Action<float, EmotionState> OnHitEvent;
+    public Func<float, EmotionState, float> OnHitEvent;
     public Action<float, EmotionState> OnAttackEvent;
+    public CharStatSO charStatSO;
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO turnEndEventSO;
     [SerializeField] protected EmotionHandler emotionHandler;
+    [SerializeField] protected Health health;
+    public TextMeshProUGUI emotionText;
     protected virtual void Awake()
     {
         // playableListInforSO.RegisterPlayable(this);

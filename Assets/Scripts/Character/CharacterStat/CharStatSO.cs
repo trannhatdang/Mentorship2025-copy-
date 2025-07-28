@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharStatSO", menuName = "Stat/CharStatSO")]
 public class CharStatSO : ScriptableObject
 {
+    public float maxHP = 100f;
+
     private Dictionary<CharStat, float> _stats = new Dictionary<CharStat, float>();
     public void SetStat(CharStat stat, float value)
     {

@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     [Header("Playable List")]
     [SerializeField] private PlayableListInforSO _playableListInfor;
-    [SerializeField] private IPlayable _player, _enemy;
+    [SerializeField] private CharacterBase _player, _enemy;
 
     [Header("Turn APIs")]
     /*
@@ -49,6 +49,9 @@ public class GameManager : MonoBehaviour
     {
         _playableListInfor.RegisterPlayable(_player);
         _playableListInfor.RegisterPlayable(_enemy);
+
+        _player.OnAttackEvent += _enemy.GetHit;
+        _enemy.OnAttackEvent += _player.GetHit;
     }
     private void Oestroy()
     {

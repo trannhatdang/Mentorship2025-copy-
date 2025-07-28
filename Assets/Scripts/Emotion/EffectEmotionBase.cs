@@ -11,4 +11,5 @@ public class EffectEmotionBase : EmotionBase
     {
         opposedEmotion = emotion;
     }
+    
 }

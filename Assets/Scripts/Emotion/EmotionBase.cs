@@ -6,7 +6,6 @@ public class EmotionBase : MonoBehaviour
     public virtual void RegisterEffect(){}
     public virtual void UnregisterEffect(){}
 
-    public virtual void GetEffect() {}
     public EmotionState GetCurrentEmotion()
     {
         return currentEmotion;

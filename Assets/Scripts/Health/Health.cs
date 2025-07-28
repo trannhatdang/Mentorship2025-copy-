@@ -2,14 +2,34 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    public float _curHP {get; private set; }
-    [SerializeField] private float _maxHP = 100f;
+    [SerializeField] private float _curHP;
+    [SerializeField] private HPInforSO _hpInforSO;
     private void Awake()
     {
         InitHP();
     }
     private void InitHP()
     {
-        _curHP = _maxHP;
+        _curHP = _hpInforSO.maxHP;
+    }
+    public void TakeDamage(float damage)
+    {
+        _curHP -= damage;
+
+        if (_curHP <= 0)
+        {
+            // Handle character death
+            _curHP = 0;
+        }
+
+    }
+    
+    public void Heal(float amount)
+    {
+        _curHP += amount;
+        if (_curHP > _hpInforSO.maxHP)
+        {
+            _curHP = _hpInforSO.maxHP;
+        }
     }
 }

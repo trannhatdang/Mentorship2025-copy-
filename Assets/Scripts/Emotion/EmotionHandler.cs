@@ -16,12 +16,20 @@ public class EmotionHandler : MonoBehaviour
     {
         SetDefaultEmotion();
     }
+    private void OnEnable() {
+        _character.OnHitEvent += GetHit;
+    }
+    private void OnDisable()
+    {
+        _character.OnHitEvent -= GetHit;
+    }
     private void SetDefaultEmotion()
     {
         currentEmotion = _neutralEmotion;
         currentEmotion.RegisterEffect();
+        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
     }
-    public void ChangeEmotion(EmotionState emotion, bool useEffect = false)
+    public void ChangeEmotion(EmotionState emotion)
     {
         if (currentEmotion == null)
         {
@@ -48,32 +56,53 @@ public class EmotionHandler : MonoBehaviour
                 Debug.LogWarning("Unknown emotion state.");
                 return;
         }
-
+        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
         currentEmotion.RegisterEffect();
-        if (useEffect)
-        {
-            currentEmotion.GetEffect();
-        }
     }
 
+    /*
+    @param inDamage: The damage taken by the character.
+    @param emotionState: The emotion state of the opponent.
+    */
+    public float GetHit(float inDamage, EmotionState emotionState)
+    {
+        float finalDamage = inDamage;
+
+        // Check if the opposed emotion matches the current emotion state.
+        if ((currentEmotion is EffectEmotionBase effectEmotionBase)
+            && (effectEmotionBase.GetOpposedEmotion() == emotionState))
+        {
+            // Increase damage taken by 50%.
+            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+        }
+
+        // Apply DEF to the final damage.
+        finalDamage -= _character.charStatSO.GetStat(CharStat.DEF);
+
+        return finalDamage;
+
+    }
+
+
+    // Test
     public void Change2JoyEmotion()
     {
         ChangeEmotion(EmotionState.Joy);
     }
     public void Change2SorrowEmotion()
     {
-        ChangeEmotion(EmotionState.Sorrow, true);
+        ChangeEmotion(EmotionState.Sorrow);
     }
     public void Change2AngerEmotion()
     {
-        ChangeEmotion(EmotionState.Anger, true);
+        ChangeEmotion(EmotionState.Anger);
     }
     public void Change2FearEmotion()
     {
-        ChangeEmotion(EmotionState.Fear, true);
+        ChangeEmotion(EmotionState.Fear);
     }
     public void Change2NeutralEmotion()
     {
-        ChangeEmotion(EmotionState.Neutral, true);
+        ChangeEmotion(EmotionState.Neutral);
     }
 }

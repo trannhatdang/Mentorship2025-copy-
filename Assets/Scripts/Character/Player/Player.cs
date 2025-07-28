@@ -4,11 +4,41 @@ using UnityEngine;
 public class Player : CharacterBase
 {
     [SerializeField] private GameObject _playerUI;
+    protected override void Awake()
+    {
+        base.Awake();
+        charStatSO.SetStat(CharStat.ATK, 10);
+        charStatSO.SetStat(CharStat.DEF, 5);
+        charStatSO.SetStat(CharStat.Dodge, 3);
+        charStatSO.SetStat(CharStat.Crit, 20);
+    }
+    private void Start()
+    {
+        _playerUI.SetActive(false);
+    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
-        // Implement the logic for when the player gets hit.
         Debug.Log("Player got hit!");
-        OnHitEvent?.Invoke(inDamage, emotionState);
+        float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+
+        // Check crit.
+        if(Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
+        {
+            // Increase damage by 25%.
+            finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
+            Debug.Log("Critical hit!");
+        }
+
+        // Check dodge.
+        if(Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
+        {
+            // Player dodged the attack.
+            Debug.Log("Player dodged the attack!");
+            return; // No damage taken.
+        }
+        
+        // Apply the final damage to the player's health.
+        health.TakeDamage(finalDamage);
     }
     public override void Attack()
     {
