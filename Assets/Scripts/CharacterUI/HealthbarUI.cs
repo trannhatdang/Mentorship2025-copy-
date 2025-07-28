@@ -52,11 +52,11 @@ public class HealthbarUI : MonoBehaviour
 	    _lerpTimer = 0f;
     }
 
-    void OnGUI()
-    {
-	    if(GUILayout.Button("DoDamge"))
-	    {
-		    TakeDamage(Random.Range(0, 10));
-	    }
-    }
+//    void OnGUI()
+//    {
+//	    if(GUILayout.Button("DoDamge"))
+//	    {
+//		    TakeDamage(Random.Range(0, 10));
+//	    }
+//    }
 }

@@ -28,7 +28,7 @@ class ChoicePanel : MonoBehaviour
 
     public void EnterCardChoiceMode()
     {
-		    SetTop(_rect, 450);
+		    SetTop(_rect, 440);
 		    _currentState = ChoicePanelState.ChoosingCard;
 		    _neutralGB.SetActive(false);
 		    _choosingCardGB.SetActive(true);
