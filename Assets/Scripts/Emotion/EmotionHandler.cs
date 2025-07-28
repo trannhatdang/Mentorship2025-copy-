@@ -1,0 +1,108 @@
+using UnityEngine;
+
+public class EmotionHandler : MonoBehaviour
+{
+    [Header("Character")]
+    [SerializeField] private CharacterBase _character;
+
+    [Header("Emotions")]
+    [SerializeField] private JoyEmotion _joyEmotion;
+    [SerializeField] private SorrowEmotion _sorrowEmotion;
+    [SerializeField] private AngerEmotion _angerEmotion;
+    [SerializeField] private FearEmotion _fearEmotion;
+    [SerializeField] private NeutralEmotion _neutralEmotion;
+    public EmotionBase currentEmotion{ get; private set; }
+    private void Awake()
+    {
+        SetDefaultEmotion();
+    }
+    private void OnEnable() {
+        _character.OnHitEvent += GetHit;
+    }
+    private void OnDisable()
+    {
+        _character.OnHitEvent -= GetHit;
+    }
+    private void SetDefaultEmotion()
+    {
+        currentEmotion = _neutralEmotion;
+        currentEmotion.RegisterEffect();
+        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
+    }
+    public void ChangeEmotion(EmotionState emotion)
+    {
+        if (currentEmotion == null)
+        {
+            SetDefaultEmotion();
+        }
+
+        currentEmotion.UnregisterEffect();
+
+        switch (emotion)
+        {
+            case EmotionState.Joy:
+                currentEmotion = _joyEmotion;
+                break;
+            case EmotionState.Sorrow:
+                currentEmotion = _sorrowEmotion;
+                break;
+            case EmotionState.Anger:
+                currentEmotion = _angerEmotion;
+                break;
+            case EmotionState.Fear:
+                currentEmotion = _fearEmotion;
+                break;
+            default:
+                Debug.LogWarning("Unknown emotion state.");
+                return;
+        }
+        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
+        currentEmotion.RegisterEffect();
+    }
+
+    /*
+    @param inDamage: The damage taken by the character.
+    @param emotionState: The emotion state of the opponent.
+    */
+    public float GetHit(float inDamage, EmotionState emotionState)
+    {
+        float finalDamage = inDamage;
+
+        // Check if the opposed emotion matches the current emotion state.
+        if ((currentEmotion is EffectEmotionBase effectEmotionBase)
+            && (effectEmotionBase.GetOpposedEmotion() == emotionState))
+        {
+            // Increase damage taken by 50%.
+            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+        }
+
+        // Apply DEF to the final damage.
+        finalDamage -= _character.charStatSO.GetStat(CharStat.DEF);
+
+        return finalDamage;
+
+    }
+
+
+    // Test
+    public void Change2JoyEmotion()
+    {
+        ChangeEmotion(EmotionState.Joy);
+    }
+    public void Change2SorrowEmotion()
+    {
+        ChangeEmotion(EmotionState.Sorrow);
+    }
+    public void Change2AngerEmotion()
+    {
+        ChangeEmotion(EmotionState.Anger);
+    }
+    public void Change2FearEmotion()
+    {
+        ChangeEmotion(EmotionState.Fear);
+    }
+    public void Change2NeutralEmotion()
+    {
+        ChangeEmotion(EmotionState.Neutral);
+    }
+}

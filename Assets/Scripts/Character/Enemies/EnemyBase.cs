@@ -1,10 +1,33 @@
+using Cysharp.Threading.Tasks;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
-    public override void BeginTurn()
+    protected override void Awake()
     {
+        base.Awake();
+        charStatSO.SetStat(CharStat.ATK, 20);
+        charStatSO.SetStat(CharStat.DEF, 7);
+        charStatSO.SetStat(CharStat.Dodge, 10);
+        charStatSO.SetStat(CharStat.Crit, 30);
+    }
+    public override void Attack()
+    {
+        // Implement the logic for enemy attack.
+        Debug.Log("Enemy attacks!");
+        OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
+                        , emotionHandler.currentEmotion.GetCurrentEmotion());
+    }
 
+    public async override void BeginTurn()
+    {
+        // Implement the logic for beginning the enemy's turn.
+        Debug.Log("Enemy's turn begins.");
+        await UniTask.Delay(2000);
+        Attack();
+        await UniTask.Delay(1000);
+        EndTurn();
     }
 
     public override void EndTurn()
@@ -14,4 +37,29 @@ public class EnemyBase : CharacterBase
         turnEndEventSO.RaiseEvent();
     }
 
+    public override void GetHit(float inDamage, EmotionState emotionState)
+    {
+        // Implement the logic for when the enemy gets hit.
+        Debug.Log("Enemy got hit!");
+        float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+
+        // Check crit.
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
+        {
+            // Increase damage by 25%.
+            finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
+            Debug.Log("Critical hit!");
+        }
+
+        // Check dodge.
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
+        {
+            // Player dodged the attack.
+            Debug.Log("Player dodged the attack!");
+            return; // No damage taken.
+        }
+
+        // Apply the final damage to the player's health.
+        health.TakeDamage(finalDamage);
+    }
 }
