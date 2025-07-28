@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     [Header("Playable List")]
     [SerializeField] private PlayableListInforSO _playableListInfor;
-    [SerializeField] private IPlayable _player, _enemy;
+    [SerializeField] private CharacterBase _player, _enemy;
 
     [Header("Turn APIs")]
     /*

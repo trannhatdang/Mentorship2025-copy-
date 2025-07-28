@@ -3089,6 +3089,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _enemy
+      value: 
+      objectReference: {fileID: 1875371000}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _player
+      value: 
+      objectReference: {fileID: 2017326804}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _endTotalTurnEventSO
       value: 
       objectReference: {fileID: 11400000, guid: 209841c2d7bb00b41ab3849e456261d5, type: 2}
