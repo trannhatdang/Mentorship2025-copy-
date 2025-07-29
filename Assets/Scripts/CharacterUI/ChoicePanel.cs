@@ -28,7 +28,7 @@ class ChoicePanel : MonoBehaviour
 
     public void EnterCardChoiceMode()
     {
-		    SetTop(_rect, 953);
+		    //SetTop(_rect, 953);
 		    _currentState = ChoicePanelState.ChoosingCard;
 		    _neutralGB.SetActive(false);
 		    _choosingCardGB.SetActive(true);
@@ -36,7 +36,7 @@ class ChoicePanel : MonoBehaviour
 
     public void ExitCardChoiceMode()
     {
-		    SetTop(_rect, 865);
+		    //SetTop(_rect, 865);
 		    _currentState = ChoicePanelState.Neutral;
 		    _neutralGB.SetActive(true);
 		    _choosingCardGB.SetActive(false);
