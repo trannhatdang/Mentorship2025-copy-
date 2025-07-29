@@ -23,7 +23,7 @@ public class Health : MonoBehaviour
         }
 
     }
-    
+
     public void Heal(float amount)
     {
         _curHP += amount;
