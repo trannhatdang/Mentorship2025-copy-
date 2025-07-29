@@ -11,10 +11,10 @@ using TMPro;
 public class CardUIBase : MonoBehaviour
 {
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
-    [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
-    [SerializeField] protected TextMeshProUGUI cardDescriptionText; // Text component for displaying the card description
-    [SerializeField] protected TextMeshProUGUI cardEffectText; // Text component for displaying the card effect description
-    [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
+    [SerializeField] protected TextMeshPro cardNameText; // Text component for displaying the card name
+    [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
+    [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
+    [SerializeField] protected TextMeshPro cardFpText; // Text component for displaying the card FP cost
 
     void Start()
     {
