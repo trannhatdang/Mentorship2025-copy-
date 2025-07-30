@@ -13,6 +13,10 @@ class ChoicePanel : MonoBehaviour
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
     [SerializeField] GameObject _neutralGB;
     [SerializeField] GameObject _choosingCardGB;
+    private int _choosingHiddenPos = -449;
+    private int _choosingShownPos = -279;
+    private int _neutralShownPos = -55;
+    private int _neutralHiddenPos = -213;
     void Start()
     {
 	    _rect = GetComponent<RectTransform>();
@@ -30,16 +34,20 @@ class ChoicePanel : MonoBehaviour
     {
 		    //SetTop(_rect, 953);
 		    _currentState = ChoicePanelState.ChoosingCard;
+		    _neutralGB.GetComponent<RectTransform>().DOAnchorPosY(_neutralHiddenPos, .25f);
 		    _neutralGB.SetActive(false);
 		    _choosingCardGB.SetActive(true);
+		    _choosingCardGB.GetComponent<RectTransform>().DOAnchorPosY(_choosingShownPos, .5f);
     }
 
     public void ExitCardChoiceMode()
     {
 		    //SetTop(_rect, 865);
+		    _choosingCardGB.GetComponent<RectTransform>().DOAnchorPosY(_choosingHiddenPos, .25f);
 		    _currentState = ChoicePanelState.Neutral;
 		    _neutralGB.SetActive(true);
 		    _choosingCardGB.SetActive(false);
+		    _neutralGB.GetComponent<RectTransform>().DOAnchorPosY(_neutralShownPos, .5f);
     }
 
     void SetLeft(RectTransform rt, float left)

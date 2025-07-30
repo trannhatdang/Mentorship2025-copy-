@@ -1,6 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using DG.Tweening;
 
 public class EnemyPanelUI : MonoBehaviour
 {
@@ -9,7 +11,7 @@ public class EnemyPanelUI : MonoBehaviour
 
 	void Start()
 	{
-
+		StartCoroutine(WiggleRoutine());
 	}
 
 	void Update()
@@ -32,5 +34,20 @@ public class EnemyPanelUI : MonoBehaviour
 				_emotion.text = "Sorrow";
 				break;
 		}
+	}
+
+	IEnumerator WiggleRoutine()
+	{
+	    Vector3 pos = this.gameObject.transform.position;
+	    pos.y += 1f;
+	    Vector3 startPos = this.gameObject.transform.position;
+	    bool _val = true;
+
+	    while (true)
+	    {
+		this.gameObject.transform.DOMove(((_val) ? pos : startPos), 1f);
+		yield return new WaitForSeconds(1f);
+		_val = !_val;
+	    }
 	}
 }
