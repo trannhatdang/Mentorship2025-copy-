@@ -8,13 +8,16 @@ Other special UI functionality of each derived classes can be added in their res
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
-public class CardUIBase : MonoBehaviour
+using UnityEngine.EventSystems;
+public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
-    [SerializeField] protected TextMeshPro cardNameText; // Text component for displaying the card name
-    [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
-    [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
-    [SerializeField] protected TextMeshPro cardFpText; // Text component for displaying the card FP cost
+    [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
+
+    // Description and effect text components goes to hover UI
+    // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
+    // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
+    [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
 
     void Start()
     {
@@ -32,8 +35,8 @@ public class CardUIBase : MonoBehaviour
         if (cardInfo != null)
         {
             cardNameText.text = cardInfo.cardName;
-            cardDescriptionText.text = cardInfo.cardDescription;
-            cardEffectText.text = cardInfo.cardEffectDescription;
+            // cardDescriptionText.text = cardInfo.cardDescription;
+            // cardEffectText.text = cardInfo.cardEffectDescription;
             cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
         }
     }
@@ -45,5 +48,21 @@ public class CardUIBase : MonoBehaviour
     public void OnMouseDown()
     {
         transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.InOutCirc);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        // Handle mouse enter event, e.g., show hover UI with card details
+        Debug.Log("Mouse entered card: " + cardInfo.cardName);
+        transform.DOScale(new Vector3(transform.localScale.x * 1.1f, transform.localScale.y * 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo); // Show card detail popup
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        // Handle mouse exit event, e.g., hide hover UI
+        Debug.Log("Mouse exited card: " + cardInfo.cardName);
+        transform.DOScale(new Vector3(transform.localScale.x / 1.1f, transform.localScale.y / 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale down the card
+        CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
     }
 }
