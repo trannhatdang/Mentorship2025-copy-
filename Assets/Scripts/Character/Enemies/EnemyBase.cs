@@ -40,6 +40,9 @@ public class EnemyBase : CharacterBase
     {
         // Implement the logic for when the enemy gets hit.
         Debug.Log("Enemy got hit!");
+        
+        EmotionManager.OnHitEvent(emotionHandler);
+
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 
         // Check crit.
@@ -55,10 +58,11 @@ public class EnemyBase : CharacterBase
         {
             // Player dodged the attack.
             Debug.Log("Player dodged the attack!");
+            EmotionManager.OnDodgeEvent(emotionHandler);
             return; // No damage taken.
         }
 
         // Apply the final damage to the player's health.
-        health.TakeDamage(finalDamage);
+        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
     }
 }

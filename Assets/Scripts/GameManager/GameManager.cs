@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
         _player.OnAttackEvent += _enemy.GetHit;
         _enemy.OnAttackEvent += _player.GetHit;
     }
-    private void Oestroy()
+    private void Destroy()
     {
         _playableListInfor.UnregisterPlayable(_player);
         _playableListInfor.UnregisterPlayable(_enemy);

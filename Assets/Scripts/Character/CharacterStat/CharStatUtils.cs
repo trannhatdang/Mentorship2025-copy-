@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 
 public enum CharStat
 {
@@ -7,6 +9,18 @@ public enum CharStat
     Dodge, // Dodge = 10f -> 10% chance to dodge an attack
     Crit, // Crit = 10f -> 10% chance to deal double damage
 }
+
+
+// A helper class to hold the queue and the lock for each stat.
+public class StatProcessor
+{
+    public readonly ConcurrentQueue<float> ValueQueue = new ConcurrentQueue<float>();
+
+    // A lock that works with async/await. Initial count of 1 means it's "unlocked".
+    public readonly SemaphoreSlim Lock = new SemaphoreSlim(1, 1);
+}
+
+
 public static class CharStatUtils
 {
     private static List<CharStat> _statList = new List<CharStat>
@@ -16,7 +30,7 @@ public static class CharStatUtils
         CharStat.Dodge,
         CharStat.Crit,
     };
-    
+
     public static List<CharStat> GetStatList()
     {
         return _statList;

@@ -19,10 +19,13 @@ public class Player : CharacterBase
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         Debug.Log("Player got hit!");
+
+        EmotionManager.OnHitEvent(emotionHandler);
+
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 
         // Check crit.
-        if(Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
@@ -30,15 +33,18 @@ public class Player : CharacterBase
         }
 
         // Check dodge.
-        if(Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
             Debug.Log("Player dodged the attack!");
+            EmotionManager.OnDodgeEvent(emotionHandler);
             return; // No damage taken.
         }
-        
+
         // Apply the final damage to the player's health.
-        health.TakeDamage(finalDamage);
+        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+        
+        
     }
     public override void Attack()
     {
@@ -52,6 +58,7 @@ public class Player : CharacterBase
         // Implement the logic for beginning the player's turn.
         Debug.Log("Player's turn begins.");
         _playerUI.SetActive(true);
+        EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
     }
 
     public override void EndTurn()

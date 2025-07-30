@@ -106,8 +106,7 @@ MonoBehaviour:
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
-  health: {fileID: 5276784243230660453}
-  emotionText: {fileID: 0}
+  hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
 --- !u!114 &5276784243230660453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -141,6 +140,10 @@ PrefabInstance:
       propertyPath: _character
       value: 
       objectReference: {fileID: 2236625515470285611}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: _emotionStateEventChannelSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 6efac15180d4c8841946dd99e67bf11f, type: 2}
     - target: {fileID: 5211139344152887161, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _charStatSO
       value: 
@@ -189,6 +192,10 @@ PrefabInstance:
       propertyPath: _health
       value: 
       objectReference: {fileID: 5276784243230660453}
+    - target: {fileID: 6942471195281861959, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: _hpInforSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
     - target: {fileID: 7028426043151792606, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _charStatSO
       value: 

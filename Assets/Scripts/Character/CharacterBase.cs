@@ -10,8 +10,9 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO turnEndEventSO;
     [SerializeField] protected EmotionHandler emotionHandler;
-    [SerializeField] protected Health health;
-    public TextMeshProUGUI emotionText;
+
+    [SerializeField] protected HPInforSO hpInforSO;
+
     protected virtual void Awake()
     {
         // playableListInforSO.RegisterPlayable(this);

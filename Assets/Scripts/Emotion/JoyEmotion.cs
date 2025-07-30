@@ -3,7 +3,7 @@ using UnityEngine;
 public class JoyEmotion : EffectEmotionBase
 {
     [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
-    [SerializeField] private Health _health;
+    [SerializeField] private HPInforSO _hpInforSO;
     [SerializeField] float _healAmount = 5f; // Amount of health to heal each turn
     public override void RegisterEffect()
     {
@@ -23,7 +23,7 @@ public class JoyEmotion : EffectEmotionBase
         // Implement the specific effects of Joy emotion here
         Debug.Log("Joy emotion effect applied.");
 
-        _health.Heal(_healAmount);
+        _hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
     }
 
 }

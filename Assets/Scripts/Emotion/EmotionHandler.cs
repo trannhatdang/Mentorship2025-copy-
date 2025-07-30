@@ -11,8 +11,11 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] private AngerEmotion _angerEmotion;
     [SerializeField] private FearEmotion _fearEmotion;
     [SerializeField] private NeutralEmotion _neutralEmotion;
-    public EmotionBase currentEmotion{ get; private set; }
-    private void Awake()
+    
+    // Ref in EmotionUI.
+    [SerializeField] private EmotionStateEventChannelSO _emotionStateEventChannelSO;
+    public EmotionBase currentEmotion { get; private set; }
+    private void Start()
     {
         SetDefaultEmotion();
     }
@@ -27,13 +30,19 @@ public class EmotionHandler : MonoBehaviour
     {
         currentEmotion = _neutralEmotion;
         currentEmotion.RegisterEffect();
-        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
+        _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
     }
     public void ChangeEmotion(EmotionState emotion)
     {
         if (currentEmotion == null)
         {
             SetDefaultEmotion();
+        }
+
+        if(currentEmotion.GetCurrentEmotion() == emotion)
+        {
+            Debug.Log("Already in the requested emotion state.");
+            return;
         }
 
         currentEmotion.UnregisterEffect();
@@ -56,7 +65,9 @@ public class EmotionHandler : MonoBehaviour
                 Debug.LogWarning("Unknown emotion state.");
                 return;
         }
-        _character.emotionText.text = currentEmotion.GetCurrentEmotion().ToString();
+        
+        _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+
         currentEmotion.RegisterEffect();
     }
 

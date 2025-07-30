@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum EmotionState
@@ -8,17 +9,42 @@ public enum EmotionState
     Anger,
     Fear,
 }
-public class EmotionManager : MonoBehaviour
+public static class EmotionManager
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    // Get hit has a chance to turn into Anger.
+    public static float AngerHitPercent = 5f;
+
+    // HP below 30% has a chance to turn into Fear.
+    public static float SorrowLowHPThreshold = 0.3f;
+    public static float SorrowLowHPPercent = 25f;
+
+    // Dodge success has a chance to turn into Joy.
+    public static float JoyDodgePercent = 10f;
+
+    // Facing with Anger foe has a chance to turn into Fear.
+    public static float FearFacedAngerPercent = 15f;
+
+    public static void OnHitEvent(EmotionHandler emotionHandler)
     {
-        
+        if (Utils.GetPercent(AngerHitPercent))
+        {
+            emotionHandler.ChangeEmotion(EmotionState.Anger);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public static void OnDodgeEvent(EmotionHandler emotionHandler)
     {
-        
+        if (Utils.GetPercent(JoyDodgePercent))
+        {
+            emotionHandler.ChangeEmotion(EmotionState.Joy);
+        }
+    }
+
+    public static void OnLowHPEvent(EmotionHandler emotionHandler, float currentHP, float maxHP)
+    {
+        if (currentHP / maxHP < SorrowLowHPThreshold && Utils.GetPercent(SorrowLowHPPercent))
+        {
+            emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+        }
     }
 }
