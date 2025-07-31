@@ -22,6 +22,7 @@ public class EnemyBase : CharacterBase
     public async override void BeginTurn()
     {
         // Implement the logic for beginning the enemy's turn.
+	ActiveEmotionChange();
         Debug.Log("Enemy's turn begins.");
         await UniTask.Delay(2000);
         Attack();
@@ -65,6 +66,11 @@ public class EnemyBase : CharacterBase
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 	animator.SetTrigger("Hit");
+    }
+
+    void ActiveEmotionChange()
+    {
+
     }
 
     void OnGUI()
