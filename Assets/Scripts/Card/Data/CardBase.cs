@@ -5,6 +5,7 @@ DESCRIPTION: Abstract base class for all card types.
 This class contains the card's information and defines the basic structure for card behavior.
 It includes a method to handle mouse down events, which applies the card's effect and deactivates the card.
 */
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public abstract class CardBase : MonoBehaviour
@@ -30,12 +31,14 @@ public abstract class CardBase : MonoBehaviour
         this.GetEffect();
         // Then, destroy the card
         // Destroy(gameObject);
-        Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
+        // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
+        DeactivateCard(); 
     }
 
     // Method to deactivate the card
-    private void DeactivateCard()
+    private async void DeactivateCard()
     {
+        await UniTask.Delay(500); // Wait for 0.5 seconds before deactivating
         // Logic to deactivate the card
         // This could involve hiding the card, disabling its components, etc.
         gameObject.SetActive(false);

@@ -15,7 +15,7 @@ public static class EmotionManager
     public static float AngerHitPercent = 5f;
 
     // HP below 30% has a chance to turn into Fear.
-    public static float SorrowLowHPThreshold = 0.3f;
+    public static float SorrowLowHPThreshold = 30f;
     public static float SorrowLowHPPercent = 25f;
 
     // Dodge success has a chance to turn into Joy.
@@ -42,7 +42,7 @@ public static class EmotionManager
 
     public static void OnLowHPEvent(EmotionHandler emotionHandler, float currentHP, float maxHP)
     {
-        if (currentHP / maxHP < SorrowLowHPThreshold && Utils.GetPercent(SorrowLowHPPercent))
+        if (currentHP / maxHP < SorrowLowHPThreshold / 100f && Utils.GetPercent(SorrowLowHPPercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Sorrow);
         }

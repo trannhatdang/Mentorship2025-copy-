@@ -13,6 +13,8 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
 
     [SerializeField] protected HPInforSO hpInforSO;
 
+    [SerializeField] protected Animator animator;
+
     protected virtual void Awake()
     {
         // playableListInforSO.RegisterPlayable(this);
@@ -20,6 +22,10 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected virtual void OnDestroy()
     {
         // playableListInforSO.UnregisterPlayable(this);
+    }
+    public EmotionHandler GetEmotionHandler()
+    {
+        return emotionHandler;
     }
     public abstract void BeginTurn();
 

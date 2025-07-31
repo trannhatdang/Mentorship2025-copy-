@@ -26,12 +26,16 @@ public class EmotionHandler : MonoBehaviour
     {
         _character.OnHitEvent -= GetHit;
     }
+
+    // If currentEmotion is null, set it to default NeutralEmotion.
     private void SetDefaultEmotion()
     {
         currentEmotion = _neutralEmotion;
         currentEmotion.RegisterEffect();
         _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
     }
+    
+    // Main method to change emotion.
     public void ChangeEmotion(EmotionState emotion)
     {
         if (currentEmotion == null)
@@ -39,7 +43,7 @@ public class EmotionHandler : MonoBehaviour
             SetDefaultEmotion();
         }
 
-        if(currentEmotion.GetCurrentEmotion() == emotion)
+        if (currentEmotion.GetCurrentEmotion() == emotion)
         {
             Debug.Log("Already in the requested emotion state.");
             return;
@@ -65,7 +69,7 @@ public class EmotionHandler : MonoBehaviour
                 Debug.LogWarning("Unknown emotion state.");
                 return;
         }
-        
+
         _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
         currentEmotion.RegisterEffect();
