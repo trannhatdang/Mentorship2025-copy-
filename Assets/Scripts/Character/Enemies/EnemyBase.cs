@@ -64,5 +64,14 @@ public class EnemyBase : CharacterBase
 
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+	animator.SetTrigger("Hit");
+    }
+
+    void OnGUI()
+    {
+	    if(GUILayout.Button("gethit"))
+	    {
+		GetHit(10, EmotionState.Neutral);
+	    }
     }
 }

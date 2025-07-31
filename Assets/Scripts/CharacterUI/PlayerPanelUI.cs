@@ -9,7 +9,6 @@ public class PlayerPanelUI : MonoBehaviour
 {
 	[SerializeField] TMP_Text _emotion;
 	[SerializeField] EmotionState _currEmotion = EmotionState.Neutral;
-	[SerializeField] bool wtf;
 
 	void Start()
 	{
