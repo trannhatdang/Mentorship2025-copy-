@@ -18,6 +18,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected virtual void Awake()
     {
         // playableListInforSO.RegisterPlayable(this);
+	animator = GetComponent<Animator>();
     }
     protected virtual void OnDestroy()
     {

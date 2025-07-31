@@ -34,12 +34,4 @@ public class FPbarUI : MonoBehaviour
 	{
 		_FP -= Amount;
 	}
-
-	void OnGUI()
-	{
-		if(GUILayout.Button("ReduceFP"))
-		{
-			ReduceFP(UnityEngine.Random.Range(0, 10));
-		}
-	}
 }
