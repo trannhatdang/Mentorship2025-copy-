@@ -1,54 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
-using DG.Tweening;
 
-public class PlayerPanelUI : MonoBehaviour
+
+public class PlayerPanelUI : CharPanelUI
 {
-	[SerializeField] TMP_Text _emotion;
-	[SerializeField] EmotionState _currEmotion = EmotionState.Neutral;
+	[Header("Emotion Image")]
+	[SerializeField] private Sprite _neutralSprite;
+	[SerializeField] private Sprite _angerSprite;
+	[SerializeField] private Sprite _fearSprite;
+	[SerializeField] private Sprite _joySprite;
+	[SerializeField] private Sprite _sorrowSprite;
 
-	void Start()
+	[Header("Current Emotion Image")]
+	[SerializeField] private Image _emotionImage;
+	protected override void DisplayEmotion(EmotionState emotionState)
 	{
-		StartCoroutine(WiggleRoutine());
+		base.DisplayEmotion(emotionState);
+		SetEmotionImage(emotionState);
+
 	}
-
-	void Update()
+	private void SetEmotionImage(EmotionState emotionState)
 	{
-		switch(_currEmotion)
+		_emotionImage.sprite = emotionState switch
 		{
-			case EmotionState.Neutral:
-				_emotion.text = "Neutral";
-				break;
-			case EmotionState.Anger:
-				_emotion.text = "Anger";
-				break;
-			case EmotionState.Fear:
-				_emotion.text = "Fear";
-				break;
-			case EmotionState.Joy:
-				_emotion.text = "Joy";
-				break;
-			case EmotionState.Sorrow:
-				_emotion.text = "Sorrow";
-				break;
-		}
-	}
-
-	IEnumerator WiggleRoutine()
-	{
-	    Vector3 pos = this.gameObject.transform.position;
-	    pos.y += 1f;
-	    Vector3 startPos = this.gameObject.transform.position;
-	    bool _val = true;
-
-	    while (true)
-	    {
-		this.gameObject.transform.DOMove(((_val) ? pos : startPos), 1f);
-		yield return new WaitForSeconds(1f);
-		_val = !_val;
-	    }
+			EmotionState.Neutral => _neutralSprite,
+			EmotionState.Anger => _angerSprite,
+			EmotionState.Fear => _fearSprite,
+			EmotionState.Joy => _joySprite,
+			EmotionState.Sorrow => _sorrowSprite,
+			_ => _neutralSprite // Default to neutral if no match
+		};
 	}
 }

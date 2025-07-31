@@ -513,6 +513,7 @@ GameObject:
   - component: {fileID: 161793260}
   - component: {fileID: 161793262}
   - component: {fileID: 161793261}
+  - component: {fileID: 161793263}
   m_Layer: 5
   m_Name: PlayerPanel
   m_TagString: Untagged
@@ -580,6 +581,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161793259}
   m_CullTransparentMesh: 1
+--- !u!114 &161793263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161793259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cad51c1508d9246953f4789a1143ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  emotionStateEventChannelSO: {fileID: 11400000, guid: ba35aafdeeff6e04bbf1e0a0e70e3ac4, type: 2}
+  emotionText: {fileID: 1144851213}
+  _neutralSprite: {fileID: -7622426564920093679, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  _angerSprite: {fileID: 562486614681924773, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  _fearSprite: {fileID: -7797158341031147075, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  _joySprite: {fileID: 4303198799250779213, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  _sorrowSprite: {fileID: -7180174100902759510, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  _emotionImage: {fileID: 1945147814}
 --- !u!1 &176914124
 GameObject:
   m_ObjectHideFlags: 0
@@ -1226,7 +1247,6 @@ GameObject:
   - component: {fileID: 532875495}
   - component: {fileID: 532875498}
   - component: {fileID: 532875497}
-  - component: {fileID: 532875496}
   m_Layer: 5
   m_Name: Enemy Emotion (TMP)
   m_TagString: Untagged
@@ -1253,19 +1273,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 201.2794}
   m_SizeDelta: {x: 153.54, y: 37.9562}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &532875496
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 532875494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45ac75e0175de7b4c9fda3daefc18495, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _emotionStateEventChannelSO: {fileID: 11400000, guid: 6efac15180d4c8841946dd99e67bf11f, type: 2}
 --- !u!114 &532875497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1288,8 +1295,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Emotion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 087426ad906407546abc183d2bd835fb, type: 2}
-  m_sharedMaterial: {fileID: 151429694423666687, guid: 087426ad906407546abc183d2bd835fb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
+  m_sharedMaterial: {fileID: 151429694423666687, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4645,7 +4652,6 @@ GameObject:
   - component: {fileID: 1144851210}
   - component: {fileID: 1144851214}
   - component: {fileID: 1144851213}
-  - component: {fileID: 1144851212}
   m_Layer: 5
   m_Name: Player Emotion (TMP)
   m_TagString: Untagged
@@ -4672,19 +4678,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 201.27939}
   m_SizeDelta: {x: 153.54, y: 37.9562}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1144851212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1144851209}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45ac75e0175de7b4c9fda3daefc18495, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _emotionStateEventChannelSO: {fileID: 11400000, guid: ba35aafdeeff6e04bbf1e0a0e70e3ac4, type: 2}
 --- !u!114 &1144851213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4707,8 +4700,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Emotion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 087426ad906407546abc183d2bd835fb, type: 2}
-  m_sharedMaterial: {fileID: 151429694423666687, guid: 087426ad906407546abc183d2bd835fb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
+  m_sharedMaterial: {fileID: 151429694423666687, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5060,7 +5053,7 @@ RectTransform:
   m_GameObject: {fileID: 1330133296}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.189318, y: 1.189318, z: 1.189318}
+  m_LocalScale: {x: 1.2481892, y: 1.2481892, z: 1.2481892}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1945147813}
@@ -5090,7 +5083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1572203553015447021, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  m_Sprite: {fileID: 8025772420744385182, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5119,6 +5112,7 @@ GameObject:
   - component: {fileID: 1346412785}
   - component: {fileID: 1346412787}
   - component: {fileID: 1346412786}
+  - component: {fileID: 1346412788}
   m_Layer: 5
   m_Name: EnemyPanel
   m_TagString: Untagged
@@ -5186,6 +5180,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1346412784}
   m_CullTransparentMesh: 1
+--- !u!114 &1346412788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346412784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d0d33b31edca342a07e1cab8b29233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  emotionStateEventChannelSO: {fileID: 11400000, guid: 6efac15180d4c8841946dd99e67bf11f, type: 2}
+  emotionText: {fileID: 532875497}
 --- !u!1 &1369278773
 GameObject:
   m_ObjectHideFlags: 0
@@ -5936,7 +5944,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7180174100902759510, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
+  m_Sprite: {fileID: -7622426564920093679, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
