@@ -26,7 +26,7 @@ public class CardDetailPopupManager : MonoBehaviour
         if (cardDetailPopup != null)
         {
             cardDetailPopup.InitializeCardDetail(cardInfo);
-            cardDetailPopup.transform.position = Input.mousePosition + new Vector3(200, 0, 0); // Position the popup at the mouse position
+            // cardDetailPopup.transform.position = Input.mousePosition + new Vector3(200, 0, 0); // Position the popup at the mouse position
             cardDetailPopup.ShowPopup();
         }
         else

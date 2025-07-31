@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8053176412785099248}
   - component: {fileID: 7626047908509490079}
   m_Layer: 0
-  m_Name: BirthdayPresentCard (1)
+  m_Name: BirthdayPresentCard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30,16 +30,16 @@ RectTransform:
   m_GameObject: {fileID: 9212139629305202628}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 40, y: 40, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4990281011274713279}
+  - {fileID: 7392315259744190636}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -29, y: -56}
-  m_SizeDelta: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 280, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!212 &2371269410955813897
 SpriteRenderer:
@@ -140,7 +140,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.1737404, y: 3.4575186}
+  m_Size: {x: 280, y: 400}
   m_EdgeRadius: 0
 --- !u!114 &5175034623568489293
 MonoBehaviour:
@@ -168,8 +168,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardInfo: {fileID: 11400000, guid: 575ad6b97fb436647ab690ff2e986ba6, type: 2}
-  cardNameText: {fileID: 8451419184248333933}
-  cardFpText: {fileID: 7112882153655835895}
+  cardNameText: {fileID: 6241625470256000638}
+  cardFpText: {fileID: 4711263365424977124}
 --- !u!114 &7626047908509490079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,7 +238,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1001 &9161109267204276379
+--- !u!1001 &6698262102213691528
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -272,11 +272,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 280
       objectReference: {fileID: 0}
     - target: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -335,15 +335,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
---- !u!224 &4990281011274713279 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
-  m_PrefabInstance: {fileID: 9161109267204276379}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7112882153655835895 stripped
+--- !u!114 &4711263365424977124 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2131545081635609708, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
-  m_PrefabInstance: {fileID: 9161109267204276379}
+  m_PrefabInstance: {fileID: 6698262102213691528}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -351,10 +346,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8451419184248333933 stripped
+--- !u!114 &6241625470256000638 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 750892427426604790, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
-  m_PrefabInstance: {fileID: 9161109267204276379}
+  m_PrefabInstance: {fileID: 6698262102213691528}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -362,3 +357,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &7392315259744190636 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+  m_PrefabInstance: {fileID: 6698262102213691528}
+  m_PrefabAsset: {fileID: 0}

@@ -53,16 +53,26 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public void OnPointerEnter(PointerEventData eventData)
     {
         // Handle mouse enter event, e.g., show hover UI with card details
-        Debug.Log("Mouse entered card: " + cardInfo.cardName);
+        // Debug.Log("Mouse entered card: " + cardInfo.cardName);
         transform.DOScale(new Vector3(transform.localScale.x * 1.1f, transform.localScale.y * 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+        if(CardDetailPopupManager.Instance == null)
+        {
+            Debug.LogWarning("CardDetailPopupManager instance is not available.");
+            return;
+        }
         CardDetailPopupManager.Instance.ShowCardDetail(cardInfo); // Show card detail popup
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         // Handle mouse exit event, e.g., hide hover UI
-        Debug.Log("Mouse exited card: " + cardInfo.cardName);
+        // Debug.Log("Mouse exited card: " + cardInfo.cardName);
         transform.DOScale(new Vector3(transform.localScale.x / 1.1f, transform.localScale.y / 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale down the card
+        if (CardDetailPopupManager.Instance == null)
+        {
+            Debug.LogWarning("CardDetailPopupManager instance is not available.");
+            return;
+        }
         CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
     }
 }

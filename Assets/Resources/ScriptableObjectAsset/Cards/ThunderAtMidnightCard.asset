@@ -19,8 +19,8 @@ MonoBehaviour:
   fpCost: 2
   cardIcon: {fileID: 0}
   chanceToJoy: 0
-  chanceToSorrow: 0.7
-  chanceToAnger: 0.2
+  chanceToSorrow: 70
+  chanceToAnger: 20
   chanceToFear: 0
   hpHeal:
     percentAmount: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
   dodgeBoost:
-    percentAmount: 0.2
+    percentAmount: 20
     flatAmount: 0
   level: 0
   upgradedCard: {fileID: 0}

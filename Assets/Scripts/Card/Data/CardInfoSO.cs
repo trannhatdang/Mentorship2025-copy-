@@ -18,13 +18,13 @@ public class CardInfoSO : ScriptableObject
     public Sprite cardIcon; // The icon of the card
 
     [Header("Emotion Probabilities")]
-    [Range(0, 1)]
+    [Range(0, 100)]
     public float chanceToJoy; // Probability to change into Joy
-    [Range(0, 1)]
-    public float chanceToSorrow; // Probability to change into Sorrow 
-    [Range(0, 1)]
+    [Range(0, 100)]
+    public float chanceToSorrow; // Probability to change into Sorrow
+    [Range(0, 100)]
     public float chanceToAnger; // Probability to change into Anger
-    [Range(0, 1)]
+    [Range(0, 100)]
     public float chanceToFear; // Probability to change into Fear
 
     [Header("Character Stats Effects")]
@@ -47,14 +47,14 @@ DESCRIPTION: StatsModifier struct that holds the modification values for charact
 public struct StatsModifier {
     public StatsModifier(float percentAmount = 0, int flatAmount = 0)
     {
-        if(percentAmount < -1 || percentAmount > 1)
+        if(percentAmount < -100 || percentAmount > 100)
         {
-            throw new ArgumentOutOfRangeException(nameof(percentAmount), "Percent amount must be between -1 and 1.");
+            throw new ArgumentOutOfRangeException(nameof(percentAmount), "Percent amount must be between -100 and 100.");
         }
         this.percentAmount = percentAmount;
         this.flatAmount = flatAmount;
     }
-    [Range(-1, 1)]
+    [Range(-100, 100)]
     public float percentAmount; // Percentage amount to modify the stat
     public int flatAmount; // Flat amount to modify the stat
 }
