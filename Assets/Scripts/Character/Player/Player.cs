@@ -5,16 +5,16 @@ public class Player : CharacterBase
 {
     [SerializeField] private ChoicePanel _choicePanel;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
-    private SpriteRenderer _sprtRenderer;
+    
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 10);
+        charStatSO.SetStat(CharStat.ATK, 20);
         charStatSO.SetStat(CharStat.DEF, 5);
         charStatSO.SetStat(CharStat.Dodge, 3);
         charStatSO.SetStat(CharStat.Crit, 20);
 
-        _sprtRenderer = GetComponent<SpriteRenderer>();
+        
     }
     
     #region Get Hit
@@ -48,17 +48,7 @@ public class Player : CharacterBase
         animator.SetTrigger(_getHitAnimTrigger);
     }
 
-    // Used in anim clip event.
-    public void BeginHitEffect()
-    {
-        _sprtRenderer.color = Color.red;
-        CamShakeEvent.RaiseEvent(0.5f, 0.5f);
-        
-    }
-    public void EndHitEffect()
-    {
-        _sprtRenderer.color = Color.white;
-    }
+    
     #endregion
 
     #region Attack

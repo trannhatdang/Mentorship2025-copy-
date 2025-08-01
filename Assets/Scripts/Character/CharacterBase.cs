@@ -13,12 +13,13 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
 
     [SerializeField] protected HPInforSO hpInforSO;
 
-    [SerializeField] protected Animator animator;
+    protected Animator animator;
 
+    protected SpriteRenderer sprtRenderer;
     protected virtual void Awake()
     {
-        // playableListInforSO.RegisterPlayable(this);
-	//animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
+        sprtRenderer = GetComponent<SpriteRenderer>();
     }
     protected virtual void OnDestroy()
     {
@@ -35,4 +36,16 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     public abstract void Attack();
 
     public abstract void GetHit(float inDamage, EmotionState emotionState);
+
+    // Used in anim clip event.
+    public void BeginHitEffect()
+    {
+        sprtRenderer.color = Color.red;
+        CamShakeEvent.RaiseEvent(0.5f, 0.5f);
+        
+    }
+    public void EndHitEffect()
+    {
+        sprtRenderer.color = Color.white;
+    }
 }

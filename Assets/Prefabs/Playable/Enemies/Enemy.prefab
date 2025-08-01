@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6205912447821549749}
   - component: {fileID: 2236625515470285611}
   - component: {fileID: 5276784243230660453}
+  - component: {fileID: -5119802891075605319}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -108,7 +109,7 @@ MonoBehaviour:
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
   hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
-  animator: {fileID: 0}
+  animator: {fileID: -5119802891075605319}
 --- !u!114 &5276784243230660453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,6 +123,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+--- !u!95 &-5119802891075605319
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6299084739187246263}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 22145cdab4a4ed541ad43defb61df49e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &17605523200880306
 PrefabInstance:
   m_ObjectHideFlags: 0
