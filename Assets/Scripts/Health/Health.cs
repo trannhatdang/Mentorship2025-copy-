@@ -1,16 +1,27 @@
+using System;
+using System.Collections.Concurrent;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    private readonly ConcurrentQueue<float> _valueQueue = new ConcurrentQueue<float>();
+
+    // A lock that works with async/await. Initial count of 1 means it's "unlocked".
+    private readonly SemaphoreSlim _lock = new SemaphoreSlim(1, 1);
+
     [SerializeField] private HPInforSO _hpInforSO;
     private void Awake()
     {
         InitHP();
     }
-    private void OnEnable() {
+    private void OnEnable()
+    {
         _hpInforSO.OnChangeHPEvent += ChangeHP;
     }
-    private void OnDisable() {
+    private void OnDisable()
+    {
         _hpInforSO.OnChangeHPEvent -= ChangeHP;
     }
     private void InitHP()
@@ -21,16 +32,42 @@ public class Health : MonoBehaviour
 
     private void ChangeHP(float amount)
     {
-        _hpInforSO.currentHP += amount;
-        if (_hpInforSO.currentHP > _hpInforSO.maxHP)
+        _valueQueue.Enqueue(amount);
+        if (_lock.WaitAsync(0).IsCompletedSuccessfully)
         {
-            _hpInforSO.currentHP = _hpInforSO.maxHP;
+            _ = HandleChangeHPRequest();
         }
-        else if (_hpInforSO.currentHP < 0)
+
+    }
+    private async UniTask HandleChangeHPRequest()
+    {
+        try
         {
-            _hpInforSO.currentHP = 0;
-            // Handle character death if needed
+            
+            while (_valueQueue.TryDequeue(out float value))
+            {
+                // This is the "critical section" wanted to protect.
+                _hpInforSO.currentHP = Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP);
+                if (_hpInforSO.currentHP <= 0)
+                {
+                    // Handle death logic here if needed.
+                }
+
+                // Wait for the end of the frame before the next value.
+                await UniTask.WaitForEndOfFrame();
+
+            }
+
+        }
+        catch (OperationCanceledException)
+        {
+            Debug.LogWarning("Operation for changing HP was cancelled.");
+        }
+        finally
+        {
+            _lock.Release();
+            _hpInforSO.OnEndChangeHPEvent?.Invoke();
         }
     }
-    
+
 }
