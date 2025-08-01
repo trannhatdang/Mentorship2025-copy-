@@ -1,17 +1,11 @@
+using System.Collections;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Characteristic", menuName = "ScriptableObjects/Characteristic")]
+[CreateAssetMenu(fileName = "Characteristic", menuName = "Characteristic")]
 public class CharacteristicSO : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	public List<float> Chances;
+	public List<EmotionState> Emotions;
 }

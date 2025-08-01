@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
+    [SerializeField] CharacteristicSO _characteristic;
+    [SerializeField] int _timeSinceLastEmotionChange = 0;
+    [SerializeField] int _currActiveEmotionCounter = 0;
     protected override void Awake()
     {
         base.Awake();
@@ -11,6 +14,14 @@ public class EnemyBase : CharacterBase
         charStatSO.SetStat(CharStat.DEF, 7);
         charStatSO.SetStat(CharStat.Dodge, 10);
         charStatSO.SetStat(CharStat.Crit, 30);
+    }
+    private void OnEnable()
+    {
+        emotionHandler._emotionStateEventChannelSO.EventChannel += ResetEmotionChangeCounter;
+    }
+    private void OnDisable()
+    {
+        emotionHandler._emotionStateEventChannelSO.EventChannel -= ResetEmotionChangeCounter;
     }
     public override void Attack()
     {
@@ -23,7 +34,12 @@ public class EnemyBase : CharacterBase
     public async override void BeginTurn()
     {
         // Implement the logic for beginning the enemy's turn.
-        ActiveEmotionChange();
+        if (_timeSinceLastEmotionChange >= 3)
+        {
+            ActiveEmotionChange();
+        }
+
+
         Debug.Log("Enemy's turn begins.");
         await UniTask.Delay(2000);
         Attack();
@@ -35,6 +51,7 @@ public class EnemyBase : CharacterBase
     {
         // Handle end of turn logic for the enemy.
 
+        _timeSinceLastEmotionChange++;
         turnEndEventSO.RaiseEvent();
     }
 
@@ -59,7 +76,7 @@ public class EnemyBase : CharacterBase
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            Debug.Log("Player dodged the attack!");
+            Debug.Log("Enemy dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
             return; // No damage taken.
         }
@@ -68,20 +85,30 @@ public class EnemyBase : CharacterBase
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger("Hit");
         Vector3 offset = new Vector3(-1, 0, 0);
-        ObjectPoolManager.GetPoolingObject<HitEffectManager>() ?
+        ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset);
+    }
+
+    void ResetEmotionChangeCounter(EmotionState emotion)
+    {
+        _timeSinceLastEmotionChange = 0;
     }
 
     void ActiveEmotionChange()
     {
-
+        if (Utils.GetPercent(_characteristic.Chances[_currActiveEmotionCounter]))
+        {
+            _currActiveEmotionCounter = (_currActiveEmotionCounter + 1) % (_characteristic.Emotions.Count);
+            ;
+            emotionHandler.ChangeEmotion(_characteristic.Emotions[_currActiveEmotionCounter]);
+        }
     }
 
     void OnGUI()
     {
-        if (GUILayout.Button("gethit"))
+        if (GUILayout.Button("ActiveEmotionChange"))
         {
-            GetHit(10, EmotionState.Neutral);
+            ActiveEmotionChange();
         }
     }
 }

@@ -30,8 +30,8 @@ public class StackedCardFloatingUI : MonoBehaviour, IPointerEnterHandler, IPoint
     public void OnPointerEnter(PointerEventData eventData)
     {
 	Vector2 Size = _originalSize;
-	Size.x = 345;
-	Size.y += 500;
+	Size.x *= 1.5f;
+	Size.y *= 1.3f;
 	_le.DOPreferredSize(Size, 0.25f);
 	//DOTween.To(() => _rt.sizeDelta, x => _rt.sizeDelta = x, Size, 1);
 	//_rt.DOAnchorPosX(173, 1);

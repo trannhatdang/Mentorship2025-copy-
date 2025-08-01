@@ -17,7 +17,10 @@ public abstract class CardBase : MonoBehaviour
     {
         this.cardInfo = cardInfo;
     }
-
+    protected virtual void OnDisable()
+    {
+        CardDetailPopupManager.Instance.HideCardDetail();
+    }
     // Abstract method to get the effect of the card
     // This method must be implemented by derived classes to define specific card effects
     public abstract CardInfoSO GetEffect();
@@ -32,7 +35,7 @@ public abstract class CardBase : MonoBehaviour
         // Then, destroy the card
         // Destroy(gameObject);
         // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
-        DeactivateCard(); 
+        DeactivateCard();
     }
 
     // Method to deactivate the card

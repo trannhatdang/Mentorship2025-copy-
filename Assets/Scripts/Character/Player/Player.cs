@@ -47,7 +47,7 @@ public class Player : CharacterBase
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger(_getHitAnimTrigger);
-        Vector3 offset = new Vector3(0, 2f, 0);
+        Vector3 offset = new Vector3(0, 1f, 0);
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
     }

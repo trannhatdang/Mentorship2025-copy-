@@ -18,6 +18,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
+    private Vector3 _originalScale;
 
 
     /*
@@ -36,6 +37,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             // cardEffectText.text = cardInfo.cardEffectDescription;
             cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
         }
+	_originalScale = transform.localScale;
     }
 
     /* 
@@ -51,20 +53,21 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
-        transform.DOScale(new Vector3(transform.localScale.x * 1.1f, transform.localScale.y * 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+        transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
         if(CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
             return;
         }
-        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo); // Show card detail popup
+        Vector3 offset = new Vector3(0, 155f, 0);
+        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (transform as RectTransform).position + offset); // Show card detail popup
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         // Handle mouse exit event, e.g., hide hover UI
         // Debug.Log("Mouse exited card: " + cardInfo.cardName);
-        transform.DOScale(new Vector3(transform.localScale.x / 1.1f, transform.localScale.y / 1.1f, transform.localScale.z), 0.2f).SetEase(Ease.OutBack); // Scale down the card
+        transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");

@@ -21,12 +21,12 @@ public class CardDetailPopupManager : MonoBehaviour
         * It positions the popup near the mouse cursor and shows it.
         * @param cardInfo The CardInfoSO containing the card details to display.
     */
-    public void ShowCardDetail(CardInfoSO cardInfo)
+    public void ShowCardDetail(CardInfoSO cardInfo, Vector3 pos)
     {
         if (cardDetailPopup != null)
         {
             cardDetailPopup.InitializeCardDetail(cardInfo);
-            // cardDetailPopup.transform.position = Input.mousePosition + new Vector3(200, 0, 0); // Position the popup at the mouse position
+            (cardDetailPopup.transform as RectTransform).position = pos; 
             cardDetailPopup.ShowPopup();
         }
         else
