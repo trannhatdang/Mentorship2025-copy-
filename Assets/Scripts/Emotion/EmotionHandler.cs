@@ -45,7 +45,7 @@ public class EmotionHandler : MonoBehaviour
 
         if (currentEmotion.GetCurrentEmotion() == emotion)
         {
-            Debug.Log("Already in the requested emotion state.");
+            Debug.LogWarning("Already in the requested emotion state.");
             return;
         }
 

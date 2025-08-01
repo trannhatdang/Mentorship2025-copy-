@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3133957829683929149}
   - component: {fileID: 3673529690333639850}
   - component: {fileID: 1439654328001784625}
+  - component: {fileID: -9079606369123771693}
+  - component: {fileID: 3646659342091133068}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -108,7 +110,7 @@ MonoBehaviour:
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
   emotionHandler: {fileID: 6954669679697314365}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
-  animator: {fileID: 0}
+  animator: {fileID: 3646659342091133068}
   _playerUI: {fileID: 0}
 --- !u!114 &1439654328001784625
 MonoBehaviour:
@@ -123,6 +125,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+--- !u!114 &-9079606369123771693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510416750113933456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 867d58a5f14ba1f4dadbd6bcf61803e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _fpInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
+--- !u!95 &3646659342091133068
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510416750113933456}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 48f4e5f551c9d614d9ffe973b9f226dc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &6905682189135455224
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137,7 +174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1027078352435971627, guid: 90d790ca619647c4495049a7ad7d66a4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.75
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 1027078352435971627, guid: 90d790ca619647c4495049a7ad7d66a4, type: 3}
       propertyPath: m_LocalPosition.z

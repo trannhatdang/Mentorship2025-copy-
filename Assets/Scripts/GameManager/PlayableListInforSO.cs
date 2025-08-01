@@ -13,7 +13,6 @@ public class PlayableListInforSO : ScriptableObject
         if (!_playableList.Contains(playable))
         {
             _playableList.Add(playable);
-            Debug.Log("Register " + playable);
         }
         else
         {
@@ -25,7 +24,6 @@ public class PlayableListInforSO : ScriptableObject
         if (_playableList.Contains(playable))
         {
             _playableList.Remove(playable);
-            Debug.Log("Unregister " + playable);
         }
         else
         {

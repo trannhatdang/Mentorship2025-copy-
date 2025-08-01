@@ -7,14 +7,12 @@ public class SorrowEmotion : EffectEmotionBase
     public override void RegisterEffect()
     {
         base.RegisterEffect();
-        Debug.Log("Sorrow emotion effect applied.");
         _charStatSO.SetStat(CharStat.DEF, _charStatSO.GetStat(CharStat.DEF) + _defAmount);
         
     }
     public override void UnregisterEffect()
     {
         base.UnregisterEffect();
-        Debug.Log("Sorrow emotion effect stopped applying.");
         _charStatSO.SetStat(CharStat.DEF, _charStatSO.GetStat(CharStat.DEF) - _defAmount);
         
     }

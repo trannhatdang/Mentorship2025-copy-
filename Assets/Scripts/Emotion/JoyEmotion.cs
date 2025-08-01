@@ -8,20 +8,17 @@ public class JoyEmotion : EffectEmotionBase
     public override void RegisterEffect()
     {
         base.RegisterEffect();
-        Debug.Log("Joy registers.");
         _startTotalTurnEventSO.EventChannel += GetEffect;
 
     }
     public override void UnregisterEffect()
     {
         base.UnregisterEffect();
-        Debug.Log("Joy unregisters.");
         _startTotalTurnEventSO.EventChannel -= GetEffect;
     }
     private void GetEffect()
     {
         // Implement the specific effects of Joy emotion here
-        Debug.Log("Joy emotion effect applied.");
 
         _hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
     }

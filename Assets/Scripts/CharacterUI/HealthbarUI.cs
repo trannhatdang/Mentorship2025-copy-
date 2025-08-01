@@ -12,7 +12,7 @@ public class HealthbarUI : MonoBehaviour
 
     // Changed this to be a speed value for smooth animation
     [Tooltip("How fast the effect slider catches up to the main slider.")]
-    [SerializeField] private float _effectCatchUpSpeed = 2f;
+    [SerializeField] private float _effectCatchUpSpeed = 0.01f;
 
     private float _targetValueForEffectSlider;
     
@@ -23,7 +23,7 @@ public class HealthbarUI : MonoBehaviour
     {
         _hpInforSO.OnEndChangeHPEvent += UpdateHealthUI;
 
-        // Initialize the cancellation source
+        // Initialize the cancellation source.
         _cancellationSource = new CancellationTokenSource();
     }
 
@@ -53,26 +53,25 @@ public class HealthbarUI : MonoBehaviour
     {
         float healthDifference = _mainHPSlider.value - _hpInforSO.currentHP;
 
-        if (healthDifference > 0) // Took damage
+        if (healthDifference > 0) // Took damage.
         {
             _mainHPSlider.value = _hpInforSO.currentHP;
             _targetValueForEffectSlider = _hpInforSO.currentHP;
 
             // Cancel the previous task and start a new one.
-            _cancellationSource?.Cancel(); // Cancel the old animation if it's running
-            _cancellationSource = new CancellationTokenSource(); // Create a new source for the new animation
-            _ = AnimateEffectSlider(_cancellationSource.Token); // Start the new animation
+            _cancellationSource?.Cancel(); // Cancel the old animation if it's running.
+            _cancellationSource = new CancellationTokenSource(); // Create a new source for the new animation.
+            _ = AnimateEffectSlider(_cancellationSource.Token); // Start the new animation.
         }
         else if (healthDifference < 0) // Healed
         {
-            // When healing, both sliders should update instantly
+            // When healing, both sliders should update instantly.
             _effectHPSlider.value = _hpInforSO.currentHP;
             _mainHPSlider.value = _hpInforSO.currentHP;
         }
         // If healthDifference is 0, do nothing.
     }
 
-    // Renamed and updated method signature
     private async UniTask AnimateEffectSlider(CancellationToken cancellationToken)
     {
         // Combine the passed token with the object's destruction token.
@@ -81,21 +80,21 @@ public class HealthbarUI : MonoBehaviour
 
         try
         {
-            // Animate until the slider is very close to the target value
+            // Animate until the slider is very close to the target value.
             while (Mathf.Abs(_effectHPSlider.value - _targetValueForEffectSlider) > 0.01f)
             {
-                // Move towards the target value smoothly and frame-rate independently
+                // Move towards the target value smoothly and frame-rate independently.
                 _effectHPSlider.value = Mathf.MoveTowards(
                     _effectHPSlider.value, 
                     _targetValueForEffectSlider, 
                     _effectCatchUpSpeed * Time.deltaTime * _hpInforSO.maxHP
                 );
 
-                // Wait for the next frame
+                // Wait for the next frame.
                 await UniTask.Yield(PlayerLoopTiming.Update, linkedCts.Token);
             }
             
-            // Ensure the slider value is set exactly to the target at the end
+            // Ensure the slider value is set exactly to the target at the end.
             _effectHPSlider.value = _targetValueForEffectSlider;
         }
         catch (OperationCanceledException)

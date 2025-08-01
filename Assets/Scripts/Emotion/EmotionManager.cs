@@ -12,7 +12,7 @@ public enum EmotionState
 public static class EmotionManager
 {
     // Get hit has a chance to turn into Anger.
-    public static float AngerHitPercent = 5f;
+    public static float AngerHitPercent = 15f;
 
     // HP below 30% has a chance to turn into Fear.
     public static float SorrowLowHPThreshold = 30f;
