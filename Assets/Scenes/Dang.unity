@@ -377,8 +377,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d0d33b31edca342a07e1cab8b29233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _emotion: {fileID: 173396739}
-  _currEmotion: 0
+  emotionStateEventChannelSO: {fileID: 0}
+  emotionText: {fileID: 0}
 --- !u!1 &164120305
 GameObject:
   m_ObjectHideFlags: 0
@@ -529,8 +529,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Emotion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
-  m_sharedMaterial: {fileID: 6050976392008606560, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1183,8 +1183,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Emotion
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
-  m_sharedMaterial: {fileID: 6050976392008606560, guid: a3f96707c060e8a48a67c4b31a618c97, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1772,10 +1772,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f3587a3d2b1b1541bc6a22a8677eab6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _FP: 0
-  _maxFP: 20
-  _FPbar: {fileID: 640148392}
-  OnFPDrain: {fileID: 11400000, guid: c7aa90e068b3df1449d3a38e9bb82b24, type: 2}
+  _mainFPSlider: {fileID: 0}
+  _effectFPSlider: {fileID: 0}
+  _fpInforSO: {fileID: 0}
+  _effectCatchUpSpeed: 0.01
 --- !u!114 &640148392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3342,13 +3342,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44519ba993bd4e34293848fa9f1d4c6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _health: 100
-  _maxHealth: 100
-  _lerpTimer: 0
-  _chipSpeed: 2
-  _frontHealthbar: {fileID: 320698796}
-  _backHealthbar: {fileID: 827472814}
-  OnTakeDamage: {fileID: 11400000, guid: bb4c1a31b95af84468cddb67c67a5dc7, type: 2}
+  _mainHPSlider: {fileID: 0}
+  _effectHPSlider: {fileID: 0}
+  _hpInforSO: {fileID: 0}
+  _effectCatchUpSpeed: 0.01
 --- !u!1001 &1425550052
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3509,8 +3506,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2cad51c1508d9246953f4789a1143ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _emotion: {fileID: 546566181}
-  _currEmotion: 0
+  emotionStateEventChannelSO: {fileID: 0}
+  emotionText: {fileID: 0}
+  _neutralSprite: {fileID: 0}
+  _angerSprite: {fileID: 0}
+  _fearSprite: {fileID: 0}
+  _joySprite: {fileID: 0}
+  _sorrowSprite: {fileID: 0}
+  _emotionImage: {fileID: 0}
 --- !u!1 &1445542270
 GameObject:
   m_ObjectHideFlags: 0
@@ -6399,13 +6402,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44519ba993bd4e34293848fa9f1d4c6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _health: 100
-  _maxHealth: 100
-  _lerpTimer: 0
-  _chipSpeed: 2
-  _frontHealthbar: {fileID: 796527947}
-  _backHealthbar: {fileID: 819118328}
-  OnTakeDamage: {fileID: 11400000, guid: bb4c1a31b95af84468cddb67c67a5dc7, type: 2}
+  _mainHPSlider: {fileID: 0}
+  _effectHPSlider: {fileID: 0}
+  _hpInforSO: {fileID: 0}
+  _effectCatchUpSpeed: 0.01
 --- !u!1 &1925358743
 GameObject:
   m_ObjectHideFlags: 0
@@ -6465,6 +6465,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 050f5a36fba6371479133e73ee735d4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}
   _neutralGB: {fileID: 1169003930}
   _choosingCardGB: {fileID: 1037639071}
 --- !u!1 &1952159740

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EmotionHandler : MonoBehaviour
@@ -13,7 +14,7 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] private NeutralEmotion _neutralEmotion;
     
     // Ref in EmotionUI.
-    [SerializeField] private EmotionStateEventChannelSO _emotionStateEventChannelSO;
+    [SerializeField] public EmotionStateEventChannelSO _emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
     private void Start()
     {
