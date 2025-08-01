@@ -2,57 +2,66 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine.InputSystem;
-using Unity.Collections.LowLevel.Unsafe;
+
 
 public enum ChoicePanelState
 {
     Neutral,
     ChoosingCard
 }
-class ChoicePanel : MonoBehaviour
+public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private Player player;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private RectTransform _rect;
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
     [SerializeField] GameObject _neutralGB;
     [SerializeField] GameObject _choosingCardGB;
     private int _choosingHiddenPos = -449;
-    private int _choosingShownPos = -279;
-    private int _neutralShownPos = -55;
+    private int _choosingShownPos = 85;
+    private int _neutralShownPos = 0;
     private int _neutralHiddenPos = -213;
     void Start()
     {
-        _rect = GetComponent<RectTransform>();
         _currentState = ChoicePanelState.Neutral;
-        Debug.Log(_currentState);
+        _neutralGB.SetActive(false);
     }
-
-    // Update is called once per frame
-    void Update()
+    public void TurnOnNeutralChoiceMode()
     {
-
+        _neutralGB.SetActive(true);
+        (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralShownPos, .5f)
+        .SetEase(Ease.InOutQuad);
+    }
+    public void TurnOffNeutralChoiceMode()
+    {
+        (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralHiddenPos, .25f)
+        .OnComplete(() => _neutralGB.SetActive(false))
+        .SetEase(Ease.InOutQuad);
     }
 
     public void EnterCardChoiceMode()
     {
         //SetTop(_rect, 953);
         _currentState = ChoicePanelState.ChoosingCard;
-        _neutralGB.GetComponent<RectTransform>().DOAnchorPosY(_neutralHiddenPos, .25f);
-        _neutralGB.SetActive(false);
+        (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralHiddenPos, .25f)
+        .OnComplete(() => _neutralGB.SetActive(false))
+        .SetEase(Ease.InOutQuad);
+
         _choosingCardGB.SetActive(true);
-        _choosingCardGB.GetComponent<RectTransform>().DOAnchorPosY(_choosingShownPos, .5f);
+        (_choosingCardGB.transform as RectTransform).DOAnchorPosY(_choosingShownPos, .5f)
+        .SetEase(Ease.InOutQuad);
     }
 
     public void ExitCardChoiceMode()
     {
         //SetTop(_rect, 865);
-        _choosingCardGB.GetComponent<RectTransform>().DOAnchorPosY(_choosingHiddenPos, .25f);
         _currentState = ChoicePanelState.Neutral;
+        (_choosingCardGB.transform as RectTransform).DOAnchorPosY(_choosingHiddenPos, .25f)
+        .OnComplete(() => _choosingCardGB.SetActive(false))
+        .SetEase(Ease.InOutQuad);
+
         _neutralGB.SetActive(true);
-        _choosingCardGB.SetActive(false);
-        _neutralGB.GetComponent<RectTransform>().DOAnchorPosY(_neutralShownPos, .5f);
+ 
+        (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralShownPos, .5f)
+        .SetEase(Ease.InOutQuad);
     }
 
     void SetLeft(RectTransform rt, float left)
@@ -89,13 +98,17 @@ class ChoicePanel : MonoBehaviour
     */
     public void ApplyCardEffect(CardInfoSO cardInfoSO)
     {
-        if (player != null && player.GetEmotionHandler() != null)
+        if (player == null || player.GetEmotionHandler() == null)
         {
+            Debug.LogError("There is no player or emotion handler to apply the card effect to.");
+            return;
+        }
+
         EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
         Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
         player.GetEmotionHandler().ChangeEmotion(emotionState);
-        }
-        Debug.LogError("There is no player or emotion handler to apply the card effect to.");
+
+
     }
 
     /*

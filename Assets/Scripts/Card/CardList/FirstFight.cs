@@ -14,7 +14,8 @@ public class FirstFight : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for FirstFight here
-        Debug.Log("Applying FirstFight effect:" + this.cardInfo.cardEffectDescription);
+        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // Debug.Log("Applying FirstFight effect:" + this.cardInfo.cardEffectDescription);
         return this.cardInfo;
     }
 }

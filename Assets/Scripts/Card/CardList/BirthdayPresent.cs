@@ -14,7 +14,8 @@ public class BirthdayPresent : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for BirthdayPresent here
-        Debug.Log("Applying BirthdayPresent effect:" + this.cardInfo.cardEffectDescription);
+        // Debug.Log("Applying BirthdayPresent effect:" + this.cardInfo.cardEffectDescription);
+        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 }

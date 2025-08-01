@@ -9,6 +9,9 @@ public class FocusPoint : MonoBehaviour
     private void OnDisable() {
         _fpInforSO.OnChangeFPEvent -= ChangeFP;
     }
+    private void Start() {
+        Init();
+    }
     private void Init()
     {
         _fpInforSO.currentFP = _fpInforSO.maxFP;

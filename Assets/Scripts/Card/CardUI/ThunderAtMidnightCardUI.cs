@@ -14,9 +14,5 @@ public class ThunderAtMidnightCardUI : CardUIBase
        InitializeCardUI(); // Initialize the card UI with the card information 
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    
 }

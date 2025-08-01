@@ -15,7 +15,8 @@ public class ThunderAtMidnight : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for ThunderAtMidnight here
-        Debug.Log("Applying ThunderAtMidnight effect: " + this.cardInfo.cardEffectDescription);
+        // Debug.Log("Applying ThunderAtMidnight effect: " + this.cardInfo.cardEffectDescription);
+        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 }

@@ -19,9 +19,6 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
 
-    void Start()
-    {
-    }
 
     /*
     This method initializes the card UI with the card information.

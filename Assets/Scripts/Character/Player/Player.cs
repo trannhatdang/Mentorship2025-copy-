@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-    [SerializeField] private GameObject _playerUI;
+    [SerializeField] private ChoicePanel _choicePanel;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
     private SpriteRenderer _sprtRenderer;
     protected override void Awake()
@@ -16,10 +16,7 @@ public class Player : CharacterBase
 
         _sprtRenderer = GetComponent<SpriteRenderer>();
     }
-    private void Start()
-    {
-        _playerUI.SetActive(false);
-    }
+    
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -78,14 +75,14 @@ public class Player : CharacterBase
     {
         // Implement the logic for beginning the player's turn.
         Debug.Log("Player's turn begins.");
-        _playerUI.SetActive(true);
+        _choicePanel.TurnOnNeutralChoiceMode();
         EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
     }
 
     public override void EndTurn()
     {
         // Handle end of turn logic for the player.
-        _playerUI.SetActive(false);
+        _choicePanel.TurnOffNeutralChoiceMode();
         turnEndEventSO.RaiseEvent();
     }
     #endregion

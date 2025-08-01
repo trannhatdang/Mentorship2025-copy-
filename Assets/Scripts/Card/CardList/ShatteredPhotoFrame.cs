@@ -14,7 +14,8 @@ public class ShatteredPhotoFrame : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for ShatteredPhotoFrame here
-        Debug.Log("Applying ShatteredPhotoFrame effect: " + this.cardInfo.cardEffectDescription);
+        // Debug.Log("Applying ShatteredPhotoFrame effect: " + this.cardInfo.cardEffectDescription);
+        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 }
