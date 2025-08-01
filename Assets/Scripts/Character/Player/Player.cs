@@ -1,4 +1,5 @@
 
+using CustomObjectPool;
 using UnityEngine;
 
 public class Player : CharacterBase
@@ -16,7 +17,7 @@ public class Player : CharacterBase
 
         
     }
-    
+
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -46,6 +47,9 @@ public class Player : CharacterBase
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger(_getHitAnimTrigger);
+        Vector3 offset = new Vector3(0, 2f, 0);
+        ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+        .GetHitEffect(transform.position + offset, isPlayer: true);
     }
 
     

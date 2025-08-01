@@ -1,3 +1,4 @@
+using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -22,7 +23,7 @@ public class EnemyBase : CharacterBase
     public async override void BeginTurn()
     {
         // Implement the logic for beginning the enemy's turn.
-	ActiveEmotionChange();
+        ActiveEmotionChange();
         Debug.Log("Enemy's turn begins.");
         await UniTask.Delay(2000);
         Attack();
@@ -41,7 +42,7 @@ public class EnemyBase : CharacterBase
     {
         // Implement the logic for when the enemy gets hit.
         Debug.Log("Enemy got hit!");
-        
+
         EmotionManager.OnHitEvent(emotionHandler);
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
@@ -65,7 +66,10 @@ public class EnemyBase : CharacterBase
 
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
-	animator.SetTrigger("Hit");
+        animator.SetTrigger("Hit");
+        Vector3 offset = new Vector3(-1, 0, 0);
+        ObjectPoolManager.GetPoolingObject<HitEffectManager>() ?
+        .GetHitEffect(transform.position + offset);
     }
 
     void ActiveEmotionChange()
@@ -75,9 +79,9 @@ public class EnemyBase : CharacterBase
 
     void OnGUI()
     {
-	    if(GUILayout.Button("gethit"))
-	    {
-		GetHit(10, EmotionState.Neutral);
-	    }
+        if (GUILayout.Button("gethit"))
+        {
+            GetHit(10, EmotionState.Neutral);
+        }
     }
 }
