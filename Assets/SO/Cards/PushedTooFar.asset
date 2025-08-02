@@ -10,17 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: ShatteredPhotoFrameCard
+  m_Name: PushedTooFar
   m_EditorClassIdentifier: 
-  cardName: 'Shattered Photo Frame '
-  cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
-  cardEffectDescription: Gain +40% Defense this turn, 90% chance to become Sorrow
-  fpCost: 4
+  cardName: Pushed Too Far
+  cardDescription: "\"I stayed calm... until I couldn\u2019t.\""
+  cardEffectDescription: +25% Damage this turn, emotion changes to Anger
+  fpCost: 3
   cardIcon: {fileID: 0}
-  chanceToJoy: 0
-  chanceToSorrow: 90
-  chanceToAnger: 0
-  chanceToFear: 0
+  emotionChange: 3
   hpHeal:
     percentAmount: 0
     flatAmount: 0
@@ -28,7 +25,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
   defBoost:
-    percentAmount: 40
+    percentAmount: 0
     flatAmount: 0
   dodgeBoost:
     percentAmount: 0

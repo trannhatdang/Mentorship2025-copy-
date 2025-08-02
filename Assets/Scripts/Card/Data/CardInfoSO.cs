@@ -1,6 +1,7 @@
 /*
 CREATED BY: Son
 DATE: 2025-07-28
+LAST MODIFIED: 2025-08-02 - Only one variable for emotion change, removed emotion probabilities. 
 DESCRIPTION: CardInfoSO class that holds all the information for a card.
 This is a ScriptableObject that contains properties such as card name, description, effect description, FP cost, icon, emotion probabilities, character stats effects, and card levelling information.
 */
@@ -17,15 +18,8 @@ public class CardInfoSO : ScriptableObject
     public int fpCost; // The FP cost of the card
     public Sprite cardIcon; // The icon of the card
 
-    [Header("Emotion Probabilities")]
-    [Range(0, 100)]
-    public float chanceToJoy; // Probability to change into Joy
-    [Range(0, 100)]
-    public float chanceToSorrow; // Probability to change into Sorrow
-    [Range(0, 100)]
-    public float chanceToAnger; // Probability to change into Anger
-    [Range(0, 100)]
-    public float chanceToFear; // Probability to change into Fear
+    [Header("Emotion Change")]
+    public EmotionState emotionChange; // The emotion that this card will change the player's emotion to
 
     [Header("Character Stats Effects")]
     public StatsModifier hpHeal; // Flat amount or percentage of HP to heal or reduce
