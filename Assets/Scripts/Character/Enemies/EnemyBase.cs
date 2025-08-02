@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
-    [SerializeField] private GameManager _gameManager;
     [SerializeField] CharacteristicSO _characteristic;
     [SerializeField] int _timeSinceLastEmotionChange = 0;
     [SerializeField] int _currActiveEmotionCounter = 0;
@@ -27,14 +26,13 @@ public class EnemyBase : CharacterBase
     public override void Attack()
     {
         // Implement the logic for enemy attack.
-        Debug.Log("Enemy attacks!");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
                         , emotionHandler.currentEmotion.GetCurrentEmotion());
     }
 
     public async override void BeginTurn()
     {   
-        if (_gameManager._enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+        if (playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
         {
             if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
             {
@@ -47,8 +45,6 @@ public class EnemyBase : CharacterBase
             ActiveEmotionChange();
         }
 
-
-        Debug.Log("Enemy's turn begins.");
         await UniTask.Delay(2000);
         Attack();
         await UniTask.Delay(1000);
@@ -66,7 +62,6 @@ public class EnemyBase : CharacterBase
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         // Implement the logic for when the enemy gets hit.
-        Debug.Log("Enemy got hit!");
         bool isOpposed = false;
         bool isCrit = false;
 
@@ -80,7 +75,6 @@ public class EnemyBase : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            Debug.Log("Critical hit!");
             isCrit = true;
         }
 
@@ -88,7 +82,6 @@ public class EnemyBase : CharacterBase
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            Debug.Log("Enemy dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?

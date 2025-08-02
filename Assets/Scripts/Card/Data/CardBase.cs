@@ -11,7 +11,9 @@ using UnityEngine;
 public abstract class CardBase : MonoBehaviour
 {
     [SerializeField] protected CardInfoSO cardInfo; // Serialized field for card information
-    [SerializeField] protected CardContainer cardContainer;
+
+    // Used to get player, enemy.
+    [SerializeField] protected PlayableListInforSO playableListInforSO;
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {

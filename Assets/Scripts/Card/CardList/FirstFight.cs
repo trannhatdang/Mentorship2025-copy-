@@ -14,8 +14,11 @@ public class FirstFight : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for FirstFight here
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
-        // Debug.Log("Applying FirstFight effect:" + this.cardInfo.cardEffectDescription);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+
+        /*
+        USE playableListInforSO TO HANDLE EFFECT, DO NOT NEED TO USE CHOICE PANEL.
+        */
         return this.cardInfo;
     }
 }

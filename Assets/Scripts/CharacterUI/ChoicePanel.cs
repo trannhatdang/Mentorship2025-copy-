@@ -11,7 +11,7 @@ public enum ChoicePanelState
 }
 public class ChoicePanel : MonoBehaviour
 {
-    [SerializeField] private Player player;
+    [SerializeField] private PlayableListInforSO _playableListInforSO;
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
     [SerializeField] GameObject _neutralGB;
     [SerializeField] GameObject _choosingCardGB;
@@ -124,4 +124,39 @@ public class ChoicePanel : MonoBehaviour
         }
         return cardInfoSO.emotionChange;
     }
+    // /*
+    // This method applies the card effect to the player.
+    // It retrieves the emotion state from the card and applies it to the player's emotion handler.
+    // @param cardInfoSO: The CardInfoSO object containing the card information.
+    // */
+    // public void ApplyCardEffect(CardInfoSO cardInfoSO)
+    // {
+    //     EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
+    //     _playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionState);
+
+    // }
+
+    // /*
+    // This method retrieves the emotion state from the card information, using the probabilities defined in the CardInfoSO.
+    // @param cardInfoSO: The CardInfoSO object containing the card information.
+    // */
+    // private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
+    // {
+    //     SortedDictionary<EmotionState, float> emotionStates = new SortedDictionary<EmotionState, float>();
+    //     emotionStates.Add(EmotionState.Joy, cardInfoSO.chanceToJoy);
+    //     emotionStates.Add(EmotionState.Sorrow, cardInfoSO.chanceToSorrow);
+    //     emotionStates.Add(EmotionState.Anger, cardInfoSO.chanceToAnger);
+    //     emotionStates.Add(EmotionState.Fear, cardInfoSO.chanceToFear);
+    //     IOrderedEnumerable<KeyValuePair<EmotionState, float>> sortedEmotionStates = emotionStates.OrderByDescending(x => x.Value);
+    //     // Debug.Log("CardInfoSo Details:");
+    //     foreach (var emotion in sortedEmotionStates)
+    //     {
+    //         // Debug.Log($"Emotion: {emotion.Value}, Chance: {emotion.Key}");
+    //         if (Utils.GetPercent(emotion.Value))
+    //         {
+    //             return emotion.Key;
+    //         }
+    //     }
+    //     return EmotionState.Neutral;
+    // }
 }

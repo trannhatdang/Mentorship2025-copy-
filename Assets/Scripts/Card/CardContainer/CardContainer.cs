@@ -7,7 +7,6 @@ public class CardContainer : MonoBehaviour
     [SerializeField] private List<CardBase> _userCards = new List<CardBase>();
     [SerializeField] private List<GameObject> _cardParents = new List<GameObject>();
     private int maxActiveCards = 4; // Maximum number of cards that can be active at once
-    public ChoicePanel choicePanel;
     void Start()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;

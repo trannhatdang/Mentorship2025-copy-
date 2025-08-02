@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-    [SerializeField] private GameManager _gameManager;
     [SerializeField] private ChoicePanel _choicePanel;
 
     // Used for card effect.
@@ -27,8 +26,6 @@ public class Player : CharacterBase
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
-        Debug.Log("Player got hit!");
-
         EmotionManager.OnHitEvent(emotionHandler);
 
         bool isOpposed = false;
@@ -42,7 +39,6 @@ public class Player : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            Debug.Log("Critical hit!");
             isCrit = true;
         }
 
@@ -50,7 +46,6 @@ public class Player : CharacterBase
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            Debug.Log("Player dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(-2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
@@ -77,7 +72,6 @@ public class Player : CharacterBase
     public override void Attack()
     {
         // Implement the logic for player attack.
-        Debug.Log("Player attacks!");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK), emotionHandler.currentEmotion.GetCurrentEmotion());
     }
     #endregion
@@ -86,9 +80,8 @@ public class Player : CharacterBase
     public override void BeginTurn()
     {
         // Implement the logic for beginning the player's turn.
-        Debug.Log("Player's turn begins.");
         _playerBeginTurnEventSO.RaiseEvent();
-        if (_gameManager._enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+        if (playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
         {
             if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
             {
