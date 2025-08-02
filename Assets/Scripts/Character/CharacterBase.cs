@@ -12,7 +12,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     [SerializeField] protected VoidEventChannelSO turnEndEventSO;
     [SerializeField] protected EmotionHandler emotionHandler;
 
-    [SerializeField] protected HPInforSO hpInforSO;
+    public HPInforSO hpInforSO;
 
     protected Animator animator;
 

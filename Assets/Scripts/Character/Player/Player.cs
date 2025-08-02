@@ -7,6 +7,10 @@ public class Player : CharacterBase
 {
     [SerializeField] private GameManager _gameManager;
     [SerializeField] private ChoicePanel _choicePanel;
+
+    // Used for card effect.
+    [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
+    public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
     protected override void Awake()
@@ -83,6 +87,7 @@ public class Player : CharacterBase
     {
         // Implement the logic for beginning the player's turn.
         Debug.Log("Player's turn begins.");
+        _playerBeginTurnEventSO.RaiseEvent();
         if (_gameManager._enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
         {
             if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
