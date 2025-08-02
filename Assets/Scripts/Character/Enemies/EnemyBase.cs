@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
+    [SerializeField] private GameManager _gameManager;
     [SerializeField] CharacteristicSO _characteristic;
     [SerializeField] int _timeSinceLastEmotionChange = 0;
     [SerializeField] int _currActiveEmotionCounter = 0;
@@ -32,7 +33,14 @@ public class EnemyBase : CharacterBase
     }
 
     public async override void BeginTurn()
-    {
+    {   
+        if (_gameManager._enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+        {
+            if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
+            {
+                emotionHandler.Change2SorrowEmotion();
+            }
+        }
         // Implement the logic for beginning the enemy's turn.
         if (_timeSinceLastEmotionChange >= 3)
         {
@@ -59,17 +67,21 @@ public class EnemyBase : CharacterBase
     {
         // Implement the logic for when the enemy gets hit.
         Debug.Log("Enemy got hit!");
+        bool isOpposed = false;
+        bool isCrit = false;
 
         EmotionManager.OnHitEvent(emotionHandler);
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-
+        if (finalDamage != inDamage) isOpposed = true;
+        
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
             Debug.Log("Critical hit!");
+            isCrit = true;
         }
 
         // Check dodge.
@@ -79,6 +91,8 @@ public class EnemyBase : CharacterBase
             Debug.Log("Enemy dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(2, 0.15f);
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+            .GetCombatTextEffect("Dodge", transform.position);
             return; // No damage taken.
         }
 
@@ -88,6 +102,10 @@ public class EnemyBase : CharacterBase
         Vector3 offset = new Vector3(-1, 0, 0);
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset);
+
+        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+                        , isOpposed: isOpposed, isCrit: isCrit);
     }
 
     void ResetEmotionChangeCounter(EmotionState emotion)

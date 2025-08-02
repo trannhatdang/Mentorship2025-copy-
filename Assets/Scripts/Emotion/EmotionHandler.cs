@@ -12,7 +12,7 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] private AngerEmotion _angerEmotion;
     [SerializeField] private FearEmotion _fearEmotion;
     [SerializeField] private NeutralEmotion _neutralEmotion;
-    
+
     // Ref in EmotionUI.
     [SerializeField] public EmotionStateEventChannelSO _emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
@@ -20,7 +20,8 @@ public class EmotionHandler : MonoBehaviour
     {
         SetDefaultEmotion();
     }
-    private void OnEnable() {
+    private void OnEnable()
+    {
         _character.OnHitEvent += GetHit;
     }
     private void OnDisable()
@@ -35,7 +36,7 @@ public class EmotionHandler : MonoBehaviour
         currentEmotion.RegisterEffect();
         _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
     }
-    
+
     // Main method to change emotion.
     public void ChangeEmotion(EmotionState emotion)
     {
@@ -85,11 +86,17 @@ public class EmotionHandler : MonoBehaviour
         float finalDamage = inDamage;
 
         // Check if the opposed emotion matches the current emotion state.
-        if ((currentEmotion is EffectEmotionBase effectEmotionBase)
+        if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral
+            && emotionState != EmotionState.Neutral
+            && (currentEmotion is EffectEmotionBase effectEmotionBase)
             && (effectEmotionBase.GetOpposedEmotion() == emotionState))
         {
-            // Increase damage taken by 50%.
-            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+            // if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral)
+            {
+                // Increase damage taken by 50%.
+                finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+            }
+
         }
 
         // Apply DEF to the final damage.

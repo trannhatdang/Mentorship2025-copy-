@@ -1134,6 +1134,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &358735981 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+  m_PrefabInstance: {fileID: 886357498}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4469abd7b69c6d4e8380b1c5c35764d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &394892485
 GameObject:
   m_ObjectHideFlags: 0
@@ -1598,7 +1609,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 1
@@ -1616,6 +1627,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1365363269}
+  - {fileID: 576605216}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1834,6 +1846,59 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 567508573}
   m_CullTransparentMesh: 1
+--- !u!1 &576605215
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 576605216}
+  - component: {fileID: 576605217}
+  m_Layer: 5
+  m_Name: CombatTextManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &576605216
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576605215}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 528949679}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &576605217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576605215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab2a8e729265ed647bf15d93816b0ef1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _combatTxtPrefab: {fileID: 8274854464824616520, guid: 5c5ca0baf3b66ba45b9dda86267d2d45, type: 3}
+  _initNum: 10
+  _combatTextOffset: {x: 5, y: 5, z: 0}
+  _combatTextDuration: 0.5
+  _canvas: {fileID: 528949678}
 --- !u!1 &594904340
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,6 +1951,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2236625515470285611, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+      propertyPath: _gameManager
+      value: 
+      objectReference: {fileID: 358735981}
     - target: {fileID: 5276784243230660453, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -4251,7 +4320,7 @@ RectTransform:
   m_GameObject: {fileID: 1410747507}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4166667, y: 0.4166667, z: 0.4166667}
+  m_LocalScale: {x: 0.41666672, y: 0.41666672, z: 0.41666672}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 132664934}
@@ -4259,8 +4328,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1120, y: 630.59784}
+  m_AnchoredPosition: {x: -0.0014038086, y: -0.0006713867}
+  m_SizeDelta: {x: 1119.9999, y: 630.59784}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1420082020
 GameObject:
@@ -6158,6 +6227,10 @@ PrefabInstance:
       propertyPath: _choicePanel
       value: 
       objectReference: {fileID: 1824761889}
+    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: _gameManager
+      value: 
+      objectReference: {fileID: 358735981}
     - target: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_Name
       value: Player

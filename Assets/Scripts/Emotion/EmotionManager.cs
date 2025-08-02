@@ -22,7 +22,7 @@ public static class EmotionManager
     public static float JoyDodgePercent = 10f;
 
     // Facing with Anger foe has a chance to turn into Fear.
-    public static float FearFacedAngerPercent = 15f;
+    public static float FearFacedAngerPercent = 10f;
 
     public static void OnHitEvent(EmotionHandler emotionHandler)
     {

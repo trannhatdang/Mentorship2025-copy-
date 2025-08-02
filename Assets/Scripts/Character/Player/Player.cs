@@ -5,9 +5,10 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
+    [SerializeField] private GameManager _gameManager;
     [SerializeField] private ChoicePanel _choicePanel;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
-    
+
     protected override void Awake()
     {
         base.Awake();
@@ -16,7 +17,7 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.Dodge, 20);
         charStatSO.SetStat(CharStat.Crit, 20);
 
-        
+
     }
 
     #region Get Hit
@@ -26,7 +27,11 @@ public class Player : CharacterBase
 
         EmotionManager.OnHitEvent(emotionHandler);
 
+        bool isOpposed = false;
+        bool isCrit = false;
+
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+        if (finalDamage != inDamage) isOpposed = true;
 
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
@@ -34,6 +39,7 @@ public class Player : CharacterBase
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
             Debug.Log("Critical hit!");
+            isCrit = true;
         }
 
         // Check dodge.
@@ -43,6 +49,8 @@ public class Player : CharacterBase
             Debug.Log("Player dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(-2, 0.15f);
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+            .GetCombatTextEffect("Dodge", transform.position);
             return; // No damage taken.
         }
 
@@ -52,9 +60,13 @@ public class Player : CharacterBase
         Vector3 offset = new Vector3(0, 1f, 0);
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
+
+        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+                        , isOpposed: isOpposed, isCrit: isCrit);
     }
 
-    
+
     #endregion
 
     #region Attack
@@ -62,7 +74,7 @@ public class Player : CharacterBase
     {
         // Implement the logic for player attack.
         Debug.Log("Player attacks!");
-        OnAttackEvent?.Invoke(10, emotionHandler.currentEmotion.GetCurrentEmotion());
+        OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK), emotionHandler.currentEmotion.GetCurrentEmotion());
     }
     #endregion
 
@@ -71,6 +83,13 @@ public class Player : CharacterBase
     {
         // Implement the logic for beginning the player's turn.
         Debug.Log("Player's turn begins.");
+        if (_gameManager._enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+        {
+            if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
+            {
+                emotionHandler.Change2SorrowEmotion();
+            }
+        }
         _choicePanel.TurnOnNeutralChoiceMode();
         EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
     }
@@ -82,5 +101,5 @@ public class Player : CharacterBase
         turnEndEventSO.RaiseEvent();
     }
     #endregion
-    
+
 }

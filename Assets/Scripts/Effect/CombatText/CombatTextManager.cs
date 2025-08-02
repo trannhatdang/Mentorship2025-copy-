@@ -1,0 +1,71 @@
+using CustomObjectPool;
+using UnityEngine;
+
+public class CombatTextManager : MonoBehaviour
+{
+    private ObjectPooler<CombatText> _pool;
+    [SerializeField] private GameObject _combatTxtPrefab;
+    [SerializeField] private int _initNum = 10;
+    [SerializeField] private Vector3 _combatTextOffset = new Vector3(0, 50, 0); 
+    [SerializeField] private float _combatTextDuration = 3f; 
+
+
+    [Header("Canvas Reference")]
+    [SerializeField] private Canvas _canvas; 
+    private RectTransform _canvasRectTransform;
+
+
+    private void Awake()
+    {
+        _pool = new ObjectPooler<CombatText>(_combatTxtPrefab, transform, _initNum);
+        
+
+        if (_canvas != null)
+        {
+            _canvasRectTransform = _canvas.GetComponent<RectTransform>();
+        }
+        else
+        {
+
+            _canvas = GetComponentInParent<Canvas>();
+            if (_canvas != null)
+            {
+                 _canvasRectTransform = _canvas.GetComponent<RectTransform>();
+            }
+            else
+            {
+                Debug.LogError("CombatTextManager không tìm thấy Canvas!", this);
+            }
+        }
+    }
+
+    private void OnEnable()
+    {
+        ObjectPoolManager.RegisterPool(this, _pool);
+    }
+    private void OnDisable()
+    {
+        ObjectPoolManager.UnRegisterPool(this, _pool);
+    }
+
+    public void GetCombatTextEffect(string content, Vector3 worldPosition, bool isOpposed = false, bool isCrit = false)
+    {
+       
+        Vector2 screenPoint = Camera.main.WorldToScreenPoint(worldPosition);
+
+       
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _canvasRectTransform, 
+            screenPoint, 
+            (_canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : Camera.main, 
+            out Vector2 localPos);
+
+        CombatText combatText = _pool.GetElem();
+        if (isCrit) content = "Crit " + content;
+        // if (isOpposed) content = "Opposed " + content;
+
+      
+        combatText.GetEffect(content, localPos, _combatTextOffset, _combatTextDuration);
+        combatText.gameObject.SetActive(true);
+    }
+}

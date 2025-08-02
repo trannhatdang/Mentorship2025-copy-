@@ -4,8 +4,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [Header("Playable List")]
-    [SerializeField] private PlayableListInforSO _playableListInfor;
-    [SerializeField] private CharacterBase _player, _enemy;
+    [SerializeField] public PlayableListInforSO _playableListInfor;
+    [SerializeField] public CharacterBase _player, _enemy;
 
     [Header("Turn APIs")]
     /*
@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
         _player.OnAttackEvent += _enemy.GetHit;
         _enemy.OnAttackEvent += _player.GetHit;
     }
-    private void Destroy()
+    private void OnDestroy()
     {
         _playableListInfor.UnregisterPlayable(_player);
         _playableListInfor.UnregisterPlayable(_enemy);
