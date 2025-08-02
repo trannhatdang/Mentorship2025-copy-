@@ -10,26 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: FirstFightCard
+  m_Name: ShatteredPhotoFrameCard
   m_EditorClassIdentifier: 
-  cardName: 'First Fight '
-  cardDescription: "\"I shouted first. I didn\u2019t want to. But it just came out.\""
-  cardEffectDescription: +20% Damage this turn, 50% chance to become Anger, 10% chance
-    to become Sorrow
-  fpCost: 3
+  cardName: 'Shattered Photo Frame '
+  cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
+  cardEffectDescription: Gain +40% Defense this turn, become Sorrow
+  fpCost: 4
   cardIcon: {fileID: 0}
-  chanceToJoy: 0
-  chanceToSorrow: 10
-  chanceToAnger: 50
-  chanceToFear: 0
+  emotionChange: 2
   hpHeal:
     percentAmount: 0
     flatAmount: 0
   atkBoost:
-    percentAmount: 20
+    percentAmount: 0
     flatAmount: 0
   defBoost:
-    percentAmount: 0
+    percentAmount: 40
     flatAmount: 0
   dodgeBoost:
     percentAmount: 0

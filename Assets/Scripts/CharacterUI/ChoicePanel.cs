@@ -98,15 +98,15 @@ public class ChoicePanel : MonoBehaviour
     */
     public void ApplyCardEffect(CardInfoSO cardInfoSO)
     {
-        if (player == null || player.GetEmotionHandler() == null)
-        {
-            Debug.LogError("There is no player or emotion handler to apply the card effect to.");
-            return;
-        }
+    //     if (player == null || player.GetEmotionHandler() == null)
+    //     {
+    //         Debug.LogError("There is no player or emotion handler to apply the card effect to.");
+    //         return;
+    //     }
 
-        EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
-        Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
-        player.GetEmotionHandler().ChangeEmotion(emotionState);
+    //     EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
+    //     Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
+    //     player.GetEmotionHandler().ChangeEmotion(emotionState);
 
 
     }
@@ -115,23 +115,23 @@ public class ChoicePanel : MonoBehaviour
     This method retrieves the emotion state from the card information, using the probabilities defined in the CardInfoSO.
     @param cardInfoSO: The CardInfoSO object containing the card information.
     */
-    private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
-    {
-        SortedDictionary<EmotionState, float> emotionStates = new SortedDictionary<EmotionState, float>();
-        emotionStates.Add(EmotionState.Joy, cardInfoSO.chanceToJoy);
-        emotionStates.Add(EmotionState.Sorrow, cardInfoSO.chanceToSorrow);
-        emotionStates.Add(EmotionState.Anger, cardInfoSO.chanceToAnger);
-        emotionStates.Add(EmotionState.Fear, cardInfoSO.chanceToFear);
-        IOrderedEnumerable<KeyValuePair<EmotionState, float>> sortedEmotionStates = emotionStates.OrderByDescending(x => x.Value);
-        // Debug.Log("CardInfoSo Details:");
-        foreach (var emotion in sortedEmotionStates)
-        {
-            // Debug.Log($"Emotion: {emotion.Value}, Chance: {emotion.Key}");
-            if (Utils.GetPercent(emotion.Value))
-            {
-                return emotion.Key;
-            }
-        }
-        return EmotionState.Neutral;
-    }
+    // private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
+    // {
+    //     SortedDictionary<EmotionState, float> emotionStates = new SortedDictionary<EmotionState, float>();
+    //     emotionStates.Add(EmotionState.Joy, cardInfoSO.chanceToJoy);
+    //     emotionStates.Add(EmotionState.Sorrow, cardInfoSO.chanceToSorrow);
+    //     emotionStates.Add(EmotionState.Anger, cardInfoSO.chanceToAnger);
+    //     emotionStates.Add(EmotionState.Fear, cardInfoSO.chanceToFear);
+    //     IOrderedEnumerable<KeyValuePair<EmotionState, float>> sortedEmotionStates = emotionStates.OrderByDescending(x => x.Value);
+    //     // Debug.Log("CardInfoSo Details:");
+    //     foreach (var emotion in sortedEmotionStates)
+    //     {
+    //         // Debug.Log($"Emotion: {emotion.Value}, Chance: {emotion.Key}");
+    //         if (Utils.GetPercent(emotion.Value))
+    //         {
+    //             return emotion.Key;
+    //         }
+    //     }
+    //     return EmotionState.Neutral;
+    // }
 }

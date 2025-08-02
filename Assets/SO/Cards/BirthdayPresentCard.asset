@@ -10,28 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: ShatteredPhotoFrameCard
+  m_Name: BirthdayPresentCard
   m_EditorClassIdentifier: 
-  cardName: 'Shattered Photo Frame '
-  cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
-  cardEffectDescription: Gain +40% Defense this turn, 90% chance to become Sorrow
-  fpCost: 4
+  cardName: Birthday Present
+  cardDescription: '"My parents gave me a super cool present on my birthday."'
+  cardEffectDescription: Heal 30% Max HP, become Joy
+  fpCost: 3
   cardIcon: {fileID: 0}
-  chanceToJoy: 0
-  chanceToSorrow: 90
-  chanceToAnger: 0
-  chanceToFear: 0
+  emotionChange: 1
   hpHeal:
-    percentAmount: 0
+    percentAmount: 30
     flatAmount: 0
   atkBoost:
     percentAmount: 0
     flatAmount: 0
   defBoost:
-    percentAmount: 40
+    percentAmount: 0
     flatAmount: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
-  level: 0
+  level: 1
   upgradedCard: {fileID: 0}
