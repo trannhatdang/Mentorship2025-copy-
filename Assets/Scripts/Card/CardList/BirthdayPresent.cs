@@ -15,7 +15,11 @@ public class BirthdayPresent : CardBase
     {
         // Implement the effect logic for BirthdayPresent here
         // Debug.Log("Applying BirthdayPresent effect:" + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+
+        /*
+        USE playableListInforSO TO HANDLE EFFECT, DO NOT NEED TO USE CHOICE PANEL.
+        */
         return this.cardInfo;
     }
 }

@@ -19,12 +19,13 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected SpriteRenderer sprtRenderer;
     protected virtual void Awake()
     {
+        playableListInforSO.RegisterPlayable(this);
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
     protected virtual void OnDestroy()
     {
-        // playableListInforSO.UnregisterPlayable(this);
+        playableListInforSO.UnregisterPlayable(this);
     }
     public EmotionHandler GetEmotionHandler()
     {

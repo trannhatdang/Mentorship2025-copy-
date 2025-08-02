@@ -1,11 +1,11 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     [Header("Playable List")]
     [SerializeField] public PlayableListInforSO _playableListInfor;
-    [SerializeField] public CharacterBase _player, _enemy;
 
     [Header("Turn APIs")]
     /*
@@ -45,19 +45,6 @@ public class GameManager : MonoBehaviour
     */
     [SerializeField] private VoidEventChannelSO _endGameEventSO;
 
-    private void Awake()
-    {
-        _playableListInfor.RegisterPlayable(_player);
-        _playableListInfor.RegisterPlayable(_enemy);
-
-        _player.OnAttackEvent += _enemy.GetHit;
-        _enemy.OnAttackEvent += _player.GetHit;
-    }
-    private void OnDestroy()
-    {
-        _playableListInfor.UnregisterPlayable(_player);
-        _playableListInfor.UnregisterPlayable(_enemy);
-    }
 
     private void OnEnable()
     {
@@ -75,10 +62,12 @@ public class GameManager : MonoBehaviour
         _startGameEventSO.EventChannel -= StartGame;
         _endGameEventSO.EventChannel -= EndGame;
         _startTotalTurnEventSO.EventChannel -= IncreaseTotalTurn;
+
     }
 
-    private void Start()
+    private async void Start()
     {
+        await UniTask.Delay(1000); // Delay 1s for setup combat.
         _startGameEventSO.RaiseEvent();
     }
 

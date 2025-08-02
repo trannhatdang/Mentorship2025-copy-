@@ -15,7 +15,11 @@ public class ShatteredPhotoFrame : CardBase
     {
         // Implement the effect logic for ShatteredPhotoFrame here
         // Debug.Log("Applying ShatteredPhotoFrame effect: " + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+
+        /*
+        USE playableListInforSO TO HANDLE EFFECT, DO NOT NEED TO USE CHOICE PANEL.
+        */
         return this.cardInfo;
     }
 }

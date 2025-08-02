@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,23 +8,45 @@ public class PlayableListInforSO : ScriptableObject
     [SerializeField] private List<IPlayable> _playableList = new List<IPlayable>();
     private int _currentPlayableIndex = 0;
 
+    [HideInInspector]
+    public Player player;
+
+    [HideInInspector]
+    public EnemyBase enemy;
+
     #region (Un)Register
     public void RegisterPlayable(IPlayable playable)
     {
         if (!_playableList.Contains(playable))
         {
             _playableList.Add(playable);
+
+            if (playable is Player) player = (Player)playable;
+            else if (playable is EnemyBase) enemy = (EnemyBase)playable;
         }
         else
         {
             Debug.LogWarning("Playable already registered: " + playable);
         }
+
+        if (_playableList.Count == GameConfig.PlayableMaxNumInComBat)
+        {
+            player.OnAttackEvent += enemy.GetHit;
+            enemy.OnAttackEvent += player.GetHit;
+        }
+
     }
     public void UnregisterPlayable(IPlayable playable)
     {
         if (_playableList.Contains(playable))
         {
             _playableList.Remove(playable);
+
+            if (_playableList.Count == GameConfig.PlayableMaxNumInComBat)
+            {
+                player.OnAttackEvent -= enemy.GetHit;
+                enemy.OnAttackEvent -= player.GetHit;
+            }
         }
         else
         {
