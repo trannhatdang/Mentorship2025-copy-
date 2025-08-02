@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -42,10 +43,20 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     {
         sprtRenderer.color = Color.red;
         CamShakeEvent.RaiseEvent(0.5f, 0.5f);
-        
+
     }
     public void EndHitEffect()
     {
         sprtRenderer.color = Color.white;
+    }
+    protected virtual void GetDodgeAnim(float offset, float duration)
+    {
+        transform.DOMoveX(transform.position.x + offset, duration)
+        .SetEase(Ease.InOutQuad)
+        .OnComplete(()=>
+        {
+            transform.DOMoveX(transform.position.x - offset, duration)
+            .SetEase(Ease.InOutQuad);
+        });
     }
 }

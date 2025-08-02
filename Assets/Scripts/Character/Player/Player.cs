@@ -1,5 +1,6 @@
 
 using CustomObjectPool;
+using DG.Tweening;
 using UnityEngine;
 
 public class Player : CharacterBase
@@ -10,9 +11,9 @@ public class Player : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 20);
-        charStatSO.SetStat(CharStat.DEF, 5);
-        charStatSO.SetStat(CharStat.Dodge, 3);
+        charStatSO.SetStat(CharStat.ATK, 40);
+        charStatSO.SetStat(CharStat.DEF, 25);
+        charStatSO.SetStat(CharStat.Dodge, 20);
         charStatSO.SetStat(CharStat.Crit, 20);
 
         
@@ -41,6 +42,7 @@ public class Player : CharacterBase
             // Player dodged the attack.
             Debug.Log("Player dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
+            GetDodgeAnim(-2, 0.15f);
             return; // No damage taken.
         }
 

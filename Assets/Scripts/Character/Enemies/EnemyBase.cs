@@ -10,9 +10,9 @@ public class EnemyBase : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 20);
-        charStatSO.SetStat(CharStat.DEF, 7);
-        charStatSO.SetStat(CharStat.Dodge, 10);
+        charStatSO.SetStat(CharStat.ATK, 50);
+        charStatSO.SetStat(CharStat.DEF, 30);
+        charStatSO.SetStat(CharStat.Dodge, 15);
         charStatSO.SetStat(CharStat.Crit, 30);
     }
     private void OnEnable()
@@ -78,6 +78,7 @@ public class EnemyBase : CharacterBase
             // Player dodged the attack.
             Debug.Log("Enemy dodged the attack!");
             EmotionManager.OnDodgeEvent(emotionHandler);
+            GetDodgeAnim(2, 0.15f);
             return; // No damage taken.
         }
 
