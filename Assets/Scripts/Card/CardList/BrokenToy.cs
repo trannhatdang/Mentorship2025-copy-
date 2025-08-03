@@ -1,0 +1,34 @@
+/*
+CREATED BY: Son
+DATE: 2025-07-28
+DESCRIPTION: BrokenToy class that inherits from CardBase.
+This class implements the effect logic for the BrokenToy card.
+*/
+using UnityEngine;
+
+public class BrokenToy : CardBase
+{
+    public BrokenToy(CardInfoSO cardInfo) : base(cardInfo)
+    {
+    }
+
+    public override CardInfoSO GetEffect()
+    {
+        // Check if the current fp is enough to use this card
+        if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
+        {
+            Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
+            return null; // Not enough FP to apply the effect
+        }
+        // Deduct the FP cost, both logically and visually
+        playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
+        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();
+        // Change the player's emotion to Sorrow
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().Change2SorrowEmotion();
+        // Increase DF by 20%
+        playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
+        return this.cardInfo;
+    }
+}
+
