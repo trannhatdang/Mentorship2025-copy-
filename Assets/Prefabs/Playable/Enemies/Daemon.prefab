@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6669149857048243681}
   - component: {fileID: 6205912447821549749}
-  - component: {fileID: 2236625515470285611}
   - component: {fileID: 5276784243230660453}
   - component: {fileID: -5119802891075605319}
+  - component: {fileID: 3190991196022839350}
   m_Layer: 0
   m_Name: Daemon
   m_TagString: Untagged
@@ -92,25 +92,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2236625515470285611
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6299084739187246263}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9647821e0c001464cb7c5db019cf0f83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  charStatSO: {fileID: 11400000, guid: 793985f841e8d1e4480ff35d050ed409, type: 2}
-  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
-  turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
-  gameEndEventSO: {fileID: 11400000, guid: ff9777e72da4ce949bccfd0b59850786, type: 2}
-  emotionHandler: {fileID: 1185375626860931466}
-  hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
-  _characteristic: {fileID: 11400000, guid: e68f3413966d84c4e810b72db7ebc989, type: 2}
 --- !u!114 &5276784243230660453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,6 +127,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3190991196022839350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6299084739187246263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1470ca3312e1eb4a954973ab0b5ed04, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  charStatSO: {fileID: 11400000, guid: 793985f841e8d1e4480ff35d050ed409, type: 2}
+  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
+  gameEndEventSO: {fileID: 11400000, guid: ff9777e72da4ce949bccfd0b59850786, type: 2}
+  emotionHandler: {fileID: 1185375626860931466}
+  hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
 --- !u!1001 &17605523200880306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -165,7 +164,7 @@ PrefabInstance:
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _character
       value: 
-      objectReference: {fileID: 2236625515470285611}
+      objectReference: {fileID: 3190991196022839350}
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _emotionStateEventChannelSO
       value: 
