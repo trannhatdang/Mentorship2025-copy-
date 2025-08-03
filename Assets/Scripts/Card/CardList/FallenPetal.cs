@@ -9,8 +9,20 @@ public class FallenPetal : CardBase
     public override CardInfoSO GetEffect()
     {
         // Implement the effect logic for FallenPetal here
-        // Debug.Log("Applying FallenPetal effect: " + this.cardInfo.cardEffectDescription);
-        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // Check if the current fp is enough to use this card
+        if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
+        {
+            Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
+            return null; // Not enough FP to apply the effect
+        }
+        // Deduct the FP cost, both logically and visually
+        playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
+        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();
+        // Change the player's emotion to Sorrow
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().Change2SorrowEmotion();
+        // Increase DF by 30% 
+        playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
         return this.cardInfo;
     }
 }
