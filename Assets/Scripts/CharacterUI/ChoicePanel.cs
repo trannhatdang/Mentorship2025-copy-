@@ -32,7 +32,7 @@ public class ChoicePanel : MonoBehaviour
     private void Start()
     {
         _currentState = ChoicePanelState.Neutral;
-        _neutralGB.SetActive(false);
+        SetActiveChoicePanel(false);
     }
     public void TurnOnNeutralChoiceMode()
     {

@@ -80,6 +80,7 @@ public class Player : CharacterBase
     #region Turn API
     public override void BeginTurn()
     {
+        Debug.Log("player turn");
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();
         if (playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)

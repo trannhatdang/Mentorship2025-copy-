@@ -1355,9 +1355,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 050f5a36fba6371479133e73ee735d4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  player: {fileID: 1213504190}
+  _playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   _neutralGB: {fileID: 878091767}
   _choosingCardGB: {fileID: 1560120111}
+  _choiceContainer: {fileID: 0}
+  _activeChoicePanelEventSO: {fileID: 0}
 --- !u!224 &388383739
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6454,7 +6456,6 @@ MonoBehaviour:
   - {fileID: 951504241}
   - {fileID: 114083540}
   - {fileID: 1171791720}
-  choicePanel: {fileID: 388383738}
 --- !u!114 &2018206498
 MonoBehaviour:
   m_ObjectHideFlags: 0

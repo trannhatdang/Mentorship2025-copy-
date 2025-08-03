@@ -26,6 +26,9 @@ public class GameManager : MonoBehaviour
     // Ref in JoyEmotion.
     [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
     [SerializeField] private VoidEventChannelSO _endTotalTurnEventSO;
+
+    // Ref in TurnCounterUI.
+    [SerializeField] private IntEventChannelSO _onTotalTurnChangeEventSO;
     private int _currentTotalTurn = 0;
 
     // Used to track when starting a new total turn.
@@ -105,5 +108,6 @@ public class GameManager : MonoBehaviour
     private void IncreaseTotalTurn()
     {
         _currentTotalTurn++;
+        _onTotalTurnChangeEventSO.RaiseEvent(_currentTotalTurn);
     }
 }
