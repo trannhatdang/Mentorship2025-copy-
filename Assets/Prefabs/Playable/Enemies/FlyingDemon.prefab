@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5276784243230660453}
   - component: {fileID: -5119802891075605319}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: FlyingDemon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -3136508981714226879, guid: 0f686286a9fe16c43aa9583e3fd44927, type: 3}
+  m_Sprite: {fileID: 815424164945274260, guid: b69b255dfefb8d6478b04bc5c5bfd076, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,11 +107,10 @@ MonoBehaviour:
   charStatSO: {fileID: 11400000, guid: 793985f841e8d1e4480ff35d050ed409, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
+  gameEndEventSO: {fileID: 11400000, guid: ff9777e72da4ce949bccfd0b59850786, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
   hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
   _characteristic: {fileID: 11400000, guid: e68f3413966d84c4e810b72db7ebc989, type: 2}
-  _timeSinceLastEmotionChange: 0
-  _currActiveEmotionCounter: 0
 --- !u!114 &5276784243230660453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,7 +134,7 @@ Animator:
   m_GameObject: {fileID: 6299084739187246263}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 22145cdab4a4ed541ad43defb61df49e, type: 2}
+  m_Controller: {fileID: 9100000, guid: da1dc2dbe468378499f60912b89daf58, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

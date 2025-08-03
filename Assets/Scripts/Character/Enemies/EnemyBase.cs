@@ -5,8 +5,8 @@ using UnityEngine;
 public class EnemyBase : CharacterBase
 {
     [SerializeField] CharacteristicSO _characteristic;
-    [SerializeField] int _timeSinceLastEmotionChange = 0;
-    [SerializeField] int _currActiveEmotionCounter = 0;
+    int _timeSinceLastEmotionChange = 0;
+    int _currActiveEmotionCounter = 0;
     protected override void Awake()
     {
         base.Awake();
@@ -26,6 +26,7 @@ public class EnemyBase : CharacterBase
     public override void Attack()
     {
         // Implement the logic for enemy attack.
+	animator.SetTrigger("Attack");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
                         , emotionHandler.currentEmotion.GetCurrentEmotion());
     }
@@ -99,6 +100,8 @@ public class EnemyBase : CharacterBase
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
         .GetCombatTextEffect((-finalDamage).ToString(), transform.position
                         , isOpposed: isOpposed, isCrit: isCrit);
+
+
     }
 
     void ResetEmotionChangeCounter(EmotionState emotion)
@@ -111,16 +114,23 @@ public class EnemyBase : CharacterBase
         if (Utils.GetPercent(_characteristic.Chances[_currActiveEmotionCounter]))
         {
             _currActiveEmotionCounter = (_currActiveEmotionCounter + 1) % (_characteristic.Emotions.Count);
-            ;
             emotionHandler.ChangeEmotion(_characteristic.Emotions[_currActiveEmotionCounter]);
         }
     }
 
+    async void Death()
+    {
+	await UniTask.Delay(1500);
+	animator.SetTrigger("Death");
+
+	gameEndEventSO.RaiseEvent();
+    }
+
     void OnGUI()
     {
-        if (GUILayout.Button("ActiveEmotionChange"))
+        if (GUILayout.Button("DEATH"))
         {
-            ActiveEmotionChange();
+		Death();
         }
     }
 }
