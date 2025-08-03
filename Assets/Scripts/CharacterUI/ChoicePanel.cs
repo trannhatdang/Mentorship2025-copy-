@@ -13,13 +13,23 @@ public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private PlayableListInforSO _playableListInforSO;
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
-    [SerializeField] GameObject _neutralGB;
-    [SerializeField] GameObject _choosingCardGB;
+    [SerializeField] private GameObject _neutralGB;
+    [SerializeField] private GameObject _choosingCardGB;
+    [SerializeField] private GameObject _choiceContainer;
+
+    // Ref in Player class.
+    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
     private int _choosingHiddenPos = -449;
     private int _choosingShownPos = 85;
     private int _neutralShownPos = 0;
     private int _neutralHiddenPos = -213;
-    void Start()
+    private void OnEnable() {
+        _activeChoicePanelEventSO.EventChannel += SetActiveChoicePanel;
+    }
+    private void OnDisable() {
+        _activeChoicePanelEventSO.EventChannel -= SetActiveChoicePanel;
+    }
+    private void Start()
     {
         _currentState = ChoicePanelState.Neutral;
         _neutralGB.SetActive(false);
@@ -59,7 +69,7 @@ public class ChoicePanel : MonoBehaviour
         .SetEase(Ease.InOutQuad);
 
         _neutralGB.SetActive(true);
- 
+
         (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralShownPos, .5f)
         .SetEase(Ease.InOutQuad);
     }
@@ -126,4 +136,9 @@ public class ChoicePanel : MonoBehaviour
     //     }
     //     return EmotionState.Neutral;
     // }
+
+    private void SetActiveChoicePanel(bool val)
+    {
+        _choiceContainer.SetActive(val);
+    }
 }

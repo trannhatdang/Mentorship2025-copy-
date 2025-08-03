@@ -20,6 +20,7 @@ public class BirthdayPresent : CardBase
         /*
         USE playableListInforSO TO HANDLE EFFECT, DO NOT NEED TO USE CHOICE PANEL.
         */
+        playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(10f);
         return this.cardInfo;
     }
 }

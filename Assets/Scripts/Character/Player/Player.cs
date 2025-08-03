@@ -5,13 +5,14 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-    [SerializeField] private ChoicePanel _choicePanel;
 
     // Used for card effect.
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
     public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
+    // Ref in Player class.
+    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
     protected override void Awake()
     {
         base.Awake();
@@ -88,14 +89,14 @@ public class Player : CharacterBase
                 emotionHandler.Change2SorrowEmotion();
             }
         }
-        _choicePanel.TurnOnNeutralChoiceMode();
+        _activeChoicePanelEventSO.RaiseEvent(true);
         EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
     }
 
     public override void EndTurn()
     {
         // Handle end of turn logic for the player.
-        _choicePanel.TurnOffNeutralChoiceMode();
+        _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
     }
     #endregion
