@@ -10,7 +10,7 @@ public class ReunionHug : CardBase
     {
         // Implement the effect logic for ReunionHug here
         // Debug.Log("Applying ReunionHug effect: " + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 } 

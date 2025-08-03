@@ -16,7 +16,7 @@ public class BrokenToy : CardBase
     {
         // Implement the effect logic for BrokenToy here
         // Debug.Log("Applying BrokenToy effect: " + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 }

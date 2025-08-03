@@ -10,7 +10,7 @@ public class PushedTooFar : CardBase
     {
         // Implement the effect logic for PushedTooFar here
         // Debug.Log("Applying PushedTooFar effect: " + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 } 

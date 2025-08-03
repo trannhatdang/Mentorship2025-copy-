@@ -10,7 +10,7 @@ public class CreakInTheDark : CardBase
     {
         // Implement the effect logic for CreakInTheDark here
         // Debug.Log("Applying CreakInTheDark effect: " + this.cardInfo.cardEffectDescription);
-        cardContainer.choicePanel.ApplyCardEffect(cardInfo);
+        // cardContainer.choicePanel.ApplyCardEffect(cardInfo);
         return this.cardInfo;
     }
 }
