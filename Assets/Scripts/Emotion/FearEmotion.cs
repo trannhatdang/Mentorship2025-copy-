@@ -7,12 +7,12 @@ public class FearEmotion : EffectEmotionBase
     public override void RegisterEffect()
     {
         base.RegisterEffect();
-        _charStatSO.SetStat(CharStat.Dodge, _charStatSO.GetStat(CharStat.DEF) + _dodgeAmount);
+        _charStatSO.SetStat(CharStat.Dodge,  _dodgeAmount);
     }
     
     public override void UnregisterEffect()
     {
         base.UnregisterEffect();
-        _charStatSO.SetStat(CharStat.Dodge, _charStatSO.GetStat(CharStat.DEF) - _dodgeAmount);
+        _charStatSO.SetStat(CharStat.Dodge, -_dodgeAmount);
     }
 }

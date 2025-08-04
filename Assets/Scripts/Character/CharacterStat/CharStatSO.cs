@@ -13,6 +13,8 @@ public class CharStatSO : ScriptableObject
     */
     private Dictionary<CharStat, StatProcessor> _statChanges = new Dictionary<CharStat, StatProcessor>();
 
+    public float ATK, DEF, DODGE, CRIT;
+
     private void OnEnable()
     {
         InitStat();

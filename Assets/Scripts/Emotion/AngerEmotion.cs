@@ -7,13 +7,12 @@ public class AngerEmotion : EffectEmotionBase
     public override void RegisterEffect()
     {
         base.RegisterEffect();
-        _charStatSO.SetStat(CharStat.ATK, _charStatSO.GetStat(CharStat.ATK) + _atkAmount);
+        _charStatSO.SetStat(CharStat.ATK, _atkAmount);
     }
     public override void UnregisterEffect()
     {
         base.UnregisterEffect();
-
-        _charStatSO.SetStat(CharStat.ATK, _charStatSO.GetStat(CharStat.ATK) - _atkAmount);
+        _charStatSO.SetStat(CharStat.ATK, -_atkAmount);
     }
 
 }
