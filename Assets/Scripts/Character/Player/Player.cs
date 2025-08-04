@@ -64,6 +64,11 @@ public class Player : CharacterBase
         .GetCombatTextEffect((-finalDamage).ToString(), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
         EmotionManager.OnHitEvent(emotionHandler);
+	
+	if(hpInforSO.currentHP <= 0)
+	{
+		Death();
+	}
     }
 
 
@@ -99,6 +104,11 @@ public class Player : CharacterBase
         // Handle end of turn logic for the player.
         _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
+    }
+
+    void Death()
+    {
+	gameEndEventSO.RaiseEvent(false);
     }
     #endregion
 
