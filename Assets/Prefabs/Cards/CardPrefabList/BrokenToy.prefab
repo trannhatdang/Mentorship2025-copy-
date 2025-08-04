@@ -1,5 +1,80 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &518571827955060721
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7257165330835848899}
+  - component: {fileID: 96065401184730085}
+  - component: {fileID: 7043200380416390591}
+  m_Layer: 0
+  m_Name: NotEnoughFPFader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &7257165330835848899
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518571827955060721}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7169272007676909005}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 280, y: 400}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &96065401184730085
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518571827955060721}
+  m_CullTransparentMesh: 1
+--- !u!114 &7043200380416390591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518571827955060721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.69803923}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3323830499535309949
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,9 +312,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f29667ac284ad44a8247706790371d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   cardInfo: {fileID: 11400000, guid: f9675ae7d508cd24b802b6656e3e2fe5, type: 2}
   cardNameText: {fileID: 6014042953056058143}
-  onUseCardEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  _notEnoughFPUI: {fileID: 518571827955060721}
   cardFpText: {fileID: 4938580076121604485}
 --- !u!1001 &6421456441790684649
 PrefabInstance:
@@ -351,7 +427,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7257165330835848899}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
 --- !u!114 &4938580076121604485 stripped

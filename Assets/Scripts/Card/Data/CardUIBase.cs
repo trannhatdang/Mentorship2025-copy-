@@ -11,6 +11,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    [SerializeField] protected PlayableListInforSO playableListInforSO; // Reference to the playable list information scriptable object
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
     [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
     // [SerializeField] protected VoidEventChannelSO onUseCardEventChannel; // Event channel for card usage
@@ -18,15 +19,41 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     // Description and effect text components goes to hover UI
     // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
+    [SerializeField] protected GameObject _notEnoughFPUI; // UI to show when not enough FP
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
     private Vector3 _originalScale;
 
-    // protected virtual void OnEnable()
-    // {
-    //     // Subscribe to the onUseCard event channel
-    //     onUseCardEventChannel.EventChannel += OnUseCard;
-    // }
-
+    void Update()
+    {
+        CheckFPStatus(); // Check the FP status and update the UI accordingly
+    }
+    protected virtual void OnEnable()
+    {
+        CheckFPStatus(); // Check the FP status when the card UI is enabled
+    }
+    private void CheckFPStatus()
+    {
+        if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
+        {
+            // Show the not enough FP UI
+            if (_notEnoughFPUI != null)
+            {
+                _notEnoughFPUI.SetActive(true);
+            }
+            else
+            {
+                Debug.LogWarning("Not enough FP UI is not assigned.");
+            }
+        }
+        else
+        {
+            // Hide the not enough FP UI if it was previously shown
+            if (_notEnoughFPUI != null)
+            {
+                _notEnoughFPUI.SetActive(false);
+            }
+        }
+    }
     // protected virtual void OnDisable()
     // {
     //     // Unsubscribe from the onUseCard event channel

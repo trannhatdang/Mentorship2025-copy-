@@ -26,7 +26,8 @@ public class BirthdayPresent : CardBase
         if (thisCardUI != null)
         {
             thisCardUI.OnUseCard();
-        } else
+        }
+        else
         {
             Debug.LogWarning("CardUIBase component not found on BirthdayPresent card.");
         }
