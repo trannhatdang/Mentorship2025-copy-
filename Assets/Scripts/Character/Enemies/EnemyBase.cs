@@ -21,18 +21,22 @@ public class EnemyBase : CharacterBase
     {
 
     }
-    
+
+    #region ATK
     public override void Attack()
     {
         // Implement the logic for enemy attack.
-	animator.SetTrigger("Attack");
+        animator.SetTrigger("Attack");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
                         , emotionHandler.currentEmotion.GetCurrentEmotion());
     }
+    #endregion
 
+    #region Turn API
     public async override void BeginTurn()
-    {   
-	TurnBeginSkill();
+    {
+        TurnBeginSkill();
+
         if (playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
         {
             if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
@@ -53,21 +57,21 @@ public class EnemyBase : CharacterBase
     {
         // Handle end of turn logic for the enemy.
 
-	TurnEndSkill();
+        TurnEndSkill();
         turnEndEventSO.RaiseEvent();
     }
+    #endregion
 
+    #region Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         // Implement the logic for when the enemy gets hit.
         bool isOpposed = false;
         bool isCrit = false;
 
-        EmotionManager.OnHitEvent(emotionHandler);
-
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
-        
+
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
@@ -99,13 +103,16 @@ public class EnemyBase : CharacterBase
                         , isOpposed: isOpposed, isCrit: isCrit);
 
 
+        EmotionManager.OnHitEvent(emotionHandler);
+
     }
     async void Death()
     {
-	await UniTask.Delay(1500);
-	animator.SetTrigger("Death");
+        await UniTask.Delay(1500);
+        animator.SetTrigger("Death");
 
-	gameEndEventSO.RaiseEvent();
+        gameEndEventSO.RaiseEvent();
     }
+    #endregion
 
 }

@@ -8,7 +8,7 @@ using UnityEngine;
 public class CardDetailPopupManager : MonoBehaviour
 {
     public static CardDetailPopupManager Instance { get; private set; } // Singleton instance
-    [SerializeField] private CardDetailPopup cardDetailPopup; // Reference to the CardDetailPopup component
+    [SerializeField] private CardDetailPopup _cardDetailPopup; // Reference to the CardDetailPopup component
 
     private void Awake()
     {
@@ -23,11 +23,11 @@ public class CardDetailPopupManager : MonoBehaviour
     */
     public void ShowCardDetail(CardInfoSO cardInfo, Vector3 pos)
     {
-        if (cardDetailPopup != null)
+        if (_cardDetailPopup != null)
         {
-            cardDetailPopup.InitializeCardDetail(cardInfo);
-            (cardDetailPopup.transform as RectTransform).position = pos; 
-            cardDetailPopup.ShowPopup();
+            _cardDetailPopup.InitializeCardDetail(cardInfo);
+            (_cardDetailPopup.transform as RectTransform).position = pos;
+            _cardDetailPopup.ShowPopup();
         }
         else
         {
@@ -41,14 +41,19 @@ public class CardDetailPopupManager : MonoBehaviour
     */
     public void HideCardDetail()
     {
-        if (cardDetailPopup != null)
+        if (_cardDetailPopup != null)
         {
-            cardDetailPopup.HidePopup();
+            _cardDetailPopup.HidePopup();
         }
         else
         {
             Debug.LogWarning("CardDetailPopup is not assigned in the CardDetailPopupManager.");
         }
+    }
+
+    public void RegisterCardDetail(CardDetailPopup cardDetailPopup)
+    {
+        _cardDetailPopup = cardDetailPopup;
     }
 
 }

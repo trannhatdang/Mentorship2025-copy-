@@ -91,7 +91,7 @@ namespace CustomObjectPool
             }
             else
             {
-                Debug.LogWarning("The poolingObject has no-t have type " + typeof(T) + "yet.");
+                // Debug.LogWarning("The poolingObject has no-t have type " + typeof(T) + "yet.");
             }
             return default;
         }

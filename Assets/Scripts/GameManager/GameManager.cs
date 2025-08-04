@@ -74,6 +74,7 @@ public class GameManager : MonoBehaviour
         _startGameEventSO.RaiseEvent();
     }
 
+    #region Turn State
     private void OnTurnStart()
     {
         _playableListInfor.GetNextPlayable().BeginTurn();
@@ -89,6 +90,9 @@ public class GameManager : MonoBehaviour
         // Handle damage, hp, emotion effects, etc.
         _turnStartEventSO.RaiseEvent();
     }
+    #endregion
+
+    #region Game State
     private void StartGame()
     {
         // Start a new total turn.
@@ -105,6 +109,8 @@ public class GameManager : MonoBehaviour
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
     }
+    #endregion
+    
     private void IncreaseTotalTurn()
     {
         _currentTotalTurn++;

@@ -27,8 +27,6 @@ public class Player : CharacterBase
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
-        EmotionManager.OnHitEvent(emotionHandler);
-
         bool isOpposed = false;
         bool isCrit = false;
 
@@ -64,6 +62,7 @@ public class Player : CharacterBase
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
         .GetCombatTextEffect((-finalDamage).ToString(), transform.position
                         , isOpposed: isOpposed, isCrit: isCrit);
+        EmotionManager.OnHitEvent(emotionHandler);
     }
 
 

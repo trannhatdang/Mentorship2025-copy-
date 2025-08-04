@@ -17,6 +17,11 @@ public class CardDetailPopup : MonoBehaviour
         * It sets the text components with the corresponding values from the cardInfo scriptable object.
         * @param cardInfo The CardInfoSO containing the card details to display.
     */
+    private void Awake()
+    {
+        CardDetailPopupManager.Instance.RegisterCardDetail(this);
+        gameObject.SetActive(false);
+    }
     public void InitializeCardDetail(CardInfoSO cardInfo)
     {
         if (cardInfo != null)
