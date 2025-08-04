@@ -5,13 +5,14 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-    [SerializeField] private ChoicePanel _choicePanel;
 
     // Used for card effect.
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
     public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
+    // Ref in Player class.
+    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
     protected override void Awake()
     {
         base.Awake();
@@ -19,20 +20,19 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.DEF, 25);
         charStatSO.SetStat(CharStat.Dodge, 20);
         charStatSO.SetStat(CharStat.Crit, 20);
-
-
     }
 
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
-        EmotionManager.OnHitEvent(emotionHandler);
-
         bool isOpposed = false;
         bool isCrit = false;
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
+
+        // Apply DEF to the final damage.
+        finalDamage -= charStatSO.GetStat(CharStat.DEF);
 
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
@@ -61,8 +61,9 @@ public class Player : CharacterBase
         .GetHitEffect(transform.position + offset, isPlayer: true);
 
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+        .GetCombatTextEffect((-finalDamage).ToString(), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
+        EmotionManager.OnHitEvent(emotionHandler);
     }
 
 
@@ -79,6 +80,7 @@ public class Player : CharacterBase
     #region Turn API
     public override void BeginTurn()
     {
+        Debug.Log("player turn");
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();
         if (playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
@@ -88,14 +90,14 @@ public class Player : CharacterBase
                 emotionHandler.Change2SorrowEmotion();
             }
         }
-        _choicePanel.TurnOnNeutralChoiceMode();
+        _activeChoicePanelEventSO.RaiseEvent(true);
         EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
     }
 
     public override void EndTurn()
     {
         // Handle end of turn logic for the player.
-        _choicePanel.TurnOffNeutralChoiceMode();
+        _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
     }
     #endregion

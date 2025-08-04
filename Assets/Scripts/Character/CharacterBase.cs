@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     public CharStatSO charStatSO;
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO turnEndEventSO;
+    [SerializeField] protected VoidEventChannelSO gameEndEventSO;
     [SerializeField] protected EmotionHandler emotionHandler;
 
     public HPInforSO hpInforSO;
@@ -19,11 +21,14 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected SpriteRenderer sprtRenderer;
     protected virtual void Awake()
     {
-        playableListInforSO.RegisterPlayable(this);
+        
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
-    protected virtual void OnDestroy()
+    private void OnEnable() {
+        playableListInforSO.RegisterPlayable(this);
+    }
+    protected virtual void OnDisable()
     {
         playableListInforSO.UnregisterPlayable(this);
     }

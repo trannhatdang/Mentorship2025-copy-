@@ -9,18 +9,68 @@ public class CharPanelUI : MonoBehaviour
     [Header("Emotion Text")]
     [SerializeField] protected TextMeshProUGUI emotionText;
 
-    protected virtual void OnEnable() {
+    [Header("Emotion Effect")]
+    [SerializeField] protected GameObject joyEffect;
+    [SerializeField] protected GameObject angerEffect;
+    [SerializeField] protected GameObject sorrowEffect;
+    [SerializeField] protected GameObject fearEffect;
+
+    protected virtual void OnEnable()
+    {
         emotionStateEventChannelSO.EventChannel += DisplayEmotion;
     }
-    protected virtual void OnDisable() {
+    protected virtual void OnDisable()
+    {
         emotionStateEventChannelSO.EventChannel -= DisplayEmotion;
+    }
+    private void Start() {
+        DisplayEmotionUIEffect(EmotionState.Neutral);
     }
     protected virtual void DisplayEmotion(EmotionState emotionState)
     {
-        Debug.Log($"EmotionUI: Displaying emotion state: {emotionState}");  
+        Debug.Log($"EmotionUI: Displaying emotion state: {emotionState}");
         if (emotionText != null)
         {
             emotionText.text = emotionState.ToString();
+        }
+
+        DisplayEmotionUIEffect(emotionState);
+    }
+
+    protected virtual void DisplayEmotionUIEffect(EmotionState emotionState)
+    {
+        switch (emotionState)
+        {
+            case EmotionState.Joy:
+                joyEffect.SetActive(true);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Anger:
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(true);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Sorrow:
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(true);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Fear:
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(true);
+                break;
+            default:// Neutral
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(false);
+                break;
         }
     }
 }

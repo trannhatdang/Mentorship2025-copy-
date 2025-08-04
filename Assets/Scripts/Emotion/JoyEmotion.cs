@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class JoyEmotion : EffectEmotionBase
 {
+    // Ref in GameManager.
     [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
     [SerializeField] private HPInforSO _hpInforSO;
     [SerializeField] float _healAmount = 30f; // Amount of health to heal each turn

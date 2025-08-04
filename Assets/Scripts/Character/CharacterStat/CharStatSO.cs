@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -25,7 +24,8 @@ public class CharStatSO : ScriptableObject
         {
             processor.ValueQueue.Enqueue(value);
 
-            if (processor.Lock.WaitAsync(0).IsCompletedSuccessfully)
+            if(!processor.setLock)
+            // if (processor.Lock.WaitAsync(0).IsCompletedSuccessfully)
             {
                 _ = HandleSetStatRequest(stat, processor);
             }
@@ -40,23 +40,33 @@ public class CharStatSO : ScriptableObject
     {
         try
         {
-            // The lock was already acquired in SetStat, now we process the queue.
+            processor.setLock = true;
+            await UniTask.WaitForEndOfFrame();
+
             while (processor.ValueQueue.TryDequeue(out float value))
             {
-                // This is the "critical section" you wanted to protect.
-                _stats[stat] += value;
-
-                // Wait for the end of the frame before processing the next item.
-                await UniTask.WaitForEndOfFrame();
+                if (_stats.ContainsKey(stat))
+                {
+                    _stats[stat] += value;
+                }
+                else
+                {
+                    Debug.LogWarning($"Trying to process stat '{stat}' but it was not initialized in the dictionary.");
+                }
             }
         }
         catch (OperationCanceledException)
         {
             Debug.LogWarning($"Operation for setting stat {stat} was cancelled.");
         }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"An error occurred while processing stat {stat}: {ex}");
+        }
         finally
         {
-            processor.Lock.Release();
+            // processor.Lock.Release();
+            processor.setLock = false;
         }
     }
     public float GetStat(CharStat stat)
@@ -71,7 +81,7 @@ public class CharStatSO : ScriptableObject
 
     private void InitStat()
     {
-        foreach(var stat in CharStatUtils.GetStatList())
+        foreach (var stat in CharStatUtils.GetStatList())
         {
             _stats[stat] = 0f;
             _statChanges[stat] = new StatProcessor();

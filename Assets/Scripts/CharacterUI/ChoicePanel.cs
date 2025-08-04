@@ -13,16 +13,26 @@ public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private PlayableListInforSO _playableListInforSO;
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
-    [SerializeField] GameObject _neutralGB;
-    [SerializeField] GameObject _choosingCardGB;
+    [SerializeField] private GameObject _neutralGB;
+    [SerializeField] private GameObject _choosingCardGB;
+    [SerializeField] private GameObject _choiceContainer;
+
+    // Ref in Player class.
+    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
     private int _choosingHiddenPos = -449;
     private int _choosingShownPos = 85;
     private int _neutralShownPos = 0;
     private int _neutralHiddenPos = -213;
-    void Start()
+    private void OnEnable() {
+        _activeChoicePanelEventSO.EventChannel += SetActiveChoicePanel;
+    }
+    private void OnDisable() {
+        _activeChoicePanelEventSO.EventChannel -= SetActiveChoicePanel;
+    }
+    private void Start()
     {
         _currentState = ChoicePanelState.Neutral;
-        _neutralGB.SetActive(false);
+        SetActiveChoicePanel(false);
     }
     public void TurnOnNeutralChoiceMode()
     {
@@ -59,7 +69,7 @@ public class ChoicePanel : MonoBehaviour
         .SetEase(Ease.InOutQuad);
 
         _neutralGB.SetActive(true);
- 
+
         (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralShownPos, .5f)
         .SetEase(Ease.InOutQuad);
     }
@@ -91,72 +101,9 @@ public class ChoicePanel : MonoBehaviour
         DOTween.To(() => rt.offsetMax, x => rt.offsetMax = x, new Vector2(rt.offsetMax.x, bottom), 0.25f);
     }
 
-    /*
-    This method applies the card effect to the player.
-    It retrieves the emotion state from the card and applies it to the player's emotion handler.
-    @param cardInfoSO: The CardInfoSO object containing the card information.
-    */
-    // public void ApplyCardEffect(CardInfoSO cardInfoSO)
-    // {
-    //     if (player == null || player.GetEmotionHandler() == null)
-    //     {
-    //         Debug.LogError("There is no player or emotion handler to apply the card effect to.");
-    //         return;
-    //     }
-
-    //     EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
-    //     Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
-    //     player.GetEmotionHandler().ChangeEmotion(emotionState);
-
-
-    // }
-
-    /*
-    This method retrieves the emotion state from the card information, using the probabilities defined in the CardInfoSO.
-    @param cardInfoSO: The CardInfoSO object containing the card information.
-    */
-    // private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
-    // {
-    //     if (!cardInfoSO)
-    //     {
-    //         Debug.LogError("CardInfoSO is null.");
-    //         return EmotionState.Neutral;
-    //     }
-    //     return cardInfoSO.emotionChange;
-    // }
-    // /*
-    // This method applies the card effect to the player.
-    // It retrieves the emotion state from the card and applies it to the player's emotion handler.
-    // @param cardInfoSO: The CardInfoSO object containing the card information.
-    // */
-    // public void ApplyCardEffect(CardInfoSO cardInfoSO)
-    // {
-    //     EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
-    //     _playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionState);
-
-    // }
-
-    // /*
-    // This method retrieves the emotion state from the card information, using the probabilities defined in the CardInfoSO.
-    // @param cardInfoSO: The CardInfoSO object containing the card information.
-    // */
-    // private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
-    // {
-    //     SortedDictionary<EmotionState, float> emotionStates = new SortedDictionary<EmotionState, float>();
-    //     emotionStates.Add(EmotionState.Joy, cardInfoSO.chanceToJoy);
-    //     emotionStates.Add(EmotionState.Sorrow, cardInfoSO.chanceToSorrow);
-    //     emotionStates.Add(EmotionState.Anger, cardInfoSO.chanceToAnger);
-    //     emotionStates.Add(EmotionState.Fear, cardInfoSO.chanceToFear);
-    //     IOrderedEnumerable<KeyValuePair<EmotionState, float>> sortedEmotionStates = emotionStates.OrderByDescending(x => x.Value);
-    //     // Debug.Log("CardInfoSo Details:");
-    //     foreach (var emotion in sortedEmotionStates)
-    //     {
-    //         // Debug.Log($"Emotion: {emotion.Value}, Chance: {emotion.Key}");
-    //         if (Utils.GetPercent(emotion.Value))
-    //         {
-    //             return emotion.Key;
-    //         }
-    //     }
-    //     return EmotionState.Neutral;
-    // }
+    
+    private void SetActiveChoicePanel(bool val)
+    {
+        _choiceContainer.SetActive(val);
+    }
 }

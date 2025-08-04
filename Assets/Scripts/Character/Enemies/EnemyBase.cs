@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
-    [SerializeField] CharacteristicSO _characteristic;
-    [SerializeField] int _timeSinceLastEmotionChange = 0;
-    [SerializeField] int _currActiveEmotionCounter = 0;
     protected override void Awake()
     {
         base.Awake();
@@ -15,23 +12,31 @@ public class EnemyBase : CharacterBase
         charStatSO.SetStat(CharStat.Dodge, 15);
         charStatSO.SetStat(CharStat.Crit, 30);
     }
-    private void OnEnable()
+
+    public virtual void TurnBeginSkill()
     {
-        emotionHandler._emotionStateEventChannelSO.EventChannel += ResetEmotionChangeCounter;
+
     }
-    private void OnDisable()
+    public virtual void TurnEndSkill()
     {
-        emotionHandler._emotionStateEventChannelSO.EventChannel -= ResetEmotionChangeCounter;
+
     }
+
+    #region ATK
     public override void Attack()
     {
         // Implement the logic for enemy attack.
+        animator.SetTrigger("Attack");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
                         , emotionHandler.currentEmotion.GetCurrentEmotion());
     }
+    #endregion
 
+    #region Turn API
     public async override void BeginTurn()
-    {   
+    {
+        TurnBeginSkill();
+
         if (playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
         {
             if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
@@ -40,10 +45,6 @@ public class EnemyBase : CharacterBase
             }
         }
         // Implement the logic for beginning the enemy's turn.
-        if (_timeSinceLastEmotionChange >= 3)
-        {
-            ActiveEmotionChange();
-        }
 
         await UniTask.Delay(2000);
         Attack();
@@ -51,24 +52,28 @@ public class EnemyBase : CharacterBase
         EndTurn();
     }
 
+
     public override void EndTurn()
     {
         // Handle end of turn logic for the enemy.
 
-        _timeSinceLastEmotionChange++;
+        TurnEndSkill();
         turnEndEventSO.RaiseEvent();
     }
+    #endregion
 
+    #region Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         // Implement the logic for when the enemy gets hit.
         bool isOpposed = false;
         bool isCrit = false;
 
-        EmotionManager.OnHitEvent(emotionHandler);
-
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
+
+        // Apply DEF to the final damage.
+        finalDamage -= charStatSO.GetStat(CharStat.DEF);
         
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
@@ -99,28 +104,18 @@ public class EnemyBase : CharacterBase
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
         .GetCombatTextEffect((-finalDamage).ToString(), transform.position
                         , isOpposed: isOpposed, isCrit: isCrit);
-    }
 
-    void ResetEmotionChangeCounter(EmotionState emotion)
-    {
-        _timeSinceLastEmotionChange = 0;
-    }
 
-    void ActiveEmotionChange()
-    {
-        if (Utils.GetPercent(_characteristic.Chances[_currActiveEmotionCounter]))
-        {
-            _currActiveEmotionCounter = (_currActiveEmotionCounter + 1) % (_characteristic.Emotions.Count);
-            ;
-            emotionHandler.ChangeEmotion(_characteristic.Emotions[_currActiveEmotionCounter]);
-        }
-    }
+        EmotionManager.OnHitEvent(emotionHandler);
 
-    void OnGUI()
-    {
-        if (GUILayout.Button("ActiveEmotionChange"))
-        {
-            ActiveEmotionChange();
-        }
     }
+    async void Death()
+    {
+        await UniTask.Delay(1500);
+        animator.SetTrigger("Death");
+
+        gameEndEventSO.RaiseEvent();
+    }
+    #endregion
+
 }

@@ -26,6 +26,9 @@ public class GameManager : MonoBehaviour
     // Ref in JoyEmotion.
     [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
     [SerializeField] private VoidEventChannelSO _endTotalTurnEventSO;
+
+    // Ref in TurnCounterUI.
+    [SerializeField] private IntEventChannelSO _onTotalTurnChangeEventSO;
     private int _currentTotalTurn = 0;
 
     // Used to track when starting a new total turn.
@@ -71,6 +74,7 @@ public class GameManager : MonoBehaviour
         _startGameEventSO.RaiseEvent();
     }
 
+    #region Turn State
     private void OnTurnStart()
     {
         _playableListInfor.GetNextPlayable().BeginTurn();
@@ -86,6 +90,9 @@ public class GameManager : MonoBehaviour
         // Handle damage, hp, emotion effects, etc.
         _turnStartEventSO.RaiseEvent();
     }
+    #endregion
+
+    #region Game State
     private void StartGame()
     {
         // Start a new total turn.
@@ -102,8 +109,11 @@ public class GameManager : MonoBehaviour
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
     }
+    #endregion
+    
     private void IncreaseTotalTurn()
     {
         _currentTotalTurn++;
+        _onTotalTurnChangeEventSO.RaiseEvent(_currentTotalTurn);
     }
 }
