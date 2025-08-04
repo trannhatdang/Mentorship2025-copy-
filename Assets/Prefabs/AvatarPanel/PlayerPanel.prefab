@@ -903,6 +903,7 @@ GameObject:
   - component: {fileID: 9172176242863165938}
   - component: {fileID: 8225674538980316954}
   - component: {fileID: 5363138002115843175}
+  - component: {fileID: 2395019938621138664}
   m_Layer: 5
   m_Name: Neck
   m_TagString: Untagged
@@ -927,7 +928,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -109}
+  m_AnchoredPosition: {x: 0, y: -105}
   m_SizeDelta: {x: 156.25, y: 70.3125}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8225674538980316954
@@ -968,6 +969,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!95 &2395019938621138664
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4292922418534108060}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 67951b2165b3c7649be754a31f9a9237, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4672192149910123590
 GameObject:
   m_ObjectHideFlags: 0
