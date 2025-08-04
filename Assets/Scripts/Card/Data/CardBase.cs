@@ -37,7 +37,7 @@ public abstract class CardBase : MonoBehaviour
         // Then, destroy the card
         // Destroy(gameObject);
         // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
-        DeactivateCard();
+        // DeactivateCard(); moved into GetEffect method
     }
 
     // Method to deactivate the card
