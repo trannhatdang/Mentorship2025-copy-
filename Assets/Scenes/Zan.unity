@@ -5651,6 +5651,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5394276744283648924, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
+      propertyPath: _effectCatchUpSpeed
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6877014193464956088, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -5658,6 +5662,10 @@ PrefabInstance:
     - target: {fileID: 6877014193464956088, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723715197045520040, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
+      propertyPath: _effectCatchUpSpeed
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5828,6 +5836,10 @@ PrefabInstance:
     - target: {fileID: 3045208910775594203, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
       propertyPath: m_Name
       value: EnemyPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6097742852251036110, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: _effectCatchUpSpeed
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

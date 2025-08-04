@@ -20,8 +20,6 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.DEF, 25);
         charStatSO.SetStat(CharStat.Dodge, 20);
         charStatSO.SetStat(CharStat.Crit, 20);
-
-
     }
 
     #region Get Hit
@@ -35,7 +33,7 @@ public class Player : CharacterBase
 
         // Apply DEF to the final damage.
         finalDamage -= charStatSO.GetStat(CharStat.DEF);
-        
+
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
@@ -63,7 +61,7 @@ public class Player : CharacterBase
         .GetHitEffect(transform.position + offset, isPlayer: true);
 
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+        .GetCombatTextEffect((-finalDamage).ToString(), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
         EmotionManager.OnHitEvent(emotionHandler);
     }

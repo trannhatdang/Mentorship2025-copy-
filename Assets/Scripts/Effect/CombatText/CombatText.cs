@@ -6,16 +6,17 @@ using UnityEngine;
 public class CombatText : MonoBehaviour
 {
     private TextMeshProUGUI _content;
-    private RectTransform _rectTransform; 
+    private RectTransform _rectTransform;
 
-    private void Awake() {
+    private void Awake()
+    {
         _content = GetComponent<TextMeshProUGUI>();
         _rectTransform = GetComponent<RectTransform>();
     }
 
     private void OnDisable()
     {
-        
+
         DOTween.Kill(_rectTransform);
         DOTween.Kill(_content);
 
@@ -35,15 +36,16 @@ public class CombatText : MonoBehaviour
     {
 
         _rectTransform.anchoredPosition = startPos;
-        
+
 
         _rectTransform.DOAnchorPos(startPos + (Vector2)moveOffset, duration)
             .SetEase(Ease.OutCubic);
-        
+
 
         _content.DOFade(0, duration)
             .SetEase(Ease.InCubic)
-            .OnComplete(() => {
+            .OnComplete(() =>
+            {
                 gameObject.SetActive(false);
             });
 
@@ -51,5 +53,9 @@ public class CombatText : MonoBehaviour
         Sequence scaleSequence = DOTween.Sequence();
         scaleSequence.Append(_rectTransform.DOScale(1.5f, duration * 0.2f).SetEase(Ease.OutBack));
         scaleSequence.Append(_rectTransform.DOScale(1f, duration * 0.8f).SetEase(Ease.InSine));
+    }
+    public void SetColor(Color color)
+    {
+        _content.color = color;
     }
 }

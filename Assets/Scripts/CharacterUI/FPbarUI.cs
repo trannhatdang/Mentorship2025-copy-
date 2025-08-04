@@ -12,7 +12,7 @@ public class FPbarUI : MonoBehaviour
 
     // Changed this to be a speed value for smooth animation
     [Tooltip("How fast the effect slider catches up to the main slider.")]
-    [SerializeField] private float _effectCatchUpSpeed = 0.01f;
+    [SerializeField] private float _effectCatchUpSpeed = 0.5f;
 	private bool _lockFPAnim = false;
 
     private void OnEnable()
