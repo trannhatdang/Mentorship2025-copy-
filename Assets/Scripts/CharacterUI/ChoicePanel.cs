@@ -96,34 +96,34 @@ public class ChoicePanel : MonoBehaviour
     It retrieves the emotion state from the card and applies it to the player's emotion handler.
     @param cardInfoSO: The CardInfoSO object containing the card information.
     */
-    public void ApplyCardEffect(CardInfoSO cardInfoSO)
-    {
-        if (player == null || player.GetEmotionHandler() == null)
-        {
-            Debug.LogError("There is no player or emotion handler to apply the card effect to.");
-            return;
-        }
+    // public void ApplyCardEffect(CardInfoSO cardInfoSO)
+    // {
+    //     if (player == null || player.GetEmotionHandler() == null)
+    //     {
+    //         Debug.LogError("There is no player or emotion handler to apply the card effect to.");
+    //         return;
+    //     }
 
-        EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
-        Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
-        player.GetEmotionHandler().ChangeEmotion(emotionState);
+    //     EmotionState emotionState = this.GetEmotionStateFromCard(cardInfoSO);
+    //     Debug.Log($"Applying card effect: {cardInfoSO.cardName} with emotion state: {emotionState}");
+    //     player.GetEmotionHandler().ChangeEmotion(emotionState);
 
 
-    }
+    // }
 
     /*
     This method retrieves the emotion state from the card information, using the probabilities defined in the CardInfoSO.
     @param cardInfoSO: The CardInfoSO object containing the card information.
     */
-    private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
-    {
-        if (!cardInfoSO)
-        {
-            Debug.LogError("CardInfoSO is null.");
-            return EmotionState.Neutral;
-        }
-        return cardInfoSO.emotionChange;
-    }
+    // private EmotionState GetEmotionStateFromCard(CardInfoSO cardInfoSO)
+    // {
+    //     if (!cardInfoSO)
+    //     {
+    //         Debug.LogError("CardInfoSO is null.");
+    //         return EmotionState.Neutral;
+    //     }
+    //     return cardInfoSO.emotionChange;
+    // }
     // /*
     // This method applies the card effect to the player.
     // It retrieves the emotion state from the card and applies it to the player's emotion handler.

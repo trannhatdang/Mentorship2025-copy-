@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Fallen Petal
   cardDescription: '"I watched the flower wilt, alone on the windowsill."'
-  cardEffectDescription: +30% Defense this turn, emotion changes to Sorrow
+  cardEffectDescription: +30% Defense, emotion changes to Sorrow
   fpCost: 3
   cardIcon: {fileID: 0}
   emotionChange: 2
@@ -25,7 +25,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
   defBoost:
-    percentAmount: 0
+    percentAmount: 30
     flatAmount: 0
   dodgeBoost:
     percentAmount: 0
