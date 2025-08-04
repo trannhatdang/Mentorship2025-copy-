@@ -98,12 +98,7 @@ public class EmotionHandler : MonoBehaviour
             }
 
         }
-
-        // Apply DEF to the final damage.
-        finalDamage -= _character.charStatSO.GetStat(CharStat.DEF);
-
         return finalDamage;
-
     }
 
 

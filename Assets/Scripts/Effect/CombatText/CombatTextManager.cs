@@ -62,7 +62,7 @@ public class CombatTextManager : MonoBehaviour
 
         CombatText combatText = _pool.GetElem();
         if (isCrit) content = "Crit " + content;
-        // if (isOpposed) content = "Opposed " + content;
+        if (isOpposed) content = "Opposed " + content;
 
       
         combatText.GetEffect(content, localPos, _combatTextOffset, _combatTextDuration);

@@ -72,6 +72,9 @@ public class EnemyBase : CharacterBase
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
 
+        // Apply DEF to the final damage.
+        finalDamage -= charStatSO.GetStat(CharStat.DEF);
+        
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
