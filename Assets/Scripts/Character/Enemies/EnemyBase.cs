@@ -108,13 +108,18 @@ public class EnemyBase : CharacterBase
 
         EmotionManager.OnHitEvent(emotionHandler);
 
+	if(hpInforSO.currentHP <= 0)
+	{
+		Death();
+	}
+
     }
     async void Death()
     {
-        await UniTask.Delay(1500);
         animator.SetTrigger("Death");
+        await UniTask.Delay(1500);
 
-        gameEndEventSO.RaiseEvent();
+        gameEndEventSO.RaiseEvent(true);
     }
     #endregion
 

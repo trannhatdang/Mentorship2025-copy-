@@ -46,8 +46,7 @@ public class GameManager : MonoBehaviour
     - Ref in
     - Used to end the game -> display win/lose UI.
     */
-    [SerializeField] private VoidEventChannelSO _endGameEventSO;
-
+    [SerializeField] private BoolEventChannelSO _endGameEventSO;
 
     private void OnEnable()
     {
@@ -104,7 +103,7 @@ public class GameManager : MonoBehaviour
         // Mark the current playable index as the start of the total turn.
         _totalTurnMark = _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable());
     }
-    private void EndGame()
+    private void EndGame(bool val)
     {
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
