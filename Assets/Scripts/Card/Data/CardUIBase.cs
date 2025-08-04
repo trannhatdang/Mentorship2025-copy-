@@ -13,6 +13,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 {
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
     [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
+    // [SerializeField] protected VoidEventChannelSO onUseCardEventChannel; // Event channel for card usage
 
     // Description and effect text components goes to hover UI
     // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
@@ -20,6 +21,17 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
     private Vector3 _originalScale;
 
+    // protected virtual void OnEnable()
+    // {
+    //     // Subscribe to the onUseCard event channel
+    //     onUseCardEventChannel.EventChannel += OnUseCard;
+    // }
+
+    // protected virtual void OnDisable()
+    // {
+    //     // Unsubscribe from the onUseCard event channel
+    //     onUseCardEventChannel.EventChannel -= OnUseCard;
+    // } 
 
     /*
     This method initializes the card UI with the card information.
@@ -37,7 +49,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             // cardEffectText.text = cardInfo.cardEffectDescription;
             cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
         }
-	_originalScale = transform.localScale;
+        _originalScale = transform.localScale;
     }
 
     /* 
@@ -46,7 +58,10 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     */
     public void OnMouseDown()
     {
-        transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.InOutCirc);
+    }
+    public void OnUseCard()
+    {
+        gameObject.SetActive(false); // Deactivate the card UI 
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -54,7 +69,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
         transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
-        if(CardDetailPopupManager.Instance == null)
+        if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
             return;

@@ -224,6 +224,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardInfo: {fileID: 11400000, guid: dacf4cd579456e14882337f94e75ca3f, type: 2}
   cardNameText: {fileID: 7521581196903169986}
+  onUseCardEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
   cardFpText: {fileID: 9195636191305631064}
 --- !u!114 &5293113683570049171
 MonoBehaviour:
@@ -239,6 +240,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardInfo: {fileID: 11400000, guid: dacf4cd579456e14882337f94e75ca3f, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
 --- !u!1001 &7064373823929358644
 PrefabInstance:
   m_ObjectHideFlags: 0
