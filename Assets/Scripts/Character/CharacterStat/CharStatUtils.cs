@@ -15,9 +15,7 @@ public enum CharStat
 public class StatProcessor
 {
     public readonly ConcurrentQueue<float> ValueQueue = new ConcurrentQueue<float>();
-
-    // A lock that works with async/await. Initial count of 1 means it's "unlocked".
-    public readonly SemaphoreSlim Lock = new SemaphoreSlim(1, 1);
+    public bool setLock = false;
 }
 
 

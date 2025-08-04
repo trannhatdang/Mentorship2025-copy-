@@ -8,8 +8,8 @@ public class Health : MonoBehaviour
 {
     private readonly ConcurrentQueue<float> _valueQueue = new ConcurrentQueue<float>();
 
-    // A lock that works with async/await. Initial count of 1 means it's "unlocked".
-    private readonly SemaphoreSlim _lock = new SemaphoreSlim(1, 1);
+    // A lock to avoid race condition.
+    private bool _setLock = false;
 
     [SerializeField] private HPInforSO _hpInforSO;
     private void Awake()
@@ -33,7 +33,7 @@ public class Health : MonoBehaviour
     private void ChangeHP(float amount)
     {
         _valueQueue.Enqueue(amount);
-        if (_lock.WaitAsync(0).IsCompletedSuccessfully)
+        if (!_setLock)
         {
             _ = HandleChangeHPRequest();
         }
@@ -43,7 +43,7 @@ public class Health : MonoBehaviour
     {
         try
         {
-            
+            _setLock = true;
             while (_valueQueue.TryDequeue(out float value))
             {
                 // This is the "critical section" wanted to protect.
@@ -65,7 +65,7 @@ public class Health : MonoBehaviour
         }
         finally
         {
-            _lock.Release();
+            _setLock = false;
             _hpInforSO.OnEndChangeHPEvent?.Invoke();
         }
     }

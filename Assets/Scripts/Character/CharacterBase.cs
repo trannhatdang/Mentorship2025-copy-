@@ -21,11 +21,14 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected SpriteRenderer sprtRenderer;
     protected virtual void Awake()
     {
-        playableListInforSO.RegisterPlayable(this);
+        
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
-    protected virtual void OnDestroy()
+    private void OnEnable() {
+        playableListInforSO.RegisterPlayable(this);
+    }
+    protected virtual void OnDisable()
     {
         playableListInforSO.UnregisterPlayable(this);
     }
