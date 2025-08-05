@@ -21,6 +21,16 @@ public class ThunderAtMidnight : CardBase
             Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
             return null; // Not enough FP to apply the effect
         }
+        // Apply the card effect for UI
+        // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
+        CardUIBase thisCardUI = GetComponent<CardUIBase>();
+        if (thisCardUI != null)
+        {
+            thisCardUI.OnUseCard();
+        } else
+        {
+            Debug.LogWarning("CardUIBase component not found on BirthdayPresent card.");
+        }
         // Deduct the FP cost, both logically and visually
         playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
         playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();

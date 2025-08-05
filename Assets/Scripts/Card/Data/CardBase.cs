@@ -5,6 +5,7 @@ DESCRIPTION: Abstract base class for all card types.
 This class contains the card's information and defines the basic structure for card behavior.
 It includes a method to handle mouse down events, which applies the card's effect and deactivates the card.
 */
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ public abstract class CardBase : MonoBehaviour
 
     // Used to get player, enemy.
     [SerializeField] protected PlayableListInforSO playableListInforSO;
+    [SerializeField] protected VoidEventChannelSO onUseCardUIEventChannel; // Event channel for card usage
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {

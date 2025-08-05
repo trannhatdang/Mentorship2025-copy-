@@ -11,15 +11,54 @@ using TMPro;
 using UnityEngine.EventSystems;
 public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    [SerializeField] protected PlayableListInforSO playableListInforSO; // Reference to the playable list information scriptable object
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
     [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
+    // [SerializeField] protected VoidEventChannelSO onUseCardEventChannel; // Event channel for card usage
 
     // Description and effect text components goes to hover UI
     // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
+    [SerializeField] protected GameObject _notEnoughFPUI; // UI to show when not enough FP
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
     private Vector3 _originalScale;
 
+    void Update()
+    {
+        CheckFPStatus(); // Check the FP status and update the UI accordingly
+    }
+    protected virtual void OnEnable()
+    {
+        CheckFPStatus(); // Check the FP status when the card UI is enabled
+    }
+    private void CheckFPStatus()
+    {
+        if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
+        {
+            // Show the not enough FP UI
+            if (_notEnoughFPUI != null)
+            {
+                _notEnoughFPUI.SetActive(true);
+            }
+            else
+            {
+                Debug.LogWarning("Not enough FP UI is not assigned.");
+            }
+        }
+        else
+        {
+            // Hide the not enough FP UI if it was previously shown
+            if (_notEnoughFPUI != null)
+            {
+                _notEnoughFPUI.SetActive(false);
+            }
+        }
+    }
+    // protected virtual void OnDisable()
+    // {
+    //     // Unsubscribe from the onUseCard event channel
+    //     onUseCardEventChannel.EventChannel -= OnUseCard;
+    // } 
 
     /*
     This method initializes the card UI with the card information.
@@ -37,7 +76,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             // cardEffectText.text = cardInfo.cardEffectDescription;
             cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
         }
-	_originalScale = transform.localScale;
+        _originalScale = transform.localScale;
     }
 
     /* 
@@ -46,7 +85,10 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     */
     public void OnMouseDown()
     {
-        transform.DOScale(Vector3.zero, 0.5f).SetEase(Ease.InOutCirc);
+    }
+    public void OnUseCard()
+    {
+        gameObject.SetActive(false); // Deactivate the card UI 
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -54,7 +96,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
         transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
-        if(CardDetailPopupManager.Instance == null)
+        if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
             return;
