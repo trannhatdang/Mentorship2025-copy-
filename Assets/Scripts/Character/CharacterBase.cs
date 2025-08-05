@@ -19,6 +19,8 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected Animator animator;
 
     protected SpriteRenderer sprtRenderer;
+
+    public bool canATK { get; set; } = true;
     protected virtual void Awake()
     {
         charStatSO.RegisterPlayable(this);

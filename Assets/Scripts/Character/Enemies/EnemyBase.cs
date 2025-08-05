@@ -25,10 +25,15 @@ public class EnemyBase : CharacterBase
     #region ATK
     public override void Attack()
     {
+        if (!canATK) return;
+
+        canATK = false;
         // Implement the logic for enemy attack.
         animator.SetTrigger("Attack");
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
                         , emotionHandler.currentEmotion.GetCurrentEmotion());
+
+        canATK = true;
     }
     #endregion
 

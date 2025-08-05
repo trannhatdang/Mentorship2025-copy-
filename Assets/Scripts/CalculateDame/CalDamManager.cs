@@ -1,16 +1,8 @@
-using UnityEngine;
 
-public class CalDamManager : MonoBehaviour
+public static class CalDamManager 
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static float CalDamAfterDEF(float def, float inDam)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        return inDam * (def / (def + 100));
     }
 }

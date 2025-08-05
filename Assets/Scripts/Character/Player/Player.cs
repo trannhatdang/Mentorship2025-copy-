@@ -1,4 +1,5 @@
 
+using System;
 using CustomObjectPool;
 using DG.Tweening;
 using UnityEngine;
@@ -10,6 +11,9 @@ public class Player : CharacterBase
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
     public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
+
+    // Used to inactive atk button.
+    public Action OnATKEnd;
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
@@ -36,7 +40,7 @@ public class Player : CharacterBase
         if (finalDamage != inDamage) isOpposed = true;
 
         // Apply DEF to the final damage.
-        finalDamage -= charStatSO.GetStat(CharStat.DEF);
+        finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
@@ -81,8 +85,16 @@ public class Player : CharacterBase
     #region Attack
     public override void Attack()
     {
+        if (!canATK) return;
+
+        canATK = false;
+
         // Implement the logic for player attack.
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK), emotionHandler.currentEmotion.GetCurrentEmotion());
+
+        // Notify choice panel to inactive atk button.
+        OnATKEnd?.Invoke();
+        canATK = true;
     }
     #endregion
 

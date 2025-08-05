@@ -12,10 +12,12 @@ public enum ChoicePanelState
 public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private PlayableListInforSO _playableListInforSO;
+    [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
     private ChoicePanelState _currentState = ChoicePanelState.Neutral;
     [SerializeField] private GameObject _neutralGB;
     [SerializeField] private GameObject _choosingCardGB;
     [SerializeField] private GameObject _choiceContainer;
+    [SerializeField] private GameObject _atkButton;
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
@@ -23,11 +25,17 @@ public class ChoicePanel : MonoBehaviour
     private int _choosingShownPos = 85;
     private int _neutralShownPos = 0;
     private int _neutralHiddenPos = -213;
-    private void OnEnable() {
+    private void OnEnable()
+    {
         _activeChoicePanelEventSO.EventChannel += SetActiveChoicePanel;
+        _playableListInforSO.player.OnATKEnd += InactiveAtkButton;
+        _playerBeginTurnEventSO.EventChannel += ActiveAtkButton;
     }
-    private void OnDisable() {
+    private void OnDisable()
+    {
         _activeChoicePanelEventSO.EventChannel -= SetActiveChoicePanel;
+        _playableListInforSO.player.OnATKEnd -= InactiveAtkButton;
+        _playerBeginTurnEventSO.EventChannel -= ActiveAtkButton;
     }
     private void Start()
     {
@@ -101,9 +109,29 @@ public class ChoicePanel : MonoBehaviour
         DOTween.To(() => rt.offsetMax, x => rt.offsetMax = x, new Vector2(rt.offsetMax.x, bottom), 0.25f);
     }
 
-    
     private void SetActiveChoicePanel(bool val)
     {
         _choiceContainer.SetActive(val);
+    }
+    private void InactiveAtkButton()
+    {
+        Vector3 initAtkButtonScale = _atkButton.transform.localScale;
+        _atkButton.transform.DOScale(_atkButton.transform.localScale + Vector3.one, 0.2f)
+        .SetEase(Ease.InOutQuad)
+        .OnComplete(() =>
+        {
+            _atkButton.transform.DOShakeRotation(0.2f, strength: new Vector3(0, 0, 2)).SetEase(Ease.InOutSine);
+            _atkButton.transform.DOScale(Vector3.zero, 0.25f).SetEase(Ease.InOutQuart)
+            .OnComplete(() =>
+            {
+                _atkButton.SetActive(false);
+                _atkButton.transform.localScale = initAtkButtonScale;
+            });
+        });
+    }
+    private void ActiveAtkButton()
+    {
+
+        _atkButton.SetActive(true);
     }
 }

@@ -51,13 +51,15 @@ public class StatVFXEffectManager : MonoBehaviour
             processor.setLock = true;
             while (processor.ValueQueue.TryDequeue(out var effect))
             {
-                effect.transform.position = character.transform.position + _offset * 1.5f;
+                effect.transform.position = character.transform.position + _offset;
                 effect.transform.rotation = Quaternion.Euler(-90, 0f, 0f);
                 effect.transform.SetParent(character.transform);
                 effect.gameObject.SetActive(true);
                 effect.Play();
+                await UniTask.WaitForEndOfFrame(cancellationToken: this.GetCancellationTokenOnDestroy());
+                await UniTask.WaitUntil(() => !effect.isPlaying, cancellationToken: this.GetCancellationTokenOnDestroy());
                 pool.ReturnPool(effect);
-                await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
+                // await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
             }
         }
         catch (OperationCanceledException)
