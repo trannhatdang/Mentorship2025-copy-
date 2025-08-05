@@ -13,14 +13,12 @@ public class EnemyBase : CharacterBase
         charStatSO.SetStat(CharStat.Crit, 30, init: true);
     }
 
-    public virtual void TurnBeginSkill()
-    {
+    public virtual void TurnBeginSkill(){}
+    public virtual void TurnEndSkill(){}
 
-    }
-    public virtual void TurnEndSkill()
-    {
+    public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState){}
 
-    }
+    public virtual void AfterHitSkill(EmotionState currState){}
 
     #region ATK
     public override void Attack()
@@ -99,6 +97,8 @@ public class EnemyBase : CharacterBase
             return; // No damage taken.
         }
 
+	BeforeHitSkill(isOpposed, isCrit, emotionState);
+
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger("Hit");
@@ -112,6 +112,7 @@ public class EnemyBase : CharacterBase
 
 
         EmotionManager.OnHitEvent(emotionHandler);
+	AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
 	if(hpInforSO.currentHP <= 0)
 	{
@@ -119,7 +120,7 @@ public class EnemyBase : CharacterBase
 	}
 
     }
-    async void Death()
+    protected async void Death()
     {
         animator.SetTrigger("Death");
         await UniTask.Delay(1500);

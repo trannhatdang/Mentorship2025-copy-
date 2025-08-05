@@ -12,6 +12,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO turnEndEventSO;
     [SerializeField] protected BoolEventChannelSO gameEndEventSO;
+    [SerializeField] protected PassiveEventChannelSO _passiveEventChannel;
     [SerializeField] protected EmotionHandler emotionHandler;
 
     public HPInforSO hpInforSO;

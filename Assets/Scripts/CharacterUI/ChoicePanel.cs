@@ -3,17 +3,10 @@ using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
 
-
-public enum ChoicePanelState
-{
-    Neutral,
-    ChoosingCard
-}
 public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private PlayableListInforSO _playableListInforSO;
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
-    private ChoicePanelState _currentState = ChoicePanelState.Neutral;
     [SerializeField] private GameObject _neutralGB;
     [SerializeField] private GameObject _choosingCardGB;
     [SerializeField] private GameObject _choiceContainer;
@@ -39,7 +32,6 @@ public class ChoicePanel : MonoBehaviour
     }
     private void Start()
     {
-        _currentState = ChoicePanelState.Neutral;
         SetActiveChoicePanel(false);
     }
     public void TurnOnNeutralChoiceMode()
@@ -58,7 +50,6 @@ public class ChoicePanel : MonoBehaviour
     public void EnterCardChoiceMode()
     {
         //SetTop(_rect, 953);
-        _currentState = ChoicePanelState.ChoosingCard;
         (_neutralGB.transform as RectTransform).DOAnchorPosY(_neutralHiddenPos, .25f)
         .OnComplete(() => _neutralGB.SetActive(false))
         .SetEase(Ease.InOutQuad);
@@ -71,7 +62,6 @@ public class ChoicePanel : MonoBehaviour
     public void ExitCardChoiceMode()
     {
         //SetTop(_rect, 865);
-        _currentState = ChoicePanelState.Neutral;
         (_choosingCardGB.transform as RectTransform).DOAnchorPosY(_choosingHiddenPos, .25f)
         .OnComplete(() => _choosingCardGB.SetActive(false))
         .SetEase(Ease.InOutQuad);
