@@ -5,8 +5,9 @@ public class Daemon : EnemyBase
 {
 	private int _angerCounter = 0;
 	private bool _superAnger = false;
-	[SerializeField] int _currTurn = 0;
-	[SerializeField] int _lastEmoTurn = 0;
+	private int _currTurn = 0;
+	private int _lastEmoTurn = 0;
+	private bool _chagingEmotion = false;
 
 	protected override void OnEnable()
 	{
@@ -64,7 +65,7 @@ public class Daemon : EnemyBase
 			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, true);
 			_passiveEventChannel?.RaiseEvent("SuperAnger", 0, false);
 			_passiveEventChannel?.RaiseEvent("AngerHint", 0, false);
-			ChangeToRandomEmotion();
+			_chagingEmotion = true;
 		}
 	}
 
@@ -81,7 +82,7 @@ public class Daemon : EnemyBase
 			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, false);
 		}
 
-		if(_currTurn - _lastEmoTurn >= 2)
+		if(_chagingEmotion && _currTurn - _lastEmoTurn >= 2)
 		{
 			ChangeToRandomEmotion();
 		}
