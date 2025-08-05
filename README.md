@@ -8,7 +8,7 @@ Enemy Skills:
 
 	o	emotion changes when health is lowered to 30%, then it changes to fear, resets counter, and gains defense boost 
 
--	Mushroom: if sorrow for 2 turns, invulnerable to all attacks for 3 turns
+-	Mushroom: if consecutive sorrow for 2 turns, invulnerable to all attacks for 5 turns
 
 	o	hit with joy before it turns invulnerable, it will change to something else
 

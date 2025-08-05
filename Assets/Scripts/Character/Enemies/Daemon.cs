@@ -49,7 +49,7 @@ public class Daemon : EnemyBase
 		_currTurn++;
 		if(_currTurn == 1)
 		{
-			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, true);
+			_passiveEventChannel?.RaiseEvent("AngerCounter", true, 0);
 			ChangeToRandomEmotion();
 		}
 
@@ -61,10 +61,10 @@ public class Daemon : EnemyBase
 			_superAnger = false;
 
 			charStatSO.SetStat(CharStat.DEF, charStatSO.GetStat(CharStat.DEF) * 1.5f);
-			_passiveEventChannel?.RaiseEvent("LastStance", 0, true);
-			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, true);
-			_passiveEventChannel?.RaiseEvent("SuperAnger", 0, false);
-			_passiveEventChannel?.RaiseEvent("AngerHint", 0, false);
+			_passiveEventChannel?.RaiseEvent("LastStance", true, 0);
+			_passiveEventChannel?.RaiseEvent("AngerCounter", true, 0);
+			_passiveEventChannel?.RaiseEvent("SuperAnger", false, 0);
+			_passiveEventChannel?.RaiseEvent("AngerHint", false, 0);
 			_chagingEmotion = true;
 		}
 	}
@@ -72,14 +72,14 @@ public class Daemon : EnemyBase
 	public override void TurnEndSkill()
 	{
 		_angerCounter++;
-		_passiveEventChannel?.RaiseEvent("AngerCounter", _angerCounter, true);
+		_passiveEventChannel?.RaiseEvent("AngerCounter", true, _angerCounter);
 		if(_angerCounter >= 3)
 		{
 			_superAnger = true;
 			emotionHandler.ChangeEmotion(EmotionState.Anger);
-			_passiveEventChannel?.RaiseEvent("SuperAnger", 0, true);
-			_passiveEventChannel?.RaiseEvent("AngerHint", 0, true);
-			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, false);
+			_passiveEventChannel?.RaiseEvent("SuperAnger", true, 0);
+			_passiveEventChannel?.RaiseEvent("AngerHint", true, 0);
+			_passiveEventChannel?.RaiseEvent("AngerCounter", false, 0);
 		}
 
 		if(_chagingEmotion && _currTurn - _lastEmoTurn >= 2)
@@ -88,6 +88,24 @@ public class Daemon : EnemyBase
 		}
 	}
 
+	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState)
+	{
+		if(!_superAnger && isOpposed)
+		{
+			_angerCounter--;
+			_passiveEventChannel?.RaiseEvent("AngerCounter", true, _angerCounter);
+		}
+
+		if(_superAnger && isCrit)
+		{
+			_superAnger = false;
+			_angerCounter = 0;
+			_passiveEventChannel?.RaiseEvent("SuperAnger", false, 0);
+			_passiveEventChannel?.RaiseEvent("AngerHint", false, 0);
+			_passiveEventChannel?.RaiseEvent("AngerCounter", true, _angerCounter);
+			ChangeToRandomEmotion();
+		}
+	}
 	public override void Attack()
 	{
 		float modifier = 1.0f;
@@ -156,24 +174,6 @@ public class Daemon : EnemyBase
 		}
 	}
 
-	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState)
-	{
-		if(!_superAnger && isOpposed)
-		{
-			_angerCounter--;
-			_passiveEventChannel?.RaiseEvent("AngerCounter", _angerCounter, true);
-		}
-
-		if(_superAnger && isCrit)
-		{
-			_superAnger = false;
-			_angerCounter = 0;
-			_passiveEventChannel?.RaiseEvent("SuperAnger", 0, false);
-			_passiveEventChannel?.RaiseEvent("AngerHint", 0, false);
-			_passiveEventChannel?.RaiseEvent("AngerCounter", _angerCounter, true);
-			ChangeToRandomEmotion();
-		}
-	}
 
 	void ResetEmoTurn(EmotionState emotionState)
 	{

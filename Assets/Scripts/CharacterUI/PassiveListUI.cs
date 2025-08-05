@@ -9,14 +9,6 @@ public class PassiveListUI : MonoBehaviour
 
     [SerializeField] List<PassiveUI> list;
 
-    void OnGUI()
-    {
-	if(GUILayout.Button("test"))
-	{
-		SetPassive("SuperAnger", 0, true);
-	}
-    }
-
     void Start()
     {
 	Transform[] biglist = GetComponentsInChildren<Transform>(true);
@@ -44,7 +36,7 @@ public class PassiveListUI : MonoBehaviour
 	    _passiveEventChannel.EventChannel -= SetPassive;
     }
 
-    public void SetPassive(string name, int counter, bool val)
+    public void SetPassive(string name, bool val, int counter = 0)
     {
 	    if(_passives.TryGetValue(name, out PassiveUI value))
 	    {

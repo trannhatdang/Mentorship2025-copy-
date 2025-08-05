@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 6299084739187246263}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 3.16, y: 2.8737998, z: -1.08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05aad0b587f94984c9817538817bb3c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+  _hpInforSO: {fileID: 11400000, guid: 50827f1f40951304a9828e6589df109c, type: 2}
 --- !u!95 &-5119802891075605319
 Animator:
   serializedVersion: 7
@@ -139,12 +139,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 259eabb28e64d2c4798077fe1fe7e4e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  charStatSO: {fileID: 11400000, guid: 793985f841e8d1e4480ff35d050ed409, type: 2}
+  charStatSO: {fileID: 11400000, guid: 91d0a1e890a04414c8db4adc22428bf1, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
   gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
-  hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+  hpInforSO: {fileID: 11400000, guid: 50827f1f40951304a9828e6589df109c, type: 2}
+  _onMissedAttack: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
 --- !u!1001 &17605523200880306
 PrefabInstance:
   m_ObjectHideFlags: 0

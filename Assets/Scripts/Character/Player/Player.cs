@@ -7,6 +7,7 @@ public class Player : CharacterBase
 
     // Used for card effect.
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
+    [SerializeField] private VoidEventChannelSO _onDodge;
     [SerializeField] private EmotionPointSO _emotionPointSO;
     public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
@@ -56,6 +57,7 @@ public class Player : CharacterBase
             GetDodgeAnim(-2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
+	    _onDodge?.RaiseEvent();
             return; // No damage taken.
         }
 

@@ -15,9 +15,7 @@ public class EnemyBase : CharacterBase
 
     public virtual void TurnBeginSkill(){}
     public virtual void TurnEndSkill(){}
-
     public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState){}
-
     public virtual void AfterHitSkill(EmotionState currState){}
 
     #region ATK
