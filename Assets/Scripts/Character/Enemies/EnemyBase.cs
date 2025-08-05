@@ -7,7 +7,7 @@ public class EnemyBase : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 50, init: true);
+        charStatSO.SetStat(CharStat.ATK, 10, init: true);
         charStatSO.SetStat(CharStat.DEF, 30, init: true);
         charStatSO.SetStat(CharStat.Dodge, 15, init: true);
         charStatSO.SetStat(CharStat.Crit, 30, init: true);
@@ -78,7 +78,7 @@ public class EnemyBase : CharacterBase
         if (finalDamage != inDamage) isOpposed = true;
 
         // Apply DEF to the final damage.
-        finalDamage -= charStatSO.GetStat(CharStat.DEF);
+        finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
         
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))

@@ -20,7 +20,7 @@ public class Player : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 40, init: true);
+        charStatSO.SetStat(CharStat.ATK, 10, init: true);
         charStatSO.SetStat(CharStat.DEF, 25, init: true);
         charStatSO.SetStat(CharStat.Dodge, 20, init: true);
         charStatSO.SetStat(CharStat.Crit, 20, init: true);

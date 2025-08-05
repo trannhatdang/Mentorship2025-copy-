@@ -3,7 +3,7 @@ using UnityEngine;
 public class AngerEmotion : EffectEmotionBase
 {
     [SerializeField] private CharStatSO _charStatSO;
-    [SerializeField] private float _atkAmount = 5f; // Amount of attack
+    [SerializeField] private float _atkAmount = 9f; // Amount of attack
     public override void RegisterEffect()
     {
         base.RegisterEffect();

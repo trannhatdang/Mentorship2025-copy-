@@ -2,7 +2,7 @@
 public class GameConfig
 {
     // This means that the opposed emotion will increase damage by 50%.
-    public const float OpposedEmotionIncDam = 50f;
+    public const float OpposedEmotionIncDam = 200f;
 
     // This means that the critical hit will increase damage by 25%.
     public const float CritIncDam = 25f;

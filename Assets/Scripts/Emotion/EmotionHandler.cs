@@ -91,11 +91,11 @@ public class EmotionHandler : MonoBehaviour
             && (currentEmotion is EffectEmotionBase effectEmotionBase)
             && (effectEmotionBase.GetOpposedEmotion() == emotionState))
         {
-            // if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral)
-            {
-                // Increase damage taken by 50%.
-                finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
-            }
+
+
+            // Double damage taken 
+            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+
 
         }
         return finalDamage;
