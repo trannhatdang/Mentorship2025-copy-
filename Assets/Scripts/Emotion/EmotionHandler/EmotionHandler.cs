@@ -4,41 +4,41 @@ using UnityEngine;
 public class EmotionHandler : MonoBehaviour
 {
     [Header("Character")]
-    [SerializeField] private CharacterBase _character;
+    [SerializeField] protected CharacterBase character;
 
     [Header("Emotions")]
-    [SerializeField] private JoyEmotion _joyEmotion;
-    [SerializeField] private SorrowEmotion _sorrowEmotion;
-    [SerializeField] private AngerEmotion _angerEmotion;
-    [SerializeField] private FearEmotion _fearEmotion;
-    [SerializeField] private NeutralEmotion _neutralEmotion;
+    [SerializeField] protected JoyEmotion joyEmotion;
+    [SerializeField] protected SorrowEmotion sorrowEmotion;
+    [SerializeField] protected AngerEmotion angerEmotion;
+    [SerializeField] protected FearEmotion fearEmotion;
+    [SerializeField] protected NeutralEmotion neutralEmotion;
 
     // Ref in EmotionUI.
-    [SerializeField] public EmotionStateEventChannelSO _emotionStateEventChannelSO;
+    public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
-    private void Start()
+    protected virtual void Start()
     {
         SetDefaultEmotion();
     }
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
-        _character.OnHitEvent += GetHit;
+        character.OnHitEvent += GetHit;
     }
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
-        _character.OnHitEvent -= GetHit;
+        character.OnHitEvent -= GetHit;
     }
 
     // If currentEmotion is null, set it to default NeutralEmotion.
-    private void SetDefaultEmotion()
+    protected virtual void SetDefaultEmotion()
     {
-        currentEmotion = _neutralEmotion;
+        currentEmotion = neutralEmotion;
         currentEmotion.RegisterEffect();
-        _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+        emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
     }
 
     // Main method to change emotion.
-    public void ChangeEmotion(EmotionState emotion)
+    public virtual void ChangeEmotion(EmotionState emotion)
     {
         if (currentEmotion == null)
         {
@@ -56,23 +56,23 @@ public class EmotionHandler : MonoBehaviour
         switch (emotion)
         {
             case EmotionState.Joy:
-                currentEmotion = _joyEmotion;
+                currentEmotion = joyEmotion;
                 break;
             case EmotionState.Sorrow:
-                currentEmotion = _sorrowEmotion;
+                currentEmotion = sorrowEmotion;
                 break;
             case EmotionState.Anger:
-                currentEmotion = _angerEmotion;
+                currentEmotion = angerEmotion;
                 break;
             case EmotionState.Fear:
-                currentEmotion = _fearEmotion;
+                currentEmotion = fearEmotion;
                 break;
             default:
                 Debug.LogWarning("Unknown emotion state.");
                 return;
         }
 
-        _emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+        emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
         currentEmotion.RegisterEffect();
     }
@@ -81,7 +81,7 @@ public class EmotionHandler : MonoBehaviour
     @param inDamage: The damage taken by the character.
     @param emotionState: The emotion state of the opponent.
     */
-    public float GetHit(float inDamage, EmotionState emotionState)
+    public virtual float GetHit(float inDamage, EmotionState emotionState)
     {
         float finalDamage = inDamage;
 

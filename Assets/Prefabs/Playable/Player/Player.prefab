@@ -112,6 +112,7 @@ MonoBehaviour:
   emotionHandler: {fileID: 6954669679697314365}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
   _playerBeginTurnEventSO: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
+  _emotionPointSO: {fileID: 11400000, guid: 7ff4845b5478f874ead285ebbc0b5d28, type: 2}
   fPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
   _activeChoicePanelEventSO: {fileID: 11400000, guid: dfd2268d52a9cf84497598e08f8ded9e, type: 2}
 --- !u!114 &1439654328001784625
@@ -180,9 +181,37 @@ PrefabInstance:
       value: Emotion Handler
       objectReference: {fileID: 0}
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: character
+      value: 
+      objectReference: {fileID: 3673529690333639850}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _character
       value: 
       objectReference: {fileID: 3673529690333639850}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: joyEmotion
+      value: 
+      objectReference: {fileID: 1195335193543272514}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: fearEmotion
+      value: 
+      objectReference: {fileID: 8115154612226030346}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: angerEmotion
+      value: 
+      objectReference: {fileID: 4080151711334283900}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: sorrowEmotion
+      value: 
+      objectReference: {fileID: 1245192507737373915}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: neutralEmotion
+      value: 
+      objectReference: {fileID: 7149572138960991108}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: emotionStateEventChannelSO
+      value: 
+      objectReference: {fileID: 11400000, guid: ba35aafdeeff6e04bbf1e0a0e70e3ac4, type: 2}
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: _emotionStateEventChannelSO
       value: 
@@ -248,11 +277,44 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+--- !u!114 &1195335193543272514 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6942471195281861959, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+  m_PrefabInstance: {fileID: 8128491288124409093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2bc187ea57fd654da7889445456b275, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1245192507737373915 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7028426043151792606, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+  m_PrefabInstance: {fileID: 8128491288124409093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 442fccf20a42aa446b1f338300e77746, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &4070965524567416433 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5237908819835657076, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
   m_PrefabInstance: {fileID: 8128491288124409093}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4080151711334283900 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5211139344152887161, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+  m_PrefabInstance: {fileID: 8128491288124409093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e882b4b029581b44d934d17e28b541f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6954669679697314365 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
@@ -262,6 +324,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a67e5df2d36210c4faf8a949bf3cdb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7149572138960991108 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1438427533515159169, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+  m_PrefabInstance: {fileID: 8128491288124409093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d0a4de123afbb142808107be9f3d9c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8115154612226030346 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 22766338440805903, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+  m_PrefabInstance: {fileID: 8128491288124409093}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62a0565bd12c4b64ebad54978b932aa4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &8174701974375779527

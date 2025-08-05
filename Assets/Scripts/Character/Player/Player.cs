@@ -1,7 +1,5 @@
-
 using System;
 using CustomObjectPool;
-using DG.Tweening;
 using UnityEngine;
 
 public class Player : CharacterBase
@@ -9,6 +7,7 @@ public class Player : CharacterBase
 
     // Used for card effect.
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
+    [SerializeField] private EmotionPointSO _emotionPointSO;
     public FPInforSO fPInforSO;
     private int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
@@ -20,10 +19,10 @@ public class Player : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 10, init: true);
-        charStatSO.SetStat(CharStat.DEF, 25, init: true);
-        charStatSO.SetStat(CharStat.Dodge, 20, init: true);
-        charStatSO.SetStat(CharStat.Crit, 20, init: true);
+        charStatSO.SetStat(CharStat.ATK, _emotionPointSO.BaseATK, init: true);
+        charStatSO.SetStat(CharStat.DEF, _emotionPointSO.BaseDEF, init: true);
+        charStatSO.SetStat(CharStat.Dodge, _emotionPointSO.BaseDodge, init: true);
+        charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
     }
 
     #region Get Hit
@@ -34,7 +33,6 @@ public class Player : CharacterBase
 
         // Used to modify combat text pos.
         Vector3 offset = new Vector3(0.5f, 1f, 0);
-
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
@@ -64,19 +62,22 @@ public class Player : CharacterBase
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger(_getHitAnimTrigger);
-        
+
+        // Get hit effect.
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
 
+        // Get combat text effect.
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
         .GetCombatTextEffect((-finalDamage).ToString(), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
+
         EmotionManager.OnHitEvent(emotionHandler);
-	
-	if(hpInforSO.currentHP <= 0)
-	{
-		Death();
-	}
+
+        if (hpInforSO.currentHP <= 0)
+        {
+            Death();
+        }
     }
 
 
@@ -104,15 +105,18 @@ public class Player : CharacterBase
         Debug.Log("player turn");
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();
-        if (playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+
+        // Use if to avoid the context that changing to anger then suddenly change to sorrow.
+        // Check face anger enemy.
+        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
         {
-            if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
-            {
-                emotionHandler.Change2SorrowEmotion();
-            }
+            // Check hp
+            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
         }
+
         _activeChoicePanelEventSO.RaiseEvent(true);
-        EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+
+
     }
 
     public override void EndTurn()
@@ -124,7 +128,7 @@ public class Player : CharacterBase
 
     void Death()
     {
-	gameEndEventSO.RaiseEvent(false);
+        gameEndEventSO.RaiseEvent(false);
     }
     #endregion
 
