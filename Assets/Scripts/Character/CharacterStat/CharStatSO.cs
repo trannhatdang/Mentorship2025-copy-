@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 [CreateAssetMenu(fileName = "CharStatSO", menuName = "Stat/CharStatSO")]
@@ -12,33 +13,31 @@ public class CharStatSO : ScriptableObject
     @param StatProcessor: StatProcessor to handle the stat change, avoids race condition.
     */
     private Dictionary<CharStat, StatProcessor> _statChanges = new Dictionary<CharStat, StatProcessor>();
-
-    public float ATK, DEF, DODGE, CRIT;
+    public CharacterBase _playable;
 
     private void OnEnable()
     {
         InitStat();
     }
 
-    public void SetStat(CharStat stat, float value)
+    public void SetStat(CharStat stat, float value, bool init = false)
     {
         if (_statChanges.TryGetValue(stat, out var processor))
         {
             processor.ValueQueue.Enqueue(value);
 
-            if(!processor.setLock)
+            if (!processor.setLock)
             // if (processor.Lock.WaitAsync(0).IsCompletedSuccessfully)
             {
-                _ = HandleSetStatRequest(stat, processor);
+                _ = HandleSetStatRequest(stat, processor, init);
             }
         }
-
         else
         {
             Debug.LogWarning("Stat not found: " + stat);
         }
     }
-    private async UniTask HandleSetStatRequest(CharStat stat, StatProcessor processor)
+    private async UniTask HandleSetStatRequest(CharStat stat, StatProcessor processor, bool init = false)
     {
         try
         {
@@ -50,6 +49,10 @@ public class CharStatSO : ScriptableObject
                 if (_stats.ContainsKey(stat))
                 {
                     _stats[stat] += value;
+                    if (!init && _playable != null && value > 0)
+                    {
+                        GetVFXEffect(stat);
+                    }
                 }
                 else
                 {
@@ -88,5 +91,32 @@ public class CharStatSO : ScriptableObject
             _stats[stat] = 0f;
             _statChanges[stat] = new StatProcessor();
         }
+    }
+    private void GetVFXEffect(CharStat stat)
+    {
+        switch (stat)
+        {
+            case CharStat.ATK:
+                ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
+                .GetStatusEffect(_playable);
+                break;
+            case CharStat.DEF:
+                ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
+                .GetStatusEffect(_playable);
+                break;
+            case CharStat.Crit:
+                ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
+                .GetStatusEffect(_playable);
+                break;
+            case CharStat.Dodge:
+                ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
+                .GetStatusEffect(_playable);
+                break;
+            default:
+                break;
+        }
+    }
+    public void RegisterPlayable(CharacterBase character) {
+        _playable = character;
     }
 }

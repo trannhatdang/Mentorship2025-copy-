@@ -16,10 +16,10 @@ public class Player : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 40);
-        charStatSO.SetStat(CharStat.DEF, 25);
-        charStatSO.SetStat(CharStat.Dodge, 20);
-        charStatSO.SetStat(CharStat.Crit, 20);
+        charStatSO.SetStat(CharStat.ATK, 40, init: true);
+        charStatSO.SetStat(CharStat.DEF, 25, init: true);
+        charStatSO.SetStat(CharStat.Dodge, 20, init: true);
+        charStatSO.SetStat(CharStat.Crit, 20, init: true);
     }
 
     #region Get Hit
@@ -27,6 +27,10 @@ public class Player : CharacterBase
     {
         bool isOpposed = false;
         bool isCrit = false;
+
+        // Used to modify combat text pos.
+        Vector3 offset = new Vector3(0.5f, 1f, 0);
+
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
         if (finalDamage != inDamage) isOpposed = true;
@@ -49,14 +53,14 @@ public class Player : CharacterBase
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(-2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-            .GetCombatTextEffect("Dodge", transform.position);
+            .GetCombatTextEffect("Dodge", transform.position + offset * 3);
             return; // No damage taken.
         }
 
         // Apply the final damage to the player's health.
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger(_getHitAnimTrigger);
-        Vector3 offset = new Vector3(0, 1f, 0);
+        
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
 

@@ -1,4 +1,5 @@
 using System;
+using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -59,14 +60,20 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
+
+
         _turnEndEventSO.EventChannel -= OnTurnEnd;
         _turnStartEventSO.EventChannel -= OnTurnStart;
         _startGameEventSO.EventChannel -= StartGame;
         _endGameEventSO.EventChannel -= EndGame;
         _startTotalTurnEventSO.EventChannel -= IncreaseTotalTurn;
 
+        // ObjectPoolManager.ClearAllPools();
     }
-
+    private void OnDestroy()
+    {
+        
+    }
     private async void Start()
     {
         await UniTask.Delay(1000); // Delay 1s for setup combat.

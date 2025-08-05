@@ -15,10 +15,13 @@ public class HitEffectManager : MonoBehaviour
     private void OnEnable() {
         ObjectPoolManager.RegisterPool(this, _pool);
     }
+    private void OnDisable() {
+        ObjectPoolManager.UnRegisterPool(this, _pool);
+    }
     public HitObject GetHitEffect(Vector3 pos, bool isPlayer = false)
     {
         HitObject hitObj = _pool.GetElem();
-        
+
         if (isPlayer) hitObj.transform.localScale = new Vector3(-1, 1, 1) * _defaultScale;
         else hitObj.transform.localScale = Vector3.one * _defaultScale;
 

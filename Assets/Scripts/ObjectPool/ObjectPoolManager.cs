@@ -132,6 +132,18 @@ namespace CustomObjectPool
 
             return _poolingObjects.Remove(typeof(T)) && _poolObjContainer.Remove(typeof(T));
         }
+
+        public static bool ClearAllPools()
+        {
+            foreach (var poolObj in _poolingObjects)
+            {
+                if (!_poolingObjects.Remove(poolObj.GetType()) || !_poolObjContainer.Remove(poolObj.GetType())){
+                    Debug.LogWarning(poolObj.GetType() + " failed clearing.");
+                    return false;
+                }
+            }
+            return true;
+        }
         #endregion
 
 

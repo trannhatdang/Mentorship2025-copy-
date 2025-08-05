@@ -7,10 +7,10 @@ public class EnemyBase : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 50);
-        charStatSO.SetStat(CharStat.DEF, 30);
-        charStatSO.SetStat(CharStat.Dodge, 15);
-        charStatSO.SetStat(CharStat.Crit, 30);
+        charStatSO.SetStat(CharStat.ATK, 50, init: true);
+        charStatSO.SetStat(CharStat.DEF, 30, init: true);
+        charStatSO.SetStat(CharStat.Dodge, 15, init: true);
+        charStatSO.SetStat(CharStat.Crit, 30, init: true);
     }
 
     public virtual void TurnBeginSkill()
