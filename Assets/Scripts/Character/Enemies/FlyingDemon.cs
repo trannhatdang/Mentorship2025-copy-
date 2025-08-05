@@ -5,7 +5,6 @@ public class FlyingDemon : EnemyBase
 	private bool _prepareFear = false;
 	private bool _horrified = false;
 	[SerializeField] VoidEventChannelSO _onMissedAttack;
-
 	protected override void OnEnable()
 	{
 		base.OnEnable();

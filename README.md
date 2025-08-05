@@ -20,9 +20,9 @@ Enemy Skills:
 
 	o	when in fear, emotion change back to neutral when attack misses
 
--	Minotaur: (high defense) for cumulative joy turns, damage +2% (have to kill fast)
+-	Minotaur: (high defense) for cumulative joy turns, damage +0.2% (have to kill fast)
 
 	o	Emotion changes if crit
 
-	o	at 20% health, change emotion to neutral, damage +40%
+	o	at 20% health, change emotion to neutral, damage +40%, def +30%
 
