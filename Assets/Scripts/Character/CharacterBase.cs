@@ -29,7 +29,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
-    private void OnEnable() {
+    protected virtual void OnEnable() {
         playableListInforSO.RegisterPlayable(this);
     }
     protected virtual void OnDisable()

@@ -8,6 +8,18 @@ public class Daemon : EnemyBase
 	[SerializeField] int _currTurn = 0;
 	[SerializeField] int _lastEmoTurn = 0;
 
+	protected override void OnEnable()
+	{
+		base.OnEnable();
+		emotionHandler.emotionStateEventChannelSO.EventChannel += ResetEmoTurn;
+	}
+
+	protected override void OnDisable()
+	{
+		base.OnDisable();
+		emotionHandler.emotionStateEventChannelSO.EventChannel -= ResetEmoTurn;
+	}
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -33,7 +45,8 @@ public class Daemon : EnemyBase
 	}
 	public override void TurnBeginSkill()
 	{
-		if(_currTurn == 0)
+		_currTurn++;
+		if(_currTurn == 1)
 		{
 			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, true);
 			ChangeToRandomEmotion();
@@ -57,7 +70,6 @@ public class Daemon : EnemyBase
 
 	public override void TurnEndSkill()
 	{
-		_currTurn++;
 		_angerCounter++;
 		_passiveEventChannel?.RaiseEvent("AngerCounter", _angerCounter, true);
 		if(_angerCounter >= 3)
@@ -69,11 +81,10 @@ public class Daemon : EnemyBase
 			_passiveEventChannel?.RaiseEvent("AngerCounter", 0, false);
 		}
 
-		if(_lastEmoTurn - _currTurn >= 2)
+		if(_currTurn - _lastEmoTurn >= 2)
 		{
 			ChangeToRandomEmotion();
 		}
-		Debug.Log("curr turn is " + _currTurn);
 	}
 
 	public override void Attack()
@@ -163,27 +174,38 @@ public class Daemon : EnemyBase
 		}
 	}
 
-	void ChangeToRandomEmotion()
+	void ResetEmoTurn(EmotionState emotionState)
 	{
 		_lastEmoTurn = _currTurn;
-		if(!_superAnger)
+	}
+
+	void ChangeToRandomEmotion()
+	{
+		if(_superAnger) return;
+		_lastEmoTurn = _currTurn;
+
+		EmotionState currEmo = emotionHandler.currentEmotion.GetCurrentEmotion();
+		EmotionState randomEmo = currEmo;
+
+		while(randomEmo == currEmo)
 		{
 			int rand = Random.Range(0, 2);
 
 			switch(rand)
 			{
 				case 0:
-					emotionHandler.ChangeEmotion(EmotionState.Joy);
+					randomEmo = EmotionState.Joy;
 					break;
 				case 1:
-					emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+					randomEmo = EmotionState.Sorrow;
 					break;
 				case 2:
-					emotionHandler.ChangeEmotion(EmotionState.Fear);
+					randomEmo = EmotionState.Fear;
 					break;
 				default:
 					break;
 			}
 		}
+		emotionHandler.ChangeEmotion(randomEmo);
 	}
 }
