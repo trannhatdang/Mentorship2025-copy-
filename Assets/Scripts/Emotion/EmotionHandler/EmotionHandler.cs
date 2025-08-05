@@ -67,6 +67,9 @@ public class EmotionHandler : MonoBehaviour
             case EmotionState.Fear:
                 currentEmotion = fearEmotion;
                 break;
+	    case EmotionState.Neutral:
+		currentEmotion = neutralEmotion;
+		break;
             default:
                 Debug.LogWarning("Unknown emotion state.");
                 return;

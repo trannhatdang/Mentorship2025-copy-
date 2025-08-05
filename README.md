@@ -2,7 +2,7 @@
 ![Game Flow](./GameFlow.drawio.png)
 
 Enemy Skills:
--	Daemon: counter to anger status, once angered, damage +200% until emotion change, if hit with crit then goes back to neutral
+-	Daemon: counter to anger status, once angered, damage x10 until emotion change, if hit with crit then goes back to neutral
 
 	o	before counter, random emotion, if hit with counter to that emotion then counter resets.
 
@@ -14,7 +14,7 @@ Enemy Skills:
 
 	o	will change back if its attack misses, is hit with crit, or health is lowered too low
 
--	Flying Demon: for the turn that is in fear, damage +200%
+-	Flying Demon: for the turn that is in fear, damage x20
 
 	o	if turn before hit with anger or is a crit, doesn’t change to fear
 

@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05aad0b587f94984c9817538817bb3c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+  _hpInforSO: {fileID: 11400000, guid: 849135210b8ce1745a946477732c1b96, type: 2}
 --- !u!95 &-5119802891075605319
 Animator:
   serializedVersion: 7
@@ -231,8 +231,10 @@ MonoBehaviour:
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
   gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
-  hpInforSO: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+  hpInforSO: {fileID: 11400000, guid: 849135210b8ce1745a946477732c1b96, type: 2}
+  _onMissedAttack: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
 --- !u!1001 &17605523200880306
 PrefabInstance:
   m_ObjectHideFlags: 0
