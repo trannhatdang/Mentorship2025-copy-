@@ -113,7 +113,7 @@ public class Daemon : EnemyBase
 
 		if(_superAnger)
 		{
-			modifier = 20.0f;
+			modifier = 10.0f;
 		}
 
 		canATK = false;
