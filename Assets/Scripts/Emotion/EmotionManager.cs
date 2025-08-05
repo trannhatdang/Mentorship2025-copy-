@@ -24,27 +24,44 @@ public static class EmotionManager
     // Facing with Anger foe has a chance to turn into Fear.
     public static float FearFacedAngerPercent = 10f;
 
-    public static void OnHitEvent(EmotionHandler emotionHandler)
+    public static bool OnHitEvent(EmotionHandler emotionHandler)
     {
         if (Utils.GetPercent(AngerHitPercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Anger);
+            return true;
         }
+        return false;
     }
 
-    public static void OnDodgeEvent(EmotionHandler emotionHandler)
+    public static bool OnDodgeEvent(EmotionHandler emotionHandler)
     {
         if (Utils.GetPercent(JoyDodgePercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Joy);
+            return true;
         }
+        return false;
     }
 
-    public static void OnLowHPEvent(EmotionHandler emotionHandler, float currentHP, float maxHP)
+    public static bool OnLowHPEvent(EmotionHandler emotionHandler, float currentHP, float maxHP)
     {
         if (currentHP / maxHP < SorrowLowHPThreshold / 100f && Utils.GetPercent(SorrowLowHPPercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+            return true;
         }
+        return false;
+    }
+
+    public static bool OnFaceAngerEvent(EmotionHandler player, EmotionHandler enemy)
+    {
+        if (enemy.currentEmotion.GetCurrentEmotion() == EmotionState.Anger
+            && Utils.GetPercent(FearFacedAngerPercent))
+        {
+            player.ChangeEmotion(EmotionState.Fear);
+            return true;
+        }
+        return false;
     }
 }

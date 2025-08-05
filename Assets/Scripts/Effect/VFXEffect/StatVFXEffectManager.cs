@@ -55,7 +55,7 @@ public class StatVFXEffectManager : MonoBehaviour
                 effect.transform.SetParent(character.transform);
                 effect.gameObject.SetActive(true);
                 effect.Play();
-                await UniTask.WaitForEndOfFrame(cancellationToken: this.GetCancellationTokenOnDestroy());
+                // await UniTask.WaitForEndOfFrame(cancellationToken: this.GetCancellationTokenOnDestroy());
                 await UniTask.WaitUntil(() => !effect.isPlaying, cancellationToken: this.GetCancellationTokenOnDestroy());
                 pool.ReturnPool(effect);
                 // await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());

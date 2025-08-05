@@ -7,7 +7,7 @@ public class EnemyBase : CharacterBase
     protected override void Awake()
     {
         base.Awake();
-        charStatSO.SetStat(CharStat.ATK, 10, init: true);
+        charStatSO.SetStat(CharStat.ATK, 15, init: true);
         charStatSO.SetStat(CharStat.DEF, 30, init: true);
         charStatSO.SetStat(CharStat.Dodge, 15, init: true);
         charStatSO.SetStat(CharStat.Crit, 30, init: true);
@@ -40,15 +40,15 @@ public class EnemyBase : CharacterBase
     {
         TurnBeginSkill();
 
-        if (playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion() == EmotionState.Anger)
+        // Use if to avoid the context that changing to anger then suddenly change to sorrow.
+        // Check face anger enemy.
+        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
         {
-            if (Utils.GetPercent(EmotionManager.FearFacedAngerPercent))
-            {
-                emotionHandler.Change2SorrowEmotion();
-            }
+            // Check hp
+            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
         }
-        // Implement the logic for beginning the enemy's turn.
 
+        // Implement the logic for beginning the enemy's turn.
         await UniTask.Delay(2000);
         Attack();
         await UniTask.Delay(1000);
@@ -77,7 +77,7 @@ public class EnemyBase : CharacterBase
 
         // Apply DEF to the final damage.
         finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
-        
+
         // Check crit.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
         {
@@ -114,10 +114,10 @@ public class EnemyBase : CharacterBase
         EmotionManager.OnHitEvent(emotionHandler);
 	AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
-	if(hpInforSO.currentHP <= 0)
-	{
-		Death();
-	}
+        if (hpInforSO.currentHP <= 0)
+        {
+            Death();
+        }
 
     }
     protected async void Death()
