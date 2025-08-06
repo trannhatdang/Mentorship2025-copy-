@@ -33,6 +33,8 @@ public class CreakInTheDark : CardBase
         playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
         // Increase Dodge by 35%
         playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
+        // Sign into temporary stat boosts
+        playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, cardInfo.dodgeBoost.numberOfRounds);
         return this.cardInfo;
     }
 }

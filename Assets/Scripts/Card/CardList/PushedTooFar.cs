@@ -33,6 +33,8 @@ public class PushedTooFar : CardBase
         playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
         // Increase ATK by 25% 
         playableListInforSO.player.charStatSO.SetStat(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f);
+        // Sign into temporary stat boosts
+        playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, cardInfo.atkBoost.numberOfRounds);
         return this.cardInfo;
     }
 } 

@@ -38,6 +38,8 @@ public class BrokenToy : CardBase
         playableListInforSO.player.GetEmotionHandler().Change2SorrowEmotion();
         // Increase DF by 20%
         playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
+        // Sign into temporary stat boosts
+        playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, cardInfo.defBoost.numberOfRounds);
         return this.cardInfo;
     }
 }
