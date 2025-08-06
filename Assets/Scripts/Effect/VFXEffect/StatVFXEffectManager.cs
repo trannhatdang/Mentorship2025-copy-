@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.AI;
+
 
 public class StatVFXEffectManager : MonoBehaviour
 {
@@ -29,17 +29,17 @@ public class StatVFXEffectManager : MonoBehaviour
 
     public virtual void GetStatusEffect(CharacterBase character)
     {
-        if (vfxProc.TryGetValue(character, out var processor))
+
+        if (!vfxProc.TryGetValue(character, out var processor))
         {
-            processor.ValueQueue.Enqueue(pool.GetElem());
-            if (!processor.setLock)
-            {
-                _ = HandleGetStatRequest(character, processor);
-            }
+            processor = new VfxProcessor();
+            vfxProc[character] = processor;
         }
-        else
+        
+        processor.ValueQueue.Enqueue(pool.GetElem());
+        if (!processor.setLock)
         {
-            vfxProc[character] = new VfxProcessor();
+            _ = HandleGetStatRequest(character, processor);
         }
 
     }
@@ -73,5 +73,9 @@ public class StatVFXEffectManager : MonoBehaviour
         {
             processor.setLock = false;
         }
+    }
+    public virtual bool Remove(CharacterBase character)
+    {
+        return vfxProc.Remove(character);
     }
 }
