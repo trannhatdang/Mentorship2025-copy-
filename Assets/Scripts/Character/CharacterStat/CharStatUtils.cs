@@ -34,3 +34,14 @@ public static class CharStatUtils
         return _statList;
     }
 }
+
+public class TempStatBoost
+{
+    public TempStatBoost(float value, uint remainingRounds)
+    {
+        this.value = value;
+        this.remainingRounds = remainingRounds;
+    }
+    public float value;
+    public uint remainingRounds;
+}

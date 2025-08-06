@@ -14,21 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Pushed Too Far
   cardDescription: "\"I stayed calm... until I couldn\u2019t.\""
-  cardEffectDescription: +25% Damage this turn, emotion changes to Anger
+  cardEffectDescription: +25% Damage for one turn, emotion changes to Anger
   fpCost: 3
   cardIcon: {fileID: 0}
   emotionChange: 3
   hpHeal:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   atkBoost:
     percentAmount: 25
     flatAmount: 0
+    numberOfRounds: 1
   defBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

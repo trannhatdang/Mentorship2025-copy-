@@ -6,6 +6,9 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharStatSO", menuName = "Stat/CharStatSO")]
 public class CharStatSO : ScriptableObject
 {
+    // Track temporary stat boosts with their remaining rounds
+    private Dictionary<CharStat, List<TempStatBoost>> _tempStatBoosts = new Dictionary<CharStat, List<TempStatBoost>>();
+    [SerializeField] private VoidEventChannelSO _totalTurnStartEventSO;
     private Dictionary<CharStat, float> _stats = new Dictionary<CharStat, float>();
 
     /*
@@ -18,8 +21,12 @@ public class CharStatSO : ScriptableObject
     private void OnEnable()
     {
         InitStat();
+        _totalTurnStartEventSO.EventChannel += OnTotalTurnStart;
     }
-
+    private void OnDisable()
+    {
+        _totalTurnStartEventSO.EventChannel -= OnTotalTurnStart;
+    }
     public void SetStat(CharStat stat, float value, bool init = false)
     {
         if (_statChanges.TryGetValue(stat, out var processor))
@@ -133,8 +140,73 @@ public class CharStatSO : ScriptableObject
         }
     }
     public void RegisterPlayable(CharacterBase character)
+   
     {
         _playable = character;
+    }
+
+    /*
+    This method is called at the start of each turn to reset all stats to their base values
+    and to process any temporary stat boosts that have been applied.
+    */
+    private void OnTotalTurnStart()
+    {
+        foreach (var statType in _tempStatBoosts.Keys)
+        {
+            var boosts = _tempStatBoosts[statType];
+            var boostsToRemove = new List<TempStatBoost>();
+
+            foreach (var boost in boosts)
+            {
+                boost.remainingRounds--;
+
+                if (boost.remainingRounds <= 0)
+                {
+                    boostsToRemove.Add(boost);
+                    // Remove the boost by applying negative value
+                    SetStat(statType, -boost.value, false);
+                    Debug.Log($"Temporary {statType} boost expired: -{boost.value}");
+                }
+            }
+
+            // Remove expired boosts
+            foreach (var expiredBoost in boostsToRemove)
+            {
+                boosts.Remove(expiredBoost);
+            }
+        }
+    }
+    // This function is used to Handle round-based stat tracking
+    /* @param stat: CharStat to be boosted.
+       @param value: The value to boost the stat by.
+       @param numberOfRounds: The number of rounds the boost should last.
+       @param init: If true, this is an initial setup, otherwise it's a temporary boost.
+    */
+    public void SetStatWithRounds(CharStat stat, float value, uint numberOfRounds, bool init = false)
+    {
+        if (numberOfRounds > 0)
+        {
+            // This is a temporary boost with rounds
+            AddTempStatBoost(stat, value, numberOfRounds);
+        }
+        else
+        {
+            // This is a permanent change (if use activate it)
+            // SetStat(stat, value, init);
+            Debug.LogWarning("Setting stat with zero rounds is not allowed. Use SetStat for permanent changes.");
+        }
+    }
+    private void AddTempStatBoost(CharStat stat, float value, uint numberOfRounds)
+    {
+        if (!_tempStatBoosts.ContainsKey(stat))
+        {
+            _tempStatBoosts[stat] = new List<TempStatBoost>();
+        }
+
+        // Add the temporary boost
+        _tempStatBoosts[stat].Add(new TempStatBoost(value, numberOfRounds));
+        SetStat(stat, value, false); // Apply the boost immediately
+        Debug.Log($"Temporary {stat} boost applied: +{value} for {numberOfRounds} rounds");
     }
     public void UnregisterPlayable()
     {

@@ -14,21 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'First Fight '
   cardDescription: "\"I shouted first. I didn\u2019t want to. But it just came out.\""
-  cardEffectDescription: +20% Damage this turn, become Anger
+  cardEffectDescription: +20% Damage for 2 rounds, become Anger
   fpCost: 3
   cardIcon: {fileID: 0}
   emotionChange: 3
   hpHeal:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   atkBoost:
     percentAmount: 20
     flatAmount: 0
+    numberOfRounds: 2
   defBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

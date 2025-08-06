@@ -50,4 +50,33 @@ public abstract class CardBase : MonoBehaviour
         // This could involve hiding the card, disabling its components, etc.
         gameObject.SetActive(false);
     }
+
+    // Method to apply a stat boost with rounds
+    // This method applies a stat boost to the player's character stats
+    protected void ApplyStatBoostWithRounds(CharStat stat, StatsModifier modifier)
+    {
+        //REMEMBER: Only use this method for round-based stat boosts. For HP, do not use this method.
+        if (modifier.flatAmount == 0 && modifier.percentAmount == 0) return;
+
+        float currentValue = playableListInforSO.player.charStatSO.GetStat(stat);
+        float boostValue = modifier.flatAmount;
+
+        if (modifier.percentAmount != 0)
+        {
+            boostValue += currentValue * (modifier.percentAmount / 100f);
+        }
+
+        if (modifier.numberOfRounds > 0)
+        {
+            // Use round-based stat boost
+            playableListInforSO.player.charStatSO.SetStatWithRounds(stat, boostValue, modifier.numberOfRounds);
+        }
+        else
+        {
+            // Permanent boost
+            // Use this if you want to apply a permanent boost
+            // playableListInforSO.player.charStatSO.SetStat(stat, boostValue);
+            Debug.LogWarning("Setting stat with zero rounds is not supported.");
+        }
+    }
 }

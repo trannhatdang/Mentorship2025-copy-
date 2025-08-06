@@ -39,7 +39,7 @@ DESCRIPTION: StatsModifier struct that holds the modification values for charact
 */
 [System.Serializable]
 public struct StatsModifier {
-    public StatsModifier(float percentAmount = 0, int flatAmount = 0)
+    public StatsModifier(float percentAmount = 0, int flatAmount = 0, uint numberOfRounds = 0)
     {
         if(percentAmount < -100 || percentAmount > 100)
         {
@@ -47,8 +47,10 @@ public struct StatsModifier {
         }
         this.percentAmount = percentAmount;
         this.flatAmount = flatAmount;
+        this.numberOfRounds = numberOfRounds;
     }
     [Range(-100, 100)]
     public float percentAmount; // Percentage amount to modify the stat
     public int flatAmount; // Flat amount to modify the stat
+    public uint numberOfRounds; // Number of rounds the effect lasts
 }
