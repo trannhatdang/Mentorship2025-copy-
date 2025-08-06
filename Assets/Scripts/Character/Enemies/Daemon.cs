@@ -1,5 +1,6 @@
 using UnityEngine;
 using CustomObjectPool;
+using Cysharp.Threading.Tasks;
 
 public class Daemon : EnemyBase
 {
@@ -28,9 +29,20 @@ public class Daemon : EnemyBase
 		charStatSO.SetStat(CharStat.DEF, 30, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+	}
+	public async override void BeginTurn()
+	{
+		TurnBeginSkill();
 
-		//hpInforSO.maxHP = 100f;
-		//hpInforSO.currentHP = 1000f;
+		if(!_superAnger)
+		{
+			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
+		}
+
+		await UniTask.Delay(2000);
+		Attack();
+		await UniTask.Delay(1000);
+		EndTurn();
 	}
 
 	public int AngerCounter 
@@ -117,7 +129,6 @@ public class Daemon : EnemyBase
 		}
 
 		canATK = false;
-		// Implement the logic for enemy attack.
 		animator.SetTrigger("Attack");
 		OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK) * modifier
 				, emotionHandler.currentEmotion.GetCurrentEmotion());
@@ -133,31 +144,25 @@ public class Daemon : EnemyBase
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 		if (finalDamage != inDamage) isOpposed = true;
 
-		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 		
-		// Check crit.
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
 		{
-		    // Increase damage by 25%.
 		    finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
 		    isCrit = true;
 		}
 
-		// Check dodge.
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    // Player dodged the attack.
 		    EmotionManager.OnDodgeEvent(emotionHandler);
 		    GetDodgeAnim(2, 0.15f);
 		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		    .GetCombatTextEffect("Dodge", transform.position);
-		    return; // No damage taken.
+		    return; 
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
 
-		// Apply the final damage to the player's health.
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);

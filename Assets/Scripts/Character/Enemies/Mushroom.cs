@@ -30,6 +30,21 @@ public class Mushroom : EnemyBase
 		base.OnDisable();
 		_onMissedAttack.EventChannel -= ChangeToSorrow;
 	}
+	public async override void BeginTurn()
+	{
+		TurnBeginSkill();
+
+		if(!_deepInDespair)
+		{
+			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
+		}
+
+		// Implement the logic for beginning the enemy's turn.
+		await UniTask.Delay(2000);
+		Attack();
+		await UniTask.Delay(1000);
+		EndTurn();
+	}
 	public override void TurnBeginSkill()
 	{
 		_currTurn++;
@@ -96,27 +111,11 @@ public class Mushroom : EnemyBase
 			_turnsInSorrow = 0;
 		}
 	}
-	public async override void BeginTurn()
-	{
-		TurnBeginSkill();
-
-		if(!_deepInDespair)
-		{
-			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
-		}
-
-		// Implement the logic for beginning the enemy's turn.
-		await UniTask.Delay(2000);
-		Attack();
-		await UniTask.Delay(1000);
-		EndTurn();
-	}
 	public override void Attack()
 	{
 		if (!canATK) return;
 
 		canATK = false;
-		// Implement the logic for enemy attack.
 		animator.SetTrigger("Attack");
 		OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
 				, emotionHandler.currentEmotion.GetCurrentEmotion());
@@ -163,7 +162,6 @@ public class Mushroom : EnemyBase
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
 
-		// Apply the final damage to the player's health.
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);

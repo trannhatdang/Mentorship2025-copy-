@@ -1,4 +1,6 @@
 using UnityEngine;
+using CustomObjectPool;
+using Cysharp.Threading.Tasks;
 
 public class FlyingDemon : EnemyBase
 {
@@ -34,7 +36,7 @@ public class FlyingDemon : EnemyBase
 			_passiveEventChannel.RaiseEvent("Horrified", true);
 			_prepareFear = false;
 		}
-		else if(emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Fear && Random.Range(0, 4) == 0)
+		else if(emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Fear && Random.Range(0, 1) == 0)
 		{
 			_passiveEventChannel.RaiseEvent("PrepareFear", true);
 			_prepareFear = true;
@@ -52,6 +54,19 @@ public class FlyingDemon : EnemyBase
 			_passiveEventChannel.RaiseEvent("PrepareFear", false);
 		}
 	}
+    public async override void BeginTurn()
+    {
+        TurnBeginSkill();
+
+        // Use if to avoid the context that changing to anger then suddenly change to sorrow.
+        // Check face anger enemy.
+
+        // Implement the logic for beginning the enemy's turn.
+        await UniTask.Delay(2000);
+        Attack();
+        await UniTask.Delay(1000);
+        EndTurn();
+    }
 	public override void Attack()
 	{
 		if (!canATK) return;
@@ -70,6 +85,57 @@ public class FlyingDemon : EnemyBase
 
 		canATK = true;
 	}
+    public override void GetHit(float inDamage, EmotionState emotionState)
+    {
+        // Implement the logic for when the enemy gets hit.
+        bool isOpposed = false;
+        bool isCrit = false;
+
+        float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+        if (finalDamage != inDamage) isOpposed = true;
+
+        // Apply DEF to the final damage.
+        finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
+
+        // Check crit.
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
+        {
+            // Increase damage by 25%.
+            finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
+            isCrit = true;
+        }
+
+        // Check dodge.
+        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
+        {
+            // Player dodged the attack.
+            GetDodgeAnim(2, 0.15f);
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+            .GetCombatTextEffect("Dodge", transform.position);
+            return; // No damage taken.
+        }
+
+	BeforeHitSkill(isOpposed, isCrit, emotionState);
+
+        // Apply the final damage to the player's health.
+        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+        animator.SetTrigger("Hit");
+        Vector3 offset = new Vector3(-1, 0, 0);
+        ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+        .GetHitEffect(transform.position + offset);
+
+        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+                        , isOpposed: isOpposed, isCrit: isCrit);
+
+
+	AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
+
+        if (hpInforSO.currentHP <= 0)
+        {
+            Death();
+        }
+    }
 
 	void OnEmotionChange(EmotionState emotionState)
 	{

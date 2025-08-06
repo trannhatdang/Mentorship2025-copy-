@@ -32,7 +32,7 @@ public class Minotaur : EnemyBase
 			_passiveEventChannel.RaiseEvent("SeriousNow", true);
 		}
 
-		if(!_seriousMode && Random.Range(0, 5) == 0)
+		if(!_seriousMode && Random.Range(0, 2) == 0)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Joy);
 		}
@@ -64,18 +64,14 @@ public class Minotaur : EnemyBase
 	{
 		TurnBeginSkill();
 
-		// Use if to avoid the context that changing to anger then suddenly change to sorrow.
-		// Check face anger enemy.
 		if(!_seriousMode)
 		{
 			if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
 			{
-			    // Check hp
 			    EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
 			}
 		}
 
-		// Implement the logic for beginning the enemy's turn.
 		await UniTask.Delay(2000);
 		Attack();
 		await UniTask.Delay(1000);
@@ -83,38 +79,34 @@ public class Minotaur : EnemyBase
 	}
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
-		// Implement the logic for when the enemy gets hit.
 		bool isOpposed = false;
 		bool isCrit = false;
 
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 		if (finalDamage != inDamage) isOpposed = true;
 
-		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 
-		// Check crit.
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
 		{
-		    // Increase damage by 25%.
 		    finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
 		    isCrit = true;
 		}
 
-		// Check dodge.
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    // Player dodged the attack.
-		    if(!_seriousMode) EmotionManager.OnDodgeEvent(emotionHandler);
+		    if(!_seriousMode) 
+		    {
+			    EmotionManager.OnDodgeEvent(emotionHandler);
+		    }
 		    GetDodgeAnim(2, 0.15f);
 		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		    .GetCombatTextEffect("Dodge", transform.position);
-		    return; // No damage taken.
+		    return;
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
 
-		// Apply the final damage to the player's health.
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
@@ -126,13 +118,15 @@ public class Minotaur : EnemyBase
 				, isOpposed: isOpposed, isCrit: isCrit);
 
 
-		if(!_seriousMode) EmotionManager.OnHitEvent(emotionHandler);
+		if(!_seriousMode) 
+		{
+			EmotionManager.OnHitEvent(emotionHandler);
+		}
 		AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
 		if (hpInforSO.currentHP <= 0)
 		{
 		    Death();
 		}
-
 	}
 }
