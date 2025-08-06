@@ -31,8 +31,8 @@ public class CreakInTheDark : CardBase
         // Change the player's emotion to Fear
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
-        // Increase Dodge by 35%
-        playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
+        // Increase Dodge by 35% (moved into SetStatWithRounds)
+        // playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, cardInfo.dodgeBoost.numberOfRounds);
         return this.cardInfo;

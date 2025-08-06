@@ -166,6 +166,7 @@ public class CharStatSO : ScriptableObject
                     // Remove the boost by applying negative value
                     SetStat(statType, -boost.value, false);
                     Debug.Log($"Temporary {statType} boost expired: -{boost.value}");
+                    Debug.Log($"Current {statType} after expiration: {_stats[statType]}, before: {_stats[statType] + boost.value}");
                 }
             }
 
@@ -205,8 +206,8 @@ public class CharStatSO : ScriptableObject
 
         // Add the temporary boost
         _tempStatBoosts[stat].Add(new TempStatBoost(value, numberOfRounds));
+        Debug.Log($"Temporary {stat} boost applied: +{value} for {numberOfRounds} rounds. Before: {_stats[stat]}, After: {_stats[stat] + value}");
         SetStat(stat, value, false); // Apply the boost immediately
-        Debug.Log($"Temporary {stat} boost applied: +{value} for {numberOfRounds} rounds");
     }
     public void UnregisterPlayable()
     {

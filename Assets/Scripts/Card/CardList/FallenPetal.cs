@@ -31,8 +31,8 @@ public class FallenPetal : CardBase
         // Change the player's emotion to Sorrow
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2SorrowEmotion();
-        // Increase DF by 30% 
-        playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
+        // Increase DF by 30%  (moved into SetStatWithRounds)
+        // playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, cardInfo.defBoost.numberOfRounds);
         return this.cardInfo;

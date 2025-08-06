@@ -37,8 +37,8 @@ public class ThunderAtMidnight : CardBase
         // Change the player's emotion to Sorrow
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2SorrowEmotion();
-        // Increase Dodge by 40%
-        playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
+        // Increase Dodge by 40% (moved into SetStatWithRounds)
+        // playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, cardInfo.dodgeBoost.numberOfRounds);
         return this.cardInfo;

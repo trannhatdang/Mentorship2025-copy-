@@ -31,8 +31,8 @@ public class PushedTooFar : CardBase
         // Change the player's emotion to Anger
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
-        // Increase ATK by 25% 
-        playableListInforSO.player.charStatSO.SetStat(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f);
+        // Increase ATK by 25% (moved into SetStatWithRounds)
+        // playableListInforSO.player.charStatSO.SetStat(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, cardInfo.atkBoost.numberOfRounds);
         return this.cardInfo;
