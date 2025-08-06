@@ -37,6 +37,11 @@ public class CharStatSO : ScriptableObject
             Debug.LogWarning("Stat not found: " + stat);
         }
     }
+    /*
+    @param stat: character stat.
+    @param processor: a lock to avoid race condition.
+    @param init: if true, stat = value, else stat += value.
+    */
     private async UniTask HandleSetStatRequest(CharStat stat, StatProcessor processor, bool init = false)
     {
         try
@@ -48,11 +53,22 @@ public class CharStatSO : ScriptableObject
             {
                 if (_stats.ContainsKey(stat))
                 {
-                    _stats[stat] += value;
-                    if (!init && _playable != null && value > 0)
+                    // Check init = true -> set stat = value.
+                    if (init)
                     {
-                        GetVFXEffect(stat);
+                        _stats[stat] = value;
                     }
+                    // Check init = false -> add stat += value.
+                    else
+                    {
+                        _stats[stat] += value;
+                        // if(!init && _playable != null && value > 0)
+                        // if (_playable != null && value > 0)
+                        {
+                            GetVFXEffect(stat);
+                        }
+                    }
+
                 }
                 else
                 {
@@ -116,7 +132,20 @@ public class CharStatSO : ScriptableObject
                 break;
         }
     }
-    public void RegisterPlayable(CharacterBase character) {
+    public void RegisterPlayable(CharacterBase character)
+    {
         _playable = character;
+    }
+    public void UnregisterPlayable()
+    {
+        ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
+        .Remove(_playable);
+        ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
+        .Remove(_playable);
+        ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
+        .Remove(_playable);
+        ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
+        .Remove(_playable);
+        _playable = null;
     }
 }

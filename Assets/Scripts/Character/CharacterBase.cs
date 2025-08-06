@@ -24,16 +24,16 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     public bool canATK { get; set; } = true;
     protected virtual void Awake()
     {
-        charStatSO.RegisterPlayable(this);
-
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
     protected virtual void OnEnable() {
+        charStatSO.RegisterPlayable(this);
         playableListInforSO.RegisterPlayable(this);
     }
     protected virtual void OnDisable()
     {
+        charStatSO.UnregisterPlayable();
         playableListInforSO.UnregisterPlayable(this);
     }
     public EmotionHandler GetEmotionHandler()
