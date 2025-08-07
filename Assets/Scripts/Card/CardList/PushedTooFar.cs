@@ -35,6 +35,8 @@ public class PushedTooFar : CardBase
         // playableListInforSO.player.charStatSO.SetStat(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, cardInfo.atkBoost.numberOfRounds);
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
     }
 } 

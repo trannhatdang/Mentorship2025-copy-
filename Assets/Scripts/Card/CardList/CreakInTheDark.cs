@@ -35,6 +35,8 @@ public class CreakInTheDark : CardBase
         // playableListInforSO.player.charStatSO.SetStat(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, cardInfo.dodgeBoost.numberOfRounds);
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
     }
 }

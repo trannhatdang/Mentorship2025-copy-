@@ -38,6 +38,8 @@ public class ThankYouNote : CardBase
         {
             playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(playableListInforSO.player.hpInforSO.maxHP - playableListInforSO.player.hpInforSO.currentHP);
         }
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
     }
 } 

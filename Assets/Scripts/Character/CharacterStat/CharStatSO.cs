@@ -16,7 +16,7 @@ public class CharStatSO : ScriptableObject
     @param StatProcessor: StatProcessor to handle the stat change, avoids race condition.
     */
     private Dictionary<CharStat, StatProcessor> _statChanges = new Dictionary<CharStat, StatProcessor>();
-    public CharacterBase _playable;
+    private CharacterBase _playable;
 
     private void OnEnable()
     {
@@ -70,10 +70,11 @@ public class CharStatSO : ScriptableObject
                     {
                         _stats[stat] += value;
                         // if(!init && _playable != null && value > 0)
-                        // if (_playable != null && value > 0)
+                        if (_playable != null && value > 0)
                         {
                             GetVFXEffect(stat);
                         }
+
                     }
 
                 }
@@ -117,27 +118,28 @@ public class CharStatSO : ScriptableObject
     }
     private void GetVFXEffect(CharStat stat)
     {
-        switch (stat)
-        {
-            case CharStat.ATK:
-                ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
-                .GetStatusEffect(_playable);
-                break;
-            case CharStat.DEF:
-                ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
-                .GetStatusEffect(_playable);
-                break;
-            case CharStat.Crit:
-                ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
-                .GetStatusEffect(_playable);
-                break;
-            case CharStat.Dodge:
-                ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
-                .GetStatusEffect(_playable);
-                break;
-            default:
-                break;
-        }
+        // switch (stat)
+        // {
+        //     case CharStat.ATK:
+        //         ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
+        //         .GetStatusEffect(_playable);
+        //         break;
+        //     case CharStat.DEF:
+        //         ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
+        //         .GetStatusEffect(_playable);
+        //         break;
+        //     case CharStat.Crit:
+        //         ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
+        //         .GetStatusEffect(_playable);
+        //         break;
+        //     case CharStat.Dodge:
+        //         ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
+        //         .GetStatusEffect(_playable);
+        //         break;
+        //     default:
+        //         break;
+        // }
+        StatVFXEffectManager.Instance.GetStatusEffect(_playable, stat);
     }
     public void RegisterPlayable(CharacterBase character)
    
@@ -211,14 +213,14 @@ public class CharStatSO : ScriptableObject
     }
     public void UnregisterPlayable()
     {
-        ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
-        .Remove(_playable);
-        ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
-        .Remove(_playable);
-        ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
-        .Remove(_playable);
-        ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
-        .Remove(_playable);
+        // ObjectPoolManager.GetPoolingObject<AtkBuffVfxManager>()?
+        // .Remove(_playable);
+        // ObjectPoolManager.GetPoolingObject<DefBuffVfxManager>()?
+        // .Remove(_playable);
+        // ObjectPoolManager.GetPoolingObject<CritBuffVfxManager>()?
+        // .Remove(_playable);
+        // ObjectPoolManager.GetPoolingObject<DodgeBuffVfxManager>()?
+        // .Remove(_playable);
         _playable = null;
     }
 }
