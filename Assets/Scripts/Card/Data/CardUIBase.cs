@@ -23,13 +23,18 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
     private Vector3 _originalScale;
 
-    void Update()
-    {
-        CheckFPStatus(); // Check the FP status and update the UI accordingly
-    }
+    // void Update()
+    // {
+    //     CheckFPStatus(); // Check the FP status and update the UI accordingly
+    // }
     protected virtual void OnEnable()
     {
-        CheckFPStatus(); // Check the FP status when the card UI is enabled
+        // CheckFPStatus(); // Check the FP status when the card UI is enabled
+        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent += CheckFPStatus;
+    }
+    protected virtual void OnDisable()
+    {
+        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent -= CheckFPStatus;
     }
     private void CheckFPStatus()
     {
