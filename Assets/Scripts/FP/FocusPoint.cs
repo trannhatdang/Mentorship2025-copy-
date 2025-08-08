@@ -7,12 +7,12 @@ public class FocusPoint : MonoBehaviour
     private void OnEnable()
     {
         _fpInforSO.OnChangeFPEvent += ChangeFP;
-        _OnTotalTurnStartEventSO.EventChannel += HealFPEachTurn;
+        // _OnTotalTurnStartEventSO.EventChannel += HealFPEachTurn;
     }
     private void OnDisable()
     {
         _fpInforSO.OnChangeFPEvent -= ChangeFP;
-        _OnTotalTurnStartEventSO.EventChannel -= HealFPEachTurn;
+        // _OnTotalTurnStartEventSO.EventChannel -= HealFPEachTurn;
     }
     private void Start()
     {
@@ -21,6 +21,7 @@ public class FocusPoint : MonoBehaviour
     private void Init()
     {
         _fpInforSO.currentFP = _fpInforSO.maxFP;
+        _fpInforSO.OnEndChangeFPEvent?.Invoke();
     }
 
     private void ChangeFP(float amount)
@@ -28,8 +29,5 @@ public class FocusPoint : MonoBehaviour
         _fpInforSO.currentFP = Mathf.Clamp(_fpInforSO.currentFP + amount, 0, _fpInforSO.maxFP);
         _fpInforSO.OnEndChangeFPEvent?.Invoke();
     }
-    private void HealFPEachTurn()
-    {
-        _fpInforSO.OnChangeFPEvent?.Invoke(_fpInforSO.healFPEachTurnAmount);
-    }
+    
 }

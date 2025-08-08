@@ -14,6 +14,7 @@ public class Player : CharacterBase
 
     // Used to inactive atk button.
     public Action OnATKEnd;
+    public bool isUsedCard = false;
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
@@ -106,6 +107,7 @@ public class Player : CharacterBase
     public override void BeginTurn()
     {
         Debug.Log("player turn");
+        isUsedCard = false;
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();
 
@@ -127,6 +129,7 @@ public class Player : CharacterBase
         // Handle end of turn logic for the player.
         _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
+        if (!isUsedCard) fPInforSO.HealFPEachTurn();
     }
 
     void Death()

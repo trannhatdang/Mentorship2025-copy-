@@ -50,10 +50,18 @@ public class CombatText : MonoBehaviour
             });
 
 
-        Sequence scaleSequence = DOTween.Sequence();
-        scaleSequence.Append(_rectTransform.DOScale(1.5f, duration * 0.5f).SetEase(Ease.OutBack));
-        scaleSequence.Append(_rectTransform.DOScale(1f, duration * 0.5f).SetEase(Ease.InSine));
-        scaleSequence.Join(_rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.5f).SetEase(Ease.InOutSine));
+        // Sequence scaleSequence = DOTween.Sequence();
+        // scaleSequence.Append(_rectTransform.DOScale(1.5f, duration * 0.5f).SetEase(Ease.OutBack));
+        // scaleSequence.Append(_rectTransform.DOScale(1f, duration * 0.5f).SetEase(Ease.InSine));
+        // scaleSequence.Join(_rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.5f).SetEase(Ease.InOutSine));
+
+        _rectTransform.DOScale(1.5f, duration * 0.5f).SetEase(Ease.OutBack)
+        .OnComplete(()=>
+        {
+            _rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.5f).SetEase(Ease.InOutSine);
+            _rectTransform.DOScale(1f, duration * 0.3f).SetEase(Ease.InSine).SetDelay(duration * 0.2f);
+        });
+
     }
     public void SetColor(Color color)
     {

@@ -1,4 +1,7 @@
+using System;
 using System.Collections.Generic;
+using CustomObjectPool;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class SynergyManager : MonoBehaviour
@@ -41,7 +44,8 @@ public class SynergyManager : MonoBehaviour
         cardsThisTurn.Clear(); // Clear the list at the start of each turn
     }
 
-    // Method to register a card played this turn
+    // Method to register a card played this turn.
+    // When get effect of card, call this method.
     public void RegisterCard(CardInfoSO cardInfo)
     {
         if (!cardsThisTurn.Contains(cardInfo))
@@ -80,23 +84,38 @@ public class SynergyManager : MonoBehaviour
             {
                 // Apply synergy effect for this emotion
                 Debug.Log($"Synergy found for emotion: {group.Key}");
-                ApplyEmotionSynergy(group.Key, group.Value);
+                _ = ApplyEmotionSynergy(group.Key, group.Value);
             }
         }
     }
 
     // Apply the synergy effect for the given emotion
-    private void ApplyEmotionSynergy(EmotionState emotion, List<CardInfoSO> cards)
+    private async UniTask ApplyEmotionSynergy(EmotionState emotion, List<CardInfoSO> cards)
     {
-        // For all emotion synergies, reduce FP cost by half of total FP cost of all cards
-        int totalFPCost = 0;
-        foreach (var card in cards)
+        try
         {
-            totalFPCost += card.fpCost;
+            // For all emotion synergies, reduce FP cost by half of total FP cost of all cards
+            int totalFPCost = 0;
+            foreach (var card in cards)
+            {
+                totalFPCost += card.fpCost;
+            }
+            // int reducedFPCost = totalFPCost / 2;
+            int reducedFPCost = (int)(playableListInforSO.player.fPInforSO.maxFP * 0.3);
+
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
+            GetCombatTextEffect("COMBO", transform.position);
+
+            await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
+            playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(reducedFPCost);
+
+            cardsThisTurn.Clear();
         }
-        int reducedFPCost = totalFPCost / 2;
-        playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(reducedFPCost);
-        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();
+        catch (OperationCanceledException)
+        {
+
+        }
+
     }
 
     // Check for stat synergies based on the cards played this turn
@@ -167,6 +186,8 @@ public class SynergyManager : MonoBehaviour
         }
         float healingAmount = totalHealing / 2; // Heal for half of the total healing amount
         playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(healingAmount);
+
+        cardsThisTurn.Clear();
     }
     // Apply the synergy effect for the given stat
     private void ApplyStatSynergy(CharStat stat)
@@ -186,5 +207,7 @@ public class SynergyManager : MonoBehaviour
                 break;
         }
         playableListInforSO.player.charStatSO.SetStatWithRounds(stat, totalBoost, 1); // Apply the boost for 1 round
+
+        cardsThisTurn.Clear();
     }
 }
