@@ -16,19 +16,23 @@ MonoBehaviour:
   cardDescription: '"They remembered my name and said they were proud."'
   cardEffectDescription: 'Heal 10% Max HP, emotion changes to Joy  '
   fpCost: 1
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 3623759633848183876, guid: 2dde514413d8de14e8b1bdaa1d9bea45, type: 3}
   emotionChange: 1
   hpHeal:
     percentAmount: 10
     flatAmount: 0
+    numberOfRounds: 0
   atkBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   defBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

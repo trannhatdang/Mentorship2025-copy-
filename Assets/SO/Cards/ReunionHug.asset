@@ -16,19 +16,23 @@ MonoBehaviour:
   cardDescription: '"After all those years, we finally held each other again."'
   cardEffectDescription: Heal 20% Current HP , emotion changes to Joy.
   fpCost: 2
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: -9125512701461285334, guid: b480efb32966a8d4dbcdcf61a71715a9, type: 3}
   emotionChange: 1
   hpHeal:
     percentAmount: 20
     flatAmount: 0
+    numberOfRounds: 0
   atkBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   defBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   level: 0
   upgradedCard: {fileID: 0}
