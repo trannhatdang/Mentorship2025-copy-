@@ -30,7 +30,6 @@ public class StatVFXEffectManager : MonoBehaviour
     protected virtual void Awake()
     {
         Instance = this;
-        // pool = new ObjectPooler<ParticleSystem>(prefab, transform, initNum);
 
         _atkPool = new ObjectPooler<ParticleSystem>(_atkPrefab, transform, initNum);
         _defPool = new ObjectPooler<ParticleSystem>(_defPrefab, transform, initNum);
@@ -38,25 +37,6 @@ public class StatVFXEffectManager : MonoBehaviour
         _dodgePool = new ObjectPooler<ParticleSystem>(_dodgePrefab, transform, initNum);
     }
 
-
-    // public async virtual void GetStatusEffect(CharacterBase character)
-    // {
-
-    //     if (!vfxProc.TryGetValue(character, out var processor))
-    //     {
-    //         processor = new VfxProcessor();
-    //         vfxProc[character] = processor;
-    //     }
-
-    //     processor.ValueQueue.Enqueue(pool.GetElem());
-    //     if (!processor.setLock)
-    //     {
-
-    //         await UniTask.WaitForEndOfFrame();
-    //         _ = HandleGetStatRequest(character, processor);
-    //     }
-
-    // }
     private async UniTask HandleGetStatRequest(CharacterBase character, VfxProcessor processor)
     {
         try
@@ -64,18 +44,15 @@ public class StatVFXEffectManager : MonoBehaviour
 
             while (processor.ValueQueue.TryDequeue(out var effect))
             {
-                Debug.LogWarning(effect.name);
                 effect.transform.position = character.transform.position + _offset;
                 effect.transform.rotation = Quaternion.Euler(-90, 0f, 0f);
                 effect.transform.SetParent(character.transform);
                 effect.gameObject.SetActive(true);
                 effect.Play();
                 await UniTask.WaitForEndOfFrame(cancellationToken: this.GetCancellationTokenOnDestroy());
-                // await UniTask.WaitUntil(() => !effect.isPlaying, cancellationToken: this.GetCancellationTokenOnDestroy());
 
                 await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
 
-                // pool.ReturnPool(effect);
             }
         }
         catch (OperationCanceledException)
@@ -101,7 +78,6 @@ public class StatVFXEffectManager : MonoBehaviour
             vfxProc[character] = processor;
         }
 
-        // processor.ValueQueue.Enqueue(pool.GetElem());
         ParticleSystem effect;
         switch (stat)
         {

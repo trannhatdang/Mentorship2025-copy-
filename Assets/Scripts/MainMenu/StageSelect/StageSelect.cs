@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class StageSelect : MonoBehaviour
 {
-	// Ref in StageSelect.
+	// Ref in CharInBed.
 	[SerializeField] private VoidEventChannelSO _onCloseStageSelectEventSO;
 	public void SelectStage(int num)
 	{

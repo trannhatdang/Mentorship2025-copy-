@@ -1080,6 +1080,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -12.552
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -48.272
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1.5717255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5717255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5717255
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -37
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112656140548517612, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 7.496994
+      objectReference: {fileID: 0}
     - target: {fileID: 6097742852251036110, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
       propertyPath: _hpInforSO
       value: 
@@ -2406,7 +2434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_Name
-      value: Enemy
+      value: Daemon
       objectReference: {fileID: 0}
     - target: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_IsActive
@@ -2426,7 +2454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669149857048243681, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.16
+      value: 3.57
       objectReference: {fileID: 0}
     - target: {fileID: 6669149857048243681, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2467,7 +2495,7 @@ PrefabInstance:
     - target: {fileID: 6946258054192104437, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: _hpInforSO
       value: 
-      objectReference: {fileID: 11400000, guid: 17bc24b271a1c244f8b7b137394e1034, type: 2}
+      objectReference: {fileID: 11400000, guid: 0ebd90aebacbf95408d0da88baa69b09, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
