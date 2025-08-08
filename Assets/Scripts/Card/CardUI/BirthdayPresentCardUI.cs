@@ -9,7 +9,7 @@ using UnityEngine;
 public class BirthdayPresentCardUI : CardUIBase 
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void Start()
     {
         InitializeCardUI(); // Initialize the card UI with the card information        
     }

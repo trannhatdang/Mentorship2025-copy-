@@ -9,10 +9,10 @@ public class EnemyBase : CharacterBase
         base.Awake();
     }
 
-    public virtual void TurnBeginSkill(){}
-    public virtual void TurnEndSkill(){}
-    public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState){}
-    public virtual void AfterHitSkill(EmotionState currState){}
+    public virtual void TurnBeginSkill() { }
+    public virtual void TurnEndSkill() { }
+    public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState) { }
+    public virtual void AfterHitSkill(EmotionState currState) { }
 
     #region ATK
     public override void Attack()
@@ -91,22 +91,28 @@ public class EnemyBase : CharacterBase
             return; // No damage taken.
         }
 
-	BeforeHitSkill(isOpposed, isCrit, emotionState);
+        BeforeHitSkill(isOpposed, isCrit, emotionState);
 
         // Apply the final damage to the player's health.
+        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+
+        // Get hit anim.
         animator.SetTrigger("Hit");
+
+        // Get hit effect.
         Vector3 offset = new Vector3(-1, 0, 0);
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset);
 
+        // Display combat text.
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString(), transform.position
+        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position
                         , isOpposed: isOpposed, isCrit: isCrit);
 
-
+        // Get passive emotion change.
         EmotionManager.OnHitEvent(emotionHandler);
-	AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
+        AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
         if (hpInforSO.currentHP <= 0)
         {

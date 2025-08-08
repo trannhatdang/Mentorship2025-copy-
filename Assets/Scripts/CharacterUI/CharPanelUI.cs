@@ -28,7 +28,6 @@ public class CharPanelUI : MonoBehaviour
     }
     protected virtual void DisplayEmotion(EmotionState emotionState)
     {
-        Debug.Log($"EmotionUI: Displaying emotion state: {emotionState}");
         if (emotionText != null)
         {
             emotionText.text = emotionState.ToString();

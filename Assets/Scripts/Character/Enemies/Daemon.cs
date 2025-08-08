@@ -25,7 +25,7 @@ public class Daemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 1, init: true);
+		charStatSO.SetStat(CharStat.ATK, 10, init: true);
 		charStatSO.SetStat(CharStat.DEF, 30, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
@@ -162,7 +162,7 @@ public class Daemon : EnemyBase
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
-
+		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);

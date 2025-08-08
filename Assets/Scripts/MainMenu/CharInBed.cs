@@ -5,10 +5,14 @@ public class CharInBed : MonoBehaviour
 {
     private Animator _anim;
     private int _sleepState = Animator.StringToHash("Sleep");
+    private int _awakeState = Animator.StringToHash("Awake");
 
     // Ref in StartButton class.
     [SerializeField] private VoidEventChannelSO _onStartButtonMainMenuEventSO;
     [SerializeField] private VoidEventChannelSO _onSleepEndEventSO;
+
+    // Ref in StageSelect.
+    [SerializeField] private VoidEventChannelSO _onCloseStageSelectEventSO;
     private void Awake()
     {
         _anim = GetComponent<Animator>();
@@ -16,9 +20,12 @@ public class CharInBed : MonoBehaviour
     private void OnEnable()
     {
         _onStartButtonMainMenuEventSO.EventChannel += Sleep;
+        _onCloseStageSelectEventSO.EventChannel += WakeUp;
     }
-    private void OnDisable() {
+    private void OnDisable()
+    {
         _onStartButtonMainMenuEventSO.EventChannel -= Sleep;
+        _onCloseStageSelectEventSO.EventChannel -= WakeUp;
     }
     private void Sleep()
     {
@@ -28,6 +35,10 @@ public class CharInBed : MonoBehaviour
     }
     public void OnSleepEnd()
     {
-	_onSleepEndEventSO.RaiseEvent();
+        _onSleepEndEventSO.RaiseEvent();
+    }
+    public void WakeUp()
+    {
+        _anim.SetTrigger(_awakeState);
     }
 }

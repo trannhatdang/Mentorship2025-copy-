@@ -12,8 +12,8 @@ public class EmotionPointSO : ScriptableObject
 	[SerializeField] int _fearPoint = 1;
 	[SerializeField] float _baseATK = 10f;
 	[SerializeField] float _baseDEF = 25f;
-	[SerializeField] float _baseDodge = 20f;
-	[SerializeField] float _baseCrit = 20f;
+	[SerializeField] float _baseDodge = 10f;
+	[SerializeField] float _baseCrit = 15f;
 
 	public Action OnChangedValueEvent;
 

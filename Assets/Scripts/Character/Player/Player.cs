@@ -57,11 +57,12 @@ public class Player : CharacterBase
             GetDodgeAnim(-2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
-	    _onDodge?.RaiseEvent();
+	        _onDodge?.RaiseEvent();
             return; // No damage taken.
         }
 
         // Apply the final damage to the player's health.
+        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
         animator.SetTrigger(_getHitAnimTrigger);
 
@@ -71,7 +72,7 @@ public class Player : CharacterBase
 
         // Get combat text effect.
         ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString(), transform.position + offset * 3
+        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
 
         EmotionManager.OnHitEvent(emotionHandler);

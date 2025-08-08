@@ -14,9 +14,9 @@ public class Mushroom : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, .5f, init: true);
+		charStatSO.SetStat(CharStat.ATK, 10f, init: true);
 		charStatSO.SetStat(CharStat.DEF, 30, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 1, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 20, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
 	}
 	protected override void OnEnable()
@@ -161,7 +161,7 @@ public class Mushroom : EnemyBase
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
-
+		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
