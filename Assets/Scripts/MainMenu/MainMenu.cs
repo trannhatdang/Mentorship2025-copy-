@@ -8,17 +8,6 @@ public class MainMenu : MonoBehaviour
 	[SerializeField] InsightSO _currInsight;
 	[SerializeField] EmotionPointSO _currEmotionPointSO;
 	[SerializeField] EmotionPointSO _tempEmotionPointSO;
-	
-	public EmotionPointSO PlayerStats
-	{
-		get => _currEmotionPointSO;
-		private set => _currEmotionPointSO = value;
-	}
-	public EmotionPointSO TempPlayerStats
-	{
-		get => _tempEmotionPointSO;
-		private set => _tempEmotionPointSO = value;
-	}
 
 	void Awake()
 	{
@@ -28,6 +17,7 @@ public class MainMenu : MonoBehaviour
 		}
 
 		instance = this;
+		_tempEmotionPointSO.Copy(_currEmotionPointSO);
 	}
 
 	public void ConfirmUpgrade()

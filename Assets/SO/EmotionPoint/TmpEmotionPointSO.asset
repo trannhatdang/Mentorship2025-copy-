@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ccfcf26ba039bd47b3e6e376bc04574, type: 3}
-  m_Name: TmpEmotionPointSO 1
+  m_Name: TmpEmotionPointSO
   m_EditorClassIdentifier: 
-  JoyPoint: 1
-  AngerPoint: 1
-  SorrowPoint: 1
-  FearPoint: 1
-  playerHPInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
-  playerFPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
-  BaseATK: 10
-  BaseDEF: 25
-  BaseDodge: 20
-  BaseCrit: 20
+  _joyPoint: 5
+  _angerPoint: 1
+  _sorrowPoint: 1
+  _fearPoint: 1
+  _baseATK: 10
+  _baseDEF: 25
+  _baseDodge: 20
+  _baseCrit: 20
+  playerHPInforSO: {fileID: 11400000, guid: a23f06627156c7946aacdd8281b64ea0, type: 2}
+  playerFPInforSO: {fileID: 11400000, guid: 40adf22549d6c9b409942f4ced80dc3b, type: 2}

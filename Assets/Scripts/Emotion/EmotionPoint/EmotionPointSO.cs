@@ -6,15 +6,14 @@ using System;
 [CreateAssetMenu(fileName = "EmotionPointSO", menuName = "EmotionPointSO")]
 public class EmotionPointSO : ScriptableObject
 {
-	[SerializeField]
-	int _joyPoint = 1;
-	int _angerPoint = 1;
-	int _sorrowPoint = 1;
-	int _fearPoint = 1;
-	float _baseATK = 10f;
-	float _baseDEF = 25f;
-	float _baseDodge = 20f;
-	float _baseCrit = 20f;
+	[SerializeField] int _joyPoint = 1;
+	[SerializeField] int _angerPoint = 1;
+	[SerializeField] int _sorrowPoint = 1;
+	[SerializeField] int _fearPoint = 1;
+	[SerializeField] float _baseATK = 10f;
+	[SerializeField] float _baseDEF = 25f;
+	[SerializeField] float _baseDodge = 20f;
+	[SerializeField] float _baseCrit = 20f;
 
 	public Action OnChangedValueEvent;
 
@@ -23,8 +22,17 @@ public class EmotionPointSO : ScriptableObject
 	    get => _joyPoint;
 	    private set 
 	    {
+		    if(value <= 0) return;
+		    int before = _joyPoint;
 		    _joyPoint = value;
-		    UpgradeEmotionPoint(EmotionState.Joy);
+		    if(before < _joyPoint)
+		    {
+			    UpgradeEmotionPoint(EmotionState.Joy);
+		    }
+		    else if(before > _joyPoint)
+		    {
+			    DowngradeEmotionPoint(EmotionState.Joy);
+		    }
 	    }
     }
     public int AngerPoint
@@ -32,8 +40,17 @@ public class EmotionPointSO : ScriptableObject
 	    get => _angerPoint;
 	    private set 
 	    {
+		    if(value <= 0) return;
+		    int before = _angerPoint;
 		    _angerPoint = value;
-		    UpgradeEmotionPoint(EmotionState.Anger);
+		    if(before < _angerPoint)
+		    {
+			    UpgradeEmotionPoint(EmotionState.Anger);
+		    }
+		    else if(before > _angerPoint)
+		    {
+			    DowngradeEmotionPoint(EmotionState.Anger);
+		    }
 	    }
     }
     public int SorrowPoint
@@ -41,8 +58,17 @@ public class EmotionPointSO : ScriptableObject
 	    get => _sorrowPoint;
 	    private set 
 	    {
+		    if(value <= 0) return;
+		    int before = _sorrowPoint;
 		    _sorrowPoint = value;
-		    UpgradeEmotionPoint(EmotionState.Sorrow);
+		    if(before < _sorrowPoint)
+		    {
+			    UpgradeEmotionPoint(EmotionState.Sorrow);
+		    }
+		    else if(before > _sorrowPoint)
+		    {
+			    DowngradeEmotionPoint(EmotionState.Sorrow);
+		    }
 	    }
     }
     public int FearPoint
@@ -50,8 +76,17 @@ public class EmotionPointSO : ScriptableObject
 	    get => _fearPoint;
 	    private set 
 	    {
+		    if(value <= 0) return;
+		    int before = _fearPoint;
 		    _fearPoint = value;
-		    UpgradeEmotionPoint(EmotionState.Fear);
+		    if(before < _fearPoint)
+		    {
+			    UpgradeEmotionPoint(EmotionState.Fear);
+		    }
+		    else if(before > _fearPoint)
+		    {
+			    DowngradeEmotionPoint(EmotionState.Fear);
+		    }
 	    }
     }
 
@@ -102,6 +137,7 @@ public class EmotionPointSO : ScriptableObject
             case EmotionState.Joy:
                 playerHPInforSO.maxHP += JoyPoint - 1;
                 playerFPInforSO.maxFP += JoyPoint / 2;
+		OnChangedValue();
                 break;
             case EmotionState.Sorrow:
                 BaseDEF += SorrowPoint - 1;
@@ -111,6 +147,28 @@ public class EmotionPointSO : ScriptableObject
                 break;
             case EmotionState.Fear:
                 BaseDodge += FearPoint - 1;
+                break;
+            default:
+                break;
+        }
+    }
+    public void DowngradeEmotionPoint(EmotionState emotion)
+    {
+        switch (emotion)
+        {
+            case EmotionState.Joy:
+                playerHPInforSO.maxHP -= JoyPoint;
+                playerFPInforSO.maxFP -= (JoyPoint+1) / 2;
+		OnChangedValue();
+                break;
+            case EmotionState.Sorrow:
+                BaseDEF -= SorrowPoint;
+                break;
+            case EmotionState.Anger:
+                BaseATK -= AngerPoint;
+                break;
+            case EmotionState.Fear:
+                BaseDodge -= FearPoint;
                 break;
             default:
                 break;

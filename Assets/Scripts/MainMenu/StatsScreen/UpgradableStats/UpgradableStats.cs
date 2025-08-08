@@ -16,12 +16,12 @@ public class UpgradableStats : MonoBehaviour
 {
 	[SerializeField] UpgradableStat _statToUpgrade;
 	[SerializeField] TMP_Text _tempPointsText;
-	private EmotionPointSO _tempStats;
+	[SerializeField] EmotionPointSO _tempStats;
 
 	void Start()
 	{
 		MainMenu.instance.RegisterUpgradableStat(this);
-		_tempStats = MainMenu.instance.TempPlayerStats;
+		_tempPointsText.text = GetTempStat().ToString();
 	}
 	void OnEnable()
 	{

@@ -15,26 +15,66 @@ enum NormalStat
 
 public class NormalStats : MonoBehaviour
 {
-	[SerializeField] protected EmotionPointSO _stats;
-	[SerializeField] HPInforSO _hpInforSO;
-	[SerializeField] FPInforSO _fpInforSO;
 	[SerializeField] NormalStat _statToShow;
+	[SerializeField] TMP_Text _tempStatText;
 	[SerializeField] TMP_Text _statText;
-	private int _stat;
+	[SerializeField] EmotionPointSO _tempStats;
+	[SerializeField] EmotionPointSO _stats;
+
+	void OnGUI()
+	{
+		if(GUILayout.Button("reset"))
+		{
+			ChangeText();
+		}
+	}
 
 	void Start()
 	{
-		_stat = (int)GetStat();
+		_statText.text = GetStat().ToString();
+		_tempStatText.text = GetTempStat().ToString();
 	}
 
+	void OnEnable()
+	{
+		_tempStats.OnChangedValueEvent += ChangeTempText;
+		_stats.OnChangedValueEvent += ChangeText;
+	}
+	void OnDisable()
+	{
+		_tempStats.OnChangedValueEvent -= ChangeTempText;
+		_stats.OnChangedValueEvent -= ChangeText;
+	}
+
+	float GetTempStat()
+	{
+		switch(_statToShow)
+		{
+			case NormalStat.HP:
+				return _tempStats.playerHPInforSO.maxHP;
+			case NormalStat.FP:
+				return _tempStats.playerFPInforSO.maxFP;
+			case NormalStat.ATK:
+				return _tempStats.BaseATK;
+			case NormalStat.DEF:
+				return _tempStats.BaseDEF;
+			case NormalStat.CRIT:
+				return _tempStats.BaseCrit;
+			case NormalStat.DODGE:
+				return _tempStats.BaseDodge;
+			default:
+				Debug.LogWarning("error in normalstat");
+				return 0;
+		}
+	}
 	float GetStat()
 	{
 		switch(_statToShow)
 		{
 			case NormalStat.HP:
-				return _hpInforSO.maxHP;
+				return _stats.playerHPInforSO.maxHP;
 			case NormalStat.FP:
-				return _fpInforSO.maxFP;
+				return _stats.playerFPInforSO.maxFP;
 			case NormalStat.ATK:
 				return _stats.BaseATK;
 			case NormalStat.DEF:
@@ -44,8 +84,18 @@ public class NormalStats : MonoBehaviour
 			case NormalStat.DODGE:
 				return _stats.BaseDodge;
 			default:
-				Debug.LogWarning("error in Upgradestat");
+				Debug.LogWarning("error in normalstat");
 				return 0;
 		}
+	}
+
+
+	void ChangeTempText()
+	{
+		_tempStatText.text = GetTempStat().ToString();
+	}
+	void ChangeText()
+	{
+		_statText.text = GetStat().ToString();
 	}
 }
