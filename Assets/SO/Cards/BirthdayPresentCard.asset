@@ -16,19 +16,23 @@ MonoBehaviour:
   cardDescription: '"My parents gave me a super cool present on my birthday."'
   cardEffectDescription: Heal 30% Max HP, become Joy
   fpCost: 3
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 7889630682203576722, guid: 9694df06ab4d68a44a305e953ffe1081, type: 3}
   emotionChange: 1
   hpHeal:
     percentAmount: 30
     flatAmount: 0
+    numberOfRounds: 0
   atkBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   defBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
+    numberOfRounds: 0
   level: 1
   upgradedCard: {fileID: 0}
