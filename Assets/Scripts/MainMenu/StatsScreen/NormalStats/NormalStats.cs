@@ -21,14 +21,6 @@ public class NormalStats : MonoBehaviour
 	[SerializeField] EmotionPointSO _tempStats;
 	[SerializeField] EmotionPointSO _stats;
 
-	void OnGUI()
-	{
-		if(GUILayout.Button("reset"))
-		{
-			ChangeText();
-		}
-	}
-
 	void Start()
 	{
 		_statText.text = GetStat().ToString();
