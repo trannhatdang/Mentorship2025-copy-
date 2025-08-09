@@ -23,7 +23,7 @@ public class FlyingDemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 10, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15, init: true);
 		charStatSO.SetStat(CharStat.DEF, 30, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
@@ -75,7 +75,7 @@ public class FlyingDemon : EnemyBase
 
 		if (_horrified)
 		{
-			modifier = 10.0f;
+			modifier = 2.0f;
 		}
 
 		canATK = false;
@@ -91,7 +91,7 @@ public class FlyingDemon : EnemyBase
 		// Implement the logic for when the enemy gets hit.
 		bool isOpposed = false;
 		bool isCrit = false;
-
+		Vector3 combatTxtoffset = new Vector3(-1, 1, 0);
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 		if (finalDamage != inDamage) isOpposed = true;
 
@@ -112,7 +112,7 @@ public class FlyingDemon : EnemyBase
 			// Player dodged the attack.
 			GetDodgeAnim(2, 0.15f);
 			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-			.GetCombatTextEffect("Dodge", transform.position);
+			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 			return; // No damage taken.
 		}
 
@@ -127,7 +127,7 @@ public class FlyingDemon : EnemyBase
 		.GetHitEffect(transform.position + offset);
 
 		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position
+		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset * 2
 						, isOpposed: isOpposed, isCrit: isCrit);
 
 

@@ -4,6 +4,7 @@ DATE: 2025-07-28
 DESCRIPTION: ThunderAtMidnight class that inherits from CardBase.
 This class implements the effect logic for the ThunderAtMidnight card.
 */
+using CustomObjectPool;
 using UnityEngine;
 
 public class ThunderAtMidnight : CardBase
@@ -19,8 +20,10 @@ public class ThunderAtMidnight : CardBase
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
         {
             Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
             return null; // Not enough FP to apply the effect
         }
+        playableListInforSO.player.isUsedCard = true;
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
         CardUIBase thisCardUI = GetComponent<CardUIBase>();

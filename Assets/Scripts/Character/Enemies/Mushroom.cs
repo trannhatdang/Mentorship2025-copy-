@@ -14,8 +14,8 @@ public class Mushroom : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 10f, init: true);
-		charStatSO.SetStat(CharStat.DEF, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15f, init: true);
+		charStatSO.SetStat(CharStat.DEF, 15, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 20, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
 	}
@@ -87,7 +87,7 @@ public class Mushroom : EnemyBase
 			_deepInDespair = true;
 			_turnsInDespair = 0;
 		}
-		else if(_turnsInDespair >= 5)
+		else if(_turnsInDespair >= 3)
 		{
 			_deepInDespair = false;
 			_turnsInDespair = 0;
@@ -124,11 +124,12 @@ public class Mushroom : EnemyBase
 	}
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
-		if(_deepInDespair)
+        Vector3 combatTxtoffset = new Vector3(-1, 2, 0);
+		if (_deepInDespair)
 		{
-		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-			    .GetCombatTextEffect("Invulnerable!", transform.position);
-		    return;
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+				.GetCombatTextEffect("Invulnerable!", transform.position + combatTxtoffset);
+			return;
 		}
 
 		bool isOpposed = false;
@@ -156,7 +157,7 @@ public class Mushroom : EnemyBase
 		    // Player dodged the attack.
 		    GetDodgeAnim(2, 0.15f);
 		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		    .GetCombatTextEffect("Dodge", transform.position);
+		    .GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 		    return; // No damage taken.
 		}
 
@@ -164,12 +165,12 @@ public class Mushroom : EnemyBase
 		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
-		Vector3 offset = new Vector3(-1, 0, 0);
+		Vector3 hitOffset = new Vector3(-1, 0, 0);
 		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
-		.GetHitEffect(transform.position + offset);
+		.GetHitEffect(transform.position + hitOffset);
 
 		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position
+		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 				, isOpposed: isOpposed, isCrit: isCrit);
 
 		if(hpInforSO.currentHP <= 0)

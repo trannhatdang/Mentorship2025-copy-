@@ -49,6 +49,9 @@ public class GameManager : MonoBehaviour
     */
     [SerializeField] private BoolEventChannelSO _endGameEventSO;
 
+    [Header("Insight")]
+    [SerializeField] private InsightSO _insightSO;
+
     private void OnEnable()
     {
         _turnEndEventSO.EventChannel += OnTurnEnd;
@@ -114,6 +117,14 @@ public class GameManager : MonoBehaviour
     {
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
+        if (val)
+        {
+            _insightSO.currentInsight += 100;
+        }
+        else
+        {
+            _insightSO.currentInsight += 10;
+        }
     }
     #endregion
     

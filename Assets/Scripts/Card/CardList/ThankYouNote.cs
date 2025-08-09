@@ -1,3 +1,4 @@
+using CustomObjectPool;
 using UnityEngine;
 
 public class ThankYouNote : CardBase
@@ -13,8 +14,11 @@ public class ThankYouNote : CardBase
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
         {
             Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+            .GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
             return null; // Not enough FP to apply the effect
         }
+        playableListInforSO.player.isUsedCard = true;
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
         CardUIBase thisCardUI = GetComponent<CardUIBase>();

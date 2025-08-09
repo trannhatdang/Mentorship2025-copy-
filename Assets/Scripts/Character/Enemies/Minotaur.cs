@@ -11,34 +11,34 @@ public class Minotaur : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 8f, init: true);
-		charStatSO.SetStat(CharStat.DEF, 30, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15f, init: true);
+		charStatSO.SetStat(CharStat.DEF, 10, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 25, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
 	}
 	public override void TurnBeginSkill()
 	{
 		_currTurn++;
-		if(_currTurn == 1)
+		if (_currTurn == 1)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Joy);
 		}
 
-		if(hpInforSO.currentHP / hpInforSO.maxHP <= 0.2f)
+		if (hpInforSO.currentHP / hpInforSO.maxHP <= 0.2f)
 		{
 			_seriousMode = true;
-			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 1.4f, false);
-			charStatSO.SetStat(CharStat.DEF, charStatSO.GetStat(CharStat.DEF) * 1.3f, false);
+			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 0.4f, false);
+			charStatSO.SetStat(CharStat.DEF, charStatSO.GetStat(CharStat.DEF) * 0.3f, false);
 			_passiveEventChannel.RaiseEvent("SeriousNow", true);
 		}
 
-		if(!_seriousMode && Random.Range(0, 2) == 0)
+		if (!_seriousMode && Random.Range(0, 2) == 0)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Joy);
 		}
 
 		_passiveEventChannel.RaiseEvent("CumulativeJoy", true, _turnsInJoy);
-		if(emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Joy)
+		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Joy)
 		{
 			_startedTurnInJoy = true;
 		}
@@ -46,16 +46,16 @@ public class Minotaur : EnemyBase
 
 	public override void TurnEndSkill()
 	{
-		if(_startedTurnInJoy && emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Joy)
+		if (_startedTurnInJoy && emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Joy)
 		{
 			_turnsInJoy++;
-			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 1.002f, false);
+			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 0.1f, false);
 		}
 	}
 
 	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState emotionState)
 	{
-		if(isCrit) 
+		if (isCrit)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Neutral);
 		}
@@ -64,11 +64,11 @@ public class Minotaur : EnemyBase
 	{
 		TurnBeginSkill();
 
-		if(!_seriousMode)
+		if (!_seriousMode)
 		{
 			if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
 			{
-			    EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+				EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
 			}
 		}
 
@@ -79,6 +79,8 @@ public class Minotaur : EnemyBase
 	}
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
+		Vector3 combatTxtoffset = new Vector3(-1, 1, 0);
+
 		bool isOpposed = false;
 		bool isCrit = false;
 
@@ -89,20 +91,20 @@ public class Minotaur : EnemyBase
 
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
 		{
-		    finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-		    isCrit = true;
+			finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
+			isCrit = true;
 		}
 
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    if(!_seriousMode) 
-		    {
-			    EmotionManager.OnDodgeEvent(emotionHandler);
-		    }
-		    GetDodgeAnim(2, 0.15f);
-		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		    .GetCombatTextEffect("Dodge", transform.position);
-		    return;
+			if (!_seriousMode)
+			{
+				EmotionManager.OnDodgeEvent(emotionHandler);
+			}
+			GetDodgeAnim(2, 0.15f);
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
+			return;
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
@@ -114,11 +116,11 @@ public class Minotaur : EnemyBase
 		.GetHitEffect(transform.position + offset);
 
 		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position
+		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 				, isOpposed: isOpposed, isCrit: isCrit);
 
 
-		if(!_seriousMode) 
+		if (!_seriousMode)
 		{
 			EmotionManager.OnHitEvent(emotionHandler);
 		}
@@ -126,7 +128,7 @@ public class Minotaur : EnemyBase
 
 		if (hpInforSO.currentHP <= 0)
 		{
-		    Death();
+			Death();
 		}
 	}
 }

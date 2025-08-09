@@ -48,15 +48,20 @@ public class CombatTextManager : MonoBehaviour
         ObjectPoolManager.UnRegisterPool(this, _pool);
     }
 
-    public void GetCombatTextEffect(string content, Vector3 worldPosition, bool isOpposed = false, bool isCrit = false)
+    public void GetCombatTextEffect(string content, Vector3 position, bool isOpposed = false, bool isCrit = false, bool isWorldPos = true)
     {
+        Vector2 actualPos = position;
+        if (isWorldPos)
+        {
+            Vector2 screenPoint = Camera.main.WorldToScreenPoint(position);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                _canvasRectTransform,
+                screenPoint,
+                (_canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : Camera.main,
+                out Vector2 localPos);
+            actualPos = localPos;
+        }
 
-        Vector2 screenPoint = Camera.main.WorldToScreenPoint(worldPosition);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _canvasRectTransform,
-            screenPoint,
-            (_canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : Camera.main,
-            out Vector2 localPos);
 
         CombatText combatText = _pool.GetElem();
 
@@ -85,7 +90,7 @@ public class CombatTextManager : MonoBehaviour
             combatText.SetColor(Color.blue);
         }
 
-        combatText.GetEffect(content, localPos, _combatTextOffset, _combatTextDuration);
+        combatText.GetEffect(content, actualPos, _combatTextOffset, _combatTextDuration);
         combatText.gameObject.SetActive(true);
     }
 }

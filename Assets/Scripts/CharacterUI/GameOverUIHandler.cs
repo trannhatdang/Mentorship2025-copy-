@@ -9,7 +9,7 @@ public class GameOverUIHandler : MonoBehaviour
     [SerializeField] BoolEventChannelSO _gameOver;
     [SerializeField] GameObject _panel;
     [SerializeField] TMP_Text _gameoverTMP;
-
+    [SerializeField] private TextMeshProUGUI _amountInsightPlus;
 
     [Header("Buttons")]
     [SerializeField] GameObject _retry;
@@ -31,11 +31,13 @@ public class GameOverUIHandler : MonoBehaviour
 	if(val)
 	{
 		_gameoverTMP.text = "YOU WON!";
+        _amountInsightPlus.text = "+100";
 		_retry.SetActive(true);
 	}
 	else
 	{
 		_gameoverTMP.text = "YOU LOST!";
+        _amountInsightPlus.text = "+10";
 		_retry.SetActive(true);
 	}
     }

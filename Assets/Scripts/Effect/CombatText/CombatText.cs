@@ -55,11 +55,11 @@ public class CombatText : MonoBehaviour
         // scaleSequence.Append(_rectTransform.DOScale(1f, duration * 0.5f).SetEase(Ease.InSine));
         // scaleSequence.Join(_rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.5f).SetEase(Ease.InOutSine));
 
-        _rectTransform.DOScale(1.5f, duration * 0.5f).SetEase(Ease.OutBack)
+        _rectTransform.DOScale(1.3f, duration * 0.7f).SetEase(Ease.OutBack)
         .OnComplete(()=>
         {
-            _rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.5f).SetEase(Ease.InOutSine);
-            _rectTransform.DOScale(1f, duration * 0.3f).SetEase(Ease.InSine).SetDelay(duration * 0.2f);
+            _rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.3f).SetEase(Ease.InOutSine);
+            _rectTransform.DOScale(1f, duration * 0.15f).SetEase(Ease.InSine).SetDelay(duration * 0.15f);
         });
 
     }

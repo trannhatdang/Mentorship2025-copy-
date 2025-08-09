@@ -25,8 +25,8 @@ public class Daemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 10, init: true);
-		charStatSO.SetStat(CharStat.DEF, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 20, init: true);
+		charStatSO.SetStat(CharStat.DEF, 20, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30, init: true);
 	}
@@ -125,7 +125,7 @@ public class Daemon : EnemyBase
 
 		if(_superAnger)
 		{
-			modifier = 10.0f;
+			modifier = 2.5f;
 		}
 
 		canATK = false;
@@ -140,7 +140,6 @@ public class Daemon : EnemyBase
 	{
 		bool isOpposed = false;
 		bool isCrit = false;
-
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 		if (finalDamage != inDamage) isOpposed = true;
 
