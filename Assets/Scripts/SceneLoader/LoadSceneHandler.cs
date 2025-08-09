@@ -46,7 +46,7 @@ public class LoadSceneHandler : MonoBehaviour
 
             // Start loading effect.
             _sceneLoader.StartLoading();
-            await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
+            await UniTask.Delay(TimeSpan.FromSeconds(_sceneLoader.GetEffectTime()), cancellationToken: this.GetCancellationTokenOnDestroy());
 
             // Time.timeScale = 0;
 
@@ -80,7 +80,7 @@ public class LoadSceneHandler : MonoBehaviour
             }
 
             // Wait to unload sceneLoader.
-            await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
+            await UniTask.Delay(TimeSpan.FromSeconds(_sceneLoader.GetEffectTime()), cancellationToken: this.GetCancellationTokenOnDestroy());
 
             await SceneManager.UnloadSceneAsync(SceneLoaderPath);
 
