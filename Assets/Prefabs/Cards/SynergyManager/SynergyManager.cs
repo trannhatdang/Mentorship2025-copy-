@@ -103,7 +103,7 @@ public class SynergyManager : MonoBehaviour
             // int reducedFPCost = totalFPCost / 2;
             int reducedFPCost = (int)(playableListInforSO.player.fPInforSO.maxFP * 0.3);
 
-            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
+            CombatTextManager.Instance?.
             GetCombatTextEffect("COMBO", transform.position);
 
             await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());

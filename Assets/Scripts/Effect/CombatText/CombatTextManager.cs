@@ -14,12 +14,13 @@ public class CombatTextManager : MonoBehaviour
     [SerializeField] private Canvas _canvas;
     private RectTransform _canvasRectTransform;
 
-
+    public static CombatTextManager Instance;
     private void Awake()
     {
         _pool = new ObjectPooler<CombatText>(_combatTxtPrefab, transform, _initNum);
 
-
+        Instance = this;
+        
         if (_canvas != null)
         {
             _canvasRectTransform = _canvas.GetComponent<RectTransform>();
@@ -37,15 +38,19 @@ public class CombatTextManager : MonoBehaviour
                 Debug.LogError("CombatTextManager không tìm thấy Canvas!", this);
             }
         }
+    
+        ObjectPoolManager.RegisterPool(this, _pool, isOverride: true);
     }
 
-    private void OnEnable()
+    private void Start()
     {
-        ObjectPoolManager.RegisterPool(this, _pool);
+        // ObjectPoolManager.RegisterPool(this, _pool);
     }
-    private void OnDisable()
+    private void OnDestroy()
     {
-        ObjectPoolManager.UnRegisterPool(this, _pool);
+
+        var ret = ObjectPoolManager.UnRegisterPool<CombatTextManager, CombatText>(this, _pool);
+        Debug.LogWarning(ret);
     }
 
     public void GetCombatTextEffect(string content, Vector3 position, bool isOpposed = false, bool isCrit = false, bool isWorldPos = true)

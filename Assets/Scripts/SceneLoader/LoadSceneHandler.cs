@@ -67,7 +67,7 @@ public class LoadSceneHandler : MonoBehaviour
             });
 
             // Time.timeScale = 1;
-
+            // await UniTask.Delay(1000);
             // Get end loading effect.
             _sceneLoader.EndLoading();
 

@@ -111,7 +111,7 @@ public class FlyingDemon : EnemyBase
 		{
 			// Player dodged the attack.
 			GetDodgeAnim(2, 0.15f);
-			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+			CombatTextManager.Instance?
 			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 			return; // No damage taken.
 		}
@@ -123,10 +123,10 @@ public class FlyingDemon : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
-		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+		HitEffectManager.Instance?
 		.GetHitEffect(transform.position + offset);
 
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		CombatTextManager.Instance?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset * 2
 						, isOpposed: isOpposed, isCrit: isCrit);
 
