@@ -6,6 +6,7 @@ public class StartButton : MonoBehaviour
     [SerializeField] private VoidEventChannelSO _onStartButtonMainMenuEventSO;
     [SerializeField] private VoidEventChannelSO _onSleepEndEventSO;
     [SerializeField] GameObject _stageSelectGB;
+    [SerializeField] private GameObject _fade;
 
     // Used thru button.
     void OnEnable()
@@ -18,7 +19,8 @@ public class StartButton : MonoBehaviour
     }
     void OpenStageSelect()
     {
-	    _stageSelectGB.SetActive(true);
+        _stageSelectGB.SetActive(true);
+        _fade.SetActive(true);
     }
 	
     public void StartCombatScene()
