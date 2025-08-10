@@ -14,10 +14,10 @@ public class Mushroom : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 15f, init: true);
-		charStatSO.SetStat(CharStat.DEF, 15, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 20, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15f * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 20 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	protected override void OnEnable()
 	{

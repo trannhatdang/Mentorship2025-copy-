@@ -11,10 +11,10 @@ public class Minotaur : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 15f, init: true);
-		charStatSO.SetStat(CharStat.DEF, 10, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 25, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15f * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 10 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 25 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	public override void TurnBeginSkill()
 	{

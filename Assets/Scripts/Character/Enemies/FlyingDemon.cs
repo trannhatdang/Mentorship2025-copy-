@@ -23,10 +23,10 @@ public class FlyingDemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 15, init: true);
-		charStatSO.SetStat(CharStat.DEF, 30, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 20 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	public override void TurnBeginSkill()
 	{
