@@ -320,6 +320,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2102272629}
     m_Modifications:
+    - target: {fileID: 1228560020056450185, guid: 0b6327ec96ba55e4b8d0349315bb32bc, type: 3}
+      propertyPath: m_Text
+      value: Main menu
+      objectReference: {fileID: 0}
     - target: {fileID: 6294971070691579429, guid: 0b6327ec96ba55e4b8d0349315bb32bc, type: 3}
       propertyPath: m_Name
       value: GameOverHandler
@@ -623,7 +627,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1928858270}
-  - {fileID: 1391028474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2690,10 +2693,10 @@ RectTransform:
   m_GameObject: {fileID: 1391028473}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.4, y: 2.4, z: 2.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 213937984}
+  m_Father: {fileID: 2102272629}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3909,6 +3912,7 @@ RectTransform:
   - {fileID: 245662992}
   - {fileID: 1882864124}
   - {fileID: 453493396}
+  - {fileID: 1391028474}
   - {fileID: 175055121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
