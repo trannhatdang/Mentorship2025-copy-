@@ -4,7 +4,11 @@ using UnityEngine;
 
 public class InstructionManager : MonoBehaviour
 {
+    [Header("Overview Ins")]
     [SerializeField] private List<InsElem> _insList = new List<InsElem>();
+
+    [Header("Enemy Ins")]
+    [SerializeField] private List<InsElem> _enemyInsList = new List<InsElem>();
     private int _curIns = 0;
     // private Canvas _canvas;
     private Transform _parent;
