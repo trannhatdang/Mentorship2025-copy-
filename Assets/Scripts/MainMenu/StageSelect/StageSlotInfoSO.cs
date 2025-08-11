@@ -10,12 +10,15 @@ public class StageSlotInfoSO : ScriptableObject
     public int loseReceivePoint = 10;
     public StageSlotInfoSO nextStageSlotInfoSO;
     public HPInforSO hpInforSO;
+    public int newStageLv = 0;
+    public string nameEnemy;
     public void ScaleUp()
     {
         scaleDam += 0.5f;
         winReceivePoint += 50;
         loseReceivePoint += 5;
         hpInforSO.maxHP *= 0.2f;
+        newStageLv++;
     }
 
     public void UnlockNextStage()

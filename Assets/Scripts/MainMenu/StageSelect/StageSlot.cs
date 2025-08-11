@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,7 @@ public class StageSlot : MonoBehaviour
     [SerializeField] private GameObject _fadeObj;
     private Button _chooseButton;
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
+    [SerializeField] private TextMeshProUGUI _nameTxt;
     private void Awake()
     {
         _chooseButton = GetComponent<Button>();
@@ -14,6 +16,8 @@ public class StageSlot : MonoBehaviour
     {
         if (_stageSlotInfoSO.isLock) LockStage();
         else UnlockStage();
+
+        UpdateName();
     }
     public void LockStage()
     {
@@ -25,5 +29,10 @@ public class StageSlot : MonoBehaviour
         _fadeObj.SetActive(false);
         _chooseButton.enabled = true;
     }
-
+    private void UpdateName()
+    {
+        _nameTxt.text = _stageSlotInfoSO.newStageLv == 0?
+                        _stageSlotInfoSO.nameEnemy 
+                        : _stageSlotInfoSO.nameEnemy + " +" + _stageSlotInfoSO.newStageLv.ToString();
+    }
 }
