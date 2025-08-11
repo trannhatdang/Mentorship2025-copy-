@@ -53,7 +53,8 @@ public class Health : MonoBehaviour
             while (_valueQueue.TryDequeue(out float value))
             {
                 // This is the "critical section" wanted to protect.
-                _hpInforSO.currentHP = Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP);
+                _hpInforSO.currentHP = (float)Math.Round(Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP), 1);
+
                 if (_hpInforSO.currentHP <= 0)
                 {
                     // Handle death logic here if needed.

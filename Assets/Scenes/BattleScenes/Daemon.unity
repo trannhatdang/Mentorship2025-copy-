@@ -3042,9 +3042,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _combatTxtPrefab: {fileID: 8274854464824616520, guid: 5c5ca0baf3b66ba45b9dda86267d2d45, type: 3}
-  _initNum: 10
-  _combatTextOffset: {x: 5, y: 5, z: 0}
-  _combatTextDuration: 0.5
   _canvas: {fileID: 213937983}
 --- !u!1 &1421177462
 GameObject:
@@ -4170,7 +4167,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &2102272629
 RectTransform:

@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,9 @@ public class FPbarUI : MonoBehaviour
 	[Tooltip("How fast the effect slider catches up to the main slider.")]
 	private float _effectCatchUpSpeed = 1f;
 	private bool _lockFPAnim = false;
+
+	[SerializeField] private TextMeshProUGUI _curFPTxt;
+	[SerializeField] private TextMeshProUGUI _maxFPTxt;
 
 	private CancellationTokenSource _cancellationSource;
 
@@ -43,6 +47,9 @@ public class FPbarUI : MonoBehaviour
 		_effectFPSlider.maxValue = _fpInforSO.maxFP;
 		_mainFPSlider.value = _fpInforSO.currentFP;
 		_effectFPSlider.value = _fpInforSO.currentFP;
+
+		_curFPTxt.text = _fpInforSO.currentFP.ToString();
+		_maxFPTxt.text = "/" + _fpInforSO.maxFP.ToString();
 	}
 
 	private void UpdateFocusPointUI()
@@ -74,6 +81,7 @@ public class FPbarUI : MonoBehaviour
 			// _effectFPSlider.value = _mainFPSlider.value;
 		}
 		// If fpDifference is 0, do nothing.
+		_curFPTxt.text = _fpInforSO.currentFP.ToString();
 	}
 
 	private async UniTask AnimateEffectSlider(Slider slid, CancellationToken cancellationToken)

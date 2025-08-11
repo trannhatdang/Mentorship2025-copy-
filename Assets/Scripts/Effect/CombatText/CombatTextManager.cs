@@ -7,7 +7,7 @@ public class CombatTextManager : MonoBehaviour
     [SerializeField] private GameObject _combatTxtPrefab;
     private int _initNum = 10;
     private Vector3 _combatTextOffset = new Vector3(5, 5, 0);
-    private float _combatTextDuration = 2f;
+    private float _combatTextDuration = 1.5f;
 
 
     [Header("Canvas Reference")]

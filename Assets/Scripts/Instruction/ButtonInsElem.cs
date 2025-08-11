@@ -11,10 +11,10 @@ public class ButtonInsElem : InsElem
         _button = GetComponent<Button>();
         if(GameConfig.IsFirstGame) _button.onClick.AddListener(GetNextInstruction);
     }
-    // private void OnDestroy()
-    // {
-    //     _button.onClick.RemoveListener(GetNextInstruction);
-    // }
+    private void OnDestroy()
+    {
+        _button.onClick.RemoveListener(GetNextInstruction);
+    }
     public override void ActiveIns()
     {
         base.ActiveIns();
@@ -24,7 +24,7 @@ public class ButtonInsElem : InsElem
     {
         _endInstructionEventSO.RaiseEvent();
         _getInstructionEventSO.RaiseEvent();
-        _button.onClick.RemoveListener(GetNextInstruction);
+        // _button.onClick.RemoveListener(GetNextInstruction);
 
     }
 }

@@ -464,7 +464,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1928858270}
-  - {fileID: 1391028474}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2492,10 +2491,10 @@ RectTransform:
   m_GameObject: {fileID: 1391028473}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.4, y: 2.4, z: 2.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 213937984}
+  m_Father: {fileID: 2102272629}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2515,9 +2514,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _combatTxtPrefab: {fileID: 8274854464824616520, guid: 5c5ca0baf3b66ba45b9dda86267d2d45, type: 3}
-  _initNum: 10
-  _combatTextOffset: {x: 5, y: 5, z: 0}
-  _combatTextDuration: 0.5
   _canvas: {fileID: 213937983}
 --- !u!1 &1421177462
 GameObject:
@@ -3731,6 +3727,7 @@ RectTransform:
   - {fileID: 245662992}
   - {fileID: 706749637}
   - {fileID: 813024860}
+  - {fileID: 1391028474}
   - {fileID: 1449050303}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

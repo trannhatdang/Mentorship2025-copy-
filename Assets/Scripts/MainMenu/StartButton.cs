@@ -22,9 +22,10 @@ public class StartButton : MonoBehaviour
         _stageSelectGB.SetActive(true);
         _fade.SetActive(true);
     }
-	
+
     public void StartCombatScene()
     {
         _onStartButtonMainMenuEventSO.RaiseEvent();
+        GameConfig.IsFirstGame = false;
     }
 }

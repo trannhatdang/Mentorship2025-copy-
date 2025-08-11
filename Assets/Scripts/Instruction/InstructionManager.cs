@@ -33,7 +33,7 @@ public class InstructionManager : MonoBehaviour
         if (GameConfig.IsFirstGame)
         {
             GetInstruction();
-            GameConfig.IsFirstGame = false;
+            // GameConfig.IsFirstGame = false;
         }
         else
         {
@@ -43,27 +43,46 @@ public class InstructionManager : MonoBehaviour
     }
     public void GetInstruction()
     {
-        if (_curIns >= _insList.Count)
+        // if (_curIns >= _insList.Count)
+        // {
+        //     _panel.gameObject.SetActive(false);
+        //     return;
+        // }
+
+        // _panel.gameObject.SetActive(true);
+        // _parent = _insList[_curIns].transform.parent;
+        // _insList[_curIns].transform.SetParent(_panel.gameObject.transform);
+        // _insList[_curIns].ActiveIns();
+
+        if (_insList.Count == 0)
         {
             _panel.gameObject.SetActive(false);
             return;
         }
 
         _panel.gameObject.SetActive(true);
-        _parent = _insList[_curIns].transform.parent;
-        _insList[_curIns].transform.SetParent(_panel.gameObject.transform);
-        _insList[_curIns].ActiveIns();
-        // _insList[_curIns].transform.SetAsLastSibling();
+        _parent = _insList[0].transform.parent;
+        _insList[0].transform.SetParent(_panel.gameObject.transform);
+        _insList[0].ActiveIns();
+
     }
     public void EndInstruction()
     {
+
+        // if (_curIns >= _insList.Count)
+        // {
+        //     _panel.gameObject.SetActive(false);
+        //     return;
+        // }
+        // _insList[_curIns].transform.SetParent(_parent);
+        // _curIns++;
         
-        if (_curIns >= _insList.Count)
+        if (_insList.Count == 0)
         {
             _panel.gameObject.SetActive(false);
             return;
         }
-        _insList[_curIns].transform.SetParent(_parent);
-        _curIns++;
+        _insList[0].transform.SetParent(_parent);
+        _insList.RemoveAt(0);
     }
 }
