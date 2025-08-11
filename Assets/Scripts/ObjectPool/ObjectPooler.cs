@@ -29,6 +29,7 @@ public class ObjectPooler<T>
         if (_pool.Count == 0)
         {
             GameObject elem = GameObject.Instantiate(_prefab, _poolHolder.position, Quaternion.identity);
+            elem.transform.SetParent(_poolHolder.transform);
             T elemT = elem.GetComponent<T>();
             return elemT;
         }

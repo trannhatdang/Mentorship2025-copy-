@@ -5,9 +5,9 @@ public class CombatTextManager : MonoBehaviour
 {
     private ObjectPooler<CombatText> _pool;
     [SerializeField] private GameObject _combatTxtPrefab;
-    [SerializeField] private int _initNum = 10;
-    [SerializeField] private Vector3 _combatTextOffset = new Vector3(0, 50, 0);
-    [SerializeField] private float _combatTextDuration = 3f;
+    private int _initNum = 10;
+    private Vector3 _combatTextOffset = new Vector3(5, 5, 0);
+    private float _combatTextDuration = 2f;
 
 
     [Header("Canvas Reference")]
@@ -87,7 +87,7 @@ public class CombatTextManager : MonoBehaviour
                 combatText.SetColor(Color.white);
             }
             if (isCrit) content = "Crit " + content;
-            if (isOpposed) content = "Counter " + content;
+            if (isOpposed) content = "Clash " + content;
         }
         // Dodge.
         else
@@ -97,5 +97,6 @@ public class CombatTextManager : MonoBehaviour
 
         combatText.GetEffect(content, actualPos, _combatTextOffset, _combatTextDuration);
         combatText.gameObject.SetActive(true);
+        _pool.ReturnPool(combatText);
     }
 }

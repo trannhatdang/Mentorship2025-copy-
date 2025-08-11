@@ -29,6 +29,7 @@ public class HitEffectManager : MonoBehaviour
 
         hitObj.transform.position = pos;
         hitObj.gameObject.SetActive(true);
+        _pool.ReturnPool(hitObj);
         return hitObj;
     }
 }

@@ -5,7 +5,7 @@ public class JoyEmotion : EffectEmotionBase
     // Ref in GameManager.
     [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
     [SerializeField] private HPInforSO _hpInforSO;
-    [SerializeField] float _healAmount = 10f; // Amount of health to heal each turn
+    private float _healAmount = 10f; // Amount of health to heal each turn
     public override void RegisterEffect()
     {
         base.RegisterEffect();
