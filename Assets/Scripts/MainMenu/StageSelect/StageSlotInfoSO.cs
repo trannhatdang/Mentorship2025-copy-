@@ -7,7 +7,7 @@ public class StageSlotInfoSO : ScriptableObject
     public bool isLock = true;
     public float scaleDam = 1f;
     public int winReceivePoint = 100;
-    public int loseReceivePoint = 10;
+    public int loseReceivePoint = 5;
     public StageSlotInfoSO nextStageSlotInfoSO;
     public HPInforSO hpInforSO;
     public int newStageLv = 0;
@@ -16,7 +16,7 @@ public class StageSlotInfoSO : ScriptableObject
     {
         scaleDam += 0.5f;
         winReceivePoint += 50;
-        loseReceivePoint += 5;
+        loseReceivePoint += 1;
         hpInforSO.maxHP *= 1.2f;
         newStageLv++;
     }

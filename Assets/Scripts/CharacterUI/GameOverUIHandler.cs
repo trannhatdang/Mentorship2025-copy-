@@ -14,6 +14,10 @@ public class GameOverUIHandler : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] GameObject _retry;
     [SerializeField] GameObject _nextstage;
+
+    [Tooltip("This property is depend on each stage.")]
+    [Header("Stage Info")]
+    [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
     void OnEnable()
     {
 	    _gameOver.EventChannel += OpenPanel;
@@ -31,13 +35,13 @@ public class GameOverUIHandler : MonoBehaviour
 	if(val)
 	{
 		_gameoverTMP.text = "YOU WON!";
-        _amountInsightPlus.text = "+100";
+        _amountInsightPlus.text = "+" + _stageSlotInfoSO.winReceivePoint.ToString();
 		_retry.SetActive(true);
 	}
 	else
 	{
 		_gameoverTMP.text = "YOU LOST!";
-        _amountInsightPlus.text = "+10";
+        _amountInsightPlus.text = "+" + _stageSlotInfoSO.loseReceivePoint.ToString();
 		_retry.SetActive(true);
 	}
     }

@@ -52,6 +52,10 @@ public class GameManager : MonoBehaviour
     [Header("Insight")]
     [SerializeField] private InsightSO _insightSO;
 
+    [Tooltip("This property is depend on each stage.")]
+    [Header("Stage Info")]
+    [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
+
     private void OnEnable()
     {
         _turnEndEventSO.EventChannel += OnTurnEnd;
@@ -75,7 +79,7 @@ public class GameManager : MonoBehaviour
     }
     private void OnDestroy()
     {
-        
+
     }
     private async void Start()
     {
@@ -119,15 +123,15 @@ public class GameManager : MonoBehaviour
         _currentTotalTurn = 0;
         if (val)
         {
-            _insightSO.currentInsight += 100;
+            _insightSO.currentInsight += _stageSlotInfoSO.winReceivePoint;
         }
         else
         {
-            _insightSO.currentInsight += 10;
+            _insightSO.currentInsight += _stageSlotInfoSO.loseReceivePoint;
         }
     }
     #endregion
-    
+
     private void IncreaseTotalTurn()
     {
         _currentTotalTurn++;

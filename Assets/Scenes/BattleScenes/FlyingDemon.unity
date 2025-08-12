@@ -377,6 +377,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2102272629}
     m_Modifications:
+    - target: {fileID: 104851386767011954, guid: 0b6327ec96ba55e4b8d0349315bb32bc, type: 3}
+      propertyPath: _stageSlotInfoSO
+      value: 
+      objectReference: {fileID: 11400000, guid: ddb8cd50c7cf02540b5ec72b705c3da6, type: 2}
     - target: {fileID: 1228560020056450185, guid: 0b6327ec96ba55e4b8d0349315bb32bc, type: 3}
       propertyPath: m_Text
       value: Main menu
@@ -3362,6 +3366,10 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 922333535}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _stageSlotInfoSO
+      value: 
+      objectReference: {fileID: 11400000, guid: ddb8cd50c7cf02540b5ec72b705c3da6, type: 2}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _endTotalTurnEventSO
       value: 

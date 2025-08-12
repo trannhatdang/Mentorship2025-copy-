@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
-    [SerializeField] protected StageSlotInfoSO stageSlotInfoSO; 
+    [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
     protected override void Awake()
     {
         base.Awake();
@@ -130,6 +130,7 @@ public class EnemyBase : CharacterBase
 
         stageSlotInfoSO.UnlockNextStage();
         stageSlotInfoSO.ScaleUp();
+
     }
     #endregion
 
