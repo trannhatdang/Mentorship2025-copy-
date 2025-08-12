@@ -6,5 +6,6 @@ public class NormalInsElem : InsElem
     {
         base.ActiveIns();
         activeInsEventSO.RaiseEvent(true);
+        Debug.Log("ins elem");
     }
 }

@@ -831,6 +831,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _insManager: {fileID: 7462793889693368556}
   _text: {fileID: 2031684145704304625}
+  _isActive: 0
   _activeInsEventSO: {fileID: 11400000, guid: e9b682f7171361c4fa2c5184bf8457dc, type: 2}
 --- !u!1 &256394749664572951
 GameObject:
@@ -3613,10 +3614,10 @@ RectTransform:
   - {fileID: 1064876339232046579}
   m_Father: {fileID: 6723528525948974907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300.23648, y: -732}
-  m_SizeDelta: {x: 400, y: 400}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1758979084215366127
 CanvasRenderer:
@@ -4907,14 +4908,14 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4581511038011123361}
-  - {fileID: 5440290689770553432}
   - {fileID: 7069248137142790398}
+  - {fileID: 5440290689770553432}
   m_Father: {fileID: 6723528525948974907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300.23648, y: -168}
-  m_SizeDelta: {x: 400, y: 400}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3029349141521697416
 CanvasRenderer:
@@ -6584,7 +6585,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &276874745596271114
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10452,7 +10453,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7303207667543090633
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10628,7 +10629,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4772198754902340083}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -10638,7 +10639,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.4, y: -118.8}
+  m_AnchoredPosition: {x: 1.4000778, y: -118.80006}
   m_SizeDelta: {x: 332.705, y: 61.070984}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1834681327494877032
@@ -10962,10 +10963,10 @@ RectTransform:
   - {fileID: 519207854669526021}
   m_Father: {fileID: 6723528525948974907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 912.0365, y: -168}
-  m_SizeDelta: {x: 400, y: 400}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7529448401911216620
 CanvasRenderer:
@@ -15327,10 +15328,10 @@ RectTransform:
   - {fileID: 1495505514169004277}
   m_Father: {fileID: 6723528525948974907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 912.0365, y: -732}
-  m_SizeDelta: {x: 400, y: 400}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5736319548472383522
 CanvasRenderer:
@@ -17812,10 +17813,10 @@ RectTransform:
   - {fileID: 6973485081992147807}
   m_Father: {fileID: 276874745596271114}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 400, y: -225}
+  m_SizeDelta: {x: 800, y: 450}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4430097025926284996
 CanvasRenderer:
@@ -17867,8 +17868,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c2c085b7f962444fbb77b646f8bb0cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _insManager: {fileID: 0}
+  _insManager: {fileID: 6353297581397165393}
   _text: {fileID: 1254429141094786260}
+  _isActive: 0
   _activeInsEventSO: {fileID: 11400000, guid: 1fcf89d9651bc3744a1d28890109a7a3, type: 2}
 --- !u!1 &8109624196671437355
 GameObject:

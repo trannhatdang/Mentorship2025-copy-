@@ -6,11 +6,11 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private InstructionManager _insManager;
     [SerializeField] private TextMeshProUGUI _text;
-    private bool _isActive = false;
+    public bool _isActive = false;
 
     // Ref in InsElem class.
     [SerializeField] private BoolEventChannelSO _activeInsEventSO;
-    private void Start()
+    private void Awake()
     {
         _activeInsEventSO.EventChannel += ActivePanel;
     }
@@ -19,9 +19,10 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-
+        Debug.Log("click");
         if (_isActive)
         {
+            Debug.Log("is active");
             _insManager.EndInstruction();
             _insManager.GetInstruction();
         }
@@ -30,6 +31,6 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
     {
         _text.gameObject.SetActive(val);
         _isActive = val;
-
+        Debug.Log("call method active");
     }
 }
