@@ -6,7 +6,7 @@ public class StageSlot : MonoBehaviour
 {
     [SerializeField] private GameObject _fadeObj;
     private Button _chooseButton;
-    [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
+    [SerializeField] protected StageSlotInfoSO _stageSlotInfoSO;
     [SerializeField] private TextMeshProUGUI _nameTxt;
     private void Awake()
     {

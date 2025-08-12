@@ -5,30 +5,34 @@ using UnityEngine;
 public class InstructionManager : MonoBehaviour
 {
     [Header("Overview Ins")]
-    [SerializeField] private List<InsElem> _insList = new List<InsElem>();
+    [SerializeField] protected List<InsElem> insList = new List<InsElem>();
 
     [Header("Enemy Ins")]
-    [SerializeField] private List<InsElem> _enemyInsList = new List<InsElem>();
-    private int _curIns = 0;
-    // private Canvas _canvas;
-    private Transform _parent;
-    [SerializeField] private InstructPanel _panel;
-    [SerializeField] private VoidEventChannelSO _getInstructionEventSO;
-    [SerializeField] private VoidEventChannelSO _endInstructionEventSO;
-    private void Awake()
+   
+
+    // private Canvas canvas;
+    protected Transform parent;
+    [SerializeField] protected InstructPanel panel;
+
+    // Ref in StageSlot.
+    [SerializeField] protected VoidEventChannelSO getInstructionEventSO;
+    [SerializeField] protected VoidEventChannelSO endInstructionEventSO;
+
+    protected virtual void Awake()
     {
-        // _canvas = GetComponent<Canvas>();
+        // canvas = GetComponent<Canvas>();
     }
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
-        _getInstructionEventSO.EventChannel += GetInstruction;
-        _endInstructionEventSO.EventChannel += EndInstruction;
+        getInstructionEventSO.EventChannel += GetInstruction;
+        endInstructionEventSO.EventChannel += EndInstruction;
     }
-    private void OnDisable() {
-        _getInstructionEventSO.EventChannel -= GetInstruction;
-        _endInstructionEventSO.EventChannel -= EndInstruction;
+    protected virtual void OnDisable()
+    {
+        getInstructionEventSO.EventChannel -= GetInstruction;
+        endInstructionEventSO.EventChannel -= EndInstruction;
     }
-    private void Start()
+    protected virtual void Start()
     {
         if (GameConfig.IsFirstGame)
         {
@@ -37,52 +41,33 @@ public class InstructionManager : MonoBehaviour
         }
         else
         {
-            _panel.ActivePanel(false);
-            _panel.gameObject.SetActive(false);
+            panel.ActivePanel(false);
+            panel.gameObject.SetActive(false);
         }
     }
-    public void GetInstruction()
+    public virtual void GetInstruction()
     {
-        // if (_curIns >= _insList.Count)
-        // {
-        //     _panel.gameObject.SetActive(false);
-        //     return;
-        // }
-
-        // _panel.gameObject.SetActive(true);
-        // _parent = _insList[_curIns].transform.parent;
-        // _insList[_curIns].transform.SetParent(_panel.gameObject.transform);
-        // _insList[_curIns].ActiveIns();
-
-        if (_insList.Count == 0)
+        if (insList.Count == 0)
         {
-            _panel.gameObject.SetActive(false);
+            panel.gameObject.SetActive(false);
             return;
         }
 
-        _panel.gameObject.SetActive(true);
-        _parent = _insList[0].transform.parent;
-        _insList[0].transform.SetParent(_panel.gameObject.transform);
-        _insList[0].ActiveIns();
+        panel.gameObject.SetActive(true);
+        parent = insList[0].transform.parent;
+        insList[0].transform.SetParent(panel.gameObject.transform);
+        insList[0].ActiveIns();
 
     }
-    public void EndInstruction()
+    public virtual void EndInstruction()
     {
-
-        // if (_curIns >= _insList.Count)
-        // {
-        //     _panel.gameObject.SetActive(false);
-        //     return;
-        // }
-        // _insList[_curIns].transform.SetParent(_parent);
-        // _curIns++;
-        
-        if (_insList.Count == 0)
+        if (insList.Count == 0)
         {
-            _panel.gameObject.SetActive(false);
+            panel.gameObject.SetActive(false);
             return;
         }
-        _insList[0].transform.SetParent(_parent);
-        _insList.RemoveAt(0);
+        insList[0].transform.SetParent(parent);
+        insList.RemoveAt(0);
     }
+
 }

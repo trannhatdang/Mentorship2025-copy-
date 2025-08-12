@@ -136,7 +136,7 @@ public class FlyingDemon : EnemyBase
 		if (hpInforSO.currentHP <= 0)
 		{
 			Death();
-			GameConfig.IsFirstWinEnemy = true;
+			if( stageSlotInfoSO.newStageLv == 1 && !GameConfig.IsFirstGame) GameConfig.IsFirstWinEnemy = true;
 		}
 	}
 

@@ -6,7 +6,7 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private InstructionManager _insManager;
     [SerializeField] private TextMeshProUGUI _text;
-    public bool _isActive = false;
+    private bool _isActive = false;
 
     // Ref in InsElem class.
     [SerializeField] private BoolEventChannelSO _activeInsEventSO;

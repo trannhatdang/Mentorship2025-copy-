@@ -14,10 +14,10 @@ public class StageSlotInfoSO : ScriptableObject
     public string nameEnemy;
     public void ScaleUp()
     {
-        scaleDam += 0.5f;
+        scaleDam += 0.3f;
         winReceivePoint += 50;
         loseReceivePoint += 1;
-        hpInforSO.maxHP *= 1.2f;
+        hpInforSO.maxHP *= 1.3f;
         newStageLv++;
     }
 

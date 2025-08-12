@@ -10,5 +10,5 @@ public class GameConfig
     public const int PlayableMaxNumInComBat = 2;
 
     public static bool IsFirstGame = true;
-    public static bool IsFirstWinEnemy = false;
+    public static bool IsFirstWinEnemy = true;
 }
