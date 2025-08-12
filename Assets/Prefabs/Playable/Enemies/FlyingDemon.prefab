@@ -117,7 +117,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4867913, y: 1.4867913, z: 1.4867913}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5228193666963191238}
@@ -234,6 +234,7 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
   hpInforSO: {fileID: 11400000, guid: 849135210b8ce1745a946477732c1b96, type: 2}
+  stageSlotInfoSO: {fileID: 11400000, guid: ddb8cd50c7cf02540b5ec72b705c3da6, type: 2}
   _onMissedAttack: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
 --- !u!1001 &17605523200880306
 PrefabInstance:
@@ -432,12 +433,24 @@ PrefabInstance:
       value: Shadow
       objectReference: {fileID: 0}
     - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.0563083
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.0563083
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.0563083
+      objectReference: {fileID: 0}
+    - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.04
+      value: -0.49
       objectReference: {fileID: 0}
     - target: {fileID: 4631413877831849514, guid: c6faa225f2e3b0041b15d722887ffba5, type: 3}
       propertyPath: m_LocalPosition.z

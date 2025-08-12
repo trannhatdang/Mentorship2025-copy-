@@ -8,4 +8,7 @@ public class GameConfig
     public const float CritIncDam = 25f;
 
     public const int PlayableMaxNumInComBat = 2;
+
+    public static bool IsFirstGame = true;
+    public static bool IsFirstWinEnemy = true;
 }

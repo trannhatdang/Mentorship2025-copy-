@@ -1,6 +1,7 @@
 using System;
 using System.Threading; // Required for CancellationTokenSource
 using Cysharp.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,8 @@ public class HealthbarUI : MonoBehaviour
     [SerializeField] private float _effectCatchUpSpeed = 0.5f;
 
     private float _targetValueForEffectSlider;
+    [SerializeField] private TextMeshProUGUI _curHpTxt;
+    [SerializeField] private TextMeshProUGUI _maxHpTxt;
     
     // Used to manage the cancellation of the animation unitask of effect hp.
     private CancellationTokenSource _cancellationSource;
@@ -47,6 +50,9 @@ public class HealthbarUI : MonoBehaviour
         _effectHPSlider.maxValue = _hpInforSO.maxHP;
         _mainHPSlider.value = _hpInforSO.currentHP;
         _effectHPSlider.value = _hpInforSO.currentHP;
+
+        _maxHpTxt.text = "/" + _hpInforSO.maxHP.ToString();
+        _curHpTxt.text = _hpInforSO.currentHP.ToString();
     }
 
     private void UpdateHealthUI()
@@ -70,6 +76,7 @@ public class HealthbarUI : MonoBehaviour
             _mainHPSlider.value = _hpInforSO.currentHP;
         }
         // If healthDifference is 0, do nothing.
+        _curHpTxt.text = _hpInforSO.currentHP.ToString();
     }
 
     private async UniTask AnimateEffectSlider(CancellationToken cancellationToken)

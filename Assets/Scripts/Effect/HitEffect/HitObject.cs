@@ -17,6 +17,6 @@ public class HitObject : MonoBehaviour
     public void OnEffectEnd()
     {
         gameObject.SetActive(false);
-        ObjectPoolManager.ReturnToPool<HitEffectManager, HitObject>(this); 
+        // ObjectPoolManager.ReturnToPool<HitEffectManager, HitObject>(this); 
     }
 }

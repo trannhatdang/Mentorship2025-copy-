@@ -11,10 +11,10 @@ public class Minotaur : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 15f, init: true);
-		charStatSO.SetStat(CharStat.DEF, 10, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 25, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15f * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 10 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 25 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	public override void TurnBeginSkill()
 	{
@@ -102,7 +102,7 @@ public class Minotaur : EnemyBase
 				EmotionManager.OnDodgeEvent(emotionHandler);
 			}
 			GetDodgeAnim(2, 0.15f);
-			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+			CombatTextManager.Instance?
 			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 			return;
 		}
@@ -112,10 +112,10 @@ public class Minotaur : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
-		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+		HitEffectManager.Instance?
 		.GetHitEffect(transform.position + offset);
 
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		CombatTextManager.Instance?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 				, isOpposed: isOpposed, isCrit: isCrit);
 

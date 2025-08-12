@@ -23,10 +23,10 @@ public class FlyingDemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 15, init: true);
-		charStatSO.SetStat(CharStat.DEF, 30, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 20 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	public override void TurnBeginSkill()
 	{
@@ -111,7 +111,7 @@ public class FlyingDemon : EnemyBase
 		{
 			// Player dodged the attack.
 			GetDodgeAnim(2, 0.15f);
-			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+			CombatTextManager.Instance?
 			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 			return; // No damage taken.
 		}
@@ -123,10 +123,10 @@ public class FlyingDemon : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
-		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+		HitEffectManager.Instance?
 		.GetHitEffect(transform.position + offset);
 
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		CombatTextManager.Instance?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset * 2
 						, isOpposed: isOpposed, isCrit: isCrit);
 
@@ -136,6 +136,7 @@ public class FlyingDemon : EnemyBase
 		if (hpInforSO.currentHP <= 0)
 		{
 			Death();
+			if( stageSlotInfoSO.newStageLv == 1 && !GameConfig.IsFirstGame) GameConfig.IsFirstWinEnemy = true;
 		}
 	}
 

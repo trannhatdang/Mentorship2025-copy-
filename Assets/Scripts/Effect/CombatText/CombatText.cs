@@ -20,7 +20,7 @@ public class CombatText : MonoBehaviour
         DOTween.Kill(_rectTransform);
         DOTween.Kill(_content);
 
-        ObjectPoolManager.ReturnToPool<CombatTextManager, CombatText>(this);
+        // ObjectPoolManager.ReturnToPool<CombatTextManager, CombatText>(this);
     }
 
 
@@ -58,8 +58,11 @@ public class CombatText : MonoBehaviour
         _rectTransform.DOScale(1.3f, duration * 0.7f).SetEase(Ease.OutBack)
         .OnComplete(()=>
         {
-            _rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 50f, duration * 0.3f).SetEase(Ease.InOutSine);
-            _rectTransform.DOScale(1f, duration * 0.15f).SetEase(Ease.InSine).SetDelay(duration * 0.15f);
+            _rectTransform.DOAnchorPosY(_rectTransform.localPosition.y + 100f, duration * 0.3f).SetEase(Ease.InOutSine);
+            _rectTransform.DOScale(1f, duration * 0.15f).SetEase(Ease.InSine).SetDelay(duration * 0.15f).OnComplete(()=>
+            {
+                // ObjectPoolManager.ReturnToPool<CombatTextManager, CombatText>(this);
+            });
         });
 
     }

@@ -25,10 +25,10 @@ public class Daemon : EnemyBase
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 20, init: true);
-		charStatSO.SetStat(CharStat.DEF, 20, init: true);
-		charStatSO.SetStat(CharStat.Dodge, 15, init: true);
-		charStatSO.SetStat(CharStat.Crit, 30, init: true);
+		charStatSO.SetStat(CharStat.ATK, 20 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.DEF, 20 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Dodge, 15 * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 	}
 	public async override void BeginTurn()
 	{
@@ -155,7 +155,7 @@ public class Daemon : EnemyBase
 		{
 		    EmotionManager.OnDodgeEvent(emotionHandler);
 		    GetDodgeAnim(2, 0.15f);
-		    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		    CombatTextManager.Instance?
 		    .GetCombatTextEffect("Dodge", transform.position);
 		    return; 
 		}
@@ -165,11 +165,11 @@ public class Daemon : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 hitOffset = new Vector3(-1, 0, 0);
-		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+		HitEffectManager.Instance?
 		.GetHitEffect(transform.position + hitOffset);
 
 		Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		CombatTextManager.Instance?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
 				, isOpposed: isOpposed, isCrit: isCrit);
 
