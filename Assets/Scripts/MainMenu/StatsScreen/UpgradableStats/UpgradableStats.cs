@@ -103,6 +103,7 @@ public class UpgradableStats : MonoBehaviour
 	void ChangeStarting()
 	{
 		_startingValue = GetTempStats();
+		OnTempStatsChange();
 	}
 
 	void OnTempStatsChange()
