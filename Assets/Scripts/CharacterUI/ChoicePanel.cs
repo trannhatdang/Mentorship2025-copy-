@@ -2,6 +2,7 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.UI;
 
 public class ChoicePanel : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class ChoicePanel : MonoBehaviour
     [SerializeField] private GameObject _choosingCardGB;
     [SerializeField] private GameObject _choiceContainer;
     [SerializeField] private GameObject _atkButton;
+    private Button _atkButtonComponent;
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
@@ -33,6 +35,7 @@ public class ChoicePanel : MonoBehaviour
     private void Start()
     {
         SetActiveChoicePanel(false);
+	_atkButtonComponent = _atkButton?.GetComponent<Button>();
     }
     public void TurnOnNeutralChoiceMode()
     {
@@ -105,6 +108,7 @@ public class ChoicePanel : MonoBehaviour
     }
     private void InactiveAtkButton()
     {
+	_atkButtonComponent.interactable = false;
         Vector3 initAtkButtonScale = _atkButton.transform.localScale;
         _atkButton.transform.DOScale(_atkButton.transform.localScale + Vector3.one, 0.2f)
         .SetEase(Ease.InOutQuad)
@@ -121,7 +125,7 @@ public class ChoicePanel : MonoBehaviour
     }
     private void ActiveAtkButton()
     {
-
+	_atkButtonComponent.interactable = true;
         _atkButton.SetActive(true);
     }
 }
