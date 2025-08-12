@@ -149,9 +149,10 @@ public class EmotionPointSO : ScriptableObject
 				break;
 			case EmotionState.Anger:
 				BaseATK += AngerPoint - 1;
+				BaseCrit += AngerPoint * 0.2f;
 				break;
 			case EmotionState.Fear:
-				BaseDodge += FearPoint - 1;
+				BaseDodge += FearPoint * 0.2f;
 				break;
 			default:
 				break;
@@ -171,9 +172,10 @@ public class EmotionPointSO : ScriptableObject
 				break;
 			case EmotionState.Anger:
 				BaseATK -= AngerPoint;
+				BaseCrit -= (AngerPoint + 1) * 0.2f;
 				break;
 			case EmotionState.Fear:
-				BaseDodge -= FearPoint;
+				BaseDodge -= (FearPoint + 1) * 0.2f;
 				break;
 			default:
 				break;

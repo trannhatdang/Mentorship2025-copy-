@@ -17,7 +17,7 @@ public class StageSlotInfoSO : ScriptableObject
         scaleDam += 0.5f;
         winReceivePoint += 50;
         loseReceivePoint += 5;
-        hpInforSO.maxHP *= 0.2f;
+        hpInforSO.maxHP *= 1.2f;
         newStageLv++;
     }
 
