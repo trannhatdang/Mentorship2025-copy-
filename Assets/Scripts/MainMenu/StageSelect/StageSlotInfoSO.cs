@@ -19,6 +19,8 @@ public class StageSlotInfoSO : ScriptableObject
         loseReceivePoint += 1;
         hpInforSO.maxHP *= 1.3f;
         newStageLv++;
+
+        hpInforSO.maxHP = (float)System.Math.Round(hpInforSO.maxHP, 0);
     }
 
     public void UnlockNextStage()

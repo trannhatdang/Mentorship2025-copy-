@@ -117,11 +117,11 @@ public class EnemyBase : CharacterBase
 
         if (hpInforSO.currentHP <= 0)
         {
-            Death();
+            _ = Death();
         }
 
     }
-    protected async void Death()
+    protected virtual async UniTask Death()
     {
         animator.SetTrigger("Death");
         await UniTask.Delay(1500);
