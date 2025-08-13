@@ -49,6 +49,7 @@ public class Minotaur : EnemyBase
 		if (_startedTurnInJoy && emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Joy)
 		{
 			_turnsInJoy++;
+			_passiveEventChannel.RaiseEvent("CumulativeJoy", true, _turnsInJoy);
 			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 0.1f, false);
 		}
 	}
