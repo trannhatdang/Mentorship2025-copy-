@@ -82,12 +82,12 @@ public class Mushroom : EnemyBase
 
 		if(!_deepInDespair && _turnsInSorrow == 2)
 		{
-			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 0);
+			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 3);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
 			_deepInDespair = true;
 			_turnsInDespair = 0;
 		}
-		else if(_turnsInDespair >= 3)
+		else if(_turnsInDespair >= 2)
 		{
 			_deepInDespair = false;
 			_turnsInDespair = 0;
@@ -97,7 +97,7 @@ public class Mushroom : EnemyBase
 		else if(_deepInDespair)
 		{
 			_turnsInDespair++;
-			_passiveEventChannel.RaiseEvent("DeepInDespair", true, _turnsInDespair);
+			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 3-_turnsInDespair);
 		}
 
 		_startedTurnInSorrow = false;
