@@ -36,7 +36,7 @@ public class CardInventory : MonoBehaviour
 			if(_rows[_currRow].IsFull())
 			{
 				_currRow++;
-				if(_currRow > _rows.Count())
+				if(_currRow >= _rows.Count())
 				{
 					_rows.Add(Instantiate(_rowPrefab, transform.position, Quaternion.identity, this.transform).GetComponent<CardListRow>());
 					CheckBoundaries();
@@ -52,7 +52,7 @@ public class CardInventory : MonoBehaviour
 		RectTransform _lastChildRect = (_rows[_rows.Count-1].transform as RectTransform);
 		if(_recttransform.sizeDelta.y > (-_lastChildRect.anchoredPosition.y + _lastChildRect.sizeDelta.y))
 		{
-			_recttransform.DOSizeDelta(_recttransform.sizeDelta + new Vector2(0, _lastChildRect.sizeDelta.y), 1f);
+			_recttransform.DOSizeDelta(_recttransform.sizeDelta + new Vector2(0, _lastChildRect.sizeDelta.y * 1.2f), 1f);
 		}
 
 		if(!_firstBoundaryOpen)
@@ -61,5 +61,6 @@ public class CardInventory : MonoBehaviour
 			_scrollRect.enabled = true;
 			_scrollbar.SetActive(true);
 		}
+
 	}
 }
