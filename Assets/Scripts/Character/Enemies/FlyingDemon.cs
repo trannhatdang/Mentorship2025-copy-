@@ -135,11 +135,23 @@ public class FlyingDemon : EnemyBase
 
 		if (hpInforSO.currentHP <= 0)
 		{
-			Death();
-			if( stageSlotInfoSO.newStageLv == 1 && !GameConfig.IsFirstGame) GameConfig.IsFirstWinEnemy = true;
+			_ = Death();
+			// if (stageSlotInfoSO.newStageLv == 1 && !GameConfig.IsFirstWinEnemy)
+			// {
+			// 	GameConfig.IsFirstWinEnemy = true;
+			// 	Debug.LogWarning("first win " + GameConfig.IsFirstWinEnemy);
+			// }
 		}
 	}
-
+	protected async override UniTask Death()
+	{
+		await base.Death();
+		if (stageSlotInfoSO.newStageLv == 1 && !GameConfig.IsFirstWinEnemy)
+		{
+			GameConfig.IsFirstWinEnemy = true;
+			Debug.LogWarning("first win " + GameConfig.IsFirstWinEnemy);
+		}
+	}
 	void OnEmotionChange(EmotionState emotionState)
 	{
 		if (emotionState == EmotionState.Fear)

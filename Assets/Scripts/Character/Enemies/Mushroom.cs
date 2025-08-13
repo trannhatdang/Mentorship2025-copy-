@@ -175,7 +175,7 @@ public class Mushroom : EnemyBase
 
 		if(hpInforSO.currentHP <= 0)
 		{
-			Death();
+			_ = Death();
 		}
 	}
 

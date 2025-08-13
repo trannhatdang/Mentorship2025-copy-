@@ -175,7 +175,7 @@ public class Daemon : EnemyBase
 
 		if(hpInforSO.currentHP <= 0)
 		{
-			Death();
+			_ = Death();
 		}
 	}
 
