@@ -23,7 +23,7 @@ public abstract class CardBase : MonoBehaviour
     }
     protected virtual void OnDisable()
     {
-        CardDetailPopupManager.Instance.HideCardDetail();
+        CardDetailPopupManager.Instance?.HideCardDetail();
     }
     // Abstract method to get the effect of the card
     // This method must be implemented by derived classes to define specific card effects

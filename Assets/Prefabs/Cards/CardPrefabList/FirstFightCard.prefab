@@ -400,6 +400,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7040311153251163119}
     m_Modifications:
+    - target: {fileID: 1972561928445445985, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 5ebf5d593631d7141a42cd764842d483, type: 2}
     - target: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -479,6 +483,10 @@ PrefabInstance:
     - target: {fileID: 4207424680998996004, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4773237949865983195, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+      propertyPath: m_Softness.x
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 9202585774719516375, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_Name
