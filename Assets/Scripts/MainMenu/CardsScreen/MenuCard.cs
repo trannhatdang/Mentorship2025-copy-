@@ -1,0 +1,67 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine.EventSystems;
+using TMPro;
+
+public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+{
+	[SerializeField] CardInfoEventChannelSO _cardEnterEC;
+	[SerializeField] VoidEventChannelSO _cardExitEC;
+
+	private bool _initialized = false;
+	private CardInfoSO _cardInfo;
+
+	[SerializeField] Image _img;
+	[SerializeField] TMP_Text _nameText;
+	[SerializeField] TMP_Text _fpCostText;
+	
+	[SerializeField] GameObject InfoPanel;
+
+	void Start()
+	{
+		List<Transform> children = GetComponentsInChildren<Transform>().ToList();
+
+		if(_initialized) return;
+		foreach(var child in children)
+		{
+			if(child == this.gameObject.transform) 
+			{
+				continue;
+			}
+			child.gameObject.SetActive(false);
+		}
+	}
+
+	public void SetParam(CardInfoSO CardInfo)
+	{
+		if(_initialized) return;
+		_initialized = true;
+		
+		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
+
+		foreach(var child in children)
+		{
+			child.gameObject.SetActive(true);
+		}
+
+		_cardInfo = CardInfo;
+
+		_img.sprite = _cardInfo.cardIcon;
+		_nameText.text = _cardInfo.cardName;
+		_fpCostText.text = _cardInfo.fpCost.ToString();
+	}
+
+	public void OnPointerEnter(PointerEventData eventData)
+	{
+		if(!_initialized) return;
+		_cardEnterEC.RaiseEvent(_cardInfo);
+	}
+
+	public void OnPointerExit(PointerEventData eventData_)
+	{
+		if(!_initialized) return;
+		_cardExitEC.RaiseEvent();
+	}
+}
