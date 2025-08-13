@@ -435,10 +435,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FallenPetal
       objectReference: {fileID: 0}
-    - target: {fileID: 7749291829254675917, guid: e177b22ba3bb5c04dacf74fa6dc6441c, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -939,10 +935,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6211453692585415364, guid: d343d140f9e7f8048acad478c75e6512, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     - target: {fileID: 6638466700458647184, guid: d343d140f9e7f8048acad478c75e6512, type: 3}
       propertyPath: m_Name
       value: ReunionHug
@@ -952,6 +944,169 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d343d140f9e7f8048acad478c75e6512, type: 3}
+--- !u!1 &250947043
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 250947047}
+  - component: {fileID: 250947046}
+  - component: {fileID: 250947045}
+  - component: {fileID: 250947044}
+  m_Layer: 0
+  m_Name: BG Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &250947044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250947043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: b7b242a653881c74d8bffd44c00236ae, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 7e7fdebd6cef3b84783117c2ee3a040c, type: 2}
+  triggerOnStart: 1
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 0
+--- !u!114 &250947045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250947043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a520d736ecdd2c0419b850dfa9870c84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playAudioEventSO: {fileID: 11400000, guid: 7e7fdebd6cef3b84783117c2ee3a040c, type: 2}
+  audioVolume: 1
+--- !u!82 &250947046
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250947043}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &250947047
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250947043}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 727.41907, y: 20.253891, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &276672144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -960,10 +1115,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 850839467}
     m_Modifications:
-    - target: {fileID: 5293113683570049171, guid: 2bd1ab7ed5907e14b811d91b5b54dd5c, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     - target: {fileID: 6070326255525675626, guid: 2bd1ab7ed5907e14b811d91b5b54dd5c, type: 3}
       propertyPath: m_Name
       value: CreakInTheDark
@@ -1286,62 +1437,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6153958005053664970, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
-    - target: {fileID: 7768941495795409201, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 7768941495795409201, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ApplyCardEffect
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: ChoicePanel, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 11400000, guid: b0aac79954785144b81794e04824c0ca, type: 2}
-    - target: {fileID: 7912924859221144459, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: CardInfoSO, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 8232243778706885661, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
       propertyPath: m_Name
       value: ShatteredPhotoFrameCard
       objectReference: {fileID: 0}
-    - target: {fileID: 8948550731631778731, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 8948550731631778731, guid: 6ac6df10ac2d57f499385f29b0b6d6ca, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2053,10 +2152,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8475928665807060510, guid: c11b4dda5b5299d4cb42732e4d68ad6d, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2495,9 +2590,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _combatTxtPrefab: {fileID: 8274854464824616520, guid: 5c5ca0baf3b66ba45b9dda86267d2d45, type: 3}
-  _initNum: 10
-  _combatTextOffset: {x: 5, y: 5, z: 0}
-  _combatTextDuration: 0.5
   _canvas: {fileID: 713802308}
 --- !u!1 &826853027
 GameObject:
@@ -2544,10 +2636,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 490143810}
     m_Modifications:
-    - target: {fileID: 429974501371005629, guid: c79fa47707ff2044893f926209f9e898, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     - target: {fileID: 3323830499535309949, guid: c79fa47707ff2044893f926209f9e898, type: 3}
       propertyPath: m_Name
       value: BrokenToy
@@ -2999,69 +3087,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1439654328001784625, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_Size.x
-      value: 0.16
-      objectReference: {fileID: 0}
-    - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_Size.y
-      value: 0.16
-      objectReference: {fileID: 0}
-    - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 4689240166119133576, guid: 3d671d8dc6831654c9a1b0febc97a647, type: 3}
-    - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_WasSpriteAssigned
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: _playerUI
-      value: 
-      objectReference: {fileID: 1201151198}
-    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: _choicePanel
-      value: 
-      objectReference: {fileID: 1201151198}
-    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: _gameManager
-      value: 
-      objectReference: {fileID: 6109228}
-    - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: gameEndEventSO
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4051,50 +4079,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FirstFightCard
       objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ApplyCardEffect
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: ChoicePanel, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 11400000, guid: 9635b5976786f9d42a50eda20bbe0aaf, type: 2}
-    - target: {fileID: 4770930837229397582, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: CardInfoSO, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 5705871589588138820, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
-    - target: {fileID: 6963583256289737391, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 6963583256289737391, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 7040311153251163119, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4175,14 +4159,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8601011389291937845, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 8601011389291937845, guid: 6ed36338c159f964387b0a092f35bddc, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4767,58 +4743,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ThunderAtMidnightCard
       objectReference: {fileID: 0}
-    - target: {fileID: 968145289409177078, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 968145289409177078, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 1914306199271481196, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 1914306199271481196, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-    - target: {fileID: 4092936736072162882, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ApplyCardEffect
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: ChoicePanel, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 11400000, guid: b0cf5ae811496c546a3769d74e358c8b, type: 2}
-    - target: {fileID: 6205615522181160560, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: CardInfoSO, Assembly-CSharp
-      objectReference: {fileID: 0}
     - target: {fileID: 6492797157721910184, guid: b123d43853b5b1e4ab7c9ea631f742ee, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4961,6 +4885,150 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90d790ca619647c4495049a7ad7d66a4, type: 3}
+--- !u!1 &1851693275
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1851693278}
+  - component: {fileID: 1851693277}
+  - component: {fileID: 1851693276}
+  m_Layer: 0
+  m_Name: OneShot Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1851693276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851693275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d916103247383745ac86b3553f0ab9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  audioVolume: 1
+--- !u!82 &1851693277
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851693275}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1851693278
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851693275}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 727.41907, y: 20.253891, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1866506002
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5296,10 +5364,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 186043878}
     m_Modifications:
-    - target: {fileID: 2371269410955813897, guid: d7cab6881915282449c3075539c53025, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4711263365424977124, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -5309,9 +5373,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
-      propertyPath: cardContainer
+      propertyPath: _cardSelectSFX
       value: 
-      objectReference: {fileID: 629668512}
+      objectReference: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
+    - target: {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
+      propertyPath: playAudioEventChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
     - target: {fileID: 6241625470256000638, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -5402,43 +5470,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1051175765}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ApplyCardEffect
+      value: PlayCardSelectSFX
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: ChoicePanel, Assembly-CSharp
+      value: CardBase, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 11400000, guid: 575ad6b97fb436647ab690ff2e986ba6, type: 2}
-    - target: {fileID: 7626047908509490079, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: CardInfoSO, Assembly-CSharp
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 9212139629305202628, guid: d7cab6881915282449c3075539c53025, type: 3}
       propertyPath: m_Name
       value: BirthdayPresentCard
-      objectReference: {fileID: 0}
-    - target: {fileID: 9212139629305202628, guid: d7cab6881915282449c3075539c53025, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5654,10 +5714,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7332753045719424941, guid: 66e4bf04cb66fc44ab73d864e2cf6a27, type: 3}
-      propertyPath: cardContainer
-      value: 
-      objectReference: {fileID: 629668512}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6052,3 +6108,5 @@ SceneRoots:
   - {fileID: 1834594735}
   - {fileID: 1866506002}
   - {fileID: 22435727828972505}
+  - {fileID: 1851693278}
+  - {fileID: 250947047}

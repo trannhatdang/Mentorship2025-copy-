@@ -81,13 +81,13 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 4689240166119133576, guid: 3d671d8dc6831654c9a1b0febc97a647, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 0.16, y: 0.16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -108,14 +108,19 @@ MonoBehaviour:
   charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
-  gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  gameEndEventSO: {fileID: 0}
   _passiveEventChannel: {fileID: 0}
   emotionHandler: {fileID: 6954669679697314365}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+  _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
+  _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
+  _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   _playerBeginTurnEventSO: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
   _onDodge: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
   _emotionPointSO: {fileID: 11400000, guid: 7ff4845b5478f874ead285ebbc0b5d28, type: 2}
   fPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
+  isUsedCard: 0
   _activeChoicePanelEventSO: {fileID: 11400000, guid: dfd2268d52a9cf84497598e08f8ded9e, type: 2}
 --- !u!114 &1439654328001784625
 MonoBehaviour:

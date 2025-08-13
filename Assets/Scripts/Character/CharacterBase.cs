@@ -27,7 +27,8 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
         animator = GetComponent<Animator>();
         sprtRenderer = GetComponent<SpriteRenderer>();
     }
-    protected virtual void OnEnable() {
+    protected virtual void OnEnable()
+    {
         charStatSO.RegisterPlayable(this);
         playableListInforSO.RegisterPlayable(this);
     }
@@ -63,10 +64,11 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     {
         transform.DOMoveX(transform.position.x + offset, duration)
         .SetEase(Ease.InOutQuad)
-        .OnComplete(()=>
+        .OnComplete(() =>
         {
             transform.DOMoveX(transform.position.x - offset, duration)
             .SetEase(Ease.InOutQuad);
         });
     }
+    
 }
