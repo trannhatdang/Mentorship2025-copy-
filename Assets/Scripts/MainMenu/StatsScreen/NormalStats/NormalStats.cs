@@ -94,7 +94,7 @@ public class NormalStats : MonoBehaviour
 
 	void ChangeTempText()
 	{
-		int TempStat = (int)GetTempStat();
+		float TempStat = GetTempStat();
 		string ans = TempStat.ToString();
 		if(TempStat > GetStat())
 		{
