@@ -103,7 +103,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6070326255525675626}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -285,6 +285,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 5293113683570049171}
+        m_TargetAssemblyTypeName: CardBase, Assembly-CSharp
+        m_MethodName: PlayCardSelectSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2391937554169791255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,6 +326,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a800819c33d455749b4b8df2d9d786d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _cardSelectSFX: {fileID: 11400000, guid: d0844421e0f35f74da7bd0e5b20e8388, type: 2}
+  playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: dacf4cd579456e14882337f94e75ca3f, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}

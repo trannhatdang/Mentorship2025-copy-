@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-
+    [SerializeField] private AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
+    [SerializeField] private PlayAudioEventSO _playAudioEventSO;
     // Used for card effect.
     [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
     [SerializeField] private VoidEventChannelSO _onDodge;
@@ -56,9 +57,10 @@ public class Player : CharacterBase
             // Player dodged the attack.
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(-2, 0.15f);
+            PlaySFX(_dodgeSFX);
             CombatTextManager.Instance?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
-	        _onDodge?.RaiseEvent();
+            _onDodge?.RaiseEvent();
             return; // No damage taken.
         }
 
@@ -76,6 +78,9 @@ public class Player : CharacterBase
                         , isOpposed: isOpposed, isCrit: isCrit);
 
         EmotionManager.OnHitEvent(emotionHandler);
+
+        // Play hit sfx
+        PlaySFX(_hitSFX);
 
         if (hpInforSO.currentHP <= 0)
         {
@@ -99,6 +104,9 @@ public class Player : CharacterBase
         // Notify choice panel to inactive atk button.
         OnATKEnd?.Invoke();
         canATK = true;
+
+        // Play attack sfx
+        PlaySFX(_attackSFX);
     }
     #endregion
 
@@ -137,4 +145,12 @@ public class Player : CharacterBase
     }
     #endregion
 
+    #region SFX
+
+    protected virtual void PlaySFX(AudioClipSO audioClipSO)
+    {
+        if (audioClipSO == null) return;
+        _playAudioEventSO.RaiseEvent(audioClipSO);
+    }
+    #endregion
 }
