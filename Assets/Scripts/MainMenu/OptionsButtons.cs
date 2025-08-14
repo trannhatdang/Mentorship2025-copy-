@@ -7,6 +7,10 @@ public class OptionsButtons : MonoBehaviour
 
     public void Toggle(bool val)
     {
-	    _panel.SetActive(val);
+        _panel.SetActive(val);
+        if (val)
+        {
+            _panel.transform.parent.SetAsLastSibling();
+        }
     }
 }
