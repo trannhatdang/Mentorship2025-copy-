@@ -72,7 +72,7 @@ public class Daemon : EnemyBase
 			_angerCounter = 0;
 			_superAnger = false;
 
-			charStatSO.SetStat(CharStat.DEF, charStatSO.GetStat(CharStat.DEF) * 1.5f);
+			charStatSO.SetStat(CharStat.ATK, charStatSO.GetStat(CharStat.ATK) * 1.5f);
 			_passiveEventChannel?.RaiseEvent("LastStance", true, 0);
 			_passiveEventChannel?.RaiseEvent("AngerCounter", true, 0);
 			_passiveEventChannel?.RaiseEvent("SuperAnger", false, 0);

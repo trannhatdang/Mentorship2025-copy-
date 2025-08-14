@@ -31,34 +31,45 @@ public class NormalStats : MonoBehaviour
 	{
 		_tempStats.OnChangedValueEvent += ChangeTempText;
 		_stats.OnChangedValueEvent += ChangeText;
+		_stats.OnChangedValueEvent += ChangeTempText;
 	}
 	void OnDisable()
 	{
 		_tempStats.OnChangedValueEvent -= ChangeTempText;
 		_stats.OnChangedValueEvent -= ChangeText;
+		_stats.OnChangedValueEvent -= ChangeTempText;
 	}
 
 	float GetTempStat()
 	{
+		float TempStat = 0; 
 		switch(_statToShow)
 		{
 			case NormalStat.HP:
-				return _tempStats.playerHPInforSO.maxHP;
+				TempStat = _tempStats.playerHPInforSO.maxHP;
+				break;
 			case NormalStat.FP:
-				return _tempStats.playerFPInforSO.maxFP;
+				TempStat = _tempStats.playerFPInforSO.maxFP;
+				break;
 			case NormalStat.ATK:
-				return _tempStats.BaseATK;
+				TempStat = _tempStats.BaseATK;
+				break;
 			case NormalStat.DEF:
-				return _tempStats.BaseDEF;
+				TempStat = _tempStats.BaseDEF;
+				break;
 			case NormalStat.CRIT:
-				return _tempStats.BaseCrit;
+				TempStat = _tempStats.BaseCrit;
+				break;
 			case NormalStat.DODGE:
-				return _tempStats.BaseDodge;
+				TempStat = _tempStats.BaseDodge;
+				break;
 			default:
 				Debug.LogWarning("error in normalstat");
 				return 0;
 		}
+		return TempStat;
 	}
+
 	float GetStat()
 	{
 		switch(_statToShow)
@@ -81,10 +92,16 @@ public class NormalStats : MonoBehaviour
 		}
 	}
 
-
 	void ChangeTempText()
 	{
-		_tempStatText.text = GetTempStat().ToString();
+		int TempStat = (int)GetTempStat();
+		string ans = TempStat.ToString();
+		if(TempStat > GetStat())
+		{
+			ans = ans + " (" + (TempStat - GetStat()).ToString() + ")";
+		}
+
+		_tempStatText.text = ans;
 	}
 	void ChangeText()
 	{

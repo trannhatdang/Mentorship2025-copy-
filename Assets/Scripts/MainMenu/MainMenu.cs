@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections.Generic;
 
 public class MainMenu : MonoBehaviour
@@ -10,10 +11,13 @@ public class MainMenu : MonoBehaviour
 	private List<UpgradableStats> _upgradableStatsList = new List<UpgradableStats>();
 	private const uint OFFSTATE = 0b_0000;
 	private uint _bits = OFFSTATE;
+
 	[SerializeField] EmotionPointSO _currEmotionPointSO;
 	[SerializeField] EmotionPointSO _tempEmotionPointSO;
 	[SerializeField] InsightMainMenu _insightDisplay;
 	[SerializeField] GameObject _confirmButton;
+
+	[Header("Event Channel")]
 	[SerializeField] VoidEventChannelSO _onConfirmEventChannelSO;
 
 	void Awake()
@@ -27,25 +31,35 @@ public class MainMenu : MonoBehaviour
 		_tempEmotionPointSO.Copy(_currEmotionPointSO);
 	}
 
-	public InsightMainMenu GetInsightDisplay()
-	{
-		return _insightDisplay;
-	}
-
-	public void ConfirmUpgrade()
-	{
-		_currEmotionPointSO.Copy(_tempEmotionPointSO);
-		_insightDisplay.ConfirmInsightValue();
-		_confirmButton.SetActive(false);
-		_queue.Clear();
-		_onConfirmEventChannelSO.RaiseEvent();
-
-	}
-
+	//register stuff
 	public void RegisterUpgradableStat(UpgradableStats input)
 	{
 		_upgradableStatsList.Add(input);
 	}
+
+	//NeededPointsStuff
+	public int GetNeededPoints()
+	{
+		return 100 + (_tempEmotionPointSO.CurrLevel - 4) + (int)(Mathf.Pow(2, _tempEmotionPointSO.CurrLevel - 4) - 1);
+	}
+
+	public int GetBeforeNeededPoints()
+	{
+		return 100 + (_tempEmotionPointSO.CurrLevel - 4) + (int)Mathf.Pow(2, _tempEmotionPointSO.CurrLevel - 1 - 4);
+	}
+
+	//confirmupgrade
+	public void ConfirmUpgrade()
+	{
+		_currEmotionPointSO.Copy(_tempEmotionPointSO);
+		_currEmotionPointSO.InvokeOnChangedValue();
+		_insightDisplay.ConfirmInsightValue();
+		_confirmButton.SetActive(false);
+		_queue.Clear();
+		_onConfirmEventChannelSO.RaiseEvent();
+		_insightDisplay.ChangeText();
+	}
+
 
 	//check bits for confirm button
 	void CheckBits()
@@ -74,4 +88,11 @@ public class MainMenu : MonoBehaviour
 		_bits = _bits & mask;
 		CheckBits();
 	}
+
+	//get functions
+	public InsightMainMenu GetInsightDisplay()
+	{
+		return _insightDisplay;
+	}
+
 }

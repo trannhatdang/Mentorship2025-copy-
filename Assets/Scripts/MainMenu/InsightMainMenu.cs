@@ -7,7 +7,7 @@ public class InsightMainMenu : MonoBehaviour
 	[SerializeField] InsightSO _currInsightSO;
 	[SerializeField] TMP_Text _insightText;
 	[SerializeField] int _maxInsight;
-	private int _tempInsight;
+	[SerializeField] int _tempInsight;
 	private int _startingInsight;
 	void Start()
 	{
@@ -16,9 +16,10 @@ public class InsightMainMenu : MonoBehaviour
 		ChangeText();
 	}
 
-	void ChangeText()
+
+	public void ChangeText()
 	{
-		if (_tempInsight >= _startingInsight)
+		if (_tempInsight >= MainMenu.instance.GetNeededPoints())
 		{
 			_insightText.color = Color.white;
 		}
@@ -46,5 +47,10 @@ public class InsightMainMenu : MonoBehaviour
 		_currInsightSO.currentInsight = _tempInsight;
 		_startingInsight = _tempInsight;
 		ChangeText();
+	}
+
+	public int GetCurrentInsight()
+	{
+		return _tempInsight;
 	}
 }

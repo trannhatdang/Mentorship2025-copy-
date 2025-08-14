@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using System;
@@ -135,6 +136,37 @@ public class EmotionPointSO : ScriptableObject
 		}
 	}
 
+	public int CurrLevel
+	{
+		get
+		{
+			int ans = JoyPoint + SorrowPoint + AngerPoint + FearPoint;
+			if(ans >= 0)
+			{
+				return (int)ans;
+			}
+			else return 0;
+		}
+		private set 
+		{
+			;
+		}
+	}
+
+	public InsightSO CurrInsightSO
+	{
+		get
+		{
+			return _insightSO;
+		}
+		private set => _insightSO = value;
+	}
+
+	void Awake()
+	{
+		OnChangedValue();
+	}
+
 	public void UpgradeEmotionPoint(EmotionState emotion)
 	{
 		switch (emotion)
@@ -242,11 +274,17 @@ public class EmotionPointSO : ScriptableObject
 		this._baseDEF = other.BaseDEF;
 		this._baseCrit = other.BaseCrit;
 		this._baseDodge = other.BaseDodge;
+	}
 
+	//this is stupid
+	public void InvokeOnChangedValue()
+	{
+		OnChangedValue();
 	}
 
 	void OnChangedValue()
 	{
 		OnChangedValueEvent?.Invoke();
+		_insightSO.OnInsightChange?.Invoke();
 	}
 }

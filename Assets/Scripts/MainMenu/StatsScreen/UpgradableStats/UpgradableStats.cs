@@ -22,7 +22,6 @@ public class UpgradableStats : MonoBehaviour
 	[SerializeField] Button _deduceButton;
 	[SerializeField] Button _additionButton;
 
-
 	[SerializeField] VoidEventChannelSO _onConfirmEventChannelSO;
 	private int _startingValue;
 
@@ -37,22 +36,26 @@ public class UpgradableStats : MonoBehaviour
 		_startingValue = GetTempStats();
 		MainMenu.instance.RegisterUpgradableStat(this);
 		_tempPointsText.text = GetTempStats().ToString();
+		OnTempStatsChange();
+		OnInsightChange();
 	}
 	void OnEnable()
 	{
 		_onConfirmEventChannelSO.EventChannel += ChangeStarting;
 		_tempStats.OnChangedValueEvent += OnTempStatsChange;
+		_tempStats.CurrInsightSO.OnInsightChange += OnInsightChange;
 	}
 
 	void OnDisable()
 	{
 		_onConfirmEventChannelSO.EventChannel -= ChangeStarting;
 		_tempStats.OnChangedValueEvent -= OnTempStatsChange;
+		_tempStats.CurrInsightSO.OnInsightChange -= OnInsightChange;
 	}
 
 	public void AddTemp()
 	{
-		int insightCost = 10 + GetTempStats() * 5;
+		int insightCost = MainMenu.instance.GetNeededPoints();
 		if(MainMenu.instance.GetInsightDisplay().ChangeTempInsight(-insightCost))
 		{
 			_tempStats.AddEmotionPoint(_statToUpgrade);
@@ -62,7 +65,7 @@ public class UpgradableStats : MonoBehaviour
 
 	public void SubtractTemp()
 	{
-		int insightCost = 10 + (GetTempStats() - 1) * 5;
+		int insightCost = MainMenu.instance.GetBeforeNeededPoints();
 		if(GetTempStats() - 1 >= 1 && MainMenu.instance.GetInsightDisplay().ChangeTempInsight(insightCost))
 		{
 			_tempStats.SubtractEmotionPoint(_statToUpgrade);
@@ -118,4 +121,17 @@ public class UpgradableStats : MonoBehaviour
 			_deduceButton.gameObject.SetActive(true);
 		}
 	}
+
+	void OnInsightChange()
+	{
+		if(MainMenu.instance.GetInsightDisplay().GetCurrentInsight() >= MainMenu.instance.GetNeededPoints())
+		{
+			_additionButton.gameObject.SetActive(true);
+		}
+		else
+		{
+			_additionButton.gameObject.SetActive(false);
+		}
+	}
+
 }
