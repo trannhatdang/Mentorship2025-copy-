@@ -7,6 +7,7 @@ public class CardInvenInfo : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 	[SerializeField] CardInfoEventChannelSO _cardInfoEC;
 	[SerializeField] VoidEventChannelSO _exitMenuCard;
+	[SerializeField] CardMaterialsSO _cardMaterials;
 
 	private Sprite _icon;
 	private string _name = "";
@@ -15,10 +16,12 @@ public class CardInvenInfo : MonoBehaviour
 	private int _fpCost = 0;
 
 	[SerializeField] Image _img;
+	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _descriptText;
 	[SerializeField] TMP_Text _effectText;
 	[SerializeField] TMP_Text _fpCostText;
+	[SerializeField] EmotionState _cardEmotion;
 
 	[SerializeField] GameObject _infoPanel;
 	[SerializeField] GameObject _cardImage;
@@ -42,6 +45,7 @@ public class CardInvenInfo : MonoBehaviour
 	_descript = input.cardDescription;
 	_effect = input.cardEffectDescription;
 	_fpCost = input.fpCost;
+	_cardEmotion = input.emotionChange;
 
 	UpdatePanel();
 	Show();
@@ -66,5 +70,22 @@ public class CardInvenInfo : MonoBehaviour
 	_descriptText.text = _descript;
 	_effectText.text = _effect;
 	_fpCostText.text = _fpCost.ToString();
+	switch(_cardEmotion)
+	{
+		case EmotionState.Joy:
+			_emotionLayer.material = _cardMaterials.JoyMaterial;
+			break;
+		case EmotionState.Sorrow:
+			_emotionLayer.material = _cardMaterials.SorrowMaterial;
+			break;
+		case EmotionState.Anger:
+			_emotionLayer.material = _cardMaterials.AngerMaterial;
+			break;
+		case EmotionState.Fear:
+			_emotionLayer.material = _cardMaterials.FearMaterial;
+			break;
+		default:
+			break;
+	}
     }
 }
