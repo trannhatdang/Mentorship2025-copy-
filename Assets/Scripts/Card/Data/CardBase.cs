@@ -11,6 +11,8 @@ using UnityEngine;
 
 public abstract class CardBase : MonoBehaviour
 {
+    [SerializeField] protected AudioClipSO _cardSelectSFX;
+    [SerializeField] protected PlayAudioEventSO playAudioEventChannel;
     [SerializeField] protected CardInfoSO cardInfo; // Serialized field for card information
 
     // Used to get player, enemy.
@@ -21,9 +23,16 @@ public abstract class CardBase : MonoBehaviour
     {
         this.cardInfo = cardInfo;
     }
+    protected virtual void OnEnable()
+    {
+    }
     protected virtual void OnDisable()
     {
         CardDetailPopupManager.Instance?.HideCardDetail();
+    }
+    public void PlayCardSelectSFX()
+    {
+        playAudioEventChannel.RaiseEvent(_cardSelectSFX);
     }
     // Abstract method to get the effect of the card
     // This method must be implemented by derived classes to define specific card effects
