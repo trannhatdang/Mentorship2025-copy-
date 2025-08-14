@@ -1188,6 +1188,7 @@ GameObject:
   - component: {fileID: 4386883387269732673}
   - component: {fileID: 6241667674612447089}
   - component: {fileID: 1278648932979794761}
+  - component: {fileID: 5744638408074785268}
   m_Layer: 5
   m_Name: Setting Button
   m_TagString: Untagged
@@ -1297,9 +1298,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2859573134738021673}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+      - m_Target: {fileID: 5744638408074785268}
+        m_TargetAssemblyTypeName: OptionsButtons, Assembly-CSharp
+        m_MethodName: Toggle
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1309,6 +1310,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &5744638408074785268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4065443876736881500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e3e50743fffb7c4ba15669444d7711f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _panel: {fileID: 2859573134738021673}
 --- !u!1 &4200228882393186743
 GameObject:
   m_ObjectHideFlags: 0

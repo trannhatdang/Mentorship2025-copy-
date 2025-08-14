@@ -749,7 +749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Insight: '
+  m_text: 'Point:  '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
   m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
@@ -1034,7 +1034,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Exit
+  m_Text: Main Menu
 --- !u!1 &6294971070691579429
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,6 +1090,7 @@ MonoBehaviour:
   _amountInsightPlus: {fileID: 766440060052802461}
   _retry: {fileID: 190987204279968219}
   _nextstage: {fileID: 1840652727618561003}
+  _stageSlotInfoSO: {fileID: 0}
 --- !u!1 &7799322671106255234
 GameObject:
   m_ObjectHideFlags: 0

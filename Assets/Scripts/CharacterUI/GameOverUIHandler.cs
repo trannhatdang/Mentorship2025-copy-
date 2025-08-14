@@ -20,29 +20,29 @@ public class GameOverUIHandler : MonoBehaviour
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
     void OnEnable()
     {
-	    _gameOver.EventChannel += OpenPanel;
+        _gameOver.EventChannel += OpenPanel;
     }
 
     void OnDisable()
     {
-	    _gameOver.EventChannel -= OpenPanel;
+        _gameOver.EventChannel -= OpenPanel;
     }
 
     void OpenPanel(bool val)
     {
-	_panel.transform.DOMoveY(540, 1f);
+        _panel.transform.DOMoveY(540, 1f);
 
-	if(val)
-	{
-		_gameoverTMP.text = "YOU WON!";
-        _amountInsightPlus.text = "+" + _stageSlotInfoSO.winReceivePoint.ToString();
-		_retry.SetActive(true);
-	}
-	else
-	{
-		_gameoverTMP.text = "YOU LOST!";
-        _amountInsightPlus.text = "+" + _stageSlotInfoSO.loseReceivePoint.ToString();
-		_retry.SetActive(true);
-	}
+        if (val)
+        {
+            _gameoverTMP.text = "YOU WON!";
+            _amountInsightPlus.text = "+" + _stageSlotInfoSO.winReceivePoint.ToString();
+            // _retry.SetActive(true);
+        }
+        else
+        {
+            _gameoverTMP.text = "YOU LOST!";
+            _amountInsightPlus.text = "+" + _stageSlotInfoSO.loseReceivePoint.ToString();
+            // _retry.SetActive(true);
+        }
     }
 }

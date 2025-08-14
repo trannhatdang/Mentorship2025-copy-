@@ -172,7 +172,7 @@ public class SynergyManager : MonoBehaviour
         if (healingCards.Count >= 2) // condition for synergy
         {
             Debug.Log("Synergy found for HP healing");
-            ApplyHealingSynergy(healingCards);
+            // ApplyHealingSynergy(healingCards);
         }
     }
     // Apply the synergy effect for HP healing

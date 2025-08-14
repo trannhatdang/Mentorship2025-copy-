@@ -87,7 +87,7 @@ public class CombatTextManager : MonoBehaviour
                 combatText.SetColor(Color.white);
             }
             if (isCrit) content = "Crit " + content;
-            if (isOpposed) content = "Clash " + content;
+            if (isOpposed) content = content + " Effective";
         }
         // Dodge.
         else

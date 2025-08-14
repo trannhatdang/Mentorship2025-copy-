@@ -38,6 +38,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     }
     private void CheckFPStatus()
     {
+        Debug.LogWarning("check card ui");
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
         {
             // Show the not enough FP UI
