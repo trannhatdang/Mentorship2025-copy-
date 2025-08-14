@@ -22,6 +22,7 @@ public class StartButton : MonoBehaviour
         _stageSelectGB.SetActive(true);
         _fade.SetActive(true);
         _stageSelectGB.transform.parent.SetAsLastSibling();
+        transform.SetAsFirstSibling();
     }
 
     public void StartCombatScene()

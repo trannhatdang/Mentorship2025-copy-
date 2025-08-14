@@ -3,7 +3,7 @@ using UnityEngine;
 public class SorrowEmotion : EffectEmotionBase
 {
     [SerializeField] private CharStatSO _charStatSO;
-    [SerializeField] private float _defAmount = 7f; // Amount of defense to increase each turn
+    private float _defAmount = 7f; // Amount of defense to increase each turn
     public override void RegisterEffect()
     {
         base.RegisterEffect();

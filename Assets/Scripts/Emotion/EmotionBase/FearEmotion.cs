@@ -5,7 +5,7 @@ public class FearEmotion : EffectEmotionBase
     [SerializeField] private CharStatSO _charStatSO;
 
     // Increase 20% dodge rate.
-    [SerializeField] private float _dodgeAmount = 20f;
+    private float _dodgeAmount = 20f;
     private float _actualDodgeAmount;
     public override void RegisterEffect()
     {
