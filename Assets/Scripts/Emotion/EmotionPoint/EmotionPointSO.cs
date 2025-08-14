@@ -243,7 +243,6 @@ public class EmotionPointSO : ScriptableObject
 		this._baseCrit = other.BaseCrit;
 		this._baseDodge = other.BaseDodge;
 
-		OnChangedValue();
 	}
 
 	void OnChangedValue()

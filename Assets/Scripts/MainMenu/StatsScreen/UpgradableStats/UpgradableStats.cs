@@ -22,6 +22,7 @@ public class UpgradableStats : MonoBehaviour
 	[SerializeField] Button _deduceButton;
 	[SerializeField] Button _additionButton;
 
+
 	[SerializeField] VoidEventChannelSO _onConfirmEventChannelSO;
 	private int _startingValue;
 
@@ -33,13 +34,12 @@ public class UpgradableStats : MonoBehaviour
 
 	void Start()
 	{
-		
+		_startingValue = GetTempStats();
 		MainMenu.instance.RegisterUpgradableStat(this);
 		_tempPointsText.text = GetTempStats().ToString();
 	}
 	void OnEnable()
 	{
-		_startingValue = GetTempStats();
 		_onConfirmEventChannelSO.EventChannel += ChangeStarting;
 		_tempStats.OnChangedValueEvent += OnTempStatsChange;
 	}
