@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class Mushroom : EnemyBase
 {
-	private bool _lastTurnSorrow = false;
 	private bool _deepInDespair = false;
 	private bool _startedTurnInSorrow = false;
 	private int _currTurn = 0;
 	private int _turnsInSorrow = 0;
 	private int _turnsInDespair = 0;
+	private float _maxDef;
 	[SerializeField] VoidEventChannelSO _onMissedAttack;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -18,6 +19,7 @@ public class Mushroom : EnemyBase
 		charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 20 * stageSlotInfoSO.scaleDam, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
+		_maxDef = 18 * stageSlotInfoSO.scaleDam;
 	}
 	protected override void OnEnable()
 	{
@@ -33,6 +35,11 @@ public class Mushroom : EnemyBase
 	public async override void BeginTurn()
 	{
 		TurnBeginSkill();
+		if(charStatSO.GetStat(CharStat.DEF) >= _maxDef)
+		{
+			charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
+		}
+
 
 		if(!_deepInDespair)
 		{
@@ -54,7 +61,7 @@ public class Mushroom : EnemyBase
 			_passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
 		}
 
-		if(hpInforSO.currentHP / hpInforSO.maxHP <= 0.35f)
+		if(hpInforSO.currentHP / hpInforSO.maxHP <= 0.35f && emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Sorrow)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Sorrow);
 		}
@@ -68,29 +75,23 @@ public class Mushroom : EnemyBase
 	{
 		if(!_deepInDespair && _startedTurnInSorrow && emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
 		{
-			if(_lastTurnSorrow)
-			{
-				_turnsInSorrow++;
-			}
-			else
-			{
-				_turnsInSorrow = 1;
-			}
+			_turnsInSorrow++;
 			_passiveEventChannel.RaiseEvent("SorrowCounter", true, _turnsInSorrow);
-			_lastTurnSorrow = true;
 		}
 
-		if(!_deepInDespair && _turnsInSorrow == 2)
+		if(!_deepInDespair && _turnsInSorrow >= 2)
 		{
 			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 3);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
 			_deepInDespair = true;
 			_turnsInDespair = 0;
+			_turnsInSorrow = -1;
 		}
 		else if(_turnsInDespair >= 2)
 		{
 			_deepInDespair = false;
 			_turnsInDespair = 0;
+			_turnsInSorrow = 0;
 			_passiveEventChannel.RaiseEvent("DeepInDespair", false);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
 		}
@@ -104,7 +105,7 @@ public class Mushroom : EnemyBase
 	}
 	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState emotionState)
 	{
-		if(emotionState == EmotionState.Joy && !isCrit)
+		if(emotionState == EmotionState.Joy)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Joy);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
@@ -147,8 +148,15 @@ public class Mushroom : EnemyBase
 		    // Increase damage by 25%.
 		    finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
 		    isCrit = true;
-		    emotionHandler.ChangeEmotion(EmotionState.Sorrow);
-		    _passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
+		    if(emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Sorrow)
+		    {
+			    emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+		    }
+		    if(_turnsInSorrow < 0)
+		    {
+			    _passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
+			    _turnsInSorrow = 0;
+		    }
 		}
 
 		// Check dodge.
