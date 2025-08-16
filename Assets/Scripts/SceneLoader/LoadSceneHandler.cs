@@ -29,7 +29,7 @@ public class LoadSceneHandler : MonoBehaviour
     }
     public static void LoadNextScene()
     {
-        if( _lock) return;
+        if (_lock) return;
         _prevSceneIndex = _nextSceneIndex++;
         SceneManager.LoadScene(SceneLoaderPath, LoadSceneMode.Additive);
     }
@@ -40,57 +40,76 @@ public class LoadSceneHandler : MonoBehaviour
     }
     private async UniTask HelpLoadingScene()
     {
+        // Use a try-finally block to guarantee the lock is released.
         try
         {
             _lock = true;
 
-            // Start loading effect.
+            // --- Improvement 2: Wait for one frame to ensure all components initialize ---
+            // This is crucial for builds to prevent race conditions with UI animations.
+            await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
+
+            // Start loading effect (e.g., fade to black).
             _sceneLoader.StartLoading();
             await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
 
-            // Time.timeScale = 0;
-
-            // Undload previous scene.
-            await SceneManager.UnloadSceneAsync(_prevSceneIndex);
-            _cam.gameObject.SetActive(true);
-
-            // Load new scene with LoadSceneMode.Additive -> the new scene is not automatically set active unless doing it manually.
+            // --- Improvement 1: Changed Loading Order ---
+            
+            // 1. Start loading the new scene in the background. It will pause at 90%
             AsyncOperation loadOperation = SceneManager.LoadSceneAsync(_nextSceneIndex, LoadSceneMode.Additive);
+            loadOperation.allowSceneActivation = false;
 
-            // Handle loading effect.
             await GetProgressEffect(loadOperation);
 
-            // Wait for the new scene to fully initialized.
-            await UniTask.WaitUntil(() =>
+            // (Optional) You can still have a progress bar here while the old scene is visible under the fade.
+            // await GetProgressEffect(loadOperation); // This can be simplified or removed if not needed.
+            while (loadOperation.progress < 0.9f)
             {
-                return loadOperation.isDone;
-            });
+                // You can update a loading bar UI here.
+                await UniTask.Yield(cancellationToken: this.GetCancellationTokenOnDestroy());
+            }
 
-            // Time.timeScale = 1;
+            // 2. Now that the new scene is ready to activate, unload the old scene.
+            // We activate our temporary camera to ensure something is rendering the fade screen.
+            _cam.gameObject.SetActive(true);
+            await SceneManager.UnloadSceneAsync(_prevSceneIndex);
 
-            // Get end loading effect.
-            _sceneLoader.EndLoading();
+            // 3. Activate the new scene. This will happen very quickly.
+            loadOperation.allowSceneActivation = true;
+            await loadOperation; // Wait for the scene activation to complete
 
-            // Active new scene after loading new scene with additive mode or handling loading effects (if have).
+            // 4. Set the new scene as the active one.
             Scene nextScene = SceneManager.GetSceneByBuildIndex(_nextSceneIndex);
             if (nextScene.IsValid() && nextScene.isLoaded)
             {
-                _cam.gameObject.SetActive(false);
                 SceneManager.SetActiveScene(nextScene);
             }
 
-            // Wait to unload sceneLoader.
+            // The new scene's camera is now active. We can disable ours.
+            _cam.gameObject.SetActive(false);
+
+            // Get end loading effect (e.g., fade from black).
+            _sceneLoader.EndLoading();
             await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
 
+            // 5. Unload this SceneLoader scene.
             await SceneManager.UnloadSceneAsync(SceneLoaderPath);
-
-            _lock = false;
         }
         catch (OperationCanceledException)
         {
-            throw;
+            // This is expected if the object is destroyed during the async operation.
+            Debug.Log("Scene loading was canceled.");
         }
-
+        catch (Exception ex)
+        {
+            // Catch any other unexpected errors.
+            Debug.LogError($"An error occurred during scene loading: {ex}");
+        }
+        finally
+        {
+            // Guarantee the lock is always released.
+            _lock = false;
+        }
     }
 
     private async UniTask GetProgressEffect(AsyncOperation asyncOperation)
