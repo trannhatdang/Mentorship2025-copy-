@@ -16,7 +16,7 @@ public class LoadSceneHandler : MonoBehaviour
     {
         _sceneLoader = transform.GetChild(0).GetComponent<SceneLoadBase>();
         _sceneLoader.InitLoader();
-        _cam.gameObject.SetActive(false);
+        // _cam.gameObject.SetActive(false);
     }
 
     // Used this method to load sceneLoader, then the start method will load next scene.
@@ -54,7 +54,8 @@ public class LoadSceneHandler : MonoBehaviour
             await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
 
             // --- Improvement 1: Changed Loading Order ---
-            
+            await SceneManager.UnloadSceneAsync(_prevSceneIndex);
+            await UniTask.Delay(200);
             // 1. Start loading the new scene in the background. It will pause at 90%
             AsyncOperation loadOperation = SceneManager.LoadSceneAsync(_nextSceneIndex, LoadSceneMode.Additive);
             loadOperation.allowSceneActivation = false;
@@ -71,8 +72,8 @@ public class LoadSceneHandler : MonoBehaviour
 
             // 2. Now that the new scene is ready to activate, unload the old scene.
             // We activate our temporary camera to ensure something is rendering the fade screen.
-            _cam.gameObject.SetActive(true);
-            await SceneManager.UnloadSceneAsync(_prevSceneIndex);
+            // _cam.gameObject.SetActive(true);
+            // await SceneManager.UnloadSceneAsync(_prevSceneIndex);
 
             // 3. Activate the new scene. This will happen very quickly.
             loadOperation.allowSceneActivation = true;
@@ -86,7 +87,7 @@ public class LoadSceneHandler : MonoBehaviour
             }
 
             // The new scene's camera is now active. We can disable ours.
-            _cam.gameObject.SetActive(false);
+            // _cam.gameObject.SetActive(false);
 
             // Get end loading effect (e.g., fade from black).
             _sceneLoader.EndLoading();
