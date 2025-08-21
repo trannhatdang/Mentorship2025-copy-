@@ -41,7 +41,8 @@ public class Health : MonoBehaviour
         if (amount > 0)
         {
             Vector3 offset = new Vector3(0, 1f, 0);
-            CombatTextManager.Instance?
+            // CombatTextManager.Instance?
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect(amount.ToString(), transform.position + offset * 3);
         }
     }

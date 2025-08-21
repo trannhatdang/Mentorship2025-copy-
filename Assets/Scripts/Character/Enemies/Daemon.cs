@@ -154,8 +154,9 @@ public class Daemon : EnemyBase
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
 		    EmotionManager.OnDodgeEvent(emotionHandler);
-		    GetDodgeAnim(2, 0.15f);
-		    CombatTextManager.Instance?
+			GetDodgeAnim(2, 0.15f);
+		    // CombatTextManager.Instance?
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		    .GetCombatTextEffect("Dodge", transform.position);
 		    return; 
 		}
@@ -165,11 +166,13 @@ public class Daemon : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 hitOffset = new Vector3(-1, 0, 0);
-		HitEffectManager.Instance?
+		// HitEffectManager.Instance?
+		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + hitOffset);
 
 		Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
-		CombatTextManager.Instance?
+		// CombatTextManager.Instance?
+		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
 				, isOpposed: isOpposed, isCrit: isCrit);
 

@@ -58,7 +58,8 @@ public class Player : CharacterBase
             EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(-2, 0.15f);
             PlaySFX(_dodgeSFX);
-            CombatTextManager.Instance?
+            // CombatTextManager.Instance?
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
             _onDodge?.RaiseEvent();
             return; // No damage taken.
@@ -70,10 +71,13 @@ public class Player : CharacterBase
         animator.SetTrigger(_getHitAnimTrigger);
 
         // Get hit effect.
-        HitEffectManager.Instance?.GetHitEffect(transform.position + offset, isPlayer: true);
+        // HitEffectManager.Instance?
+        ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
+        .GetHitEffect(transform.position + offset, isPlayer: true);
 
         // Get combat text effect.
-        CombatTextManager.Instance?
+        // CombatTextManager.Instance?
+        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
         .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
                         , isOpposed: isOpposed, isCrit: isCrit);
 

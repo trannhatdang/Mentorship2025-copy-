@@ -14,12 +14,9 @@ public class CombatTextManager : MonoBehaviour
     [SerializeField] private Canvas _canvas;
     private RectTransform _canvasRectTransform;
 
-    public static CombatTextManager Instance;
     private void Awake()
     {
         _pool = new ObjectPooler<CombatText>(_combatTxtPrefab, transform, _initNum);
-
-        Instance = this;
         
         if (_canvas != null)
         {
@@ -39,7 +36,7 @@ public class CombatTextManager : MonoBehaviour
             }
         }
     
-        ObjectPoolManager.RegisterPool(this, _pool, isOverride: true);
+        ObjectPoolManager.RegisterPool(this, _pool);
     }
 
     private void Start()
@@ -49,8 +46,8 @@ public class CombatTextManager : MonoBehaviour
     private void OnDestroy()
     {
 
-        var ret = ObjectPoolManager.UnRegisterPool<CombatTextManager, CombatText>(this, _pool);
-        Debug.LogWarning(ret);
+        ObjectPoolManager.UnRegisterPool(this, _pool);
+        
     }
 
     public void GetCombatTextEffect(string content, Vector3 position, bool isOpposed = false, bool isCrit = false, bool isWorldPos = true)

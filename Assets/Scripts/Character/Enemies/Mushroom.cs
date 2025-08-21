@@ -128,7 +128,8 @@ public class Mushroom : EnemyBase
         Vector3 combatTxtoffset = new Vector3(-1, 2, 0);
 		if (_deepInDespair)
 		{
-			CombatTextManager.Instance?
+			// CombatTextManager.Instance?
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 				.GetCombatTextEffect("Invulnerable!", transform.position + combatTxtoffset);
 			return;
 		}
@@ -162,9 +163,10 @@ public class Mushroom : EnemyBase
 		// Check dodge.
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    // Player dodged the attack.
-		    GetDodgeAnim(2, 0.15f);
-		    CombatTextManager.Instance?
+			// Player dodged the attack.
+			GetDodgeAnim(2, 0.15f);
+		    // CombatTextManager.Instance?
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		    .GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 		    return; // No damage taken.
 		}
@@ -174,10 +176,12 @@ public class Mushroom : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 hitOffset = new Vector3(-1, 0, 0);
-		HitEffectManager.Instance?
+		// HitEffectManager.Instance?
+		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + hitOffset);
 
-		CombatTextManager.Instance?
+		// CombatTextManager.Instance?
+		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 				, isOpposed: isOpposed, isCrit: isCrit);
 

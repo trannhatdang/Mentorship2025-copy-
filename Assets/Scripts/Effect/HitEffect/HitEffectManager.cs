@@ -7,10 +7,8 @@ public class HitEffectManager : MonoBehaviour
     [SerializeField] private int _initNum;
     [SerializeField] private GameObject _hitObjPrefab;
     private float _defaultScale;
-    public static HitEffectManager Instance;
     private void Awake()
     {
-        Instance = this;
         _defaultScale = _hitObjPrefab.transform.localScale.x;
         _pool = new ObjectPooler<HitObject>(_hitObjPrefab, transform, _initNum);
     }

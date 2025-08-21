@@ -18,10 +18,18 @@ public abstract class CardBase : MonoBehaviour
     // Used to get player, enemy.
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO onUseCardUIEventChannel; // Event channel for card usage
+
+    protected CardUIBase thisCardUI;
+
+
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {
         this.cardInfo = cardInfo;
+    }
+
+    protected virtual void Awake() {
+        thisCardUI = GetComponent<CardUIBase>();
     }
     protected virtual void OnEnable()
     {

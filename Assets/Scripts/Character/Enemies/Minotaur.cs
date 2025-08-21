@@ -103,7 +103,8 @@ public class Minotaur : EnemyBase
 				EmotionManager.OnDodgeEvent(emotionHandler);
 			}
 			GetDodgeAnim(2, 0.15f);
-			CombatTextManager.Instance?
+			// CombatTextManager.Instance?
+			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
 			return;
 		}
@@ -113,10 +114,12 @@ public class Minotaur : EnemyBase
 		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 		animator.SetTrigger("Hit");
 		Vector3 offset = new Vector3(-1, 0, 0);
-		HitEffectManager.Instance?
+		// HitEffectManager.Instance?
+		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + offset);
 
-		CombatTextManager.Instance?
+		// CombatTextManager.Instance?
+		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 				, isOpposed: isOpposed, isCrit: isCrit);
 

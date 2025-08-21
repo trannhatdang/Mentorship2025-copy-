@@ -14,9 +14,6 @@ public class StatVFXEffectManager : MonoBehaviour
     }
     // Used to handle synchronous vfx effect.
     protected Dictionary<CharacterBase, VfxProcessor> vfxProc = new Dictionary<CharacterBase, VfxProcessor>();
-    // protected ObjectPooler<ParticleSystem> pool;
-    // [SerializeField] protected GameObject prefab;
-    // [SerializeField] protected ParticleSystem PS;
     protected int initNum = 20;
     private Vector3 _offset = new Vector3(0f, 1f, 0f);
 

@@ -19,13 +19,15 @@ public class BirthdayPresent : CardBase
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
         {
             Debug.LogWarning("Not enough FP to use BirthdayPresent card.");
-            CombatTextManager.Instance?.GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
+            // CombatTextManager.Instance?.
+            GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
             return null; // Not enough FP to apply the effect
         }
         playableListInforSO.player.isUsedCard = true;
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
-        CardUIBase thisCardUI = GetComponent<CardUIBase>();
+        // CardUIBase thisCardUI = GetComponent<CardUIBase>();
         if (thisCardUI != null)
         {
             thisCardUI.OnUseCard();
