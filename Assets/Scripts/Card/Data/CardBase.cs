@@ -6,6 +6,7 @@ This class contains the card's information and defines the basic structure for c
 It includes a method to handle mouse down events, which applies the card's effect and deactivates the card.
 */
 using System;
+using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -53,7 +54,8 @@ public abstract class CardBase : MonoBehaviour
         // Handle mouse down event for BirthdayPresent
         // First, call the get effect method
         this.GetEffect();
-        
+        ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>()?
+        .GetClickEffect(transform as RectTransform);
         // Then, destroy the card
         // Destroy(gameObject);
         // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete

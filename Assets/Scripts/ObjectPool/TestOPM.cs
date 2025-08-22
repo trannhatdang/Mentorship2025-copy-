@@ -7,6 +7,8 @@ public class TestOPM : MonoBehaviour
     public float duration = 1f;
     public void Test()
     {
-        CamShakeEvent.RaiseEvent(strength, duration, isShakedUI: true);
+        ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>()?
+        .GetClickEffect(transform as RectTransform);
     }
+    
 }
