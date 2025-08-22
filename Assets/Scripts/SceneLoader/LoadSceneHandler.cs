@@ -47,14 +47,22 @@ public class LoadSceneHandler : MonoBehaviour
 
             // Ensure the SceneLoader's own components have a frame to initialize.
             // await UniTask.Yield(PlayerLoopTiming.Update, this.GetCancellationTokenOnDestroy());
-
+            
             // 1. Start loading effect (e.g., fade to black).
             _sceneLoader.StartLoading();
+            
+
             // Wait for the intro effect to finish before proceeding.
-            await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
-            // await UniTask.Delay(500, cancellationToken: this.GetCancellationTokenOnDestroy());
-            _cam.gameObject.SetActive(true);
+            // await UniTask.Delay(TimeSpan.FromSeconds(_sceneLoader.GetEffectTime()), cancellationToken: this.GetCancellationTokenOnDestroy());
+            await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
+           _cam.gameObject.SetActive(true);
             await SceneManager.UnloadSceneAsync(_prevSceneIndex);
+            
+            // IMPORTANT.
+            await UniTask.Delay(200);
+            ////////////
+        
+
             // --- REVISED LOADING LOGIC ---
 
             // 2. Start loading the new scene in the background, but don't activate it.
@@ -73,7 +81,7 @@ public class LoadSceneHandler : MonoBehaviour
             
 
             // 4. Activate the new scene. This will be very fast.
-            loadOperation.allowSceneActivation = true;
+            // loadOperation.allowSceneActivation = true;
             // Wait for the scene activation to fully complete.
             await UniTask.WaitUntil(() => loadOperation.isDone, cancellationToken: this.GetCancellationTokenOnDestroy());
 
@@ -81,7 +89,7 @@ public class LoadSceneHandler : MonoBehaviour
             Scene nextScene = SceneManager.GetSceneByBuildIndex(_nextSceneIndex);
             if (nextScene.IsValid())
             {
-                _cam.gameObject.SetActive(false);
+                
                 SceneManager.SetActiveScene(nextScene);
             }
             else
@@ -89,11 +97,14 @@ public class LoadSceneHandler : MonoBehaviour
                 Debug.LogWarning($"Failed to set scene with build index {_nextSceneIndex} as active.");
             }
 
-            // --- END REVISED LOGIC ---
-            
+            _cam.gameObject.SetActive(false);
+
             // 6. Get end loading effect (e.g., fade from black).
             _sceneLoader.EndLoading();
-            await UniTask.Delay((int)(_sceneLoader.GetEffectTime() * 1000f), cancellationToken: this.GetCancellationTokenOnDestroy());
+            // await UniTask.Delay(TimeSpan.FromSeconds(_sceneLoader.GetEffectTime()), cancellationToken: this.GetCancellationTokenOnDestroy());
+            await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
+
+            
 
             // 7. Unload this SceneLoader scene.
             await SceneManager.UnloadSceneAsync(SceneLoaderPath);

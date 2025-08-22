@@ -35,20 +35,17 @@ namespace CustomObjectPool
                 {
                     if (isOverride)
                     {
-                        Debug.LogWarning("regis override");
                         poolerMap[typeof(N)] = pooler;
                     }
                     else Debug.LogWarning("The type " + typeof(T) + " has already have" + typeof(N) + "pool.");
                 }
                 else
                 {
-                    Debug.LogWarning("regis ");
                     poolerMap[typeof(N)] = pooler;
                 }
             }
             else
             {
-                Debug.LogWarning("regis new");
                 _poolObjContainer[typeof(T)] = poolObj;
 
                 _poolingObjects[typeof(T)] = new Dictionary<Type, object>();
@@ -66,16 +63,12 @@ namespace CustomObjectPool
                 bool result = poolMap.Remove(typeof(N));
                 if (poolMap.Count == 0)
                 {
-                    Debug.LogWarning("Remove final");
-                    
                     return _poolObjContainer.Remove(typeof(T))
                             && _poolingObjects.Remove(typeof(T))
                             && result;
                 }
-                Debug.LogWarning("Remove");
                 return result;
             }
-            Debug.LogWarning("fail remove");
             return false;
         }
 
