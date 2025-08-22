@@ -15,7 +15,7 @@ public class ClickedTrailEffect : MonoBehaviour
         transform.DOMove(endPos, duration).OnComplete(async () =>
         {
             _sparkleParticle.Play();
-            CamShakeEvent.RaiseEvent(1f, 0.2f);
+            CamShakeEvent.RaiseEvent(1f, 0.2f, isShakedUI: true);
 
             await UniTask.Delay(TimeSpan.FromSeconds(_sparkleParticle.main.duration), cancellationToken: this.GetCancellationTokenOnDestroy());
             gameObject.SetActive(false);

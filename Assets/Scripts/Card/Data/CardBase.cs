@@ -29,7 +29,8 @@ public abstract class CardBase : MonoBehaviour
         this.cardInfo = cardInfo;
     }
 
-    protected virtual void Awake() {
+    protected virtual void Awake()
+    {
         thisCardUI = GetComponent<CardUIBase>();
     }
     protected virtual void OnEnable()
@@ -49,13 +50,39 @@ public abstract class CardBase : MonoBehaviour
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
-    public void OnMouseDown()
+    public async void OnMouseDown()
     {
-        // Handle mouse down event for BirthdayPresent
-        // First, call the get effect method
-        this.GetEffect();
+        // Implement the effect logic for BirthdayPresent here
+        // Check if the current fp is enough to use this card
+        if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
+        {
+            Debug.LogWarning("Not enough FP to use card.");
+            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
+            // CombatTextManager.Instance?.
+            GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
+            return; // Not enough FP to apply the effect
+        }
+
+        // Deduct the FP cost, both logically and visually
+        playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
+        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();
+
         ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>()?
-        .GetClickEffect(transform as RectTransform);
+            .GetClickEffect(transform as RectTransform, () =>
+            {
+                // After the click effect is done, apply the card effect
+                GetEffect();
+            });
+        
+        // await UniTask.Delay(250, cancellationToken: this.GetCancellationTokenOnDestroy());
+        if (thisCardUI != null)
+        {
+            thisCardUI.OnUseCard();
+        }
+        else
+        {
+            Debug.LogWarning("CardUIBase component not found on BirthdayPresent card.");
+        }
         // Then, destroy the card
         // Destroy(gameObject);
         // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
