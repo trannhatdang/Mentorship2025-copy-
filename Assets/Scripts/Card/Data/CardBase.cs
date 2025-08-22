@@ -50,7 +50,7 @@ public abstract class CardBase : MonoBehaviour
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
-    public async void OnMouseDown()
+    public void OnMouseDown()
     {
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
