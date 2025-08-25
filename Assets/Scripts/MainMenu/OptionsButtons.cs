@@ -5,7 +5,7 @@ public class OptionsButtons : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] GameObject _panel;
 
-    public void Toggle(bool val)
+    public virtual void Toggle(bool val)
     {
         _panel.SetActive(val);
         if (val)

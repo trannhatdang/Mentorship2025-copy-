@@ -11,4 +11,6 @@ public class GameConfig
 
     public static bool IsFirstGame = true;
     public static bool IsFirstWinEnemy = false;
+
+    public static bool IsFirstTimeOpeningUpgrades = false;
 }
