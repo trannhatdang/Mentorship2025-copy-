@@ -23,6 +23,14 @@ public class PlayerTutorial : CharacterBase
         base.Awake();
     }
 
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+    }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         bool isOpposed = false;

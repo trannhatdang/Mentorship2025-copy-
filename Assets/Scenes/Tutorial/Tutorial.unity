@@ -753,7 +753,7 @@ PrefabInstance:
     - target: {fileID: 6097742852251036110, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
       propertyPath: _hpInforSO
       value: 
-      objectReference: {fileID: 11400000, guid: 0ebd90aebacbf95408d0da88baa69b09, type: 2}
+      objectReference: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
     - target: {fileID: 6097742852251036110, guid: a078bf269645efb42b5f8197687ead1b, type: 3}
       propertyPath: _effectCatchUpSpeed
       value: 0.5
@@ -2468,10 +2468,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1185375626860931466, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+      propertyPath: character
+      value: 
+      objectReference: {fileID: 1273315066}
     - target: {fileID: 3190991196022839350, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: turnEndEventSO
       value: 
       objectReference: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
+    - target: {fileID: 5276784243230660453, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+      propertyPath: _hpInforSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
     - target: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_Name
       value: Daemon
@@ -2516,11 +2524,51 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3190991196022839350, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1273315066}
   m_SourcePrefab: {fileID: 100100000, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+--- !u!1 &1273315064 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+  m_PrefabInstance: {fileID: 1273315063}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1273315065 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1185375626860931466, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+  m_PrefabInstance: {fileID: 1273315063}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67e5df2d36210c4faf8a949bf3cdb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1273315066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273315064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054cb122a9acc0748aa40b5cac3e93d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  charStatSO: {fileID: 11400000, guid: def0e26c143cdfd479322ec127442a7f, type: 2}
+  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
+  gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
+  emotionHandler: {fileID: 1273315065}
+  hpInforSO: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
+  stageSlotInfoSO: {fileID: 11400000, guid: 3fe4b3f6ff5b782489362e945401ea90, type: 2}
 --- !u!114 &1285313587 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 170188859633451001, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
@@ -4615,6 +4663,14 @@ PrefabInstance:
     - target: {fileID: 4208612201544607702, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 1738891466}
+    - target: {fileID: 4208612201544607702, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Attack
+      objectReference: {fileID: 0}
+    - target: {fileID: 4208612201544607702, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerTutorial, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 4256021322019504733, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
