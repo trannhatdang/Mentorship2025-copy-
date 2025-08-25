@@ -125,7 +125,7 @@ public class Mushroom : EnemyBase
 	}
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
-        Vector3 combatTxtoffset = new Vector3(-1, 2, 0);
+		Vector3 combatTxtoffset = new Vector3(-1, 2, 0);
 		if (_deepInDespair)
 		{
 			// CombatTextManager.Instance?
@@ -138,7 +138,14 @@ public class Mushroom : EnemyBase
 		bool isCrit = false;
 
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		if (finalDamage != inDamage) isOpposed = true;
+		if (finalDamage != inDamage) 
+		{
+			isOpposed = true;
+		}
+		else
+		{
+			finalDamage = 0.1f * finalDamage;
+		}
 
 		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
