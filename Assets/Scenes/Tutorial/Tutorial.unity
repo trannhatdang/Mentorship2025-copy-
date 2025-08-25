@@ -1801,6 +1801,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: character
+      value: 
+      objectReference: {fileID: 1738891466}
     - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -1853,22 +1857,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1738891466}
   m_SourcePrefab: {fileID: 100100000, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
---- !u!114 &922333535 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-  m_PrefabInstance: {fileID: 922333534}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a994597addaba04da9ea7bdfc3b5385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &930928692
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2474,7 +2471,7 @@ PrefabInstance:
     - target: {fileID: 3190991196022839350, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: turnEndEventSO
       value: 
-      objectReference: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
+      objectReference: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
     - target: {fileID: 6299084739187246263, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
       propertyPath: m_Name
       value: Daemon
@@ -3150,6 +3147,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1613861138562390041, guid: 4c493f8d0ffc32248b36e14534468197, type: 3}
   m_PrefabInstance: {fileID: 1608402735}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1612410391 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+  m_PrefabInstance: {fileID: 922333534}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67e5df2d36210c4faf8a949bf3cdb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1621888760
 GameObject:
   m_ObjectHideFlags: 0
@@ -3647,6 +3655,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1738891460 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+  m_PrefabInstance: {fileID: 922333534}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1738891466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738891460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84c819917a956e943acd098317d241af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
+  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
+  gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
+  emotionHandler: {fileID: 1612410391}
+  hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+  _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
+  _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
+  _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  _playerBeginTurnEventSO: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
+  _onDodge: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
+  _emotionPointSO: {fileID: 11400000, guid: 7ff4845b5478f874ead285ebbc0b5d28, type: 2}
+  fPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
+  isUsedCard: 0
+  _activeChoicePanelEventSO: {fileID: 11400000, guid: dfd2268d52a9cf84497598e08f8ded9e, type: 2}
 --- !u!1001 &1780548700
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3662,11 +3704,11 @@ PrefabInstance:
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _player
       value: 
-      objectReference: {fileID: 922333535}
+      objectReference: {fileID: 0}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _stageSlotInfoSO
       value: 
-      objectReference: {fileID: 11400000, guid: d5e58098c66df484b87834bd4a12fc5e, type: 2}
+      objectReference: {fileID: 11400000, guid: 3fe4b3f6ff5b782489362e945401ea90, type: 2}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _endTotalTurnEventSO
       value: 
@@ -4569,11 +4611,11 @@ PrefabInstance:
     - target: {fileID: 4117992171443712579, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 922333535}
+      objectReference: {fileID: 0}
     - target: {fileID: 4208612201544607702, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 922333535}
+      objectReference: {fileID: 0}
     - target: {fileID: 4256021322019504733, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
       value: 1
