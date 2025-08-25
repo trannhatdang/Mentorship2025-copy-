@@ -1,7 +1,7 @@
 using UnityEngine;
 using System;
 using CustomObjectPool;
-public class PlayerTutorial : CharacterBase 
+public class PlayerTutorial :CharacterBase 
 {
     [SerializeField] private AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
     [SerializeField] private PlayAudioEventSO _playAudioEventSO;
@@ -21,6 +21,10 @@ public class PlayerTutorial : CharacterBase
     protected override void Awake()
     {
         base.Awake();
+        charStatSO.SetStat(CharStat.ATK, _emotionPointSO.BaseATK, init: true);
+        charStatSO.SetStat(CharStat.DEF, _emotionPointSO.BaseDEF, init: true);
+        charStatSO.SetStat(CharStat.Dodge, _emotionPointSO.BaseDodge, init: true);
+        charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
     }
 
     protected override void OnDisable()
@@ -33,6 +37,7 @@ public class PlayerTutorial : CharacterBase
     }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
+        Debug.Log("GetHit called in PlayerTutorial");
         bool isOpposed = false;
         bool isCrit = false;
 

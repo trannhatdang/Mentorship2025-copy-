@@ -34,6 +34,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     }
     protected virtual void OnDestroy()
     {
+        Debug.Log(playableListInforSO);
         playableListInforSO.player.fPInforSO.OnEndChangeFPEvent -= CheckFPStatus;
     }
     private void CheckFPStatus()
