@@ -19,10 +19,10 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        Debug.Log("click");
+        //Debug.Log("click");
         if (_isActive)
         {
-            Debug.Log("is active");
+            //Debug.Log("is active");
             _insManager.EndInstruction();
             _insManager.GetInstruction();
         }
@@ -31,6 +31,6 @@ public class InstructPanel : MonoBehaviour, IPointerClickHandler
     {
         _text.gameObject.SetActive(val);
         _isActive = val;
-        Debug.Log("call method active");
+        //Debug.Log("call method active");
     }
 }
