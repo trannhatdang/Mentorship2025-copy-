@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 473c78edb505141459bf14e3c60bec7d, type: 3}
+  m_Name: TutorialStageSO
+  m_EditorClassIdentifier: 
+  isLock: 1
+  scaleDam: 1
+  winReceivePoint: 0
+  loseReceivePoint: 0
+  nextStageSlotInfoSO: {fileID: 11400000, guid: d5e58098c66df484b87834bd4a12fc5e, type: 2}
+  hpInforSO: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
+  newStageLv: 0
+  nameEnemy: Tutorial

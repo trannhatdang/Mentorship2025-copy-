@@ -8,6 +8,14 @@ public class EnemyBase : CharacterBase
     protected override void Awake()
     {
         base.Awake();
+        // For the tutorial enemy, keep the stats low
+        float s = stageSlotInfoSO ? stageSlotInfoSO.scaleDam : 1f;
+        charStatSO.SetStat(CharStat.ATK, 10 * s, init: true);
+        charStatSO.SetStat(CharStat.DEF, 5 * s, init: true);
+
+        // Set crit and dodge to 0
+        charStatSO.SetStat(CharStat.Crit, 0, init: true);
+        charStatSO.SetStat(CharStat.Dodge, 0, init: true);
     }
 
     public virtual void TurnBeginSkill() { }
