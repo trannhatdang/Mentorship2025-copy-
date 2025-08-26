@@ -1,40 +1,8 @@
 using UnityEngine;
 using System;
 using CustomObjectPool;
-public class PlayerTutorial :CharacterBase 
+public class PlayerTutorial : Player
 {
-    [SerializeField] private AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
-    [SerializeField] private PlayAudioEventSO _playAudioEventSO;
-    // Used for card effect.
-    [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
-    [SerializeField] private VoidEventChannelSO _onDodge;
-    [SerializeField] private EmotionPointSO _emotionPointSO;
-    public FPInforSO fPInforSO;
-    private int _getHitAnimTrigger = Animator.StringToHash("getHit");
-
-    // Used to inactive atk button.
-    public Action OnATKEnd;
-    public bool isUsedCard = false;
-
-    // Ref in Player class.
-    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
-    protected override void Awake()
-    {
-        base.Awake();
-        charStatSO.SetStat(CharStat.ATK, _emotionPointSO.BaseATK, init: true);
-        charStatSO.SetStat(CharStat.DEF, _emotionPointSO.BaseDEF, init: true);
-        charStatSO.SetStat(CharStat.Dodge, _emotionPointSO.BaseDodge, init: true);
-        charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
-    }
-
-    protected override void OnDisable()
-    {
-        base.OnDisable();
-    }
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         Debug.Log("GetHit called in PlayerTutorial");
@@ -101,53 +69,15 @@ public class PlayerTutorial :CharacterBase
         }
     }
 
-    public override void BeginTurn()
-    {
-        Debug.Log("player turn");
-        isUsedCard = false;
-        // Implement the logic for beginning the player's turn.
-        _playerBeginTurnEventSO.RaiseEvent();
-
-        // Use if to avoid the context that changing to anger then suddenly change to sorrow.
-        // Check face anger enemy.
-        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
-        {
-            // Check hp
-            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
-        }
-
-        _activeChoicePanelEventSO.RaiseEvent(true);
-
-
-    }
-
     public override void EndTurn()
     {
-        // Handle end of turn logic for the player.
-        _activeChoicePanelEventSO.RaiseEvent(false);
-        turnEndEventSO.RaiseEvent();
-        if (!isUsedCard) fPInforSO.HealFPEachTurn();
-    }
+        base.EndTurn();
+        // heal full fp each turn in tutorial
+        fPInforSO.OnChangeFPEvent(fPInforSO.maxFP);
+        fPInforSO.OnEndChangeFPEvent?.Invoke();
 
-    public override void Attack()
-    {
-        if (!canATK) return;
-
-        canATK = false;
-
-        // Implement the logic for player attack.
-        OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK), emotionHandler.currentEmotion.GetCurrentEmotion());
-
-        // Notify choice panel to inactive atk button.
-        OnATKEnd?.Invoke();
-        canATK = true;
-
-        // Play attack sfx
-        PlaySFX(_attackSFX);
-    }
-    protected virtual void PlaySFX(AudioClipSO audioClipSO)
-    {
-        if (audioClipSO == null) return;
-        _playAudioEventSO.RaiseEvent(audioClipSO);
+        // heal full hp each turn in tutorial
+        hpInforSO.OnChangeHPEvent(hpInforSO.maxHP);
+        hpInforSO.OnEndChangeHPEvent?.Invoke();
     }
 }
