@@ -26,7 +26,8 @@ public class ShatteredPhotoFrame : CardBase
         // Increase DEF by 40% (moved into SetStatWithRounds)
         // playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
-        playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, cardInfo.defBoost.numberOfRounds);
+        // playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, cardInfo.defBoost.numberOfRounds);
+        _statBoostEventChannel.RaiseEvent(new StatBoost(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.defBoost.numberOfRounds));
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);

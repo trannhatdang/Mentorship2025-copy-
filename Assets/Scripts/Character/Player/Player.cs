@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
+    [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
+    [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
     [SerializeField] protected PlayAudioEventSO _playAudioEventSO;
     // Used for card effect.

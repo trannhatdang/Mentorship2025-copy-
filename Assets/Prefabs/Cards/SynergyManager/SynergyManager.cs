@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class SynergyManager : MonoBehaviour
 {
+    [SerializeField] private StatBoostEventChannel _statBoostEventChannel;
     // Singleton instance for easy access
     public static SynergyManager Instance { get; private set; }
     private void Awake()
@@ -208,7 +209,8 @@ public class SynergyManager : MonoBehaviour
                 totalBoost = playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * 0.5f;
                 break;
         }
-        playableListInforSO.player.charStatSO.SetStatWithRounds(stat, totalBoost, 1); // Apply the boost for 1 round
+        // playableListInforSO.player.charStatSO.SetStatWithRounds(stat, totalBoost, 1); // Apply the boost for 1 round
+        _statBoostEventChannel.RaiseEvent(new StatBoost(stat, totalBoost, BoostType.Flat, 1)); // Apply the boost for 1 round
 
         cardsThisTurn.Clear();
     }

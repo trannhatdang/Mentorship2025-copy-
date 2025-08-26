@@ -1882,7 +1882,10 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1150520297}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       insertIndex: -1
@@ -2490,6 +2493,52 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 889997845213128788, guid: f25174e965f8a1940a343d1b58fc7d88, type: 3}
   m_PrefabInstance: {fileID: 1655738438}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1150520296
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1150520297}
+  - component: {fileID: 1150520298}
+  m_Layer: 0
+  m_Name: CardEffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1150520297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150520296}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1738891473}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1150520298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1150520296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268a9fc69e904fe429bf6a7b0c6ca4b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  onTurnStartEventChannelSO: {fileID: 11400000, guid: a5c3a5e815eb09f4b9daf8905115caba, type: 2}
+  charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
 --- !u!1001 &1273315063
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3762,6 +3811,8 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1612410391}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+  _statBoostEventChannel: {fileID: 11400000, guid: cca3fe116c1168146b1e4d23eb060ee0, type: 2}
+  _cardEffectController: {fileID: 1150520298}
   _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
   _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
   _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
@@ -3791,6 +3842,8 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1612410391}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+  _statBoostEventChannel: {fileID: 0}
+  _cardEffectController: {fileID: 0}
   _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
   _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
   _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
@@ -3801,6 +3854,11 @@ MonoBehaviour:
   fPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
   isUsedCard: 0
   _activeChoicePanelEventSO: {fileID: 11400000, guid: dfd2268d52a9cf84497598e08f8ded9e, type: 2}
+--- !u!4 &1738891473 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+  m_PrefabInstance: {fileID: 922333534}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1780548700
 PrefabInstance:
   m_ObjectHideFlags: 0

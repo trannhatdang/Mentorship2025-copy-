@@ -3,6 +3,22 @@ using System;
 using CustomObjectPool;
 public class PlayerTutorial : Player
 {
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _statBoostEventChannel.EventChannel += OnStatBoost;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _statBoostEventChannel.EventChannel -= OnStatBoost;
+    }
+
+    private void OnStatBoost(StatBoost statBoost)
+    {
+        _cardEffectController.AddEffect(statBoost);
+    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         Debug.Log("GetHit called in PlayerTutorial");
