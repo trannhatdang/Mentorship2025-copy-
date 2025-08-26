@@ -4,21 +4,21 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
-    [SerializeField] private AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
-    [SerializeField] private PlayAudioEventSO _playAudioEventSO;
+    [SerializeField] protected AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
+    [SerializeField] protected PlayAudioEventSO _playAudioEventSO;
     // Used for card effect.
-    [SerializeField] private VoidEventChannelSO _playerBeginTurnEventSO;
-    [SerializeField] private VoidEventChannelSO _onDodge;
-    [SerializeField] private EmotionPointSO _emotionPointSO;
+    [SerializeField] protected VoidEventChannelSO _playerBeginTurnEventSO;
+    [SerializeField] protected VoidEventChannelSO _onDodge;
+    [SerializeField] protected EmotionPointSO _emotionPointSO;
     public FPInforSO fPInforSO;
-    private int _getHitAnimTrigger = Animator.StringToHash("getHit");
+    protected int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
     // Used to inactive atk button.
     public Action OnATKEnd;
     public bool isUsedCard = false;
 
     // Ref in Player class.
-    [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
+    [SerializeField] protected BoolEventChannelSO _activeChoicePanelEventSO;
     protected override void Awake()
     {
         base.Awake();
