@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class CardEffectController : MonoBehaviour
 {
+    public SpecialEffectEventChannel _specialEffectEventChannel;
     public VoidEventChannelSO onTurnStartEventChannelSO;
     public CharStatSO charStatSO;
 

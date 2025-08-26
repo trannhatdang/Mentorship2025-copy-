@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
+    [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel;
+    [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
     protected override void Awake()
     {

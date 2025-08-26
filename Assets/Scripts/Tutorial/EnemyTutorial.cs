@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyTutorial : EnemyBase
 {
     private bool _isFirstTurn = true;
+    private int stunRoundCount = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,12 +13,26 @@ public class EnemyTutorial : EnemyBase
     {
         base.OnEnable();
         hpInforSO.OnEndChangeHPEvent += Logger;
+        _specialEffectEventChannel.OnSpecialEffectApplied += HandleSpecialEffect;
     }
+
     protected override void OnDisable()
     {
         base.OnDisable();
         hpInforSO.OnEndChangeHPEvent -= Logger;
+        _specialEffectEventChannel.OnSpecialEffectApplied -= HandleSpecialEffect;
     }
+
+    private void HandleSpecialEffect(SpecialEffect specialEffect)
+    {
+        if (specialEffect == null) return;
+        if (specialEffect.effectType == SpecialEffectType.Stun)
+        {
+            stunRoundCount = specialEffect.remainingRounds;
+            Debug.Log($"EnemyTutorial: Stunned for {stunRoundCount} rounds.");
+        }
+    }
+
     private void Logger()
     {
         Debug.Log($"Enemy HP: {hpInforSO.currentHP}/{hpInforSO.maxHP}");
@@ -34,6 +49,13 @@ public class EnemyTutorial : EnemyBase
 
     public override void TurnBeginSkill()
     {
+        if (stunRoundCount >= 0)
+        {
+            // If the enemy is stunned, skip their turn.
+            Debug.Log("EnemyTutorial: Skipping turn due to stun.");
+            stunRoundCount--;
+            return;
+        }
         if (_isFirstTurn)
         {
             // Change the enemy's emotion to neutral for the first turn.
@@ -53,5 +75,15 @@ public class EnemyTutorial : EnemyBase
         base.GetHit(inDamage, emotionState);
         Debug.Log("Damage Taken: " + inDamage + ". Current HP: " + hpInforSO.currentHP);
         hpInforSO.OnEndChangeHPEvent?.Invoke();
+    }
+
+    public override void Attack()
+    {
+        if (stunRoundCount >= 0)
+        {
+            Debug.Log("EnemyTutorial: Skipping attack due to stun.");
+            return;
+        }
+        base.Attack();
     }
 }
