@@ -1,10 +1,5 @@
 using UnityEngine;
 
-public enum BoostType
-{
-    Flat,
-    Percentage
-}
 public class StatBoost : ICardEffect 
 {
     protected CharStat stat;
@@ -19,7 +14,6 @@ public class StatBoost : ICardEffect
         this.value = value;
         this.boostType = boostType;
         this.remainingRounds = rounds;
-        Debug.LogError(this.remainingRounds);
         isExpired = rounds <= 0 ? true : false;
     }
     public void ApplyEffect(CardEffectController controller)
@@ -49,7 +43,8 @@ public class StatBoost : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Reset the stat to its original value
-        controller.charStatSO.SetStat(stat, value, init: false);
+        controller.charStatSO.SetStat(stat, -value, init: false);
+        Debug.Log("Statboost of " + stat + " by " + value + " has expired.");
     }
 
     public bool isExpired { get; private set; }

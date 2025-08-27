@@ -1,9 +1,9 @@
+/*
+SpecialEffect.cs
+Represents a special effect that can be applied to a character.
+*/
 using UnityEngine;
 
-public enum SpecialEffectType
-{
-    Stun
-}
 public class SpecialEffect : ICardEffect
 {
     public bool isExpired { get; private set; } = false;
@@ -12,12 +12,12 @@ public class SpecialEffect : ICardEffect
     public SpecialEffect(SpecialEffectType effectType, int rounds)
     {
         this.effectType = effectType;
-        this.remainingRounds = rounds;
+        this.remainingRounds = rounds + 1; // As user call this, one round is skipped, so add one
     }
 
     public void ApplyEffect(CardEffectController controller)
     {
-        controller._specialEffectEventChannel.RaiseEvent(this);
+        // controller._specialEffectEventChannel.RaiseEvent(this); (not needed yet)
     }
 
     public void OnTurnStart(CardEffectController controller)

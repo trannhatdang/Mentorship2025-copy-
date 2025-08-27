@@ -12,7 +12,8 @@ using UnityEngine;
 
 public abstract class CardBase : MonoBehaviour
 {
-    [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
+    [SerializeField] protected CardEffectController _playerCardEffectController;
+    [SerializeField] protected CardEffectController _enemyCardEffectController;
     [SerializeField] protected AudioClipSO _cardSelectSFX;
     [SerializeField] protected PlayAudioEventSO playAudioEventChannel;
     [SerializeField] protected CardInfoSO cardInfo; // Serialized field for card information
