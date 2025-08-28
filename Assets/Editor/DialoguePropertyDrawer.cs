@@ -1,11 +1,12 @@
-using System;
+//experimental dialogue system
+/*using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEditor.UIElements;
 
-/*[CustomEditor(typeof(DialogueSO))]
+[CustomEditor(typeof(DialogueSO))]
 public class DialogueSOEditor : Editor
 {
 	SerializedProperty _dialogue;
@@ -46,5 +47,3 @@ public class DialogueSOEditor : Editor
 		serializedObject.ApplyModifiedProperties();
 	}
 }*/
-
-[CustomPropertyDrawer(typeof(Dialogue))]
