@@ -12,7 +12,7 @@ public class DialogueBox : MonoBehaviour
 
 	void Start()
 	{
-		if (_speed <= 0)
+		if(speed <= 0)
 		{
 			_speed = 1;
 		}
@@ -53,5 +53,6 @@ public class DialogueBox : MonoBehaviour
 			_textToCrawl.text += word;
 			await UniTask.Delay(TimeSpan.FromSeconds(1 / _speed), ignoreTimeScale: false);
 		}
+		await UniTask.NextFrame();
 	}
 }
