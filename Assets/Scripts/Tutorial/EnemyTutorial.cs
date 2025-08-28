@@ -3,34 +3,16 @@ using UnityEngine;
 public class EnemyTutorial : EnemyBase
 {
     private bool _isFirstTurn = true;
-    private int stunRoundCount = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
     protected override void OnEnable()
     {
         base.OnEnable();
         hpInforSO.OnEndChangeHPEvent += Logger;
-        _specialEffectEventChannel.OnSpecialEffectApplied += HandleSpecialEffect;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         hpInforSO.OnEndChangeHPEvent -= Logger;
-        _specialEffectEventChannel.OnSpecialEffectApplied -= HandleSpecialEffect;
-    }
-
-    private void HandleSpecialEffect(SpecialEffect specialEffect)
-    {
-        if (specialEffect == null) return;
-        if (specialEffect.effectType == SpecialEffectType.Stun)
-        {
-            stunRoundCount = specialEffect.remainingRounds;
-            Debug.Log($"EnemyTutorial: Stunned for {stunRoundCount} rounds.");
-        }
     }
 
     private void Logger()
@@ -49,11 +31,9 @@ public class EnemyTutorial : EnemyBase
 
     public override void TurnBeginSkill()
     {
-        if (stunRoundCount >= 0)
+        if (_cardEffectController.CheckStun())
         {
-            // If the enemy is stunned, skip their turn.
-            Debug.Log("EnemyTutorial: Skipping turn due to stun.");
-            stunRoundCount--;
+            Debug.Log("EnemyTutorial: Stunned, skipping turn.");
             return;
         }
         if (_isFirstTurn)
@@ -73,15 +53,15 @@ public class EnemyTutorial : EnemyBase
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         base.GetHit(inDamage, emotionState);
-        Debug.Log("Damage Taken: " + inDamage + ". Current HP: " + hpInforSO.currentHP);
+        Debug.LogWarning("Damage Taken: " + inDamage + ". Current HP: " + hpInforSO.currentHP);
         hpInforSO.OnEndChangeHPEvent?.Invoke();
     }
 
     public override void Attack()
     {
-        if (stunRoundCount >= 0)
+        if (_cardEffectController.CheckStun())
         {
-            Debug.Log("EnemyTutorial: Skipping attack due to stun.");
+            Debug.LogWarning("EnemyTutorial: Stunned, cannot attack.");
             return;
         }
         base.Attack();

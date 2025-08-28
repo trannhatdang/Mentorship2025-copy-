@@ -27,6 +27,11 @@ public class CardInfoSO : ScriptableObject
     public StatsModifier defBoost; // Flat amount or percentage of DEF to boost or reduce
     public StatsModifier dodgeBoost; // Flat amount or percentage of Dodge to boost or reduce
 
+    [Header("Special Effect")]
+    public SpecialEffectType specialEffect; // The special effect applied by the card
+
+    public uint specialEffectRounds; // The number of rounds the special effect lasts
+
     [Header("Card Levelling")]
     public int level; // The current level of the card
     public CardInfoSO upgradedCard; // The card that this card can be upgraded to

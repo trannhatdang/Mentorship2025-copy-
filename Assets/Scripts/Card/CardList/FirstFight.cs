@@ -28,8 +28,11 @@ public class FirstFight : CardBase
         // playableListInforSO.player.charStatSO.SetStat(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         // playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, cardInfo.atkBoost.numberOfRounds);
-        _statBoostEventChannel.RaiseEvent(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.atkBoost.numberOfRounds));
-
+        if (!_playerCardEffectController)
+        {
+            Debug.LogError("Player Card Effect Controller is not assigned in FirstFight card.");
+        }
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.atkBoost.numberOfRounds));
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;

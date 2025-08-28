@@ -22,8 +22,11 @@ public class FallenPetal : CardBase
         // playableListInforSO.player.charStatSO.SetStat(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f);
         // Sign into temporary stat boosts
         // playableListInforSO.player.charStatSO.SetStatWithRounds(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, cardInfo.defBoost.numberOfRounds);
-        _statBoostEventChannel.RaiseEvent(new StatBoost(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.defBoost.numberOfRounds));
-
+        if (!_playerCardEffectController)
+        {
+            Debug.LogError("Player Card Effect Controller is not assigned in FallenPetal card.");
+        }
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.defBoost.numberOfRounds));
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
