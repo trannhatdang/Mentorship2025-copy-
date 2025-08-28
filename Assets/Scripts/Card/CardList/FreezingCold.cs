@@ -9,13 +9,21 @@ public class FreezingCold : CardBase
 
     public override CardInfoSO GetEffect()
     {
+        base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
         playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
         if (!_enemyCardEffectController)
         {
             Debug.LogError("Enemy Card Effect Controller is not assigned in FreezingCold card.");
         }
-        _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, 2));
+        if (_enemyCardEffectController is null)
+        {
+            Debug.LogError("Enemy Card Effect Controller is not assigned in FreezingCold card.");
+        }
+        else
+        {
+            _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, 2));
+        }
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
     }

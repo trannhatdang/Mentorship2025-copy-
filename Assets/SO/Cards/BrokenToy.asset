@@ -15,6 +15,7 @@ MonoBehaviour:
   cardName: 'Broken Toy '
   cardDescription: '"I tried to fix it, but it would never work again."'
   cardEffectDescription: Gain +20% Defense for 1 round, emotion changes to Sorrow
+  shortDescription: "+20% DEF 1R, \u2192 Sorrow"
   fpCost: 2
   cardIcon: {fileID: -4525839571974174945, guid: c84f7036d6846ca4181bfe6463588e06, type: 3}
   emotionChange: 2
@@ -34,5 +35,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  specialEffectType: 0
+  specialEffectRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

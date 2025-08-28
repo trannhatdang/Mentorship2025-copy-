@@ -15,6 +15,7 @@ public class CardInfoSO : ScriptableObject
     public string cardName; // The name of the card
     public string cardDescription; // The description of the card
     public string cardEffectDescription; // The description of the card's effect
+    public string shortDescription; // The short description to write on the card
     public int fpCost; // The FP cost of the card
     public Sprite cardIcon; // The icon of the card
 
@@ -28,7 +29,7 @@ public class CardInfoSO : ScriptableObject
     public StatsModifier dodgeBoost; // Flat amount or percentage of Dodge to boost or reduce
 
     [Header("Special Effect")]
-    public SpecialEffectType specialEffect; // The special effect applied by the card
+    public SpecialEffectType specialEffectType; // The type of special effect 
 
     public uint specialEffectRounds; // The number of rounds the special effect lasts
 

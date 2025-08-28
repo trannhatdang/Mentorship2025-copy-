@@ -15,6 +15,7 @@ MonoBehaviour:
   cardName: Thank You Note
   cardDescription: '"They remembered my name and said they were proud."'
   cardEffectDescription: 'Heal 10% Max HP, emotion changes to Joy  '
+  shortDescription: "+10% Max HP, \u2192 Joy"
   fpCost: 1
   cardIcon: {fileID: 3623759633848183876, guid: 2dde514413d8de14e8b1bdaa1d9bea45, type: 3}
   emotionChange: 1
@@ -34,5 +35,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  specialEffectType: 0
+  specialEffectRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

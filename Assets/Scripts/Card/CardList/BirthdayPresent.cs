@@ -14,7 +14,6 @@ public class BirthdayPresent : CardBase
     }
     public override CardInfoSO GetEffect()
     {
-
         playableListInforSO.player.isUsedCard = true;
 
         // Apply the card effect for UI

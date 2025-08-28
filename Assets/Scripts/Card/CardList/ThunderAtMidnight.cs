@@ -15,7 +15,7 @@ public class ThunderAtMidnight : CardBase
 
     public override CardInfoSO GetEffect()
     {
-        
+        base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used

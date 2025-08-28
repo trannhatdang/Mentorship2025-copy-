@@ -8,8 +8,7 @@ public class ReunionHug : CardBase
     }
 
     public override CardInfoSO GetEffect()
-    {
-        
+    { 
         playableListInforSO.player.isUsedCard = true;
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used

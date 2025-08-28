@@ -15,7 +15,8 @@ MonoBehaviour:
   cardName: Freezing Cold
   cardDescription: "\"That night\u2026 I couldn\u2019t move. The cold wouldn\u2019t
     let me.\""
-  cardEffectDescription: Stun the enemy in 2 rounds. Emotion changes to Fear
+  cardEffectDescription: Stun the enemy in 1 rounds. Emotion changes to Fear
+  shortDescription: Stun Enemy (1R)
   fpCost: 7
   cardIcon: {fileID: 0}
   emotionChange: 4
@@ -35,7 +36,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffect: 0
-  specialEffectRounds: 2
+  specialEffectType: 0
+  specialEffectRounds: 1
   level: 0
   upgradedCard: {fileID: 0}
