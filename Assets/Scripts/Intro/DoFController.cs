@@ -20,7 +20,7 @@ public class DoFController : MonoBehaviour
     {
         Sequence seq = DOTween.Sequence();
         _depthOfField.focalLength.value = 300f;
-        seq.Append(DOTween.To(() => _depthOfField.focalLength.value, x => _depthOfField.focalLength.value = x, 1f, 5f));
+        seq.Append(DOTween.To(() => _depthOfField.focalLength.value, x => _depthOfField.focalLength.value = x, 1f, 10f));
         // .Append(DOTween.To(() => _depthOfField.focalLength.value, x => _depthOfField.focalLength.value = x, 100f, 2f))
         // .Append(DOTween.To(() => _depthOfField.focalLength.value, x => _depthOfField.focalLength.value = x, 1f, 2f));
         Debug.Log("DoF Effect Triggered");
