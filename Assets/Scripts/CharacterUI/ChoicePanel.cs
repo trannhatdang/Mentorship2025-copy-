@@ -16,10 +16,6 @@ public class ChoicePanel : MonoBehaviour
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
-    private int _choosingHiddenPos = -449;
-    private int _choosingShownPos = 85;
-    private int _neutralShownPos = 0;
-    private int _neutralHiddenPos = -213;
     private void OnEnable()
     {
         _activeChoicePanelEventSO.EventChannel += SetActiveChoicePanel;
