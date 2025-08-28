@@ -67,8 +67,6 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-
-
         _turnEndEventSO.EventChannel -= OnTurnEnd;
         _turnStartEventSO.EventChannel -= OnTurnStart;
         _startGameEventSO.EventChannel -= StartGame;
