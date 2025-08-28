@@ -1171,7 +1171,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1330,7 +1330,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 16777215
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2054,7 +2054,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2467,7 +2467,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &872194093
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2559,13 +2559,14 @@ GameObject:
   - component: {fileID: 877161572}
   - component: {fileID: 877161571}
   - component: {fileID: 877161573}
+  - component: {fileID: 877161574}
   m_Layer: 5
   m_Name: Sorrow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &877161570
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2645,6 +2646,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &877161574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 877161569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec0ede1470bf2f47901a69bff9ba052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: 9ae746e1264deda4eb41b64a37470795, type: 2}
+  startOffsetX: 0.24
+  endOffsetX: -0.2
+  duration: 20
 --- !u!1 &956770126
 GameObject:
   m_ObjectHideFlags: 0
@@ -4001,7 +4018,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 16777215
+    rgba: 1828716543
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -4286,13 +4303,14 @@ GameObject:
   - component: {fileID: 1393325857}
   - component: {fileID: 1393325856}
   - component: {fileID: 1393325858}
+  - component: {fileID: 1393325859}
   m_Layer: 5
   m_Name: Joy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1393325855
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4372,6 +4390,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1393325859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393325854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec0ede1470bf2f47901a69bff9ba052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: df3c59905fdcc054197ec5cc01d04382, type: 2}
+  startOffsetX: -0.1
+  endOffsetX: 0.125
+  duration: 10
 --- !u!1 &1405368983
 GameObject:
   m_ObjectHideFlags: 0
@@ -4543,13 +4577,14 @@ GameObject:
   - component: {fileID: 1515070094}
   - component: {fileID: 1515070093}
   - component: {fileID: 1515070095}
+  - component: {fileID: 1515070096}
   m_Layer: 5
   m_Name: Anger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1515070092
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4629,6 +4664,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1515070096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1515070091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec0ede1470bf2f47901a69bff9ba052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  material: {fileID: 2100000, guid: 5f00d873d0bc7f548b0ada9806b976eb, type: 2}
+  startOffsetX: 0.11
+  endOffsetX: -0.08
+  duration: 10
 --- !u!1 &1690851462
 GameObject:
   m_ObjectHideFlags: 0
@@ -5404,7 +5455,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1912131249
 RectTransform:
   m_ObjectHideFlags: 0
