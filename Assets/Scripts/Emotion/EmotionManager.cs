@@ -8,6 +8,7 @@ public enum EmotionState
     Sorrow,
     Anger,
     Fear,
+    None
 }
 public static class EmotionManager
 {

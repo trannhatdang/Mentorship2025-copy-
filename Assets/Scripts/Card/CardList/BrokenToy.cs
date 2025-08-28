@@ -15,6 +15,7 @@ public class BrokenToy : CardBase
 
     public override CardInfoSO GetEffect()
     {
+        base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
         
         // Apply the card effect for UI

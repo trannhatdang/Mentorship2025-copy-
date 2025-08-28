@@ -37,18 +37,29 @@ public abstract class CardBase : MonoBehaviour
     }
     protected virtual void OnEnable()
     {
+        onUseCardUIEventChannel.EventChannel += PlayCardSelectSFX;
     }
     protected virtual void OnDisable()
     {
         CardDetailPopupManager.Instance?.HideCardDetail();
+        onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
     }
     public void PlayCardSelectSFX()
     {
+        Debug.Log("play sfx");
         playAudioEventChannel.RaiseEvent(_cardSelectSFX);
     }
     // Abstract method to get the effect of the card
     // This method must be implemented by derived classes to define specific card effects
-    public abstract CardInfoSO GetEffect();
+    public virtual CardInfoSO GetEffect()
+    {
+        if (_enemyCardEffectController is null || _playerCardEffectController is null)
+        {
+            Debug.LogError("Enemy or Player Card Effect Controller is not assigned.");
+            return null;
+        }
+        return this.cardInfo;
+    }
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card

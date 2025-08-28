@@ -12,7 +12,7 @@ public class DialogueBox : MonoBehaviour
 
 	void Start()
 	{
-		if(speed <= 0)
+		if(_speed <= 0)
 		{
 			_speed = 1;
 		}

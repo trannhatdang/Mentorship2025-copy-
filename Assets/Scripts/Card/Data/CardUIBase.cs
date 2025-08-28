@@ -15,7 +15,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
     [SerializeField] protected TextMeshProUGUI cardNameText; // Text component for displaying the card name
     // [SerializeField] protected VoidEventChannelSO onUseCardEventChannel; // Event channel for card usage
-
+    [SerializeField] protected TextMeshProUGUI cardShortDescriptionText; // Text component for displaying the card short description
     // Description and effect text components goes to hover UI
     // [SerializeField] protected TextMeshPro cardDescriptionText; // Text component for displaying the card description
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
@@ -78,10 +78,16 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
         // Initialize the card UI with the card information
         if (cardInfo != null)
         {
+            if (cardNameText == null || cardFpText == null || cardShortDescriptionText == null)
+            {
+                Debug.LogWarning("One or more UI components are not assigned.");
+                return;
+            }
             cardNameText.text = cardInfo.cardName;
             // cardDescriptionText.text = cardInfo.cardDescription;
             // cardEffectText.text = cardInfo.cardEffectDescription;
             cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
+            cardShortDescriptionText.text = cardInfo.shortDescription;
         }
         _originalScale = transform.localScale;
     }

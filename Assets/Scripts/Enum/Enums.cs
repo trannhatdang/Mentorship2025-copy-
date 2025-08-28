@@ -2,7 +2,10 @@ using UnityEngine;
 
 public enum SpecialEffectType
 {
-    Stun
+    None,
+    Stun,
+    EmotionExchange,
+    EnemyBackToNeutral
 }
 
 public enum BoostType

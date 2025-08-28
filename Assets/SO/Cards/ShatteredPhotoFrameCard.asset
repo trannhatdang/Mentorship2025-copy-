@@ -15,6 +15,7 @@ MonoBehaviour:
   cardName: 'Shattered Photo Frame '
   cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
   cardEffectDescription: Gain +40% Defense for 2 rounds, become Sorrow
+  shortDescription: "+40% DEF (2R), \u2192 Sorrow"
   fpCost: 4
   cardIcon: {fileID: -3884963229374287524, guid: ea7e18e2b52119a44bf6c38471a01458, type: 3}
   emotionChange: 2
@@ -34,5 +35,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  specialEffectType: 0
+  specialEffectRounds: 0
   level: 0
   upgradedCard: {fileID: 0}
