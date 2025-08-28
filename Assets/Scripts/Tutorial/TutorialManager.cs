@@ -61,7 +61,7 @@ public class TutorialManager : MonoBehaviour
     [Header("Tutorial")]
     [SerializeField] TutorialNode _currNode;
     [SerializeField] CardContainerTutorial _cardContainer;
-    private Dictionary<string, float> _emotionManagerOriginalValues;
+    private Dictionary<string, float> _emotionManagerOriginalValues = new Dictionary<string, float>();
 
     private void OnEnable()
     {

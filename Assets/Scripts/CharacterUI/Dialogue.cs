@@ -32,7 +32,7 @@ public class DialogueBox : MonoBehaviour
 	await TextSlowCrawl();
 	_button.interactable = true;
     }
-    private UniTask WaitForTextGrab()
+    private async UniTask WaitForTextGrab()
     {
 	while(true)
 	{
@@ -40,6 +40,7 @@ public class DialogueBox : MonoBehaviour
 		{
 			break;
 		}
+		await UniTask.NextFrame();
 	}
     }
     public async UniTask TextSlowCrawl()
