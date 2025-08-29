@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : CharacterBase
 {
+    [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
+    public float _latestDmgTaken { get; private set; }
     [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
     [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
@@ -64,9 +66,12 @@ public class Player : CharacterBase
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
             _onDodge?.RaiseEvent();
+            // Set latest damage taken to 0
+            _latestDmgTaken = 0;
             return; // No damage taken.
         }
-
+        // Set the latest damage taken
+        _latestDmgTaken = finalDamage;
         // Apply the final damage to the player's health.
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
@@ -94,7 +99,15 @@ public class Player : CharacterBase
         }
     }
 
-
+    public void BounceBackDmg(float inDamage)
+    {
+        if (_onBounceBackDmgSO == null)
+        {
+            Debug.LogError("<Player.cs>: _onBounceBackDmgSO is not assigned.");
+            return;
+        }
+        this._onBounceBackDmgSO?.RaiseEvent(inDamage);
+    }
     #endregion
 
     #region Attack

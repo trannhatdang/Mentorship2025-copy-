@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EnemyBase : CharacterBase
 {
+    // Event that invokes when the player bounces back the dmg to enemy
+    [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
     [SerializeField] protected CardEffectController _enemyCardEffectController;
     // [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel; Use cardEffectController instead
     [SerializeField] protected CardEffectController _cardEffectController;
@@ -21,6 +23,17 @@ public class EnemyBase : CharacterBase
         charStatSO.SetStat(CharStat.Dodge, 0, init: true);
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _onBounceBackDmgSO.EventChannel += ReceiveBounceBackDamage;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _onBounceBackDmgSO.EventChannel -= ReceiveBounceBackDamage;
+    }
     public virtual void TurnBeginSkill() { }
     public virtual void TurnEndSkill() { }
     public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState) { }
@@ -72,6 +85,15 @@ public class EnemyBase : CharacterBase
     #endregion
 
     #region Hit
+    private void ReceiveBounceBackDamage(float damage)
+    {
+        if (_onBounceBackDmgSO == null)
+        {
+            Debug.LogError("<EnemyBase.cs>: _onBounceBackDmgSO is not assigned.");
+            return;
+        }
+        hpInforSO.OnChangeHPEvent?.Invoke(-damage);
+    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         // Implement the logic for when the enemy gets hit.
@@ -79,14 +101,14 @@ public class EnemyBase : CharacterBase
         bool isCrit = false;
 
         float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-        if (finalDamage != inDamage) 
-	{
-		isOpposed = true;
-	}
-	else
-	{
-		finalDamage = 0.1f * finalDamage;
-	}
+        if (finalDamage != inDamage)
+        {
+            isOpposed = true;
+        }
+        else
+        {
+            finalDamage = 0.1f * finalDamage;
+        }
 
         // Apply DEF to the final damage.
         finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);

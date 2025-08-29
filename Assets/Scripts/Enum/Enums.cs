@@ -5,7 +5,8 @@ public enum SpecialEffectType
     None,
     Stun,
     EmotionExchange,
-    EnemyBackToNeutral
+    EnemyBackToNeutral,
+    BounceBackDmg
 }
 
 public enum BoostType

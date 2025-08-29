@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6205912447821549749}
   - component: {fileID: 5276784243230660453}
   - component: {fileID: -5119802891075605319}
-  - component: {fileID: 3190991196022839350}
+  - component: {fileID: 8819691647401916340}
   m_Layer: 0
   m_Name: Daemon
   m_TagString: Untagged
@@ -128,7 +128,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3190991196022839350
+--- !u!114 &8819691647401916340
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,7 +147,8 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1185375626860931466}
   hpInforSO: {fileID: 11400000, guid: 0ebd90aebacbf95408d0da88baa69b09, type: 2}
-  _specialEffectEventChannel: {fileID: 0}
+  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
+  _enemyCardEffectController: {fileID: 4199808863404369239}
   _cardEffectController: {fileID: 0}
   stageSlotInfoSO: {fileID: 11400000, guid: d5e58098c66df484b87834bd4a12fc5e, type: 2}
 --- !u!1001 &17605523200880306
@@ -169,11 +170,7 @@ PrefabInstance:
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: character
       value: 
-      objectReference: {fileID: 3190991196022839350}
-    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
-      propertyPath: _character
-      value: 
-      objectReference: {fileID: 3190991196022839350}
+      objectReference: {fileID: 8819691647401916340}
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: joyEmotion
       value: 
@@ -384,7 +381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7525305081062758032, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
       propertyPath: m_Name
-      value: CardEffectController
+      value: EnemyCardEffectController
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -396,6 +393,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6552523734407867380, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
   m_PrefabInstance: {fileID: 7965794789344762675}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4199808863404369239 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6108156257205255780, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
+  m_PrefabInstance: {fileID: 7965794789344762675}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268a9fc69e904fe429bf6a7b0c6ca4b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &8018519525675221200
 PrefabInstance:
   m_ObjectHideFlags: 0

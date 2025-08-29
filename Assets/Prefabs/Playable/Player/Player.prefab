@@ -109,12 +109,13 @@ MonoBehaviour:
   charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
-  gameEndEventSO: {fileID: 0}
-  _passiveEventChannel: {fileID: 0}
+  gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
+  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 6954669679697314365}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
-  _statBoostEventChannel: {fileID: 0}
-  _cardEffectController: {fileID: 0}
+  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
+  _statBoostEventChannel: {fileID: 11400000, guid: cca3fe116c1168146b1e4d23eb060ee0, type: 2}
+  _cardEffectController: {fileID: 3523758764868742297}
   _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
   _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
   _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
@@ -224,13 +225,24 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7764390232157551761, guid: 81659b365b74a5d4e9618a3ad86d1132, type: 3}
       propertyPath: m_Name
-      value: CardEffectController
+      value: PlayerCardEffectController
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81659b365b74a5d4e9618a3ad86d1132, type: 3}
+--- !u!114 &3523758764868742297 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9188871326380564126, guid: 81659b365b74a5d4e9618a3ad86d1132, type: 3}
+  m_PrefabInstance: {fileID: 5720567839207993863}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268a9fc69e904fe429bf6a7b0c6ca4b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &4927391236166721433 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 793220798659898782, guid: 81659b365b74a5d4e9618a3ad86d1132, type: 3}
