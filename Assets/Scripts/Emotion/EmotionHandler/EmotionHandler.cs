@@ -67,9 +67,9 @@ public class EmotionHandler : MonoBehaviour
             case EmotionState.Fear:
                 currentEmotion = fearEmotion;
                 break;
-	    case EmotionState.Neutral:
-		currentEmotion = neutralEmotion;
-		break;
+            case EmotionState.Neutral:
+                currentEmotion = neutralEmotion;
+                break;
             default:
                 Debug.LogWarning("Unknown emotion state.");
                 return;
@@ -77,6 +77,7 @@ public class EmotionHandler : MonoBehaviour
 
         emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
+        ChangeBgMusic();
         currentEmotion.RegisterEffect();
     }
 
@@ -109,21 +110,35 @@ public class EmotionHandler : MonoBehaviour
     public void Change2JoyEmotion()
     {
         ChangeEmotion(EmotionState.Joy);
+        ChangeBgMusic();
     }
     public void Change2SorrowEmotion()
     {
         ChangeEmotion(EmotionState.Sorrow);
+        ChangeBgMusic();
     }
     public void Change2AngerEmotion()
     {
         ChangeEmotion(EmotionState.Anger);
+        ChangeBgMusic();
     }
     public void Change2FearEmotion()
     {
         ChangeEmotion(EmotionState.Fear);
+        ChangeBgMusic();
     }
     public void Change2NeutralEmotion()
     {
         ChangeEmotion(EmotionState.Neutral);
+        ChangeBgMusic();
+    }
+
+    private void ChangeBgMusic()
+    {
+        // Change the background music
+        if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
+        {
+            AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
+        }
     }
 }

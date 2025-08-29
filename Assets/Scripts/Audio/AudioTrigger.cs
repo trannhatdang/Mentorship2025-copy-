@@ -26,6 +26,7 @@ public class AudioTrigger : MonoBehaviour
     {
         if (triggerOnStart)
         {
+            _audioClipSO = _neutralBgMusic; // Temp bg music is Anger
             _playAudioEventSO.RaiseEvent(_audioClipSO);
         }
     }
