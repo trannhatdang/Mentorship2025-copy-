@@ -35,8 +35,6 @@ public class AudioSourceHandler : MonoBehaviour
     }
     protected virtual void PlayAudio(AudioClipSO audioClipSO)
     {
-        audioSource.Stop();
-        audioSource.clip = audioClipSO.GetAudioClip();
         audioSource.volume = audioClipSO.vol * audioVolume;
     }
 }
