@@ -104,9 +104,16 @@ public class TutorialManager : MonoBehaviour
     }
 
     #region Turn State
-    private void OnTurnStart()
+    private async void OnTurnStart()
     {
-	_currNode.SetTutorialManager(this);
+	if(_currNode)
+	{
+		_currNode.SetTutorialManager(this);
+	}
+	if(_currNode)
+	{
+		_currNode = await _currNode.StartTutorialNode();
+	}
         _playableListInfor.GetNextPlayable().BeginTurn();
 
         // Check if the current playable is the start of a total turn.
@@ -115,14 +122,6 @@ public class TutorialManager : MonoBehaviour
             _startTotalTurnEventSO.RaiseEvent();
         }
 
-	if(_currNode)
-	{
-		_currNode = _currNode.StartTutorialNode();
-		if(_currNode)
-		{
-			_currNode.SetTutorialManager(this);
-		}
-	}
     }
     private void OnTurnEnd()
     {

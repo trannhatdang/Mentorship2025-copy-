@@ -1,0 +1,40 @@
+using UnityEditor;
+using UnityEngine;
+
+[CustomPropertyDrawer(typeof(Dialogue))]
+public class DialogueDrawer : PropertyDrawer
+{
+    public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
+    {
+        return EditorGUI.GetPropertyHeight(property, label, true);
+    }
+
+    public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+    {
+	float spacing = 2f;
+	SerializedProperty typeProp = property.FindPropertyRelative("_type");
+	SerializedProperty speakerProp = property.FindPropertyRelative("_speaker");
+	SerializedProperty textProp = property.FindPropertyRelative("_text");
+	SerializedProperty durationProp = property.FindPropertyRelative("_duration");
+	SerializedProperty skippableProp = property.FindPropertyRelative("_skippable");
+	SerializedProperty freezesGameProp = property.FindPropertyRelative("_freezesGame");
+
+	EditorGUI.PropertyField(new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight), typeProp);
+	position.y += EditorGUIUtility.singleLineHeight + spacing;
+
+	EditorGUI.PropertyField(new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight), speakerProp);
+	position.y += EditorGUIUtility.singleLineHeight + spacing;
+
+	EditorGUI.PropertyField(new Rect(position.x, position.y, position.width, EditorGUIUtility.singleLineHeight * 2), textProp);
+	position.y += EditorGUIUtility.singleLineHeight * 2 + spacing;
+
+	EditorGUI.PropertyField(new Rect(position.x, position.y, position.width / 3, EditorGUIUtility.singleLineHeight), durationProp);
+	position.y += EditorGUIUtility.singleLineHeight + spacing;
+
+	EditorGUI.PropertyField(new Rect(position.x + position.width / 3, position.y, position.width / 3, EditorGUIUtility.singleLineHeight), skippableProp);
+	position.y += EditorGUIUtility.singleLineHeight + spacing;
+
+	EditorGUI.PropertyField(new Rect(position.x + 2 * position.width / 3, position.y, position.width / 3, EditorGUIUtility.singleLineHeight), freezesGameProp);
+	
+    }
+}

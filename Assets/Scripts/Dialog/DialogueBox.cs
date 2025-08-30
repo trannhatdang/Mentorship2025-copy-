@@ -1,58 +1,61 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using Cysharp.Threading.Tasks;
 using TMPro;
 
-public class DialogueBox : MonoBehaviour
+public class DialogueBox : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-	[SerializeField] private float _speed = 1;
 	[SerializeField] private TMP_Text _textToCrawl;
-	[SerializeField] private Button _button;
+	[SerializeField] private TMP_Text _name;
+	private bool _skipped = false;
 
 	void Start()
 	{
-		if(_speed <= 0)
-		{
-			_speed = 1;
-		}
-		_textToCrawl = GetComponentInChildren<TMP_Text>();
-		_button = GetComponentInChildren<Button>();
+		_skipped = false;
 	}
 
-	void OnEnable()
+	public async UniTask PlayDialogue(Dialogue _dialogue)
 	{
-		StartText();
-	}
-
-	private async void StartText()
-	{
-		await WaitForTextGrab();
-		_button.interactable = false;
-		await TextSlowCrawl();
-		_button.interactable = true;
-	}
-	private UniTask WaitForTextGrab()
-	{
-		while (true)
-		{
-			if (_textToCrawl && _button)
-			{
-				break;
-			}
-		}
-		return UniTask.CompletedTask;
-	}
-	public async UniTask TextSlowCrawl()
-	{
-		string _text = _textToCrawl.text;
+		string _text = _dialogue.Text;
+		_name.text = _dialogue.SpeakerName;
 		_textToCrawl.text = "";
+		await UniTask.Delay(120);
 
 		foreach (char word in _text)
 		{
+			if(_skipped) 
+			{
+				break;
+			}
+
 			_textToCrawl.text += word;
-			await UniTask.Delay(TimeSpan.FromSeconds(1 / _speed), ignoreTimeScale: false);
+			for(int i = 0; i < _dialogue.DelayInFrames; ++i)
+			{
+				if(_dialogue.Skippable && _skipped)
+				{
+					break;
+				}
+
+				await UniTask.NextFrame();
+			}
 		}
-		await UniTask.NextFrame();
+
+		_textToCrawl.text = _text;
+
+		while(true)
+		{
+			if(_skipped) break;
+			await UniTask.NextFrame();
+		}
+	}
+	public void OnPointerDown(PointerEventData eventData)
+	{
+		_skipped = true;
+	}
+	public void OnPointerUp(PointerEventData eventData)
+	{
+		_skipped = false;
 	}
 }

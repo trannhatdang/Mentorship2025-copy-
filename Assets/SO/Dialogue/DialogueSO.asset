@@ -12,4 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eaa311e0a9ce7042ae0a1b20d61e141, type: 3}
   m_Name: DialogueSO
   m_EditorClassIdentifier: 
-  _text: 
+  IsDone: 0
+  _dialogueEntries:
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: daemon
+    _text: "lmal\t"
+    _delayInFrames: 1
+    _skippable: 1
+    _freezesGame: 0
+    _speakerXPosition: 640
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: flying asdg
+    _text: "ahihi\t"
+    _delayInFrames: 1
+    _skippable: 1
+    _freezesGame: 0
+    _speakerXPosition: 635
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: flying asdg
+    _text: "ahihi\t"
+    _delayInFrames: 1
+    _skippable: 1
+    _freezesGame: 0
+    _speakerXPosition: 660

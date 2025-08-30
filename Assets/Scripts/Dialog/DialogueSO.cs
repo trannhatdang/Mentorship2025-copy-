@@ -5,5 +5,11 @@ using UnityEngine;
 [CreateAssetMenu(fileName="DialogueSO", menuName="DialogueSO")]
 public class DialogueSO : ScriptableObject
 {
-	[SerializeField] Dialogue[] _dialogue;
+	public List<Dialogue> DialogueEntries 
+	{
+		get => _dialogueEntries;
+		private set {;}
+	}
+	public bool IsDone = false;
+	[SerializeField] List<Dialogue> _dialogueEntries;
 }

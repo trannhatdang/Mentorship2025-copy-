@@ -47,10 +47,11 @@ public class TutorialNode : MonoBehaviour
 		if(!_started || !_manager) return;
 	}
 	
-	public TutorialNode StartTutorialNode()
+	public async UniTask<TutorialNode> StartTutorialNode()
 	{
 		if(!_manager) return _next;
-		
+
+		await DialogManager.instance.Play();
 		
 		_started = true;
 		foreach(int idx in _cardsToSet)
