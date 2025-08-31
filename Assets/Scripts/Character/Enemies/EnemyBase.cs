@@ -92,7 +92,12 @@ public class EnemyBase : CharacterBase
             Debug.LogError("<EnemyBase.cs>: _onBounceBackDmgSO is not assigned.");
             return;
         }
+        animator.SetTrigger("Hit");
         hpInforSO.OnChangeHPEvent?.Invoke(-damage);
+        if (hpInforSO.currentHP <= 0)
+        {
+            _ = Death();
+        }
     }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
