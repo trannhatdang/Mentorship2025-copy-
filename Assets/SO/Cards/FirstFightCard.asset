@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'First Fight '
   cardDescription: "\"I shouted first. I didn\u2019t want to. But it just came out.\""
-  cardEffectDescription: +20% Damage for 2 rounds, become Anger
-  shortDescription: "+20% DMG (2R), \u2192 Anger"
-  fpCost: 3
+  cardEffectDescription: Change Player and Enemy's emotions to Anger in 2 rounds.
+  shortDescription: "Player, Enemy \u2192 Anger (2R)"
+  fpCost: 4
   cardIcon: {fileID: -2427127022427892022, guid: a0d970bcae7dc5b43aa1d72da87336d5, type: 3}
   emotionChange: 3
   hpHeal:
@@ -35,7 +35,31 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffectType: 0
-  specialEffectRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  specialEffectType: 6
+  specialEffectRounds: 2
   level: 0
   upgradedCard: {fileID: 0}

@@ -22,11 +22,19 @@ public class CardInfoSO : ScriptableObject
     [Header("Emotion Change")]
     public EmotionState emotionChange; // The emotion that this card will change the player's emotion to
 
-    [Header("Character Stats Effects")]
+    [Header("Player Stats Effects")]
     public StatsModifier hpHeal; // Flat amount or percentage of HP to heal or reduce
     public StatsModifier atkBoost; // Flat amount or percentage of ATK to boost or reduce
     public StatsModifier defBoost; // Flat amount or percentage of DEF to boost or reduce
     public StatsModifier dodgeBoost; // Flat amount or percentage of Dodge to boost or reduce
+    public StatsModifier critBoost; // Flat amount or percentage of Crit to boost or reduce
+
+    [Header("Enemy Stats Effects")]
+    public StatsModifier eHpHeal; // Flat amount or percentage of HP to heal or reduce
+    public StatsModifier eAtkBoost; // Flat amount or percentage of ATK to boost or reduce
+    public StatsModifier eDefBoost; // Flat amount or percentage of DEF to boost or reduce
+    public StatsModifier eDodgeBoost; // Flat amount or percentage of Dodge to boost or reduce
+    public StatsModifier eCritBoost; // Flat amount or percentage of Crit to boost or reduce
 
     [Header("Special Effect")]
     public SpecialEffectType specialEffectType; // The type of special effect 

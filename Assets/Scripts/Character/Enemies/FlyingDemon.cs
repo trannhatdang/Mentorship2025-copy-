@@ -70,6 +70,15 @@ public class FlyingDemon : EnemyBase
 	}
 	public override void Attack()
 	{
+        if (cardEffectController.CheckStun())
+        {
+            Debug.Log("EnemyBase: Stunned, skipping attack.");
+            canATK = false;
+        }
+		else
+		{
+			canATK = true;
+		}
 		if (!canATK) return;
 		float modifier = 1.0f;
 

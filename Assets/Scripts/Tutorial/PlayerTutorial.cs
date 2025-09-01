@@ -19,6 +19,10 @@ public class PlayerTutorial : Player
     {
 	_cardEffectController.AddEffect(statBoost);
     }
+    public override void Attack()
+    {
+	base.Attack();
+    }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
 	Debug.Log("GetHit called in PlayerTutorial");
@@ -89,11 +93,17 @@ public class PlayerTutorial : Player
     {
 	base.EndTurn();
 	// heal full fp each turn in tutorial
+	/*
 	fPInforSO.OnChangeFPEvent(fPInforSO.maxFP);
 	fPInforSO.OnEndChangeFPEvent?.Invoke();
 
 	// heal full hp each turn in tutorial
 	hpInforSO.OnChangeHPEvent(hpInforSO.maxHP);
-	hpInforSO.OnEndChangeHPEvent?.Invoke();
+	hpInforSO.OnEndChangeHPEvent?.Invoke();*/
+    }
+
+    public EmotionPointSO GetEmotionPointSO()
+    {
+	return _emotionPointSO;
     }
 }

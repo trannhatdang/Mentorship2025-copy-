@@ -59,9 +59,13 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
 
     [Header("Tutorial")]
-    [SerializeField] TutorialNode _currNode;
     [SerializeField] CardContainerTutorial _cardContainer;
-    private Dictionary<string, float> _emotionManagerOriginalValues = new Dictionary<string, float>();
+    [SerializeField] TutorialNode _currNode;
+    [SerializeField] DialogueSO _wrongCardConvo;
+    [SerializeField] DialogueSO _toomanytimeswrongcardConvo;
+    [SerializeField] List<int> _defaultCards;
+    private int _wrongCardCount = 0;
+    public static TutorialManager instance {get; private set;}
 
     private void OnEnable()
     {
@@ -82,38 +86,30 @@ public class TutorialManager : MonoBehaviour
 
         // ObjectPoolManager.ClearAllPools();
     }
+    void Awake()
+    {
+	if(instance && instance != this)
+	{
+		Destroy(this.gameObject);
+	}
+	else
+	{
+		instance = this;
+	}
+    }
     private async void Start()
     {
         await UniTask.Delay(1000); // Delay 1s for setup combat.
-	//Reorder so that enemy always goes first
-	_playableListInfor.UnregisterPlayable(_playableListInfor.player);
-	_playableListInfor.UnregisterPlayable(_playableListInfor.enemy);
-	_playableListInfor.RegisterPlayable(_playableListInfor.enemy);
-	_playableListInfor.RegisterPlayable(_playableListInfor.player);
+	//Reorder so that playa always goes first
+	_playableListInfor.SetCurrentPlayableIndex(_playableListInfor.enemy);
+	await DialogManager.instance.RequestPlayDialogue();
         _startGameEventSO.RaiseEvent();
-
-	// _emotionManagerOriginalValues.Add("Anger", EmotionManager.AngerHitPercent);
-	// _emotionManagerOriginalValues.Add("Sorrow", EmotionManager.SorrowLowHPPercent);
-	// _emotionManagerOriginalValues.Add("Joy", EmotionManager.JoyDodgePercent);
-	// _emotionManagerOriginalValues.Add("Fear", EmotionManager.FearFacedAngerPercent);
-
-	// EmotionManager.AngerHitPercent = 0;
-	// EmotionManager.SorrowLowHPPercent = 0;
-	// EmotionManager.JoyDodgePercent = 0;
-	// EmotionManager.FearFacedAngerPercent = 0;
     }
 
     #region Turn State
     private async void OnTurnStart()
     {
-	if(_currNode)
-	{
-		_currNode.SetTutorialManager(this);
-	}
-	if(_currNode)
-	{
-		_currNode = await _currNode.StartTutorialNode();
-	}
+	await DialogManager.instance.RequestPlayDialogue();
         _playableListInfor.GetNextPlayable().BeginTurn();
 
         // Check if the current playable is the start of a total turn.
@@ -121,6 +117,17 @@ public class TutorialManager : MonoBehaviour
         {
             _startTotalTurnEventSO.RaiseEvent();
         }
+	if(_playableListInfor.GetCurrentPlayable() is Player && _currNode)
+	{
+		_currNode = await _currNode.StartTutorialNode();
+	}
+	else
+	{
+		foreach(var card in _defaultCards)
+		{
+			SetCard(card);
+		}
+	}
 
     }
     private void OnTurnEnd()
@@ -142,9 +149,10 @@ public class TutorialManager : MonoBehaviour
         // Mark the current playable index as the start of the total turn.
         _totalTurnMark = _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable());
     }
-    private void EndGame(bool val)
+    private async void EndGame(bool val)
     {
         // Handle game end logic, such as displaying win/lose UI.
+	await DialogManager.instance.RequestPlayDialogue();
         _currentTotalTurn = 0;
         if (val)
         {
@@ -154,11 +162,6 @@ public class TutorialManager : MonoBehaviour
         {
             _insightSO.currentInsight += _stageSlotInfoSO.loseReceivePoint;
         }
-
-	// _emotionManagerOriginalValues.TryGetValue("Anger", out EmotionManager.AngerHitPercent);
-	// _emotionManagerOriginalValues.TryGetValue("Sorrow", out EmotionManager.SorrowLowHPPercent);
-	// _emotionManagerOriginalValues.TryGetValue("Joy", out EmotionManager.JoyDodgePercent);
-	// _emotionManagerOriginalValues.TryGetValue("Fear", out EmotionManager.FearFacedAngerPercent);
     }
     #endregion
 
@@ -168,6 +171,7 @@ public class TutorialManager : MonoBehaviour
         _onTotalTurnChangeEventSO.RaiseEvent(_currentTotalTurn);
     }
 
+    //TUTORIAL GETTERS & SETTERS
     public EnemyBase GetEnemy()
     {
 	return _playableListInfor.enemy;
@@ -181,5 +185,27 @@ public class TutorialManager : MonoBehaviour
     public void SetCard(int idx)
     {
 	_cardContainer.ActivateSpecificCard(idx);
+    }
+
+    public void SendTNCardInterrupt()
+    {
+	_currNode.Interrupt(InterruptTN.CARDS);
+    }
+
+    public void SetCardUninteractable(int idx)
+    {
+	_cardContainer.SetCardUninteractable(idx);
+    }
+
+    public async void WrongCardConvo()
+    {
+	if(_wrongCardCount < 4)
+	{
+		await DialogManager.instance.RequestPlayDialogue(_wrongCardConvo);
+		_wrongCardCount++;
+		return;
+	}
+
+	DialogManager.instance.RequestPlayDialogue(_toomanytimeswrongcardConvo);
     }
 }

@@ -8,35 +8,47 @@ public class StatBoost : ICardEffect
     protected int remainingRounds;
 
     protected BoostType boostType;
-    public StatBoost(CharStat stat, float value, BoostType boostType, int rounds)
+    private bool isAppliedEachRound;
+    public bool isExpired { get; private set; }
+    public StatBoost(CharStat stat, float value, BoostType boostType, int rounds, bool isAppliedEachRound = false, bool roundAdjustmentForTurnOrder = false)
     {
         this.stat = stat;
         this.value = value;
         this.boostType = boostType;
-        this.remainingRounds = rounds;
+        this.isAppliedEachRound = isAppliedEachRound;
+        if (roundAdjustmentForTurnOrder)
+        {
+            this.remainingRounds = rounds + 1;
+        }
+        else
+        {
+            this.remainingRounds = rounds;
+        }
         isExpired = rounds <= 0 ? true : false;
     }
     public void ApplyEffect(CardEffectController controller)
     {
+        float addAmount = 0f;
         if (boostType == BoostType.Percentage)
         {
             // Convert percentage to flat value based on current stat
             float currentStatValue = controller.charStatSO.GetStat(stat);
-            value = currentStatValue * (value / 100f);
+            addAmount = currentStatValue * (value / 100f);
         }
-        else
-        {
-            controller.charStatSO.SetStat(stat, value, init: false);
-        }
+        controller.charStatSO.SetStat(stat, addAmount, init: false);
     }
 
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
-        if (remainingRounds < 0)
+        if (remainingRounds <= 0)
         {
             isExpired = true;
             OnExpire(controller);
+        }
+        if (isAppliedEachRound && !isExpired)
+        {
+            ApplyEffect(controller);
         }
     }
 
@@ -47,5 +59,4 @@ public class StatBoost : ICardEffect
         Debug.Log("Statboost of " + stat + " by " + value + " has expired.");
     }
 
-    public bool isExpired { get; private set; }
 }

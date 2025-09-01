@@ -22,7 +22,7 @@ public class FreezingCold : CardBase
         }
         else
         {
-            _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, 2));
+            _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, (int) cardInfo.specialEffectRounds, roundAdjustmentForTurnOrder: true));
         }
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;

@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Thank You Note
   cardDescription: '"They remembered my name and said they were proud."'
-  cardEffectDescription: 'Heal 10% Max HP, emotion changes to Joy  '
-  shortDescription: "+10% Max HP, \u2192 Joy"
+  cardEffectDescription: 'Player receives one of the two buffs: Receive 10% of Max
+    HP or +20% ATK in current turn. Player''s emotion changes to Joy.'
+  shortDescription: "+10% of Max HP/+20% ATK (This turn), \u2192 Joy"
   fpCost: 1
   cardIcon: {fileID: 3623759633848183876, guid: 2dde514413d8de14e8b1bdaa1d9bea45, type: 3}
   emotionChange: 1
@@ -24,14 +25,38 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 0
   atkBoost:
-    percentAmount: 0
+    percentAmount: 20
     flatAmount: 0
-    numberOfRounds: 0
+    numberOfRounds: 1
   defBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
   dodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0

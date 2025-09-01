@@ -4,6 +4,7 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(Dialogue))]
 public class DialogueDrawer : PropertyDrawer
 {
+    Dialogue _currentDialouge;
     public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
     {
 	return EditorGUIUtility.singleLineHeight * 12 + 2 * 5 + 10;

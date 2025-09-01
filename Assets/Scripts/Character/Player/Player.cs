@@ -1,11 +1,13 @@
 using System;
+using System.Collections.Generic;
 using CustomObjectPool;
 using UnityEngine;
+using UnityEngine.Purchasing;
 
 public class Player : CharacterBase
 {
+    [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannelSO;
     [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
-    public float _latestDmgTaken { get; private set; }
     [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
     [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
@@ -24,6 +26,17 @@ public class Player : CharacterBase
 
     // Ref in Player class.
     [SerializeField] protected BoolEventChannelSO _activeChoicePanelEventSO;
+
+    // PRIVATE FIELD
+    // Used to store player data logs
+    private Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
+    {
+        { PlayerDataLog.HealthLastRound, 0 },
+        { PlayerDataLog.DamageTakenLastRound, 0 }
+    };
+
+    // Used to store last round's emotion
+    public EmotionState LastRoundEmotion { get; set; } = EmotionState.Neutral;
     protected override void Awake()
     {
         base.Awake();
@@ -32,7 +45,40 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.Dodge, _emotionPointSO.BaseDodge, init: true);
         charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
     }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _specialEffectEventChannelSO.OnSpecialEffectApplied += ReceiveSpecialEffect;
+    }
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _specialEffectEventChannelSO.OnSpecialEffectApplied -= ReceiveSpecialEffect;
+    }
 
+    #region Special Effect Handler
+    private void ReceiveSpecialEffect(SpecialEffect specialEffect)
+    {
+        if (specialEffect == null) return;
+        switch (specialEffect.effectType)
+        {
+            default:
+                Debug.LogWarning("<Player.cs>: Special effect type " + specialEffect.effectType + " not handled.");
+                break;
+        }
+    }
+    #endregion
+    #region Get Data Log
+    public float GetDataLog(PlayerDataLog type)
+    {
+        if (_playerDataLog.ContainsKey(type))
+        {
+            return _playerDataLog[type];
+        }
+        Debug.LogError("<Player.cs>: No data log found for type " + type);
+        return -1;
+    }
+    #endregion
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -41,7 +87,7 @@ public class Player : CharacterBase
         {
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }
-  
+
 
         // bool isOpposed = false;
         // bool isCrit = false;
@@ -77,14 +123,14 @@ public class Player : CharacterBase
             // CombatText effect.
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
-            
+
             _onDodge?.RaiseEvent();
             // Set latest damage taken to 0
-            _latestDmgTaken = 0;
+            _playerDataLog[PlayerDataLog.DamageTakenLastRound] = 0;
             return; // No damage taken.
         }
         // Set the latest damage taken
-        _latestDmgTaken = finalDamage;
+        _playerDataLog[PlayerDataLog.DamageTakenLastRound] = finalDamage;
 
         // Hit animation.
         animator.SetTrigger(_getHitAnimTrigger);

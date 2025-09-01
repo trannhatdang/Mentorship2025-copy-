@@ -2,79 +2,81 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Cysharp.Threading.Tasks;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
+using Cysharp.Threading.Tasks;
 
+public enum InterruptTN 
+{
+	NONE, CARDS, ENDTURN, GETHIT
+}
 public class TutorialNode : MonoBehaviour
 {
-	[SerializeField] private TutorialNode _next;
-	[SerializeField] private TutorialManager _manager;
-	[SerializeField] private EmotionState _enemyEmotionThisTurn;
-	[Header("Passive Emotion Change Percentages")]
-	[SerializeField] private float _angerHit = 0f;
-	[SerializeField] private float _joyDodge = 0f;
-	[SerializeField] private float _sorrowLowHP = 0f;
-	[SerializeField] private float _fearFacedAnger = 0f;
-	private bool _started = false;
-	private int _currPage = 0;
-	private List<int> _cardsToSet = new List<int>();
-	private List<Transform> _pages = new List<Transform>();
+	[SerializeField] TutorialNode _next;
+	[SerializeField] EmotionState _enemyEmotionThisTurn;
+	[SerializeField] List<int> _cardsToSet;
+	[SerializeField] List<int> _cardsUninteractable;
+	[SerializeField] List<DialogueSO> _dialogueToPlay;
+	[SerializeField] bool _immediatelyStartNextNode;
+	[SerializeField] int _playerFPThisTurn = 0;
 
-	void Start()
-	{
-		Transform[] _tempList = GetComponentsInChildren<Transform>(true);
+	private InterruptTN _currInt = InterruptTN.NONE;
+	private PlayerTutorial _player;
+	private EnemyTutorial _enemy;
 
-		foreach(var _tfm in _tempList)
-		{
-			if(_tfm.parent == this.gameObject.transform)
-			{
-				_pages.Add(_tfm);
-			}
-		}
-	}
-
-	void OnEnable()
-	{
-		// EmotionManager.AngerHitPercent = _angerHit;
-		// EmotionManager.SorrowLowHPPercent = _sorrowLowHP;
-		// EmotionManager.FearFacedAngerPercent = _fearFacedAnger;
-		// EmotionManager.JoyDodgePercent = _joyDodge;
-	}
-
-	void FixedUpdate()
-	{
-		if(!_started || !_manager) return;
-	}
-	
 	public async UniTask<TutorialNode> StartTutorialNode()
 	{
-		if(!_manager) return _next;
+		if(!_player)
+		{
+			_player = TutorialManager.instance.GetPlayer() as PlayerTutorial;
+		}
 
-		await DialogManager.instance.Play();
-		
-		_started = true;
+		if(!_enemy)
+		{
+			_enemy = TutorialManager.instance.GetEnemy() as EnemyTutorial;
+		}
+		this.gameObject.SetActive(true);
 		foreach(int idx in _cardsToSet)
 		{
-			_manager.SetCard(idx);
+			TutorialManager.instance.SetCard(idx);
 		}
-		return _next;
-	}
-
-	public void NextPage()
-	{
-		if(!this.gameObject.activeSelf) return;
-		if(_currPage < 0) return;
-
-		_pages[_currPage++].gameObject.SetActive(false);
-		if(_currPage < _pages.Count())
+		foreach(int idx in _cardsUninteractable)
 		{
-			_pages[_currPage].gameObject.SetActive(true);
+			TutorialManager.instance.SetCardUninteractable(idx);
+		}
+		EmotionPointSO _emotionPointSO = _player.GetEmotionPointSO();
+		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn);
+		_emotionPointSO.playerFPInforSO.OnEndChangeFPEvent?.Invoke();
+
+		TutorialManager.instance.GetEnemy().GetEmotionHandler().ChangeEmotion(_enemyEmotionThisTurn);
+		foreach(var _dialogue in _dialogueToPlay)
+		{
+			await DialogManager.instance.RequestPlayDialogue(_dialogue);
+			if(_dialogue.InterruptTNType != InterruptTN.NONE) 
+			{
+				await AwaitTNInterrupt(_dialogue.InterruptTNType);
+			}
+		}
+		this.gameObject.SetActive(false);
+		TutorialNode ret = _next;
+
+		if(_immediatelyStartNextNode)
+		{
+			ret = await _next.StartTutorialNode();
+		}
+		return ret;
+	}
+
+	async UniTask AwaitTNInterrupt(InterruptTN _interrupt)
+	{
+		while(_currInt != _interrupt)
+		{
+			await UniTask.NextFrame();
 		}
 	}
 
-	public void SetTutorialManager(TutorialManager _manager)
+	public void Interrupt(InterruptTN _interrupt)
 	{
-		this._manager = _manager;
+		_currInt = _interrupt;
 	}
 }

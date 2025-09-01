@@ -8,7 +8,7 @@ using UnityEngine;
 public class CardEffectController : MonoBehaviour
 {
     // Event channels fired when a special effect is applied (not needed yet, so commented out)
-    // public SpecialEffectEventChannel _specialEffectEventChannel;
+    public SpecialEffectEventChannel _specialEffectEventChannel;
 
     // Event channel fired when a round starts
     public VoidEventChannelSO onTurnStartEventChannelSO;
@@ -16,8 +16,14 @@ public class CardEffectController : MonoBehaviour
     // charStatSO of the current playable (player, enemy)
     public CharStatSO charStatSO;
 
+    // hpInfoSO of the current playable (player, enemy)
+    public HPInforSO hpInfoSO;
+
     // List of current active card effects
     private List<ICardEffect> _activeEffects = new List<ICardEffect>();
+
+    // Emotion handler of player or enemy for emotion lock
+    public EmotionHandler characterEmotionHandler;
 
     void OnEnable()
     {
@@ -26,6 +32,11 @@ public class CardEffectController : MonoBehaviour
     public void AddEffect(ICardEffect effect)
     {
         _activeEffects.Add(effect);
+        // The hp change effect should only be applied each round only
+        if (effect is HPChange hp)
+        {
+            return;
+        }
         effect.ApplyEffect(this);
     }
 
@@ -52,13 +63,6 @@ public class CardEffectController : MonoBehaviour
 
     public bool CheckStun()
     {
-        for (int i = 0; i < _activeEffects.Count; i++)
-        {
-            if (_activeEffects[i] is SpecialEffect specialEffect && specialEffect.effectType == SpecialEffectType.Stun)
-            {
-                return true;
-            }
-        }
-        return false;
+        return _activeEffects.Exists(effect => effect is SpecialEffect specialEffect && specialEffect.effectType == SpecialEffectType.Stun);
     }
 }

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eaa311e0a9ce7042ae0a1b20d61e141, type: 3}
+  m_Name: EndTurnTutorial
+  m_EditorClassIdentifier: 
+  _dialogueEntries:
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Dad
+    _text: "End your turn with the button in the lower left. \nRemember, everything
+      has its end, so is life."
+    _delayInFrames: 5
+    _speakerXPosition: 0
+    _skippable: 1
+    _freezesGame: 0
+  _location: 0
+  _interruptTNType: 0

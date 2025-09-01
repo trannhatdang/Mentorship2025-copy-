@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEditor;
 
-public enum DialogueType {NORMAL, SHAKING, OBJECTIVE}
+public enum DialogueType {NORMAL, EXTENDS, SHAKING, FLAT}
 [System.Serializable]
 public class Dialogue
 {
@@ -24,11 +24,7 @@ public class Dialogue
     }
     public int DelayInFrames
     {
-	get
-	{
-		_delayInFrames = Math.Max(_delayInFrames, 1);
-		return _delayInFrames;
-	}
+	get => _delayInFrames;
 	private set {;}
     }
     public bool Skippable
@@ -57,7 +53,7 @@ public class Dialogue
     [SerializeField] String _speakerName;
     [SerializeField, TextAreaAttribute] string _text;
     [SerializeField] int _delayInFrames;
+    [SerializeField] int _speakerXPosition;
     [SerializeField] bool _skippable;
     [SerializeField] bool _freezesGame;
-    [SerializeField] int _speakerXPosition;
 }

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eaa311e0a9ce7042ae0a1b20d61e141, type: 3}
+  m_Name: FirstTutorialTurn
+  m_EditorClassIdentifier: 
+  _dialogueEntries:
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Player
+    _text: Ah! What is that thing?
+    _delayInFrames: 10
+    _speakerXPosition: 100
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
+    _speakerName: Dad
+    _text: Do not worry my son, for what you See are mere Illusions of this world.
+    _delayInFrames: 10
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Player
+    _text: Illusions?
+    _delayInFrames: 10
+    _speakerXPosition: 100
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
+    _speakerName: Dad
+    _text: Precisely, mere tricks. Follow my every command shall you still wish to
+      see tomorrow.
+    _delayInFrames: 10
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Player
+    _text: (well, I have no choice) Yes Father.
+    _delayInFrames: 10
+    _speakerXPosition: 100
+    _skippable: 1
+    _freezesGame: 0
+  _location: 1
