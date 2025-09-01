@@ -36,7 +36,7 @@ public class Daemon : EnemyBase
 
 		if(!_superAnger)
 		{
-			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
+			// EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
 		}
 
 		await UniTask.Delay(2000);
@@ -160,7 +160,7 @@ public class Daemon : EnemyBase
 
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    EmotionManager.OnDodgeEvent(emotionHandler);
+		    // EmotionManager.OnDodgeEvent(emotionHandler);
 			GetDodgeAnim(2, 0.15f);
 		    // CombatTextManager.Instance?
 			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?

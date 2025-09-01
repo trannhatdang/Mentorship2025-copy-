@@ -67,10 +67,10 @@ public class Minotaur : EnemyBase
 
 		if (!_seriousMode)
 		{
-			if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
-			{
-				EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
-			}
+			// if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
+			// {
+			// 	EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+			// }
 		}
 
 		await UniTask.Delay(2000);
@@ -107,7 +107,7 @@ public class Minotaur : EnemyBase
 		{
 			if (!_seriousMode)
 			{
-				EmotionManager.OnDodgeEvent(emotionHandler);
+				// EmotionManager.OnDodgeEvent(emotionHandler);
 			}
 			GetDodgeAnim(2, 0.15f);
 			// CombatTextManager.Instance?
@@ -133,7 +133,7 @@ public class Minotaur : EnemyBase
 
 		if (!_seriousMode)
 		{
-			EmotionManager.OnHitEvent(emotionHandler);
+			// EmotionManager.OnHitEvent(emotionHandler);
 		}
 		AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 

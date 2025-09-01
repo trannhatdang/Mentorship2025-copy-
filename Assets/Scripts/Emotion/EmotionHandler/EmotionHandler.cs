@@ -13,7 +13,7 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected FearEmotion fearEmotion;
     [SerializeField] protected NeutralEmotion neutralEmotion;
 
-    // Ref in EmotionUI.
+    // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
     protected virtual void Start()

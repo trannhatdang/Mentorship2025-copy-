@@ -92,15 +92,15 @@ public class TutorialManager : MonoBehaviour
 	_playableListInfor.RegisterPlayable(_playableListInfor.player);
         _startGameEventSO.RaiseEvent();
 
-	_emotionManagerOriginalValues.Add("Anger", EmotionManager.AngerHitPercent);
-	_emotionManagerOriginalValues.Add("Sorrow", EmotionManager.SorrowLowHPPercent);
-	_emotionManagerOriginalValues.Add("Joy", EmotionManager.JoyDodgePercent);
-	_emotionManagerOriginalValues.Add("Fear", EmotionManager.FearFacedAngerPercent);
+	// _emotionManagerOriginalValues.Add("Anger", EmotionManager.AngerHitPercent);
+	// _emotionManagerOriginalValues.Add("Sorrow", EmotionManager.SorrowLowHPPercent);
+	// _emotionManagerOriginalValues.Add("Joy", EmotionManager.JoyDodgePercent);
+	// _emotionManagerOriginalValues.Add("Fear", EmotionManager.FearFacedAngerPercent);
 
-	EmotionManager.AngerHitPercent = 0;
-	EmotionManager.SorrowLowHPPercent = 0;
-	EmotionManager.JoyDodgePercent = 0;
-	EmotionManager.FearFacedAngerPercent = 0;
+	// EmotionManager.AngerHitPercent = 0;
+	// EmotionManager.SorrowLowHPPercent = 0;
+	// EmotionManager.JoyDodgePercent = 0;
+	// EmotionManager.FearFacedAngerPercent = 0;
     }
 
     #region Turn State
@@ -155,10 +155,10 @@ public class TutorialManager : MonoBehaviour
             _insightSO.currentInsight += _stageSlotInfoSO.loseReceivePoint;
         }
 
-	_emotionManagerOriginalValues.TryGetValue("Anger", out EmotionManager.AngerHitPercent);
-	_emotionManagerOriginalValues.TryGetValue("Sorrow", out EmotionManager.SorrowLowHPPercent);
-	_emotionManagerOriginalValues.TryGetValue("Joy", out EmotionManager.JoyDodgePercent);
-	_emotionManagerOriginalValues.TryGetValue("Fear", out EmotionManager.FearFacedAngerPercent);
+	// _emotionManagerOriginalValues.TryGetValue("Anger", out EmotionManager.AngerHitPercent);
+	// _emotionManagerOriginalValues.TryGetValue("Sorrow", out EmotionManager.SorrowLowHPPercent);
+	// _emotionManagerOriginalValues.TryGetValue("Joy", out EmotionManager.JoyDodgePercent);
+	// _emotionManagerOriginalValues.TryGetValue("Fear", out EmotionManager.FearFacedAngerPercent);
     }
     #endregion
 

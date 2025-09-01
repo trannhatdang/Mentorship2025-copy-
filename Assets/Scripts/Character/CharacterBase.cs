@@ -1,7 +1,5 @@
 using System;
 using DG.Tweening;
-using Cysharp.Threading.Tasks;
-using TMPro;
 using UnityEngine;
 
 public abstract class CharacterBase : MonoBehaviour, IPlayable

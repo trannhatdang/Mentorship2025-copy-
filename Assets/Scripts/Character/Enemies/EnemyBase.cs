@@ -61,11 +61,11 @@ public class EnemyBase : CharacterBase
 
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.
-        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
-        {
-            // Check hp
-            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
-        }
+        // if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
+        // {
+        //     // Check hp
+        //     EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+        // }
 
         // Implement the logic for beginning the enemy's turn.
         await UniTask.Delay(2000);
@@ -130,7 +130,7 @@ public class EnemyBase : CharacterBase
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            EmotionManager.OnDodgeEvent(emotionHandler);
+            // EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position);
@@ -157,7 +157,7 @@ public class EnemyBase : CharacterBase
                         , isOpposed: isOpposed, isCrit: isCrit);
 
         // Get passive emotion change.
-        EmotionManager.OnHitEvent(emotionHandler);
+        // EmotionManager.OnHitEvent(emotionHandler);
         AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
         if (hpInforSO.currentHP <= 0)

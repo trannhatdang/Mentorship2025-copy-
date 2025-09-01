@@ -36,10 +36,10 @@ public class TutorialNode : MonoBehaviour
 
 	void OnEnable()
 	{
-		EmotionManager.AngerHitPercent = _angerHit;
-		EmotionManager.SorrowLowHPPercent = _sorrowLowHP;
-		EmotionManager.FearFacedAngerPercent = _fearFacedAnger;
-		EmotionManager.JoyDodgePercent = _joyDodge;
+		// EmotionManager.AngerHitPercent = _angerHit;
+		// EmotionManager.SorrowLowHPPercent = _sorrowLowHP;
+		// EmotionManager.FearFacedAngerPercent = _fearFacedAnger;
+		// EmotionManager.JoyDodgePercent = _joyDodge;
 	}
 
 	void FixedUpdate()

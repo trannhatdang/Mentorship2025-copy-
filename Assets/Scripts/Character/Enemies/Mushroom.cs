@@ -43,7 +43,7 @@ public class Mushroom : EnemyBase
 
 		if(!_deepInDespair)
 		{
-			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
+			// EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
 		}
 
 		// Implement the logic for beginning the enemy's turn.

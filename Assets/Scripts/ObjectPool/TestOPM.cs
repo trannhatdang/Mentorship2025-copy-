@@ -3,12 +3,10 @@ using UnityEngine;
 
 public class TestOPM : MonoBehaviour
 {
-    public float strength = 1f;
-    public float duration = 1f;
-    public void Test()
+    public CharacterBase player;
+    public void test()
     {
-        ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>()?
-        .GetClickEffect(transform as RectTransform);
+        player.GetHit(10, EmotionState.Neutral);
     }
     
 }
