@@ -188,9 +188,9 @@ public class Mushroom : EnemyBase
 		.GetHitEffect(transform.position + hitOffset);
 
 		// CombatTextManager.Instance?
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
-				, isOpposed: isOpposed, isCrit: isCrit);
+		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
+		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
 		if(hpInforSO.currentHP <= 0)
 		{

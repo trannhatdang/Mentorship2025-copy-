@@ -126,9 +126,9 @@ public class Minotaur : EnemyBase
 		.GetHitEffect(transform.position + offset);
 
 		// CombatTextManager.Instance?
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
-				, isOpposed: isOpposed, isCrit: isCrit);
+		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
+		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
 
 		if (!_seriousMode)

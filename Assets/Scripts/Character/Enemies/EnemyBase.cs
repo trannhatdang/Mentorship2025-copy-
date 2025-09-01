@@ -152,9 +152,9 @@ public class EnemyBase : CharacterBase
         .GetHitEffect(transform.position + offset);
 
         // Display combat text.
-        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position
-                        , isOpposed: isOpposed, isCrit: isCrit);
+        // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        // .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position
+        //                 , isOpposed: isOpposed, isCrit: isCrit);
 
         // Get passive emotion change.
         // EmotionManager.OnHitEvent(emotionHandler);

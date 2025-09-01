@@ -68,9 +68,9 @@ public class PlayerTutorial : Player
 
 	// Get combat text effect.
 	// CombatTextManager.Instance?
-	ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-	.GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
-			, isOpposed: isOpposed, isCrit: isCrit);
+	// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+	// .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
+	// 		, isOpposed: isOpposed, isCrit: isCrit);
 
 	// EmotionManager.OnHitEvent(emotionHandler);
 

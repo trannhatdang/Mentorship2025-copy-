@@ -177,11 +177,10 @@ public class Daemon : EnemyBase
 		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + hitOffset);
 
-		Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
-		// CombatTextManager.Instance?
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
-				, isOpposed: isOpposed, isCrit: isCrit);
+		// Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
+		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
+		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
 		if(hpInforSO.currentHP <= 0)
 		{

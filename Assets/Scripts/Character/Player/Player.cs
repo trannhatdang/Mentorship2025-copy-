@@ -43,14 +43,14 @@ public class Player : CharacterBase
         }
   
 
-        bool isOpposed = false;
-        bool isCrit = false;
+        // bool isOpposed = false;
+        // bool isCrit = false;
 
         // Used to modify combat text pos.
         Vector3 offset = new Vector3(0.5f, 1f, 0);
 
         // float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-        if (finalDamage != inDamage) isOpposed = true;
+        // if (finalDamage != inDamage) isOpposed = true;
 
         // Apply DEF to the final damage.
         finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
@@ -60,7 +60,7 @@ public class Player : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            isCrit = true;
+            // isCrit = true;
         }
 
         // Check dodge.
@@ -86,10 +86,6 @@ public class Player : CharacterBase
         // Set the latest damage taken
         _latestDmgTaken = finalDamage;
 
-        // Apply the final damage to the player's health.
-        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
-        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
-
         // Hit animation.
         animator.SetTrigger(_getHitAnimTrigger);
 
@@ -98,11 +94,13 @@ public class Player : CharacterBase
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
 
-        // Get combat text effect.
-        // CombatTextManager.Instance?
-        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
-                        , isOpposed: isOpposed, isCrit: isCrit);
+        // Apply the final damage to the player's health.
+        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
+        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+
+        // // Get combat text effect.
+        // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        // .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3);
 
         // EmotionManager.OnHitEvent(emotionHandler);
 
