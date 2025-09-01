@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
+  m_Name: BloodPact
+  m_EditorClassIdentifier: 
+  cardName: Blood Pact
+  cardDescription: "\u201CI trade strength for survival \u2014 a pact written in
+    my own blood.\u201D"
+  cardEffectDescription: 'Sacrifice 20% of your damage output for 2 rounds. In exchange,
+    your body restores 10% of current HP each round. '
+  shortDescription: "Next 2R: -20% DMG \u2192 +10% Current HP"
+  fpCost: 4
+  cardIcon: {fileID: 0}
+  emotionChange: 5
+  hpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  atkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  defBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  dodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  specialEffectType: 0
+  specialEffectRounds: 0
+  level: 0
+  upgradedCard: {fileID: 0}

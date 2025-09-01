@@ -10,7 +10,12 @@ public class Genesis : CardBase
     public override CardInfoSO GetEffect()
     {
         playableListInforSO.player.isUsedCard = true;
-        playableListInforSO.enemy.GetEmotionHandler().Change2NeutralEmotion();
+
+        // Add the effect to _enemyCardEffectController
+        // playableListInforSO.enemy.GetEmotionHandler().Change2NeutralEmotion(); 
+
+        _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.EnemyBackToNeutral));
+
         cardInfo.emotionChange = EmotionState.Neutral; // This card's emotion is always Neutral
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;

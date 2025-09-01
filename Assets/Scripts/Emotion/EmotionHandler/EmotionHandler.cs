@@ -57,9 +57,12 @@ public class EmotionHandler : MonoBehaviour
         //     Debug.LogWarning("Already in the requested emotion state.");
         //     return;
         // }
-
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         currentEmotion.UnregisterEffect();
-
+        
         switch (emotion)
         {
             case EmotionState.Joy:
@@ -116,26 +119,46 @@ public class EmotionHandler : MonoBehaviour
     // Test
     public void Change2JoyEmotion()
     {
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         ChangeEmotion(EmotionState.Joy);
         ChangeBgMusic();
     }
     public void Change2SorrowEmotion()
     {
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         ChangeEmotion(EmotionState.Sorrow);
         ChangeBgMusic();
     }
     public void Change2AngerEmotion()
     {
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         ChangeEmotion(EmotionState.Anger);
         ChangeBgMusic();
     }
     public void Change2FearEmotion()
     {
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         ChangeEmotion(EmotionState.Fear);
         ChangeBgMusic();
     }
     public void Change2NeutralEmotion()
     {
+        if (character is Player player)
+        {
+            player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
+        }
         ChangeEmotion(EmotionState.Neutral);
         ChangeBgMusic();
     }
