@@ -69,6 +69,12 @@ public class EnemyBase : CharacterBase
             case SpecialEffectType.Stun:
                 // Handled in CardEffectController and Attack() function of each enemy
                 break;
+            case SpecialEffectType.EnemyBackToNeutral:
+                this.emotionHandler.Change2NeutralEmotion();
+                break;
+            case SpecialEffectType.EmotionExchange:
+                // emotion exchange is handled in the MirrorOfSoul card directly
+                break;
             default:
                 break;
         }

@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class BloodPact : CardBase
+{
+   public BloodPact(CardInfoSO cardInfo) : base(cardInfo)
+    {
+
+    }
+
+    public override CardInfoSO GetEffect()
+    {
+        base.GetEffect();
+        playableListInforSO.player.isUsedCard = true;
+
+        // Reduce 20% ATK in 2 rounds
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * 0.8f, BoostType.Flat, 2));
+
+        // Heal 20% HP each round for 2 rounds
+        _playerCardEffectController.AddEffect(new HPChange(20f, BoostType.Percentage, 2, true));
+
+        // If the card has an emotion change, register for synergy check
+        if (cardInfo.emotionChange != EmotionState.None)
+        {
+            // Register into the SynergyManager to check for synergies
+            SynergyManager.Instance.RegisterCard(cardInfo);
+        }
+        return this.cardInfo;
+    } 
+}

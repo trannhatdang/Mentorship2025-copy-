@@ -16,6 +16,9 @@ public class CardEffectController : MonoBehaviour
     // charStatSO of the current playable (player, enemy)
     public CharStatSO charStatSO;
 
+    // hpInfoSO of the current playable (player, enemy)
+    public HPInforSO hpInfoSO;
+
     // List of current active card effects
     private List<ICardEffect> _activeEffects = new List<ICardEffect>();
 

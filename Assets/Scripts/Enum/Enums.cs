@@ -6,7 +6,8 @@ public enum SpecialEffectType
     Stun,
     EmotionExchange,
     EnemyBackToNeutral,
-    BounceBackDmg
+    BounceBackDmg,
+    RevertPlayerHPAndEmotion
 }
 
 public enum BoostType
@@ -18,7 +19,7 @@ public enum BoostType
 public enum PlayerDataLog
 {
     HealthLastRound,
-    DamageTakenLastRound
+    DamageTakenLastRound,
 }
 
 public enum EnemyDataLog

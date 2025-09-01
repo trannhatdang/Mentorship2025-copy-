@@ -2,9 +2,11 @@ using System;
 using System.Collections.Generic;
 using CustomObjectPool;
 using UnityEngine;
+using UnityEngine.Purchasing;
 
 public class Player : CharacterBase
 {
+    [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannelSO;
     [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
     [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
     [SerializeField] protected CardEffectController _cardEffectController;
@@ -26,11 +28,15 @@ public class Player : CharacterBase
     [SerializeField] protected BoolEventChannelSO _activeChoicePanelEventSO;
 
     // PRIVATE FIELD
+    // Used to store player data logs
     private Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
     {
         { PlayerDataLog.HealthLastRound, 0 },
         { PlayerDataLog.DamageTakenLastRound, 0 }
     };
+
+    // Used to store last round's emotion
+    public EmotionState LastRoundEmotion { get; set; } = EmotionState.Neutral;
     protected override void Awake()
     {
         base.Awake();
@@ -39,7 +45,29 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.Dodge, _emotionPointSO.BaseDodge, init: true);
         charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
     }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _specialEffectEventChannelSO.OnSpecialEffectApplied += ReceiveSpecialEffect;
+    }
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _specialEffectEventChannelSO.OnSpecialEffectApplied -= ReceiveSpecialEffect;
+    }
 
+    #region Special Effect Handler
+    private void ReceiveSpecialEffect(SpecialEffect specialEffect)
+    {
+        if (specialEffect == null) return;
+        switch (specialEffect.effectType)
+        {
+            default:
+                Debug.LogWarning("<Player.cs>: Special effect type " + specialEffect.effectType + " not handled.");
+                break;
+        }
+    }
+    #endregion
     #region Get Data Log
     public float GetDataLog(PlayerDataLog type)
     {
