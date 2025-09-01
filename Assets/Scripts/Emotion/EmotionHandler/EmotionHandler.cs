@@ -13,7 +13,7 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected FearEmotion fearEmotion;
     [SerializeField] protected NeutralEmotion neutralEmotion;
 
-    // Ref in EmotionUI.
+    // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
     protected virtual void Start()
@@ -22,12 +22,19 @@ public class EmotionHandler : MonoBehaviour
     }
     protected virtual void OnEnable()
     {
-        character.OnHitEvent += GetHit;
+        // character.OnHitEvent += GetHit;
     }
     protected virtual void OnDisable()
     {
-        character.OnHitEvent -= GetHit;
+        // character.OnHitEvent -= GetHit;
     }
+
+    public CharacterBase GetCharacter()
+    {
+        return character;
+    }
+
+
 
     // If currentEmotion is null, set it to default NeutralEmotion.
     protected virtual void SetDefaultEmotion()
@@ -45,11 +52,11 @@ public class EmotionHandler : MonoBehaviour
             SetDefaultEmotion();
         }
 
-        if (currentEmotion.GetCurrentEmotion() == emotion)
-        {
-            Debug.LogWarning("Already in the requested emotion state.");
-            return;
-        }
+        // if (currentEmotion.GetCurrentEmotion() == emotion)
+        // {
+        //     Debug.LogWarning("Already in the requested emotion state.");
+        //     return;
+        // }
 
         currentEmotion.UnregisterEffect();
 
@@ -90,18 +97,18 @@ public class EmotionHandler : MonoBehaviour
         float finalDamage = inDamage;
 
         // Check if the opposed emotion matches the current emotion state.
-        if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral
-            && emotionState != EmotionState.Neutral
-            && (currentEmotion is EffectEmotionBase effectEmotionBase)
-            && (effectEmotionBase.GetOpposedEmotion() == emotionState))
-        {
+        // if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral
+        //     && emotionState != EmotionState.Neutral
+        //     && (currentEmotion is EffectEmotionBase effectEmotionBase)
+        //     && (effectEmotionBase.GetOpposedEmotion() == emotionState))
+        // {
 
 
-            // Double damage taken 
-            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+        //     // Double damage taken 
+        //     finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
 
 
-        }
+        // }
         return finalDamage;
     }
 

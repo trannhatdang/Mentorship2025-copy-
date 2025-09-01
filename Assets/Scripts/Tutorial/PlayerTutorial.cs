@@ -51,7 +51,7 @@ public class PlayerTutorial : Player
 	if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 	{
 	    // Player dodged the attack.
-	    EmotionManager.OnDodgeEvent(emotionHandler);
+	    // EmotionManager.OnDodgeEvent(emotionHandler);
 	    GetDodgeAnim(-2, 0.15f);
 	    PlaySFX(_dodgeSFX);
 	    // CombatTextManager.Instance?
@@ -73,11 +73,11 @@ public class PlayerTutorial : Player
 
 	// Get combat text effect.
 	// CombatTextManager.Instance?
-	ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-	.GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
-			, isOpposed: isOpposed, isCrit: isCrit);
+	// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+	// .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
+	// 		, isOpposed: isOpposed, isCrit: isCrit);
 
-	EmotionManager.OnHitEvent(emotionHandler);
+	// EmotionManager.OnHitEvent(emotionHandler);
 
 	// Play hit sfx
 	PlaySFX(_hitSFX);

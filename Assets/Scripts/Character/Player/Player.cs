@@ -15,6 +15,7 @@ public class Player : CharacterBase
     [SerializeField] protected VoidEventChannelSO _onDodge;
     [SerializeField] protected EmotionPointSO _emotionPointSO;
     public FPInforSO fPInforSO;
+
     protected int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
     // Used to inactive atk button.
@@ -35,14 +36,21 @@ public class Player : CharacterBase
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
-        bool isOpposed = false;
-        bool isCrit = false;
+        float finalDamage = inDamage;
+        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        {
+            finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+        }
+  
+
+        // bool isOpposed = false;
+        // bool isCrit = false;
 
         // Used to modify combat text pos.
         Vector3 offset = new Vector3(0.5f, 1f, 0);
 
-        float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-        if (finalDamage != inDamage) isOpposed = true;
+        // float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+        // if (finalDamage != inDamage) isOpposed = true;
 
         // Apply DEF to the final damage.
         finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
@@ -52,19 +60,24 @@ public class Player : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            isCrit = true;
+            // isCrit = true;
         }
 
         // Check dodge.
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            EmotionManager.OnDodgeEvent(emotionHandler);
+            // EmotionManager.OnDodgeEvent(emotionHandler);
+
+            // Dodge animation.
             GetDodgeAnim(-2, 0.15f);
+
             PlaySFX(_dodgeSFX);
-            // CombatTextManager.Instance?
+
+            // CombatText effect.
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
+            
             _onDodge?.RaiseEvent();
             // Set latest damage taken to 0
             _latestDmgTaken = 0;
@@ -72,9 +85,8 @@ public class Player : CharacterBase
         }
         // Set the latest damage taken
         _latestDmgTaken = finalDamage;
-        // Apply the final damage to the player's health.
-        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
-        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+
+        // Hit animation.
         animator.SetTrigger(_getHitAnimTrigger);
 
         // Get hit effect.
@@ -82,13 +94,15 @@ public class Player : CharacterBase
         ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
         .GetHitEffect(transform.position + offset, isPlayer: true);
 
-        // Get combat text effect.
-        // CombatTextManager.Instance?
-        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
-                        , isOpposed: isOpposed, isCrit: isCrit);
+        // Apply the final damage to the player's health.
+        finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
+        hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 
-        EmotionManager.OnHitEvent(emotionHandler);
+        // // Get combat text effect.
+        // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        // .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3);
+
+        // EmotionManager.OnHitEvent(emotionHandler);
 
         // Play hit sfx
         PlaySFX(_hitSFX);
@@ -139,11 +153,11 @@ public class Player : CharacterBase
 
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.
-        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
-        {
-            // Check hp
-            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
-        }
+        // if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
+        // {
+        //     // Check hp
+        //     EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+        // }
 
         _activeChoicePanelEventSO.RaiseEvent(true);
 

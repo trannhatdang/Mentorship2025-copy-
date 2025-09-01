@@ -3,9 +3,17 @@ using UnityEngine;
 public class EmotionBase : MonoBehaviour
 {
     [SerializeField] protected EmotionState currentEmotion;
-    public virtual void RegisterEffect(){}
+    protected EmotionHandler emotionHandler;
+    public virtual void RegisterEffect() { }
     public virtual void UnregisterEffect(){}
-
+    private void Awake()
+    {
+        emotionHandler = transform.parent.GetComponent<EmotionHandler>();
+        if(emotionHandler == null)
+        {
+            Debug.LogError("EmotionHandler not found in parent.");
+        }
+    }
     public EmotionState GetCurrentEmotion()
     {
         return currentEmotion;

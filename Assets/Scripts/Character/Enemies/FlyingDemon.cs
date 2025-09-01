@@ -136,9 +136,9 @@ public class FlyingDemon : EnemyBase
 		.GetHitEffect(transform.position + offset);
 
 		// CombatTextManager.Instance?
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset * 2
-						, isOpposed: isOpposed, isCrit: isCrit);
+		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset * 2
+		// 				, isOpposed: isOpposed, isCrit: isCrit);
 
 
 		AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());

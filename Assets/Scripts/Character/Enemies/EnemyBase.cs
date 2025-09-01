@@ -6,9 +6,9 @@ public class EnemyBase : CharacterBase
 {
     // Event that invokes when the player bounces back the dmg to enemy
     [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
-    [SerializeField] protected CardEffectController _enemyCardEffectController;
+    // [SerializeField] protected CardEffectController _enemyCardEffectController;
     // [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel; Use cardEffectController instead
-    [SerializeField] protected CardEffectController _cardEffectController;
+    // [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
     protected override void Awake()
     {
@@ -61,11 +61,11 @@ public class EnemyBase : CharacterBase
 
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.
-        if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
-        {
-            // Check hp
-            EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
-        }
+        // if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
+        // {
+        //     // Check hp
+        //     EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
+        // }
 
         // Implement the logic for beginning the enemy's turn.
         await UniTask.Delay(2000);
@@ -92,7 +92,12 @@ public class EnemyBase : CharacterBase
             Debug.LogError("<EnemyBase.cs>: _onBounceBackDmgSO is not assigned.");
             return;
         }
+        animator.SetTrigger("Hit");
         hpInforSO.OnChangeHPEvent?.Invoke(-damage);
+        if (hpInforSO.currentHP <= 0)
+        {
+            _ = Death();
+        }
     }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -125,7 +130,7 @@ public class EnemyBase : CharacterBase
         if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
         {
             // Player dodged the attack.
-            EmotionManager.OnDodgeEvent(emotionHandler);
+            // EmotionManager.OnDodgeEvent(emotionHandler);
             GetDodgeAnim(2, 0.15f);
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position);
@@ -147,12 +152,12 @@ public class EnemyBase : CharacterBase
         .GetHitEffect(transform.position + offset);
 
         // Display combat text.
-        ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position
-                        , isOpposed: isOpposed, isCrit: isCrit);
+        // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        // .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position
+        //                 , isOpposed: isOpposed, isCrit: isCrit);
 
         // Get passive emotion change.
-        EmotionManager.OnHitEvent(emotionHandler);
+        // EmotionManager.OnHitEvent(emotionHandler);
         AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
         if (hpInforSO.currentHP <= 0)

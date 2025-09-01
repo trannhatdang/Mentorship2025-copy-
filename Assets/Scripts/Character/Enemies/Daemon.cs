@@ -36,7 +36,7 @@ public class Daemon : EnemyBase
 
 		if(!_superAnger)
 		{
-			EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
+			// EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
 		}
 
 		await UniTask.Delay(2000);
@@ -160,7 +160,7 @@ public class Daemon : EnemyBase
 
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    EmotionManager.OnDodgeEvent(emotionHandler);
+		    // EmotionManager.OnDodgeEvent(emotionHandler);
 			GetDodgeAnim(2, 0.15f);
 		    // CombatTextManager.Instance?
 			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
@@ -177,11 +177,10 @@ public class Daemon : EnemyBase
 		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + hitOffset);
 
-		Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
-		// CombatTextManager.Instance?
-		ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		.GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
-				, isOpposed: isOpposed, isCrit: isCrit);
+		// Vector3 combatTxtOffset = new Vector3(0f, 1f, 0f);
+		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
+		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
 		if(hpInforSO.currentHP <= 0)
 		{

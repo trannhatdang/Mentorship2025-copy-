@@ -31,7 +31,7 @@ public class EnemyTutorial : EnemyBase
 
     public override void TurnBeginSkill()
     {
-        if (_cardEffectController.CheckStun())
+        if (cardEffectController.CheckStun())
         {
             Debug.Log("EnemyTutorial: Stunned, skipping turn.");
             return;
@@ -59,7 +59,7 @@ public class EnemyTutorial : EnemyBase
 
     public override void Attack()
     {
-        if (_cardEffectController.CheckStun())
+        if (cardEffectController.CheckStun())
         {
             Debug.LogWarning("EnemyTutorial: Stunned, cannot attack.");
             return;

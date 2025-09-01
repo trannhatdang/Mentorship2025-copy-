@@ -1,7 +1,5 @@
 using System;
 using DG.Tweening;
-using Cysharp.Threading.Tasks;
-using TMPro;
 using UnityEngine;
 
 public abstract class CharacterBase : MonoBehaviour, IPlayable
@@ -20,6 +18,8 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     protected Animator animator;
 
     protected SpriteRenderer sprtRenderer;
+
+    public CardEffectController cardEffectController;
 
     public bool canATK { get; set; } = true;
     protected virtual void Awake()

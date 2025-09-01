@@ -38,24 +38,27 @@ public class Health : MonoBehaviour
         {
             _ = HandleChangeHPRequest();
         }
-        if (amount > 0)
-        {
-            Vector3 offset = new Vector3(0, 1f, 0);
-            // CombatTextManager.Instance?
-            ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-            .GetCombatTextEffect(amount.ToString(), transform.position + offset * 3);
-        }
+        // if (amount > 0)
+        // {
+        //     Vector3 offset = new Vector3(0, 1f, 0);
+        //     // CombatTextManager.Instance?
+        //     ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+        //     .GetCombatTextEffect(amount.ToString(), transform.position + offset * 3);
+        // }
     }
     private async UniTask HandleChangeHPRequest()
     {
         try
         {
+            Vector3 offset = new Vector3(0, 1f, 0);
             _setLock = true;
             while (_valueQueue.TryDequeue(out float value))
             {
                 // This is the "critical section" wanted to protect.
                 _hpInforSO.currentHP = (float)Math.Round(Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP), 1);
-
+                // Get combat text effect.
+                ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+                .GetCombatTextEffect((value).ToString("F1"), transform.position + offset * 3);
                 if (_hpInforSO.currentHP <= 0)
                 {
                     // Handle death logic here if needed.
