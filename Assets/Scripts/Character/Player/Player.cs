@@ -15,6 +15,7 @@ public class Player : CharacterBase
     [SerializeField] protected VoidEventChannelSO _onDodge;
     [SerializeField] protected EmotionPointSO _emotionPointSO;
     public FPInforSO fPInforSO;
+
     protected int _getHitAnimTrigger = Animator.StringToHash("getHit");
 
     // Used to inactive atk button.

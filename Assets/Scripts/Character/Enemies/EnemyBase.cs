@@ -6,9 +6,9 @@ public class EnemyBase : CharacterBase
 {
     // Event that invokes when the player bounces back the dmg to enemy
     [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
-    [SerializeField] protected CardEffectController _enemyCardEffectController;
+    // [SerializeField] protected CardEffectController _enemyCardEffectController;
     // [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel; Use cardEffectController instead
-    [SerializeField] protected CardEffectController _cardEffectController;
+    // [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
     protected override void Awake()
     {

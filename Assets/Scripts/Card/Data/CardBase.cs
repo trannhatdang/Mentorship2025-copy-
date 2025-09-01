@@ -12,8 +12,8 @@ using UnityEngine;
 
 public abstract class CardBase : MonoBehaviour
 {
-    [SerializeField] protected CardEffectController _playerCardEffectController;
-    [SerializeField] protected CardEffectController _enemyCardEffectController;
+    protected CardEffectController _playerCardEffectController;
+    protected CardEffectController _enemyCardEffectController;
     [SerializeField] protected AudioClipSO _cardSelectSFX;
     [SerializeField] protected PlayAudioEventSO playAudioEventChannel;
     [SerializeField] protected CardInfoSO cardInfo; // Serialized field for card information
@@ -34,6 +34,8 @@ public abstract class CardBase : MonoBehaviour
     protected virtual void Awake()
     {
         thisCardUI = GetComponent<CardUIBase>();
+        _playerCardEffectController = playableListInforSO.player.cardEffectController;
+        _enemyCardEffectController = playableListInforSO.enemy.cardEffectController;
     }
     protected virtual void OnEnable()
     {

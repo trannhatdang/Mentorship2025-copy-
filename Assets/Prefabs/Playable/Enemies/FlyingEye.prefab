@@ -178,7 +178,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentEmotion: 4
-  opposedEmotion: 3
   _charStatSO: {fileID: 11400000, guid: 55f2de74048044d48813847feab06143, type: 2}
 --- !u!1 &1358264950943841721
 GameObject:
@@ -281,9 +280,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentEmotion: 1
-  opposedEmotion: 2
-  _startTotalTurnEventSO: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
-  _hpInforSO: {fileID: 11400000, guid: 0ebd90aebacbf95408d0da88baa69b09, type: 2}
 --- !u!1 &4447219845657303211
 GameObject:
   m_ObjectHideFlags: 0
@@ -330,7 +326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentEmotion: 2
   opposedEmotion: 1
-  _charStatSO: {fileID: 11400000, guid: 55f2de74048044d48813847feab06143, type: 2}
+  _playableListInforSO: {fileID: 0}
 --- !u!1 &5225795597295846371
 GameObject:
   m_ObjectHideFlags: 0
@@ -501,8 +497,8 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 7354364315900377388}
   hpInforSO: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
-  _enemyCardEffectController: {fileID: 3620761187861609547}
-  _cardEffectController: {fileID: 3620761187861609547}
+  cardEffectController: {fileID: 3620761187861609547}
+  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
   stageSlotInfoSO: {fileID: 11400000, guid: 3fe4b3f6ff5b782489362e945401ea90, type: 2}
 --- !u!95 &6318405618007244439
 Animator:
@@ -571,6 +567,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentEmotion: 3
-  opposedEmotion: 4
-  _charStatSO: {fileID: 11400000, guid: 55f2de74048044d48813847feab06143, type: 2}
-  _atkAmount: 9
