@@ -24,7 +24,7 @@ public abstract class CardBase : MonoBehaviour
 
     protected CardUIBase thisCardUI;
 
-    protected RectTransform cardSlot;
+    [SerializeField] protected RectTransform cardSlot;
     protected CardContainer cardContainer;
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
@@ -57,7 +57,13 @@ public abstract class CardBase : MonoBehaviour
     public void SetCardSlot(RectTransform slot)
     {
         cardSlot = slot;
-        (transform as RectTransform).position = slot.position;
+        AlignToSlot();
+    }
+    public void AlignToSlot()
+    {
+
+        (transform as RectTransform).position = cardSlot.position;
+
     }
     public RectTransform GetCardSlot()
     {
@@ -105,28 +111,11 @@ public abstract class CardBase : MonoBehaviour
                 // After the click effect is done, apply the card effect
                 GetEffect();
             });
-        // await UniTask.Delay(250, cancellationToken: this.GetCancellationTokenOnDestroy());
-        if (thisCardUI != null)
-        {
-            thisCardUI.OnUseCard();
-        }
-        else
-        {
-            Debug.LogWarning("CardUIBase component not found on BirthdayPresent card.");
-        }
-        // Then, destroy the card
-        // Destroy(gameObject);
-        // Invoke("DeactivateCard", 0.5f); // Delay to allow any animations to complete
-        // DeactivateCard(); moved into GetEffect method
-    }
 
-    // Method to deactivate the card
-    private async void DeactivateCard()
-    {
-        await UniTask.Delay(500); // Wait for 0.5 seconds before deactivating
-        // Logic to deactivate the card
-        // This could involve hiding the card, disabling its components, etc.
-        gameObject.SetActive(false);
+        // Inactive card.
+        thisCardUI.OnUseCard();
+        cardContainer.RemoveCardFromHand(this);
+
     }
 
     // Method to apply a stat boost with rounds

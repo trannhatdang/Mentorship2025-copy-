@@ -5,6 +5,7 @@ public class ChoicePanel : MonoBehaviour
 {
     [SerializeField] private GameObject _choiceContainer;
     [SerializeField] private CardContainer _cardContainer;
+    [SerializeField] private PlayableListInforSO playableListInforSO;
 
     // Ref in Player class.
     [SerializeField] private BoolEventChannelSO _activeChoicePanelEventSO;
@@ -25,6 +26,12 @@ public class ChoicePanel : MonoBehaviour
     {
         _choiceContainer.SetActive(val);
         _cardContainer.ActiveCardsInHand(val);
+    }
+
+    // Used thru end-turn button.
+    public void OnClickEndChoice()
+    {
+        playableListInforSO.player.EndTurn();
     }
  
 }

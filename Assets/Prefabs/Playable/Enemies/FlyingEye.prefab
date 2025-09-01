@@ -44,8 +44,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 268a9fc69e904fe429bf6a7b0c6ca4b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _specialEffectEventChannel: {fileID: 0}
   onTurnStartEventChannelSO: {fileID: 11400000, guid: a5c3a5e815eb09f4b9daf8905115caba, type: 2}
   charStatSO: {fileID: 11400000, guid: def0e26c143cdfd479322ec127442a7f, type: 2}
+  hpInfoSO: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
+  characterEmotionHandler: {fileID: 7354364315900377388}
 --- !u!1 &1321324773289985117
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,8 +500,8 @@ MonoBehaviour:
   emotionHandler: {fileID: 7354364315900377388}
   hpInforSO: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
   cardEffectController: {fileID: 3620761187861609547}
-  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
   stageSlotInfoSO: {fileID: 11400000, guid: 3fe4b3f6ff5b782489362e945401ea90, type: 2}
+  _specialEffectEventChannel: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
 --- !u!95 &6318405618007244439
 Animator:
   serializedVersion: 7

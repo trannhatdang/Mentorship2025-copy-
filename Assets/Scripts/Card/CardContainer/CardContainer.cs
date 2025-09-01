@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 public class CardContainer : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class CardContainer : MonoBehaviour
     private int _duplicateCardLimit = 4;
 
     // Contains all cards which can be drawn (including duplicates).
-    [SerializeField]private List<CardBase> _userCards = new List<CardBase>();
+    [SerializeField] private List<CardBase> _userCards = new List<CardBase>();
 
     // Currently active cards in hand.
     private List<CardBase> _currentActiveCards = new List<CardBase>();
@@ -62,12 +63,21 @@ public class CardContainer : MonoBehaviour
             _currentActiveCards.Add(_userCards[i]);
             _userCards.RemoveAt(i);
         }
+        for (int i = 0; i < _currentActiveCards.Count; i++)
+        {
+            _currentActiveCards[i].SetCardSlot(GetNewSlot());
+            // _currentActiveCards[i].gameObject.SetActive(true);
+        }
     }
     private RectTransform GetNewSlot()
     {
         foreach (var slot in _cardSlots)
         {
-            if (!slot.gameObject.activeSelf) return slot;
+            if (!slot.gameObject.activeSelf)
+            {
+                slot.gameObject.SetActive(true);
+                return slot;
+            }
         }
         return null;
     }
@@ -77,10 +87,12 @@ public class CardContainer : MonoBehaviour
         {
             for (int i = 0; i < _currentActiveCards.Count; i++)
             {
-                _currentActiveCards[i].SetCardSlot(GetNewSlot());
+                // _currentActiveCards[i].SetCardSlot(GetNewSlot());
+                _currentActiveCards[i].AlignToSlot();
                 _currentActiveCards[i].gameObject.SetActive(true);
             }
             _fadeImage.gameObject.SetActive(true);
+            _fadeImage.raycastTarget = false;
         }
         else
         {
@@ -99,4 +111,23 @@ public class CardContainer : MonoBehaviour
         newCard.gameObject.SetActive(true);
 
     }
+
+    public void RemoveCardFromHand(CardBase card)
+    {
+        if (_currentActiveCards.Contains(card))
+        {
+
+            _cardSlots[_currentActiveCards.Count - 1].gameObject.SetActive(false);
+            _currentActiveCards.Remove(card);
+            for (int i = 0; i < _currentActiveCards.Count; i++)
+            {
+                if (_cardSlots[i].gameObject.activeSelf)
+                {
+                    _currentActiveCards[i].SetCardSlot(_cardSlots[i]);
+                }
+            }
+        }
+    }
+
+
 }

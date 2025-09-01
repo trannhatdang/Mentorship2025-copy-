@@ -148,8 +148,8 @@ MonoBehaviour:
   emotionHandler: {fileID: 1185375626860931466}
   hpInforSO: {fileID: 11400000, guid: 50827f1f40951304a9828e6589df109c, type: 2}
   cardEffectController: {fileID: 2223334567647825612}
-  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
   stageSlotInfoSO: {fileID: 11400000, guid: bb47fde40b6f89148839abbf1971585e, type: 2}
+  _specialEffectEventChannel: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
   _onMissedAttack: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
 --- !u!1001 &17605523200880306
 PrefabInstance:
@@ -348,9 +348,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 6669149857048243681}
     m_Modifications:
     - target: {fileID: 6108156257205255780, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
+      propertyPath: hpInfoSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 50827f1f40951304a9828e6589df109c, type: 2}
+    - target: {fileID: 6108156257205255780, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
       propertyPath: charStatSO
       value: 
       objectReference: {fileID: 11400000, guid: 91d0a1e890a04414c8db4adc22428bf1, type: 2}
+    - target: {fileID: 6108156257205255780, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
+      propertyPath: characterEmotionHandler
+      value: 
+      objectReference: {fileID: 1185375626860931466}
     - target: {fileID: 6552523734407867380, guid: 7d84b43886a101b439c2ae471f4da384, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.7841043

@@ -2412,6 +2412,14 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3523758764868742297, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: hpInfoSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+    - target: {fileID: 3523758764868742297, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: characterEmotionHandler
+      value: 
+      objectReference: {fileID: 1612410391}
     - target: {fileID: 3673529690333639850, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: _playerUI
       value: 
@@ -2508,9 +2516,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1738891466}
-    - targetCorrespondingSourceObject: {fileID: 5510416750113933456, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1738891472}
   m_SourcePrefab: {fileID: 100100000, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
 --- !u!1001 &930928692
 PrefabInstance:
@@ -3165,6 +3170,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6270542456839372570, guid: d06fb183c47fcfa4fb0a58d8423b3989, type: 3}
   m_PrefabInstance: {fileID: 1137668445}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1144586837 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7354364315900377388, guid: 8ffeb2b25e4738a42872410cb6c7129e, type: 3}
+  m_PrefabInstance: {fileID: 8393648383786516458}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a67e5df2d36210c4faf8a949bf3cdb0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &1147308597 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 889997845213128788, guid: f25174e965f8a1940a343d1b58fc7d88, type: 3}
@@ -4628,43 +4644,11 @@ MonoBehaviour:
   _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
   emotionHandler: {fileID: 1612410391}
   hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
-  cardEffectController: {fileID: 0}
-  _onBounceBackDmgSO: {fileID: 0}
+  cardEffectController: {fileID: 1150520298}
+  _specialEffectEventChannelSO: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
+  _onBounceBackDmgSO: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
   _statBoostEventChannel: {fileID: 11400000, guid: cca3fe116c1168146b1e4d23eb060ee0, type: 2}
   _cardEffectController: {fileID: 1150520298}
-  _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
-  _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
-  _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
-  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
-  _playerBeginTurnEventSO: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
-  _onDodge: {fileID: 11400000, guid: bf948ccab9cd9d643a65f8fb94998c56, type: 2}
-  _emotionPointSO: {fileID: 11400000, guid: 7ff4845b5478f874ead285ebbc0b5d28, type: 2}
-  fPInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
-  isUsedCard: 0
-  _activeChoicePanelEventSO: {fileID: 11400000, guid: dfd2268d52a9cf84497598e08f8ded9e, type: 2}
---- !u!114 &1738891472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1738891460}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a994597addaba04da9ea7bdfc3b5385, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
-  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
-  turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
-  gameEndEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
-  _passiveEventChannel: {fileID: 11400000, guid: e4a4658164743f54f8cde02f95dacdd7, type: 2}
-  emotionHandler: {fileID: 1612410391}
-  hpInforSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
-  cardEffectController: {fileID: 0}
-  _onBounceBackDmgSO: {fileID: 0}
-  _statBoostEventChannel: {fileID: 0}
-  _cardEffectController: {fileID: 0}
   _dodgeSFX: {fileID: 11400000, guid: d0efe0c8fa544444f9c231743d2ce07f, type: 2}
   _attackSFX: {fileID: 11400000, guid: 377ba20d79b2b0f4b84c2e426ce3b05a, type: 2}
   _hitSFX: {fileID: 11400000, guid: d652f6d02f7e50145a72ef01ef709983, type: 2}
@@ -6615,6 +6599,18 @@ PrefabInstance:
       propertyPath: _onBounceBackDmgSO
       value: 
       objectReference: {fileID: 11400000, guid: b0014a492eb72da409969f64a4a3169f, type: 2}
+    - target: {fileID: 1481052281612452639, guid: 8ffeb2b25e4738a42872410cb6c7129e, type: 3}
+      propertyPath: _specialEffectEventChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
+    - target: {fileID: 3620761187861609547, guid: 8ffeb2b25e4738a42872410cb6c7129e, type: 3}
+      propertyPath: hpInfoSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 62bbe5e5111d1cc4bb41a7f530c5741b, type: 2}
+    - target: {fileID: 3620761187861609547, guid: 8ffeb2b25e4738a42872410cb6c7129e, type: 3}
+      propertyPath: characterEmotionHandler
+      value: 
+      objectReference: {fileID: 1144586837}
     - target: {fileID: 8436310316782415848, guid: 8ffeb2b25e4738a42872410cb6c7129e, type: 3}
       propertyPath: m_Name
       value: FlyingEye
