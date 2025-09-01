@@ -34,6 +34,10 @@ public abstract class CardBase : MonoBehaviour
     protected virtual void Awake()
     {
         thisCardUI = GetComponent<CardUIBase>();
+        
+    }
+    protected virtual void Start()
+    {
         _playerCardEffectController = playableListInforSO.player.cardEffectController;
         _enemyCardEffectController = playableListInforSO.enemy.cardEffectController;
     }

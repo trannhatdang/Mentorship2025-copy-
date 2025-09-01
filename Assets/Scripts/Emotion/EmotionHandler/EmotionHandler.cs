@@ -97,18 +97,18 @@ public class EmotionHandler : MonoBehaviour
         float finalDamage = inDamage;
 
         // Check if the opposed emotion matches the current emotion state.
-        if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral
-            && emotionState != EmotionState.Neutral
-            && (currentEmotion is EffectEmotionBase effectEmotionBase)
-            && (effectEmotionBase.GetOpposedEmotion() == emotionState))
-        {
+        // if (currentEmotion.GetCurrentEmotion() != EmotionState.Neutral
+        //     && emotionState != EmotionState.Neutral
+        //     && (currentEmotion is EffectEmotionBase effectEmotionBase)
+        //     && (effectEmotionBase.GetOpposedEmotion() == emotionState))
+        // {
 
 
-            // Double damage taken 
-            finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
+        //     // Double damage taken 
+        //     finalDamage += inDamage * (GameConfig.OpposedEmotionIncDam / 100f);
 
 
-        }
+        // }
         return finalDamage;
     }
 

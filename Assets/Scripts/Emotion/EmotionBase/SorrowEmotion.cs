@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SorrowEmotion : EffectEmotionBase
+public class SorrowEmotion : EmotionBase
 {
     private float _sharedDamRatio = 50f; // Share 50% of the damage taken to the opponent.
                                          // [SerializeField] private CharStatSO _charStatSO;
