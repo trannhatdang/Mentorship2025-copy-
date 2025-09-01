@@ -22,6 +22,9 @@ public class CardEffectController : MonoBehaviour
     // List of current active card effects
     private List<ICardEffect> _activeEffects = new List<ICardEffect>();
 
+    // Emotion handler of player or enemy for emotion lock
+    public EmotionHandler characterEmotionHandler;
+
     void OnEnable()
     {
         onTurnStartEventChannelSO.EventChannel += OnTurnStart;

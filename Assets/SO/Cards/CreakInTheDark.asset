@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'Creak in the Dark '
   cardDescription: '"I held my breath, hoping the sound would stop."'
-  cardEffectDescription: +35% Dodge chance, 35% Defense for 1 round, emotion changes
-    to Fear
+  cardEffectDescription: +35% Defense and Dodge chance, 35% Defense for 1 round,
+    emotion changes to Fear
   shortDescription: "+35% DODGE & DEF (1R), \u2192 Fear"
   fpCost: 2
   cardIcon: {fileID: 4127199626832019386, guid: 88c9b0c00016adf428f6ee82a544994a, type: 3}
@@ -37,6 +37,26 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 1
   critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0

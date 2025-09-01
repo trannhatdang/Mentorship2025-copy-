@@ -14,10 +14,13 @@ public class SpecialEffect : ICardEffect
 
     // PRIVATE FIELD
     private bool isAppliedEachRound = false;
-    public SpecialEffect(SpecialEffectType effectType, int rounds = 0, float value = 0, BoostType boostType = BoostType.Flat, bool isAppliedEachRound = false)
+    public SpecialEffect(SpecialEffectType effectType, int rounds = 0, float value = 0, BoostType boostType = BoostType.Flat, bool isAppliedEachRound = false, bool roundAdjustmentForTurnOrder = false)
     {
         this.effectType = effectType;
-        this.remainingRounds = rounds + 1; // As user call this, one round is skipped, so add one
+        if (roundAdjustmentForTurnOrder)
+            this.remainingRounds = rounds + 1; // As user call this, one round is skipped, so add one
+        else
+            this.remainingRounds = rounds;
         this.value = value;
         this.boostType = boostType;
         this.isAppliedEachRound = isAppliedEachRound;
@@ -31,14 +34,14 @@ public class SpecialEffect : ICardEffect
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
-        if (remainingRounds < 0)
-        {
-            isExpired = true;
-            OnExpire(controller);
-        }
         if (isAppliedEachRound && !isExpired)
         {
             ApplyEffect(controller);
+        }
+        if (remainingRounds <= 0)
+        {
+            isExpired = true;
+            OnExpire(controller);
         }
     }
     public void OnExpire(CardEffectController controller)

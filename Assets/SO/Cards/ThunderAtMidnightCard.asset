@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Thunder at Midnight
   cardDescription: '"I pulled the covers over my head, hoping it couldn''t find me."'
-  cardEffectDescription: +20% Dodge Chance for 1 round, become Sorrow
-  shortDescription: "+20% DODGE (1R), \u2192 Sorrow"
+  cardEffectDescription: 'Player gets one of the two effects: +20% DODGE or -10%
+    ATK until the end of next turn. Player''s emotion changes to Sorrow.'
+  shortDescription: "+20% DODGE/ -10% ATK (End Next Turn), \u2192 Sorrow"
   fpCost: 2
   cardIcon: {fileID: 3401151921400428872, guid: ed819da5ad7d0204fa308d0e5d2eca32, type: 3}
   emotionChange: 2
@@ -24,9 +25,9 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 0
   atkBoost:
-    percentAmount: 0
+    percentAmount: -10
     flatAmount: 0
-    numberOfRounds: 0
+    numberOfRounds: 1
   defBoost:
     percentAmount: 0
     flatAmount: 0
@@ -35,6 +36,30 @@ MonoBehaviour:
     percentAmount: 20
     flatAmount: 0
     numberOfRounds: 1
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
   specialEffectType: 0
   specialEffectRounds: 0
   level: 0

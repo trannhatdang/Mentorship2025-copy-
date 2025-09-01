@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'Shattered Photo Frame '
   cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
-  cardEffectDescription: Gain +40% Defense for 2 rounds, become Sorrow
-  shortDescription: "+40% DEF (2R), \u2192 Sorrow"
+  cardEffectDescription: Change Player and Enemy's emotions to Sorrow in 2 rounds
+  shortDescription: "Player, Enemy \u2192 Sorrow (2R)"
   fpCost: 4
   cardIcon: {fileID: -3884963229374287524, guid: ea7e18e2b52119a44bf6c38471a01458, type: 3}
   emotionChange: 2
@@ -28,14 +28,38 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 0
   defBoost:
-    percentAmount: 40
+    percentAmount: 0
     flatAmount: 0
-    numberOfRounds: 2
+    numberOfRounds: 0
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffectType: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  specialEffectType: 6
   specialEffectRounds: 0
   level: 0
   upgradedCard: {fileID: 0}
