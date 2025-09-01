@@ -10,13 +10,20 @@ public class StatBoost : ICardEffect
     protected BoostType boostType;
     private bool isAppliedEachRound;
     public bool isExpired { get; private set; }
-    public StatBoost(CharStat stat, float value, BoostType boostType, int rounds, bool isAppliedEachRound = false)
+    public StatBoost(CharStat stat, float value, BoostType boostType, int rounds, bool isAppliedEachRound = false, bool roundAdjustmentForTurnOrder = false)
     {
         this.stat = stat;
         this.value = value;
         this.boostType = boostType;
         this.isAppliedEachRound = isAppliedEachRound;
-        this.remainingRounds = rounds;
+        if (roundAdjustmentForTurnOrder)
+        {
+            this.remainingRounds = rounds + 1;
+        }
+        else
+        {
+            this.remainingRounds = rounds;
+        }
         isExpired = rounds <= 0 ? true : false;
     }
     public void ApplyEffect(CardEffectController controller)
@@ -34,7 +41,7 @@ public class StatBoost : ICardEffect
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
-        if (remainingRounds < 0)
+        if (remainingRounds <= 0)
         {
             isExpired = true;
             OnExpire(controller);

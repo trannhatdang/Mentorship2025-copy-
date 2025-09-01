@@ -29,6 +29,11 @@ public class CardEffectController : MonoBehaviour
     public void AddEffect(ICardEffect effect)
     {
         _activeEffects.Add(effect);
+        // The hp change effect should only be applied each round only
+        if (effect is HPChange hp)
+        {
+            return;
+        }
         effect.ApplyEffect(this);
     }
 
