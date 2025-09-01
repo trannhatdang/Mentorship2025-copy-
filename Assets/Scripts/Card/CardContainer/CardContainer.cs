@@ -1,17 +1,38 @@
-using System.Collections;
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
     [SerializeField] private VoidEventChannelSO _onPlayerBeginTurn;
-    [SerializeField] private List<CardBase> _userCards = new List<CardBase>();
-    [SerializeField] private List<GameObject> _cardParents = new List<GameObject>();
-    private int maxActiveCards = 4; // Maximum number of cards that can be active at once
+    [SerializeField] private CombatCardDeckSO _combatCardDeckSO;
+    [SerializeField] private Image _fadeImage;
+    [SerializeField] private List<RectTransform> _cardSlots = new List<RectTransform>();
+    private int _maxActiveCards = 4; // Maximum number of cards that can be active at once
+    private int _duplicateCardLimit = 4;
+
+    // Contains all cards which can be drawn (including duplicates).
+    [SerializeField]private List<CardBase> _userCards = new List<CardBase>();
+
+    // Currently active cards in hand.
+    private List<CardBase> _currentActiveCards = new List<CardBase>();
     private void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
+        foreach (var card in _combatCardDeckSO.GetCombatCards())
+        {
+            for (int i = 0; i < _duplicateCardLimit; i++)
+            {
+                GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
+                cardInstance.SetActive(false);
+                var newCard = cardInstance.GetComponent<CardBase>();
+                newCard.SetCardContainer(this);
+                _userCards.Add(newCard);
+            }
+        }
+        ShuffleCardsInList();
+        InitCurCards();
+
     }
     private void OnDestroy()
     {
@@ -20,70 +41,62 @@ public class CardContainer : MonoBehaviour
 
     private void OnPlayerBeginTurn()
     {
-        DeactivateAllCards();
-        
-        ActivateRandomCards();
+
     }
-    private void DeactivateAllCards()
+
+    private void ShuffleCardsInList()
     {
-        foreach (var card in _userCards)
+        for (int i = 0; i < _userCards.Count; i++)
         {
-            card.gameObject.SetActive(false); // Deactivate each card
-        }
-        foreach (var parent in _cardParents)
-        {
-            parent.SetActive(false);
+            CardBase temp = _userCards[i];
+            int randomIndex = Random.Range(0, _userCards.Count);
+            _userCards[i] = _userCards[randomIndex];
+            _userCards[randomIndex] = temp;
         }
     }
-    private void ActivateRandomCards()
+
+    private void InitCurCards()
     {
-        HashSet<int> selectedIndices = new HashSet<int>();
-        while (selectedIndices.Count < maxActiveCards && selectedIndices.Count < _cardParents.Count)
+        for (int i = 0; i < _maxActiveCards; i++)
         {
-            int randomIndex = Random.Range(0, _cardParents.Count);
-            selectedIndices.Add(randomIndex);
+            _currentActiveCards.Add(_userCards[i]);
+            _userCards.RemoveAt(i);
         }
-        foreach (var idx in selectedIndices)
+    }
+    private RectTransform GetNewSlot()
+    {
+        foreach (var slot in _cardSlots)
         {
-            _cardParents[idx].SetActive(true); // Activate the selected card parents
-            if(_cardParents[idx].transform.GetChild(0).gameObject.activeSelf == false)
+            if (!slot.gameObject.activeSelf) return slot;
+        }
+        return null;
+    }
+    public void ActiveCardsInHand(bool val = true)
+    {
+        if (val)
+        {
+            for (int i = 0; i < _currentActiveCards.Count; i++)
             {
-                _cardParents[idx].transform.GetChild(0).gameObject.SetActive(true); // Ensure the first child (the card) is active
+                _currentActiveCards[i].SetCardSlot(GetNewSlot());
+                _currentActiveCards[i].gameObject.SetActive(true);
             }
+            _fadeImage.gameObject.SetActive(true);
+        }
+        else
+        {
+            _fadeImage.gameObject.SetActive(false);
         }
     }
-    // private async void OnPlayerBeginTurn()
-    // {
-    //     await DeactivateAllCards(); // Deactivate all cards before activating new ones
-    //     UniTask.Delay(500).Forget(); // Optional delay to simulate some processing time
-    //     // Handle the event when the player's turn begins
-    //     // You can implement your logic here
-    //     await ActivateRandomCards(); // Activate random cards at the start of the player's turn
-    // }
 
-    // private async UniTask ActivateRandomCards()
-    // {
-    //     await UniTask.Yield();
-    //     HashSet<int> selectedIndices = new HashSet<int>();
-    //     while(selectedIndices.Count < maxActiveCards && selectedIndices.Count < _cardParents.Count)
-    //     {
-    //         int randomIndex = Random.Range(0, _cardParents.Count);
-    //         selectedIndices.Add(randomIndex);
-    //     }
-    //     foreach (var idx in selectedIndices)
-    //     {
-    //         // Debug.Log($"Activating card at index: {idx}");
-    //         _cardParents[idx].SetActive(true); // Activate the selected card parents
-    //     }
-    //     await UniTask.Yield();
-    // }
+    public void DrawCard()
+    {
+        if (_currentActiveCards.Count >= _maxActiveCards) return;
 
-    // private async UniTask DeactivateAllCards()
-    // {
-    //     foreach (var parent in _cardParents)
-    //     {
-    //         parent.SetActive(false);
-    //     }
-    //     await UniTask.Yield();
-    // }
+        var newCard = _userCards[0];
+        _currentActiveCards.Add(newCard);
+        _userCards.RemoveAt(0);
+        newCard.SetCardSlot(GetNewSlot());
+        newCard.gameObject.SetActive(true);
+
+    }
 }

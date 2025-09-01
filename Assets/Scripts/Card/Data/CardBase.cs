@@ -24,7 +24,8 @@ public abstract class CardBase : MonoBehaviour
 
     protected CardUIBase thisCardUI;
 
-
+    protected RectTransform cardSlot;
+    protected CardContainer cardContainer;
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {
@@ -49,6 +50,19 @@ public abstract class CardBase : MonoBehaviour
     {
         CardDetailPopupManager.Instance?.HideCardDetail();
         onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
+    }
+    public void SetCardContainer(CardContainer container)
+    {
+        cardContainer = container;
+    }
+    public void SetCardSlot(RectTransform slot)
+    {
+        cardSlot = slot;
+        (transform as RectTransform).position = slot.position;
+    }
+    public RectTransform GetCardSlot()
+    {
+        return cardSlot;
     }
     public void PlayCardSelectSFX()
     {
