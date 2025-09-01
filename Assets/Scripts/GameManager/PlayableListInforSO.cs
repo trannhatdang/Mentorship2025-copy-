@@ -103,6 +103,11 @@ public class PlayableListInforSO : ScriptableObject
         return _playableList[_currentPlayableIndex];
     }
 
+    public void SetCurrentPlayableIndex(IPlayable _firstPlayable)
+    {
+	_currentPlayableIndex = GetPlayableIndex(_firstPlayable);
+    }
+
     #endregion
 
 }

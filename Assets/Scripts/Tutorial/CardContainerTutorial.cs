@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.UI;
 public class CardContainerTutorial : MonoBehaviour
 {
     [Header("User Card Management")]
@@ -51,5 +52,10 @@ public class CardContainerTutorial : MonoBehaviour
             {
                 _cardParents[idx].transform.GetChild(0).gameObject.SetActive(true); // Ensure the first child (the card) is active
             }
+    }
+
+    public void SetCardUninteractable(int idx)
+    {
+	_cardParents[idx].transform.GetChild(0).gameObject.GetComponent<Button>().interactable = false;
     }
 }

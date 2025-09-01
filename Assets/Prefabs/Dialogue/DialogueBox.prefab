@@ -258,6 +258,7 @@ GameObject:
   - component: {fileID: 6547904989891127580}
   - component: {fileID: 3419010088950870270}
   - component: {fileID: 518231215003666040}
+  - component: {fileID: 2351663883296380019}
   m_Layer: 5
   m_Name: DialogueBox
   m_TagString: Untagged
@@ -324,6 +325,30 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2351663883296380019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000262673651809403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c8dd2dcb287435479aa277a8845f787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _textToCrawl: {fileID: 3011962293452358407}
+  _name: {fileID: 5556815861870877055}
+  _playOnEnable: 0
+  _dialoguePlayOnEnable:
+    _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: 
+    _text: 
+    _delayInFrames: 0
+    _speakerXPosition: 0
+    _skippable: 0
+    _freezesGame: 0
 --- !u!1 &7453938356722387568
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,7 +360,6 @@ GameObject:
   - component: {fileID: 3719753743452285309}
   - component: {fileID: 4059929630860169805}
   - component: {fileID: 7968876716163646281}
-  - component: {fileID: 261942848991146785}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -402,20 +426,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &261942848991146785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7453938356722387568}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c8dd2dcb287435479aa277a8845f787, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _textToCrawl: {fileID: 3011962293452358407}
-  _name: {fileID: 5556815861870877055}
 --- !u!1 &8560113841466441012
 GameObject:
   m_ObjectHideFlags: 0

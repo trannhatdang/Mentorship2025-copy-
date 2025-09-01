@@ -8,10 +8,19 @@ public class DialogManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] List<DialogueSO> _dialogueThisScene;
+
+    [Header("UpperDialogueBox")]
+    [SerializeField] private DialogueBox _upperDialogueBox;
+
+    [Header("BackgroundBox")]
+    [SerializeField] private DialogueBox _backgroundBox;
+
+    [Header("LowerDialogueBox")]
     [SerializeField] private GameObject _charactersParent;
     [SerializeField] private GameObject _imagePrefab;
-    [SerializeField] private DialogueBox _dialogueBox;
-    // AudioSFX??? 
+    [SerializeField] private DialogueBox _lowerDialogueBox;
+    // AudioSFX??? here???
+    private bool _isPlaying = false;
     private int _nextDialogue = 0;
     private List<int> _XPositions = new List<int>();
     private List<Image> _characterImages = new List<Image>();
@@ -25,25 +34,59 @@ public class DialogManager : MonoBehaviour
 		Destroy(this.gameObject);
 	}
 	instance = this;
+	_nextDialogue = 0;
     }
 
-    void Start()
+    public async UniTask RequestPlayDialogue()
     {
-	    _nextDialogue = 0;
-    }
-    void OnGUI()
-    {
-	if(GUILayout.Button("testplay"))
+	if(_nextDialogue < 0 || _nextDialogue >= _dialogueThisScene.Count) return;
+	if(_isPlaying) return;
+
+	if(_dialogueThisScene[_nextDialogue].DialogueEntries.Count == 0)
 	{
-		Play();
+		_nextDialogue++;
+		return;
 	}
+
+	await Play();
     }
-    public async UniTask Play()
+
+    public async UniTask RequestPlayDialogue(DialogueSO _inputDialogueSO)
     {
+	if(_isPlaying) return;
+	if(_nextDialogue < 0) 
+	{
+		_nextDialogue = 0;
+	}
+
+	_dialogueThisScene.Insert(_nextDialogue, _inputDialogueSO);
+	await Play();
+    }
+
+    private async UniTask Play()
+    {
+	_isPlaying = true;
 	_XPositions.Clear();
 	_characterImages.Clear();
 	List<Dialogue> _dialogueCurrent = _dialogueThisScene[_nextDialogue].DialogueEntries;
-	_dialogueThisScene[_nextDialogue].IsDone = false;
+	DialogueBox _dialogueBox;
+
+	switch(_dialogueThisScene[_nextDialogue].Location)
+	{
+		case DialogueLocation.UPPER:
+			_dialogueBox = _upperDialogueBox;
+			break;
+
+		case DialogueLocation.BACKGROUND:
+			_dialogueBox = _backgroundBox;
+			break;
+
+		default:
+			_dialogueBox = _lowerDialogueBox;
+			break;
+	}
+
+	_dialogueBox.gameObject.SetActive(true);
 	
 	for(int i = 0; i < _dialogueCurrent.Count; ++i)
 	{
@@ -54,8 +97,10 @@ public class DialogManager : MonoBehaviour
 
 		await _dialogueBox.PlayDialogue(dialogue);
 	}
-	_dialogueThisScene[_nextDialogue].IsDone = true;
 	_nextDialogue++;
+	_isPlaying = false;
+
+	_dialogueBox.gameObject.SetActive(false);
     }
 
     int ContainsSprite(Sprite sprite)
@@ -136,10 +181,5 @@ public class DialogManager : MonoBehaviour
 		_sprite.gameObject.SetActive(true);
 		MoveSprite(_sprite.gameObject.transform, posToMove);
 	}
-    }
-
-    public void SetBoxActive(bool val)
-    {
-	_dialogueBox.gameObject.SetActive(true);
     }
 }

@@ -13,20 +13,28 @@ public enum EmotionState
 public static class EmotionManager
 {
     // Get hit has a chance to turn into Anger.
-    public static float AngerHitPercent = 15f;
+    private static float AngerHitPercent = 15f;
 
     // HP below 30% has a chance to turn into Fear.
-    public static float SorrowLowHPThreshold = 30f;
-    public static float SorrowLowHPPercent = 25f;
+    private static float SorrowLowHPThreshold = 30f;
+    private static float SorrowLowHPPercent = 25f;
 
     // Dodge success has a chance to turn into Joy.
-    public static float JoyDodgePercent = 10f;
+    private static float JoyDodgePercent = 10f;
 
     // Facing with Anger foe has a chance to turn into Fear.
-    public static float FearFacedAngerPercent = 10f;
+    private static float FearFacedAngerPercent = 10f;
+
+    public static bool Disabled = true; //disable feature
+    public static bool EnableDodge = false;
 
     public static bool OnHitEvent(EmotionHandler emotionHandler)
     {
+	if(Disabled)
+	{
+		return false;
+	}
+
         if (Utils.GetPercent(AngerHitPercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Anger);
@@ -37,7 +45,11 @@ public static class EmotionManager
 
     public static bool OnDodgeEvent(EmotionHandler emotionHandler)
     {
-        if (Utils.GetPercent(JoyDodgePercent))
+	if(Disabled && !EnableDodge)
+	{
+		return false;
+	}
+        if (Utils.GetPercent(JoyDodgePercent) || EnableDodge)
         {
             emotionHandler.ChangeEmotion(EmotionState.Joy);
             return true;
@@ -47,6 +59,11 @@ public static class EmotionManager
 
     public static bool OnLowHPEvent(EmotionHandler emotionHandler, float currentHP, float maxHP)
     {
+	if(Disabled)
+	{
+		return false;
+	}
+
         if (currentHP / maxHP < SorrowLowHPThreshold / 100f && Utils.GetPercent(SorrowLowHPPercent))
         {
             emotionHandler.ChangeEmotion(EmotionState.Sorrow);
@@ -57,6 +74,11 @@ public static class EmotionManager
 
     public static bool OnFaceAngerEvent(EmotionHandler player, EmotionHandler enemy)
     {
+	if(Disabled)
+	{
+		return false;
+	}
+
         if (enemy.currentEmotion.GetCurrentEmotion() == EmotionState.Anger
             && Utils.GetPercent(FearFacedAngerPercent))
         {

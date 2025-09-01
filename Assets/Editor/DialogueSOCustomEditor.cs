@@ -4,7 +4,10 @@ using UnityEditor;
 [CustomEditor(typeof(DialogueSO))]
 public class DialogueSOCustomEditor : Editor
 {
-	void OnEnable() {
+	private DialogueSO dso;
+	private SerializedProperty _dialogueEntries;
+	void OnEnable() 
+	{
 
 	}
 	public override void OnInspectorGUI()

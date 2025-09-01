@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eaa311e0a9ce7042ae0a1b20d61e141, type: 3}
+  m_Name: OppEmotionTutorial
+  m_EditorClassIdentifier: 
+  _dialogueEntries:
+  - _type: 0
+    _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
+    _speakerName: Father
+    _text: These are your memories, my sweet child. Fragments of the past, they shall
+      now aid your battles.
+    _delayInFrames: 5
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Player
+    _text: Like in the Pixar movie Inside Out?
+    _delayInFrames: 5
+    _speakerXPosition: 0
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
+    _speakerName: Father
+    _text: ...Perhaps. These memories may not mean much to you, but here they bring
+      a vast amount of power. Enough to bring the mightiest of enemies to kneel.
+    _delayInFrames: 5
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
+  - _type: 0
+    _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
+    _speakerName: Father
+    _text: Your enemy is now wavering. Select an Anger Card. Decimate your enemy
+      with your Fury.
+    _delayInFrames: 5
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
+  _location: 1
+  _interruptTNType: 1
