@@ -61,6 +61,10 @@ public class TutorialManager : MonoBehaviour
     [Header("Tutorial")]
     [SerializeField] CardContainerTutorial _cardContainer;
     [SerializeField] TutorialNode _currNode;
+    [SerializeField] DialogueSO _wrongCardConvo;
+    [SerializeField] DialogueSO _toomanytimeswrongcardConvo;
+    [SerializeField] List<int> _defaultCards;
+    private int _wrongCardCount = 0;
     public static TutorialManager instance {get; private set;}
 
     private void OnEnable()
@@ -116,6 +120,13 @@ public class TutorialManager : MonoBehaviour
 	if(_playableListInfor.GetCurrentPlayable() is Player && _currNode)
 	{
 		_currNode = await _currNode.StartTutorialNode();
+	}
+	else
+	{
+		foreach(var card in _defaultCards)
+		{
+			SetCard(card);
+		}
 	}
 
     }
@@ -176,13 +187,25 @@ public class TutorialManager : MonoBehaviour
 	_cardContainer.ActivateSpecificCard(idx);
     }
 
-    public void SendTNAttackInterrupt()
+    public void SendTNCardInterrupt()
     {
-	_currNode.Interrupt(InterruptTN.ATTACK);
+	_currNode.Interrupt(InterruptTN.CARDS);
     }
 
     public void SetCardUninteractable(int idx)
     {
 	_cardContainer.SetCardUninteractable(idx);
+    }
+
+    public async void WrongCardConvo()
+    {
+	if(_wrongCardCount < 4)
+	{
+		await DialogManager.instance.RequestPlayDialogue(_wrongCardConvo);
+		_wrongCardCount++;
+		return;
+	}
+
+	DialogManager.instance.RequestPlayDialogue(_toomanytimeswrongcardConvo);
     }
 }

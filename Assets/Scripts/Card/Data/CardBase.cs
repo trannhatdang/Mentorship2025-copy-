@@ -34,7 +34,6 @@ public abstract class CardBase : MonoBehaviour
     protected virtual void Awake()
     {
         thisCardUI = GetComponent<CardUIBase>();
-        
     }
     protected virtual void Start()
     {
@@ -92,7 +91,6 @@ public abstract class CardBase : MonoBehaviour
                 // After the click effect is done, apply the card effect
                 GetEffect();
             });
-        
         // await UniTask.Delay(250, cancellationToken: this.GetCancellationTokenOnDestroy());
         if (thisCardUI != null)
         {

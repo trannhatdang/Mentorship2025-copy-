@@ -22,7 +22,6 @@ public class PlayerTutorial : Player
     public override void Attack()
     {
 	base.Attack();
-	TutorialManager.instance.SendTNAttackInterrupt();
     }
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -94,12 +93,13 @@ public class PlayerTutorial : Player
     {
 	base.EndTurn();
 	// heal full fp each turn in tutorial
+	/*
 	fPInforSO.OnChangeFPEvent(fPInforSO.maxFP);
 	fPInforSO.OnEndChangeFPEvent?.Invoke();
 
 	// heal full hp each turn in tutorial
 	hpInforSO.OnChangeHPEvent(hpInforSO.maxHP);
-	hpInforSO.OnEndChangeHPEvent?.Invoke();
+	hpInforSO.OnEndChangeHPEvent?.Invoke();*/
     }
 
     public EmotionPointSO GetEmotionPointSO()

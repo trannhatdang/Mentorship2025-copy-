@@ -56,6 +56,6 @@ public class CardContainerTutorial : MonoBehaviour
 
     public void SetCardUninteractable(int idx)
     {
-	_cardParents[idx].transform.GetChild(0).gameObject.GetComponent<Button>().interactable = false;
+	_cardParents[idx].transform.GetChild(0).gameObject.GetComponent<TutorialCard>()._isExecutable = false;
     }
 }

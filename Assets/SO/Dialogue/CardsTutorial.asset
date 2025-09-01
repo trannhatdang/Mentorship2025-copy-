@@ -10,9 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8eaa311e0a9ce7042ae0a1b20d61e141, type: 3}
-  m_Name: OppEmotionTutorial
+  m_Name: CardsTutorial
   m_EditorClassIdentifier: 
   _dialogueEntries:
+  - _type: 0
+    _speakerSprite: {fileID: 0}
+    _speakerName: Player
+    _text: What are these...Cards?
+    _delayInFrames: 5
+    _speakerXPosition: 1000
+    _skippable: 1
+    _freezesGame: 0
   - _type: 0
     _speakerSprite: {fileID: -8815160778959973920, guid: 32414e0938ca0804da1ae8ea482ae8fc, type: 3}
     _speakerName: Father
@@ -48,5 +56,5 @@ MonoBehaviour:
     _speakerXPosition: 1000
     _skippable: 1
     _freezesGame: 0
-  _location: 1
+  _location: 0
   _interruptTNType: 1

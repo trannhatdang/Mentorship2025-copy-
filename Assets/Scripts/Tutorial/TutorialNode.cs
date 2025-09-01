@@ -8,7 +8,7 @@ using Cysharp.Threading.Tasks;
 
 public enum InterruptTN 
 {
-	NONE, ATTACK, CARDS, ENDTURN, GETHIT
+	NONE, CARDS, ENDTURN, GETHIT
 }
 public class TutorialNode : MonoBehaviour
 {
@@ -21,9 +21,20 @@ public class TutorialNode : MonoBehaviour
 	[SerializeField] int _playerFPThisTurn = 0;
 
 	private InterruptTN _currInt = InterruptTN.NONE;
+	private PlayerTutorial _player;
+	private EnemyTutorial _enemy;
+
 	public async UniTask<TutorialNode> StartTutorialNode()
 	{
-		await UniTask.Delay(300);
+		if(!_player)
+		{
+			_player = TutorialManager.instance.GetPlayer() as PlayerTutorial;
+		}
+
+		if(!_enemy)
+		{
+			_enemy = TutorialManager.instance.GetEnemy() as EnemyTutorial;
+		}
 		this.gameObject.SetActive(true);
 		foreach(int idx in _cardsToSet)
 		{
@@ -33,10 +44,9 @@ public class TutorialNode : MonoBehaviour
 		{
 			TutorialManager.instance.SetCardUninteractable(idx);
 		}
-		if(_playerFPThisTurn > 0)
-		{
-			(TutorialManager.instance.GetPlayer() as PlayerTutorial).GetEmotionPointSO().playerFPInforSO.currentFP = _playerFPThisTurn;
-		}
+		EmotionPointSO _emotionPointSO = _player.GetEmotionPointSO();
+		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn);
+		_emotionPointSO.playerFPInforSO.OnEndChangeFPEvent?.Invoke();
 
 		TutorialManager.instance.GetEnemy().GetEmotionHandler().ChangeEmotion(_enemyEmotionThisTurn);
 		foreach(var _dialogue in _dialogueToPlay)
