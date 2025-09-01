@@ -2436,6 +2436,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8819691647401916340, guid: 1f37fec15aae7e24e867ebee652a4928, type: 3}
+      propertyPath: _specialEffectEventChannel
+      value: 
+      objectReference: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4465,11 +4469,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3234964543817196800, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: _userCards.Array.size
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3234964543817196800, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: _cardParents.Array.size
-      value: 14
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3234964543817196800, guid: 91b3cd2c895277b45a73aa9067f8e315, type: 3}
       propertyPath: '_userCards.Array.data[13]'

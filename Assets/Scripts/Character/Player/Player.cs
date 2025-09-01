@@ -1,11 +1,11 @@
 using System;
+using System.Collections.Generic;
 using CustomObjectPool;
 using UnityEngine;
 
 public class Player : CharacterBase
 {
     [SerializeField] protected FloatEventChannelSO _onBounceBackDmgSO;
-    public float _latestDmgTaken { get; private set; }
     [SerializeField] protected StatBoostEventChannel _statBoostEventChannel;
     [SerializeField] protected CardEffectController _cardEffectController;
     [SerializeField] protected AudioClipSO _dodgeSFX, _attackSFX, _hitSFX;
@@ -24,6 +24,13 @@ public class Player : CharacterBase
 
     // Ref in Player class.
     [SerializeField] protected BoolEventChannelSO _activeChoicePanelEventSO;
+
+    // PRIVATE FIELD
+    private Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
+    {
+        { PlayerDataLog.HealthLastRound, 0 },
+        { PlayerDataLog.DamageTakenLastRound, 0 }
+    };
     protected override void Awake()
     {
         base.Awake();
@@ -33,6 +40,17 @@ public class Player : CharacterBase
         charStatSO.SetStat(CharStat.Crit, _emotionPointSO.BaseCrit, init: true);
     }
 
+    #region Get Data Log
+    public float GetDataLog(PlayerDataLog type)
+    {
+        if (_playerDataLog.ContainsKey(type))
+        {
+            return _playerDataLog[type];
+        }
+        Debug.LogError("<Player.cs>: No data log found for type " + type);
+        return -1;
+    }
+    #endregion
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
@@ -41,7 +59,7 @@ public class Player : CharacterBase
         {
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }
-  
+
 
         bool isOpposed = false;
         bool isCrit = false;
@@ -77,14 +95,14 @@ public class Player : CharacterBase
             // CombatText effect.
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
-            
+
             _onDodge?.RaiseEvent();
             // Set latest damage taken to 0
-            _latestDmgTaken = 0;
+            _playerDataLog[PlayerDataLog.DamageTakenLastRound] = 0;
             return; // No damage taken.
         }
         // Set the latest damage taken
-        _latestDmgTaken = finalDamage;
+        _playerDataLog[PlayerDataLog.DamageTakenLastRound] = finalDamage;
 
         // Apply the final damage to the player's health.
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);

@@ -7,17 +7,19 @@ using UnityEngine;
 public class SpecialEffect : ICardEffect
 {
     public bool isExpired { get; private set; } = false;
-    public SpecialEffectType effectType;
-    public int remainingRounds;
-    public SpecialEffect(SpecialEffectType effectType, int rounds)
+    public SpecialEffectType effectType { get; private set; }
+    public float value { get; private set; }
+    public int remainingRounds { get; private set; }
+    public SpecialEffect(SpecialEffectType effectType, int rounds = 0, float value = 0)
     {
         this.effectType = effectType;
         this.remainingRounds = rounds + 1; // As user call this, one round is skipped, so add one
+        this.value = value;
     }
 
     public void ApplyEffect(CardEffectController controller)
     {
-        // controller._specialEffectEventChannel.RaiseEvent(this); (not needed yet)
+        controller._specialEffectEventChannel.RaiseEvent(this); 
     }
 
     public void OnTurnStart(CardEffectController controller)
