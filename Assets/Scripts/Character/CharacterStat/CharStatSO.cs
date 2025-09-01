@@ -11,6 +11,13 @@ public class CharStatSO : ScriptableObject
     [SerializeField] private VoidEventChannelSO _totalTurnStartEventSO;
     private Dictionary<CharStat, float> _stats = new Dictionary<CharStat, float>();
 
+    // Used to display in editor.
+    [SerializeField] private float _ATK;
+    [SerializeField] private float _DEF;
+    [SerializeField] private float _Crit;
+    [SerializeField] private float _Dodge;
+
+
     /*
     @param charStat: CharStat want to be changed.
     @param StatProcessor: StatProcessor to handle the stat change, avoids race condition.
@@ -26,6 +33,27 @@ public class CharStatSO : ScriptableObject
     private void OnDisable()
     {
         _totalTurnStartEventSO.EventChannel -= OnTotalTurnStart;
+    }
+    private void DisplayStatInEditor(CharStat stat)
+    {
+        switch (stat)
+        {
+            case CharStat.ATK:
+                _ATK = _stats[stat];
+                break;
+            case CharStat.DEF:
+                _DEF = _stats[stat];
+                break;
+            case CharStat.Crit:
+                _Crit = _stats[stat];
+                break;
+            case CharStat.Dodge:
+                _Dodge = _stats[stat];
+                break;
+            default:
+                Debug.LogWarning("Stat not found: " + stat);
+                break;
+        }
     }
     public void SetStat(CharStat stat, float value, bool init = false)
     {
@@ -64,6 +92,7 @@ public class CharStatSO : ScriptableObject
                     if (init)
                     {
                         _stats[stat] = value;
+                        DisplayStatInEditor(stat);
                     }
                     // Check init = false -> add stat += value.
                     else
@@ -74,7 +103,7 @@ public class CharStatSO : ScriptableObject
                         {
                             GetVFXEffect(stat);
                         }
-
+                        DisplayStatInEditor(stat);
                     }
 
                 }
@@ -114,6 +143,7 @@ public class CharStatSO : ScriptableObject
         {
             _stats[stat] = 0f;
             _statChanges[stat] = new StatProcessor();
+            DisplayStatInEditor(stat);
         }
     }
     private void GetVFXEffect(CharStat stat)

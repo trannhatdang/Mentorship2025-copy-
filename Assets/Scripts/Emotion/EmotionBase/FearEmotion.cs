@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class FearEmotion : EffectEmotionBase
+public class FearEmotion : EmotionBase
 {
     [SerializeField] private CharStatSO _charStatSO;
 
     // Increase 20% dodge rate.
-    private float _dodgeAmount = 20f;
+    private float _dodgeAmount = 50f;
     private float _actualDodgeAmount;
     public override void RegisterEffect()
     {

@@ -35,6 +35,16 @@ public class Player : CharacterBase
     #region Get Hit
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
+
+        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        {
+            inDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+        }
+        else
+        {
+            
+        }
+
         bool isOpposed = false;
         bool isCrit = false;
 
@@ -60,11 +70,16 @@ public class Player : CharacterBase
         {
             // Player dodged the attack.
             EmotionManager.OnDodgeEvent(emotionHandler);
+
+            // Dodge animation.
             GetDodgeAnim(-2, 0.15f);
+
             PlaySFX(_dodgeSFX);
-            // CombatTextManager.Instance?
+
+            // CombatText effect.
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
             .GetCombatTextEffect("Dodge", transform.position + offset * 3);
+            
             _onDodge?.RaiseEvent();
             // Set latest damage taken to 0
             _latestDmgTaken = 0;
@@ -72,9 +87,12 @@ public class Player : CharacterBase
         }
         // Set the latest damage taken
         _latestDmgTaken = finalDamage;
+
         // Apply the final damage to the player's health.
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+
+        // Hit animation.
         animator.SetTrigger(_getHitAnimTrigger);
 
         // Get hit effect.

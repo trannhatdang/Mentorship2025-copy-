@@ -22,12 +22,19 @@ public class EmotionHandler : MonoBehaviour
     }
     protected virtual void OnEnable()
     {
-        character.OnHitEvent += GetHit;
+        // character.OnHitEvent += GetHit;
     }
     protected virtual void OnDisable()
     {
-        character.OnHitEvent -= GetHit;
+        // character.OnHitEvent -= GetHit;
     }
+
+    public CharacterBase GetCharacter()
+    {
+        return character;
+    }
+
+
 
     // If currentEmotion is null, set it to default NeutralEmotion.
     protected virtual void SetDefaultEmotion()
@@ -45,11 +52,11 @@ public class EmotionHandler : MonoBehaviour
             SetDefaultEmotion();
         }
 
-        if (currentEmotion.GetCurrentEmotion() == emotion)
-        {
-            Debug.LogWarning("Already in the requested emotion state.");
-            return;
-        }
+        // if (currentEmotion.GetCurrentEmotion() == emotion)
+        // {
+        //     Debug.LogWarning("Already in the requested emotion state.");
+        //     return;
+        // }
 
         currentEmotion.UnregisterEffect();
 
