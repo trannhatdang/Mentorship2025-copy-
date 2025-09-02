@@ -9,7 +9,7 @@ public class ThankYouNote : CardBase
 
     public override CardInfoSO GetEffect()
     {
-        
+        base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
         // Change the player's emotion to Joy
         // The UI is handler by the EmotionHandler also

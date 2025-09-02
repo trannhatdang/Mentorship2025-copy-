@@ -63,7 +63,8 @@ public abstract class CardBase : MonoBehaviour
     public void AlignToSlot()
     {
         // (transform as RectTransform).position = cardSlot.position;
-        (transform as RectTransform).DOAnchorPos((transform as RectTransform).parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
+        (transform as RectTransform).DOAnchorPos3D((transform as RectTransform).parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
+        Debug.LogWarning("align to slot");
     }
     public RectTransform GetCardSlot()
     {
@@ -98,9 +99,12 @@ public abstract class CardBase : MonoBehaviour
             Debug.LogWarning("Not enough FP to use card.");
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
             // CombatTextManager.Instance?.
-            GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).localPosition, isWorldPos: false);
+            GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).position, isWorldPos: false);
             return; // Not enough FP to apply the effect
         }
+
+        // Prevent drawing new cards while this card is being used.
+        if (cardContainer != null) cardContainer.CanDrawCard = false; 
 
         // Deduct the FP cost, both logically and visually
         playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
@@ -111,7 +115,7 @@ public abstract class CardBase : MonoBehaviour
             {
                 // After the click effect is done, apply the card effect
                 GetEffect();
-                
+                if (cardContainer != null) cardContainer.CanDrawCard = true; 
             });
 
         // Inactive card.

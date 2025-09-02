@@ -17,6 +17,7 @@ public class CardContainer : MonoBehaviour
 
     // Currently active cards in hand.
     protected List<CardBase> _currentActiveCards = new List<CardBase>();
+    public bool CanDrawCard { get; set; } = true;
     private void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
@@ -102,14 +103,14 @@ public class CardContainer : MonoBehaviour
 
     public virtual void DrawCard()
     {
-        if (_currentActiveCards.Count >= _maxActiveCards) return;
-
+        if (!CanDrawCard || _currentActiveCards.Count >= _maxActiveCards) return;
+        CanDrawCard = false;
         var newCard = _userCards[0];
         _currentActiveCards.Add(newCard);
         _userCards.RemoveAt(0);
         newCard.SetCardSlot(GetNewSlot());
         newCard.gameObject.SetActive(true);
-
+        CanDrawCard = true;
     }
 
     public void RemoveCardFromHand(CardBase card)
