@@ -4,11 +4,9 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
-public class CardContainerTutorial : MonoBehaviour
+public class CardContainerTutorial : CardContainer
 {
     [Header("User Card Management")]
-    [SerializeField] private VoidEventChannelSO _onPlayerBeginTurn;
-    [SerializeField] private List<CardBase> _userCards = new List<CardBase>();
     [SerializeField] private List<GameObject> _cardParents = new List<GameObject>();
     void Start()
     {

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
-    [SerializeField] private VoidEventChannelSO _onPlayerBeginTurn;
+    [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
     [SerializeField] private CombatCardDeckSO _combatCardDeckSO;
     [SerializeField] private Image _fadeImage;
     [SerializeField] private List<RectTransform> _cardSlots = new List<RectTransform>();
@@ -13,7 +13,7 @@ public class CardContainer : MonoBehaviour
     private int _duplicateCardLimit = 4;
 
     // Contains all cards which can be drawn (including duplicates).
-    [SerializeField] private List<CardBase> _userCards = new List<CardBase>();
+    [SerializeField] protected List<CardBase> _userCards = new List<CardBase>();
 
     // Currently active cards in hand.
     private List<CardBase> _currentActiveCards = new List<CardBase>();
