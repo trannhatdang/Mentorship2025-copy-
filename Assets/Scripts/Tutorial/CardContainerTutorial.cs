@@ -10,12 +10,12 @@ public class CardContainerTutorial : CardContainer
     [SerializeField] private List<GameObject> _cardParents = new List<GameObject>();
     void Start()
     {
-	_userCards = GetComponentsInChildren<CardBase>(true).ToList();
+        _userCards = GetComponentsInChildren<CardBase>(true).ToList();
 
-	foreach(var card in _userCards)
-	{
-		_cardParents.Add(card.gameObject.transform.parent.gameObject);
-	}
+        foreach (var card in _userCards)
+        {
+            _cardParents.Add(card.gameObject.transform.parent.gameObject);
+        }
 
     }
     private void Awake()
@@ -45,15 +45,22 @@ public class CardContainerTutorial : CardContainer
 
     public void ActivateSpecificCard(int idx)
     {
-	    _cardParents[idx].SetActive(true);
-            if(_cardParents[idx].transform.GetChild(0).gameObject.activeSelf == false)
-            {
-                _cardParents[idx].transform.GetChild(0).gameObject.SetActive(true); // Ensure the first child (the card) is active
-            }
+        _cardParents[idx].SetActive(true);
+        if (_cardParents[idx].transform.GetChild(0).gameObject.activeSelf == false)
+        {
+            _cardParents[idx].transform.GetChild(0).gameObject.SetActive(true); // Ensure the first child (the card) is active
+        }
     }
 
     public void SetCardUninteractable(int idx)
     {
-	_cardParents[idx].transform.GetChild(0).gameObject.GetComponent<TutorialCard>()._isExecutable = false;
+        _cardParents[idx].transform.GetChild(0).gameObject.GetComponent<TutorialCard>()._isExecutable = false;
+    }
+
+    public override void DrawCard()
+    {
+        if (_currentActiveCards.Count >= _maxActiveCards) return;
+
+        
     }
 }

@@ -9,14 +9,14 @@ public class CardContainer : MonoBehaviour
     [SerializeField] private CombatCardDeckSO _combatCardDeckSO;
     [SerializeField] private Image _fadeImage;
     [SerializeField] private List<RectTransform> _cardSlots = new List<RectTransform>();
-    private int _maxActiveCards = 4; // Maximum number of cards that can be active at once
+    protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
     private int _duplicateCardLimit = 4;
 
     // Contains all cards which can be drawn (including duplicates).
     [SerializeField] protected List<CardBase> _userCards = new List<CardBase>();
 
     // Currently active cards in hand.
-    private List<CardBase> _currentActiveCards = new List<CardBase>();
+    protected List<CardBase> _currentActiveCards = new List<CardBase>();
     private void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
@@ -100,7 +100,7 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    public void DrawCard()
+    public virtual void DrawCard()
     {
         if (_currentActiveCards.Count >= _maxActiveCards) return;
 
