@@ -62,9 +62,21 @@ public abstract class CardBase : MonoBehaviour
     }
     public void AlignToSlot()
     {
-        // (transform as RectTransform).position = cardSlot.position;
+        if(Vector3.Distance((transform as RectTransform).position, cardSlot.position) <= 0.01f) return;
+
+        // Move anim.
         (transform as RectTransform).DOAnchorPos3D((transform as RectTransform).parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
-        Debug.LogWarning("align to slot");
+
+        // Rotate anim.
+        float rotateAngle = 30f;
+        if ((transform as RectTransform).position.x - cardSlot.position.x > 0) transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+        else transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+        (transform as RectTransform).DOLocalRotate(Vector3.zero, 0.25f)
+        .OnComplete(() =>
+        {
+            (transform as RectTransform).localRotation = Quaternion.Euler(0, 0, 0);
+        });
+        
     }
     public RectTransform GetCardSlot()
     {
