@@ -116,7 +116,6 @@ public class CardContainer : MonoBehaviour
     {
         if (_currentActiveCards.Contains(card))
         {
-
             _cardSlots[_currentActiveCards.Count - 1].gameObject.SetActive(false);
             _currentActiveCards.Remove(card);
             for (int i = 0; i < _currentActiveCards.Count; i++)

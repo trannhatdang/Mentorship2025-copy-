@@ -83,6 +83,7 @@ public abstract class CardBase : MonoBehaviour
             Debug.LogError("Enemy or Player Card Effect Controller is not assigned.");
             return null;
         }
+        cardContainer.RemoveCardFromHand(this);
         return this.cardInfo;
     }
 
@@ -110,11 +111,12 @@ public abstract class CardBase : MonoBehaviour
             {
                 // After the click effect is done, apply the card effect
                 GetEffect();
+                
             });
 
         // Inactive card.
         thisCardUI.OnUseCard();
-        cardContainer.RemoveCardFromHand(this);
+        
 
     }
 
