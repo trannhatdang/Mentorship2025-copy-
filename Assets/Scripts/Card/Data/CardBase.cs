@@ -8,6 +8,7 @@ It includes a method to handle mouse down events, which applies the card's effec
 using System;
 using CustomObjectPool;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
 
 public abstract class CardBase : MonoBehaviour
@@ -61,9 +62,8 @@ public abstract class CardBase : MonoBehaviour
     }
     public void AlignToSlot()
     {
-
-        (transform as RectTransform).position = cardSlot.position;
-
+        // (transform as RectTransform).position = cardSlot.position;
+        (transform as RectTransform).DOAnchorPos((transform as RectTransform).parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
     }
     public RectTransform GetCardSlot()
     {

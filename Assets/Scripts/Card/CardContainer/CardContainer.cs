@@ -10,7 +10,7 @@ public class CardContainer : MonoBehaviour
     [SerializeField] private Image _fadeImage;
     [SerializeField] private List<RectTransform> _cardSlots = new List<RectTransform>();
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
-    private int _duplicateCardLimit = 4;
+    private int _duplicateCardLimit = 4; // Used to instantiate card when init.
 
     // Contains all cards which can be drawn (including duplicates).
     [SerializeField] protected List<CardBase> _userCards = new List<CardBase>();
@@ -66,7 +66,7 @@ public class CardContainer : MonoBehaviour
         for (int i = 0; i < _currentActiveCards.Count; i++)
         {
             _currentActiveCards[i].SetCardSlot(GetNewSlot());
-            // _currentActiveCards[i].gameObject.SetActive(true);
+            _currentActiveCards[i].AlignToSlot();
         }
     }
     private RectTransform GetNewSlot()
@@ -116,8 +116,13 @@ public class CardContainer : MonoBehaviour
     {
         if (_currentActiveCards.Contains(card))
         {
+            // Inactive the last slot.
             _cardSlots[_currentActiveCards.Count - 1].gameObject.SetActive(false);
+
+            // Remove the card from current active cards in hand.
             _currentActiveCards.Remove(card);
+
+            // Realign the remaining cards.
             for (int i = 0; i < _currentActiveCards.Count; i++)
             {
                 if (_cardSlots[i].gameObject.activeSelf)
