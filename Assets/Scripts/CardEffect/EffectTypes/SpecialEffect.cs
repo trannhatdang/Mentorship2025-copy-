@@ -34,14 +34,14 @@ public class SpecialEffect : ICardEffect
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
-        if (isAppliedEachRound && !isExpired)
-        {
-            ApplyEffect(controller);
-        }
         if (remainingRounds <= 0)
         {
             isExpired = true;
             OnExpire(controller);
+        }
+        if (isAppliedEachRound && !isExpired)
+        {
+            ApplyEffect(controller);
         }
     }
     public void OnExpire(CardEffectController controller)
