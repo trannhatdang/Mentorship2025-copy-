@@ -121,7 +121,7 @@ public class TutorialManager : MonoBehaviour
 	{
 		_currNode = await _currNode.StartTutorialNode();
 	}
-	else
+	else if(!_currNode)
 	{
 		foreach(var card in _defaultCards)
 		{

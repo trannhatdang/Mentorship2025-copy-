@@ -4,11 +4,13 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
-public class CardContainerTutorial : CardContainer
+public class CardContainerTutorial : MonoBehaviour
 {
     [Header("User Card Management")]
+    [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
     [SerializeField] private List<GameObject> _cardParents = new List<GameObject>();
-    void Start()
+    private List<CardBase> _userCards = new List<CardBase>();
+    void Awake()
     {
         _userCards = GetComponentsInChildren<CardBase>(true).ToList();
 
@@ -16,13 +18,11 @@ public class CardContainerTutorial : CardContainer
         {
             _cardParents.Add(card.gameObject.transform.parent.gameObject);
         }
+        DeactivateAllCards();
+        _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
 
     }
-    private void Awake()
-    {
-        _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-    }
-    private void OnDestroy()
+    private void OnDisable()
     {
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
     }
@@ -55,12 +55,5 @@ public class CardContainerTutorial : CardContainer
     public void SetCardUninteractable(int idx)
     {
         _cardParents[idx].transform.GetChild(0).gameObject.GetComponent<TutorialCard>()._isExecutable = false;
-    }
-
-    public override void DrawCard()
-    {
-        if (_currentActiveCards.Count >= _maxActiveCards) return;
-
-        
     }
 }
