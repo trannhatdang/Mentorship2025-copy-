@@ -24,7 +24,7 @@ public abstract class CardBase : MonoBehaviour
 
     protected CardUIBase thisCardUI;
 
-    [SerializeField] protected RectTransform cardSlot;
+    protected RectTransform cardSlot;
     protected CardContainer cardContainer;
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
@@ -83,7 +83,7 @@ public abstract class CardBase : MonoBehaviour
             Debug.LogError("Enemy or Player Card Effect Controller is not assigned.");
             return null;
         }
-        cardContainer.RemoveCardFromHand(this);
+        cardContainer?.RemoveCardFromHand(this);
         return this.cardInfo;
     }
 

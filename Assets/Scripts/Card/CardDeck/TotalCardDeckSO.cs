@@ -1,16 +1,17 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class TotalCardDeckSO : MonoBehaviour
+// This contains all cards in the game, including non-combat cards.
+[CreateAssetMenu(fileName = "TotalCardDeckSO", menuName = "Card/TotalCardDeckSO")]
+public class TotalCardDeckSO : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private List<CardBase> _totalCards;
+    public List<CardBase> GetCombatCards()
     {
-        
+        return _totalCards;
     }
-
-    // Update is called once per frame
-    void Update()
+    public void AddCard(CardBase card)
     {
-        
+        _totalCards.Add(card);
     }
 }
