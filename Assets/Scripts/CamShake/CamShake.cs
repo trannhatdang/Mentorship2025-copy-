@@ -11,6 +11,7 @@ public static class CamShakeEvent
 }
 public class CamShake : MonoBehaviour
 {
+    bool isShaked = false;
     private void OnEnable()
     {
         CamShakeEvent.CamShakeAction += GetCamShake;
@@ -24,11 +25,14 @@ public class CamShake : MonoBehaviour
     }
     private void GetCamShake(float strength, float duration, bool isShakedUI = false)
     {
+        if (isShaked) return;
+        isShaked = true;
         if (isShakedUI)
         {
             UIShakeEvent.RaiseEvent(strength, duration);
         }
         transform.DOShakePosition(duration, strength);
-        transform.DOShakeRotation(duration, strength);
+        transform.DOShakeRotation(duration, strength).OnComplete(() => isShaked = false);
+        
     }
 }

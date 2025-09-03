@@ -10,7 +10,7 @@ public class JoyEmotion : EmotionBase
     {
         base.RegisterEffect();
         // _startTotalTurnEventSO.EventChannel += GetEffect;
-        emotionHandler.GetCharacter().hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
+        if(emotionHandler.previousEmotion != EmotionState.Joy) emotionHandler.GetCharacter().hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
     }
     public override void UnregisterEffect()
     {
