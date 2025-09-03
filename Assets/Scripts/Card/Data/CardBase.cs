@@ -25,7 +25,7 @@ public abstract class CardBase : MonoBehaviour
 
     protected CardUIBase thisCardUI;
 
-    protected RectTransform cardSlot;
+    [SerializeField] protected RectTransform cardSlot;
     protected CardContainer cardContainer;
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
@@ -58,6 +58,7 @@ public abstract class CardBase : MonoBehaviour
     public void SetCardSlot(RectTransform slot)
     {
         cardSlot = slot;
+	this.transform.parent = slot;
         AlignToSlot();
     }
     public void AlignToSlot()
@@ -128,12 +129,11 @@ public abstract class CardBase : MonoBehaviour
                 // After the click effect is done, apply the card effect
                 GetEffect();
                 if (cardContainer != null) cardContainer.CanDrawCard = true; 
+		Destroy(this.gameObject); //dang: kill card hahahaha
             });
 
         // Inactive card.
         thisCardUI.OnUseCard();
-        
-
     }
 
     // Method to apply a stat boost with rounds
@@ -164,4 +164,5 @@ public abstract class CardBase : MonoBehaviour
             Debug.LogWarning("Setting stat with zero rounds is not supported.");
         }
     }
+
 }

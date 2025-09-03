@@ -14,8 +14,6 @@ public class TutorialNode : MonoBehaviour
 {
 	[SerializeField] TutorialNode _next;
 	[SerializeField] EmotionState _enemyEmotionThisTurn;
-	[SerializeField] List<int> _cardsToSet;
-	[SerializeField] List<int> _cardsUninteractable;
 	[SerializeField] List<DialogueSO> _dialogueToPlay;
 	[SerializeField] bool _immediatelyStartNextNode;
 	[SerializeField] int _playerFPThisTurn = 0;
@@ -23,6 +21,7 @@ public class TutorialNode : MonoBehaviour
 	private InterruptTN _currInt = InterruptTN.NONE;
 	private PlayerTutorial _player;
 	private EnemyTutorial _enemy;
+	public bool EnableDrawThisTurn = false;
 
 	public async UniTask<TutorialNode> StartTutorialNode()
 	{
@@ -35,27 +34,17 @@ public class TutorialNode : MonoBehaviour
 		{
 			_enemy = TutorialManager.instance.GetEnemy() as EnemyTutorial;
 		}
+
 		this.gameObject.SetActive(true);
-		foreach(int idx in _cardsToSet)
-		{
-			TutorialManager.instance.SetCard(idx);
-		}
-		foreach(int idx in _cardsUninteractable)
-		{
-			TutorialManager.instance.SetCardUninteractable(idx);
-		}
 		EmotionPointSO _emotionPointSO = _player.GetEmotionPointSO();
-		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn);
+		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn - _emotionPointSO.playerFPInforSO.currentFP);
 		_emotionPointSO.playerFPInforSO.OnEndChangeFPEvent?.Invoke();
 
 		TutorialManager.instance.GetEnemy().GetEmotionHandler().ChangeEmotion(_enemyEmotionThisTurn);
 		foreach(var _dialogue in _dialogueToPlay)
 		{
 			await DialogManager.instance.RequestPlayDialogue(_dialogue);
-			if(_dialogue.InterruptTNType != InterruptTN.NONE) 
-			{
-				await AwaitTNInterrupt(_dialogue.InterruptTNType);
-			}
+			await AwaitTNInterrupt(_dialogue.InterruptTNType);
 		}
 		this.gameObject.SetActive(false);
 		TutorialNode ret = _next;
@@ -69,6 +58,11 @@ public class TutorialNode : MonoBehaviour
 
 	async UniTask AwaitTNInterrupt(InterruptTN _interrupt)
 	{
+		if(_interrupt == InterruptTN.NONE)
+		{
+			return;
+		}
+
 		while(_currInt != _interrupt)
 		{
 			await UniTask.NextFrame();

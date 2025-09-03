@@ -3,26 +3,16 @@ using UnityEngine.UI;
 
 public class TutorialCard : MonoBehaviour
 {
-	//executedbeforeothercardsclasses
-	public CardBase _cardBase;
-	public bool _isExecutable = false;
 	private Button _button;
-	void Start()
+
+	void Awake()
 	{
-		_cardBase = GetComponent<CardBase>();
 		_button = GetComponent<Button>();
-		_button.onClick.AddListener(OnMouseDown);
+		_button.onClick.AddListener(SendCardInterrupt);
 	}
-	void OnMouseDown()
+
+	void SendCardInterrupt()
 	{
-		_cardBase.enabled = _isExecutable;
-		if(_isExecutable)
-		{
-			TutorialManager.instance.SendTNCardInterrupt();
-		}
-		else
-		{
-			TutorialManager.instance.WrongCardConvo();
-		}
+		TutorialManager.instance.SendTNInterrupt(InterruptTN.CARDS);
 	}
 } 

@@ -6,11 +6,10 @@ public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
     [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
-    [SerializeField] private CombatCardDeckSO _combatCardDeckSO;
-    [SerializeField] private Image _fadeImage;
-    [SerializeField] private List<RectTransform> _cardSlots = new List<RectTransform>();
+    [SerializeField] protected CombatCardDeckSO _combatCardDeckSO;
+    [SerializeField] protected Image _fadeImage;
+    [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
-    private int _duplicateCardLimit = 4; // Used to instantiate card when init.
 
     // Contains all cards which can be drawn (including duplicates).
     [SerializeField] protected List<CardBase> _userCards = new List<CardBase>();
@@ -18,20 +17,10 @@ public class CardContainer : MonoBehaviour
     // Currently active cards in hand.
     protected List<CardBase> _currentActiveCards = new List<CardBase>();
     public bool CanDrawCard { get; set; } = true;
-    private void Awake()
+    protected virtual void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-        foreach (var card in _combatCardDeckSO.GetCombatCards())
-        {
-            for (int i = 0; i < _duplicateCardLimit; i++)
-            {
-                GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
-                cardInstance.SetActive(false);
-                var newCard = cardInstance.GetComponent<CardBase>();
-                newCard.SetCardContainer(this);
-                _userCards.Add(newCard);
-            }
-        }
+	InitUserCards();
         ShuffleCardsInList();
         InitCurCards();
 
@@ -41,9 +30,9 @@ public class CardContainer : MonoBehaviour
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
     }
 
-    private void OnPlayerBeginTurn()
+    protected virtual void OnPlayerBeginTurn()
     {
-
+	DrawCard();
     }
 
     private void ShuffleCardsInList()
@@ -57,12 +46,12 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    private void InitCurCards()
+    protected void InitCurCards()
     {
         for (int i = 0; i < _maxActiveCards; i++)
         {
-            _currentActiveCards.Add(_userCards[i]);
-            _userCards.RemoveAt(i);
+            _currentActiveCards.Add(_userCards[0]);
+            _userCards.RemoveAt(0);
         }
         for (int i = 0; i < _currentActiveCards.Count; i++)
         {
@@ -104,6 +93,10 @@ public class CardContainer : MonoBehaviour
     public virtual void DrawCard()
     {
         if (!CanDrawCard || _currentActiveCards.Count >= _maxActiveCards) return;
+	if(_userCards.Count == 0)
+	{
+		InitUserCards();
+	}
         CanDrawCard = false;
         var newCard = _userCards[0];
         _currentActiveCards.Add(newCard);
@@ -131,6 +124,18 @@ public class CardContainer : MonoBehaviour
                     _currentActiveCards[i].SetCardSlot(_cardSlots[i]);
                 }
             }
+        }
+    }
+
+    void InitUserCards()
+    {
+        foreach (var card in _combatCardDeckSO.GetCombatCards())
+        {
+		GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
+		cardInstance.SetActive(false);
+		var newCard = cardInstance.GetComponent<CardBase>();
+		newCard.SetCardContainer(this);
+		_userCards.Add(newCard);
         }
     }
 
