@@ -33,7 +33,11 @@ public class StatBoost : ICardEffect
         {
             // Convert percentage to flat value based on current stat
             float currentStatValue = controller.charStatSO.GetStat(stat);
-            addAmount = currentStatValue * (value / 100f);
+            addAmount = currentStatValue * ((100f + value) / 100f);
+        }
+        else
+        {
+            addAmount = value + controller.charStatSO.GetStat(stat);
         }
         controller.charStatSO.SetStat(stat, addAmount, init: false);
     }

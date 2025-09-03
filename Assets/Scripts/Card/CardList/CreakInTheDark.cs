@@ -21,8 +21,8 @@ public class CreakInTheDark : CardBase
         {
             Debug.LogError("Enemy Card Effect Controller is not assigned in CreakInTheDark card.");
         }
-        _playerCardEffectController.AddEffect(new StatBoost(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.dodgeBoost.numberOfRounds));
-        _playerCardEffectController.AddEffect(new StatBoost(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, BoostType.Percentage, (int) cardInfo.defBoost.numberOfRounds));
+
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.DEF, cardInfo.defBoost.percentAmount, BoostType.Percentage, (int) cardInfo.defBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);

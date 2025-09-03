@@ -18,9 +18,9 @@ public class ReunionHug : CardBase
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
 
-        // Increase the HP 20%
-        playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(playableListInforSO.player.hpInforSO.currentHP * cardInfo.hpHeal.percentAmount / 100f);
-        
+        // stay Joy for the next 2 rounds
+        _playerCardEffectController.AddEffect(new EmotionLock(EmotionState.Joy, (int) cardInfo.specialEffectRounds));
+
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;

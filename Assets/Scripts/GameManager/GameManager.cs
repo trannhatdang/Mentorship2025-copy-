@@ -55,7 +55,9 @@ public class GameManager : MonoBehaviour
     [Tooltip("This property is depend on each stage.")]
     [Header("Stage Info")]
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
-
+    [SerializeField] private CardStageHoldSO _cardStageHoldSO;
+    [Header("Player Current Cards")]
+    [SerializeField] private TotalCardDeckSO _playerCurrentCards;
     private void OnEnable()
     {
         _turnEndEventSO.EventChannel += OnTurnEnd;
@@ -114,7 +116,17 @@ public class GameManager : MonoBehaviour
 
         // Mark the current playable index as the start of the total turn.
         _totalTurnMark = _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable());
+
+        // if the stage slot monster is not the same as the card stage held, log a warning to fix
+        if (_stageSlotInfoSO != _cardStageHoldSO.cardStageHoldSlot)
+        {
+            Debug.LogWarning("<GameManager.cs>: RECOMMEND FIX: Stage slot monster is not the same as the card stage held.");
+        }
     }
+    /*
+    Handle the end game logic, firing from gameEndEventSO.
+    @param bool val: True if the player won, false if lost.
+    */
     private void EndGame(bool val)
     {
         // Handle game end logic, such as displaying win/lose UI.
@@ -122,6 +134,15 @@ public class GameManager : MonoBehaviour
         if (val)
         {
             _insightSO.currentInsight += _stageSlotInfoSO.winReceivePoint;
+            // Unlock one card from the card stage hold
+            if (_cardStageHoldSO.cardHoldList.Length <= 0)
+            {
+                Debug.LogWarning("<GameManager.cs>: No cards left to unlock in the card stage hold.");
+                return;
+            }
+            GameObject unlockedCard = _cardStageHoldSO.cardHoldList[0];
+            _cardStageHoldSO.cardHoldList = _cardStageHoldSO.cardHoldList[1..];
+            _playerCurrentCards.AddCard(unlockedCard.GetComponent<CardBase>());
         }
         else
         {

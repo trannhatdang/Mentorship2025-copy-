@@ -16,9 +16,9 @@ MonoBehaviour:
   cardDescription: "\u201CIf only I could go back\u2026\u201D"
   cardEffectDescription: Revert Player's emotion and HP to the last round.
   shortDescription: "HP&Emotion \u2192 state 1 turn ago"
-  fpCost: 6
+  fpCost: 5
   cardIcon: {fileID: 0}
-  emotionChange: 5
+  emotionChange: 2
   hpHeal:
     percentAmount: 0
     flatAmount: 0
@@ -32,6 +32,30 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 0
   dodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Reunion Hug
   cardDescription: '"After all those years, we finally held each other again."'
-  cardEffectDescription: Heal 20% Current HP , emotion changes to Joy.
-  shortDescription: "+20% Current HP, \u2192 Joy"
+  cardEffectDescription: Player stays Joy for the next 2 rounds.
+  shortDescription: Stay Joy for 2 rounds.
   fpCost: 2
   cardIcon: {fileID: -9125512701461285334, guid: b480efb32966a8d4dbcdcf61a71715a9, type: 3}
   emotionChange: 1
@@ -35,7 +35,31 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffectType: 0
-  specialEffectRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  specialEffectType: 6
+  specialEffectRounds: 2
   level: 0
   upgradedCard: {fileID: 0}
