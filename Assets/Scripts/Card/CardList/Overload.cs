@@ -12,8 +12,10 @@ public class Overload : CardBase
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
 
-        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * 2, BoostType.Flat, 1));
-        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.enemy.charStatSO.GetStat(CharStat.ATK) * 2, BoostType.Flat, 1));
+        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK), BoostType.Flat, 1));
+        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.enemy.charStatSO.GetStat(CharStat.ATK), BoostType.Flat, 1));
 
         if (cardInfo.emotionChange != EmotionState.None)
         {

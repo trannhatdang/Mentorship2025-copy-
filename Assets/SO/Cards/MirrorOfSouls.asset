@@ -16,7 +16,7 @@ MonoBehaviour:
   cardDescription: '"Looking at the mirror, I miss my past own selff."'
   cardEffectDescription: Exhange player's emotion with enemy's emotion.
   shortDescription: Swap player and enemy's emotion
-  fpCost: 6
+  fpCost: 5
   cardIcon: {fileID: 0}
   emotionChange: 5
   hpHeal:
@@ -32,6 +32,30 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 0
   dodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0

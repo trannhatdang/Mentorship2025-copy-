@@ -27,7 +27,7 @@ public class ThunderAtMidnight : CardBase
         {
             // Increase DODGE by 20%
             // Trigger round adjustment for turn order to keep the effect until the end of next turn.
-            _playerCardEffectController.AddEffect(new StatBoost(CharStat.Dodge, playableListInforSO.player.charStatSO.GetStat(CharStat.Dodge) * cardInfo.dodgeBoost.percentAmount / 100f, BoostType.Flat, (int)cardInfo.dodgeBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
+            _playerCardEffectController.AddEffect(new StatBoost(CharStat.DEF, playableListInforSO.player.charStatSO.GetStat(CharStat.DEF) * cardInfo.defBoost.percentAmount / 100f, BoostType.Flat, (int)cardInfo.defBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
         }
         else
         {

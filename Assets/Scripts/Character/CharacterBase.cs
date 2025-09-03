@@ -1,7 +1,6 @@
 using System;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 
 public abstract class CharacterBase : MonoBehaviour, IPlayable

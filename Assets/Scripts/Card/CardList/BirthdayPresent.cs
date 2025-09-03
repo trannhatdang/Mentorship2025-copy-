@@ -17,16 +17,21 @@ public class BirthdayPresent : CardBase
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
 
-        // Apply the card effect for UI
-        // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
-
         // Change the player's emotion to Joy
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
         
-        // Increase the HP 30%
-        playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(playableListInforSO.player.hpInforSO.maxHP * cardInfo.hpHeal.percentAmount / 100f);
-        
+        float random = Random.Range(0f, 1f);
+        if (random <= 0.5f)
+        {
+            _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 1));
+            Debug.Log("BirthdayPresent: Healed 5 HP.");
+        }
+        else
+        {
+            _playerCardEffectController.AddEffect(new StatBoost(CharStat.Crit, cardInfo.critBoost.percentAmount, BoostType.Percentage, 1));
+            Debug.Log("BirthdayPresent: Gained 1 Energy.");
+        } 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
 

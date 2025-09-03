@@ -17,6 +17,7 @@ public class EmotionHandler : MonoBehaviour
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
+    public EmotionState previousEmotion {get; private set;}
     protected virtual void Start()
     {
         SetDefaultEmotion();
@@ -62,41 +63,49 @@ public class EmotionHandler : MonoBehaviour
         {
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
-        currentEmotion.UnregisterEffect();
 
-        bool isPlayer = character is Player ? true : false;
-        switch (emotion)
+        previousEmotion = currentEmotion.GetCurrentEmotion();
+        // if (previousEmotion != emotion)
         {
-            case EmotionState.Joy:
-                currentEmotion = joyEmotion;
+            currentEmotion.UnregisterEffect();
 
-                break;
-            case EmotionState.Sorrow:
-                currentEmotion = sorrowEmotion;
+            bool isPlayer = character is Player ? true : false;
+            switch (emotion)
+            {
+                case EmotionState.Joy:
+                    currentEmotion = joyEmotion;
 
-                break;
-            case EmotionState.Anger:
-                currentEmotion = angerEmotion;
+                    break;
+                case EmotionState.Sorrow:
+                    currentEmotion = sorrowEmotion;
 
-                break;
-            case EmotionState.Fear:
-                currentEmotion = fearEmotion;
+                    break;
+                case EmotionState.Anger:
+                    currentEmotion = angerEmotion;
 
-                break;
-            case EmotionState.Neutral:
-                currentEmotion = neutralEmotion;
-                break;
-            default:
-                Debug.LogWarning("Unknown emotion state.");
-                return;
+                    break;
+                case EmotionState.Fear:
+                    currentEmotion = fearEmotion;
+
+                    break;
+                case EmotionState.Neutral:
+                    currentEmotion = neutralEmotion;
+                    break;
+                default:
+                    Debug.LogWarning("Unknown emotion state.");
+                    return;
+            }
+
+
+            // Notify UI about the emotion change.
+            emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+
+            ChangeBgMusic();
+            if(emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion) await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
+            currentEmotion.RegisterEffect();
         }
 
-        // Notify UI about the emotion change.
-        emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
-        ChangeBgMusic();
-        await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
-        currentEmotion.RegisterEffect();
     }
 
     /*
@@ -171,12 +180,13 @@ public class EmotionHandler : MonoBehaviour
         ChangeBgMusic();
     }
 
+    // (DEPRECATED UPDATE IN 3/9/2025)
     private void ChangeBgMusic()
     {
         // Change the background music
-        if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
-        {
-            AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
-        }
+        // if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
+        // {
+        //     AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
+        // }
     }
 }

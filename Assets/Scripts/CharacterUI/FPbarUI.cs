@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using TMPro;
@@ -14,13 +15,14 @@ public class FPbarUI : MonoBehaviour
 	// Changed this to be a speed value for smooth animation
 	[Tooltip("How fast the effect slider catches up to the main slider.")]
 	private float _effectCatchUpSpeed = 1f;
-	private bool _lockFPAnim = false;
+	// private bool _lockFPAnim = false;
 
 	[SerializeField] private TextMeshProUGUI _curFPTxt;
 	[SerializeField] private TextMeshProUGUI _maxFPTxt;
 
 	private CancellationTokenSource _cancellationSource;
 
+	
 	private void OnEnable()
 	{
 		_fpInforSO.OnEndChangeFPEvent += UpdateFocusPointUI;
@@ -54,7 +56,7 @@ public class FPbarUI : MonoBehaviour
 
 	private void UpdateFocusPointUI()
 	{
-		if (_lockFPAnim) return;
+		// if (_lockFPAnim) return;
 
 		float fpDifference = _mainFPSlider.value - _fpInforSO.currentFP;
 		if (fpDifference > 0) // Descrease FP.
@@ -90,7 +92,7 @@ public class FPbarUI : MonoBehaviour
 		try
 		{
 
-			_lockFPAnim = true;
+			// _lockFPAnim = true;
 			// Animate until the slider is very close to the target value.
 			while (Mathf.Abs(slid.value - _fpInforSO.currentFP) > 0.01f)
 			{
@@ -107,7 +109,7 @@ public class FPbarUI : MonoBehaviour
 
 			// Ensure the slider value is set exactly to the target at the end.
 			slid.value = _fpInforSO.currentFP;
-			_lockFPAnim = false;
+			// _lockFPAnim = false;
 		}
 		catch (OperationCanceledException)
 		{
