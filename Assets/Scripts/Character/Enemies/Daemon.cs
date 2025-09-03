@@ -150,14 +150,14 @@ public class Daemon : EnemyBase
 		bool isOpposed = false;
 		bool isCrit = false;
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		if (finalDamage != inDamage) 
-		{
-			isOpposed = true;
-		}
-		else
-		{
-			finalDamage = 0.1f * finalDamage;
-		}
+		// if (finalDamage != inDamage) 
+		// {
+		// 	isOpposed = true;
+		// }
+		// else
+		// {
+		// 	finalDamage = 0.1f * finalDamage;
+		// }
 
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 		

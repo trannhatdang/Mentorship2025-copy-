@@ -147,14 +147,14 @@ public class Mushroom : EnemyBase
 		bool isCrit = false;
 
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		if (finalDamage != inDamage) 
-		{
-			isOpposed = true;
-		}
-		else
-		{
-			finalDamage = 0.1f * finalDamage;
-		}
+		// if (finalDamage != inDamage) 
+		// {
+		// 	isOpposed = true;
+		// }
+		// else
+		// {
+		// 	finalDamage = 0.1f * finalDamage;
+		// }
 
 		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
