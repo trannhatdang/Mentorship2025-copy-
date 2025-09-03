@@ -180,12 +180,13 @@ public class EmotionHandler : MonoBehaviour
         ChangeBgMusic();
     }
 
+    // (DEPRECATED UPDATE IN 3/9/2025)
     private void ChangeBgMusic()
     {
         // Change the background music
-        if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
-        {
-            AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
-        }
+        // if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
+        // {
+        //     AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
+        // }
     }
 }
