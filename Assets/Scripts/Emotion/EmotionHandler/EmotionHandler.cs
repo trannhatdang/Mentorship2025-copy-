@@ -95,7 +95,7 @@ public class EmotionHandler : MonoBehaviour
         emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
         ChangeBgMusic();
-        await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer)));
+        await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
         currentEmotion.RegisterEffect();
     }
 
