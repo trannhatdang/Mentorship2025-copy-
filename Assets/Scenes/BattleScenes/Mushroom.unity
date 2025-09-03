@@ -343,11 +343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _neutralBgMusic: {fileID: 11400000, guid: 78a35c5e27d643047a38e8201a3b7b42, type: 2}
-  _joyBgMusic: {fileID: 11400000, guid: f84205753cfd81541b2d50c591be96f0, type: 2}
-  _sorrowBgMusic: {fileID: 11400000, guid: b62dc199688e026408b1bfbc4725b3c9, type: 2}
-  _angerBgMusic: {fileID: 11400000, guid: d9831c24c243dac4794bd9012eb382aa, type: 2}
-  _fearBgMusic: {fileID: 11400000, guid: bbeefa0f18faee34a9531c474d25c619, type: 2}
+  _audioClipSO: {fileID: 11400000, guid: b62dc199688e026408b1bfbc4725b3c9, type: 2}
   _playAudioEventSO: {fileID: 11400000, guid: 7e7fdebd6cef3b84783117c2ee3a040c, type: 2}
   triggerOnStart: 1
   triggerOnEnable: 0
@@ -2313,9 +2309,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 922333535}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _cardStageHoldSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 86ad7a5af87598f4fba21bb4ce0cb250, type: 2}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _stageSlotInfoSO
       value: 
       objectReference: {fileID: 11400000, guid: bb47fde40b6f89148839abbf1971585e, type: 2}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _playerCurrentCards
+      value: 
+      objectReference: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _endTotalTurnEventSO
       value: 
