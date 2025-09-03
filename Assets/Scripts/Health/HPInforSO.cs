@@ -12,4 +12,6 @@ public class HPInforSO : ScriptableObject
     // Event to notify when HP change ends, usually used to update hp UI.
     public Action OnEndChangeHPEvent;
 
+    public Action OnDeathEvent;
+
 }

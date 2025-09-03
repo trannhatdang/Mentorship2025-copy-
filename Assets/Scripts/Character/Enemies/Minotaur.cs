@@ -137,9 +137,9 @@ public class Minotaur : EnemyBase
 		}
 		AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
-		if (hpInforSO.currentHP <= 0)
-		{
-			_ = Death();
-		}
+		// if (hpInforSO.currentHP <= 0)
+		// {
+		// 	_ = Death();
+		// }
 	}
 }

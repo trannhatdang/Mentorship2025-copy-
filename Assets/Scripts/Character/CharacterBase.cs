@@ -1,5 +1,7 @@
 using System;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 
 public abstract class CharacterBase : MonoBehaviour, IPlayable
@@ -31,11 +33,13 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     {
         charStatSO.RegisterPlayable(this);
         playableListInforSO.RegisterPlayable(this);
+        hpInforSO.OnDeathEvent += Death;
     }
     protected virtual void OnDisable()
     {
         charStatSO.UnregisterPlayable();
         playableListInforSO.UnregisterPlayable(this);
+        hpInforSO.OnDeathEvent -= Death;
     }
     public EmotionHandler GetEmotionHandler()
     {
@@ -44,6 +48,10 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     public abstract void BeginTurn();
 
     public abstract void EndTurn();
+    public virtual void Death()
+    {
+        // await UniTask.CompletedTask;
+    }
 
     // Used to raise attack in order.
     public void Attack()

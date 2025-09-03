@@ -83,10 +83,10 @@ public class EnemyBase : CharacterBase
     {
         animator.SetTrigger("Hit");
         hpInforSO.OnChangeHPEvent?.Invoke(-damage);
-        if (hpInforSO.currentHP <= 0)
-        {
-            _ = Death();
-        }
+        // if (hpInforSO.currentHP <= 0)
+        // {
+        //     Death();
+        // }
 
         // Get hit effect.
         Vector3 offset = new Vector3(-1, 0, 0);
@@ -215,14 +215,15 @@ public class EnemyBase : CharacterBase
         // EmotionManager.OnHitEvent(emotionHandler);
         AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
 
-        if (hpInforSO.currentHP <= 0)
-        {
-            _ = Death();
-        }
+        // if (hpInforSO.currentHP <= 0)
+        // {
+        //     Death();
+        // }
 
     }
-    protected virtual async UniTask Death()
+    public override async void Death()
     {
+        base.Death();
         animator.SetTrigger("Death");
         await UniTask.Delay(1500);
 

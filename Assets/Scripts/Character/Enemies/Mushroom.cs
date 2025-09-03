@@ -201,10 +201,10 @@ public class Mushroom : EnemyBase
 		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
 		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
-		if(hpInforSO.currentHP <= 0)
-		{
-			_ = Death();
-		}
+		// if(hpInforSO.currentHP <= 0)
+		// {
+		// 	_ = Death();
+		// }
 	}
 
 	void ChangeToSorrow()

@@ -191,10 +191,10 @@ public class Daemon : EnemyBase
 		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtOffset * 2
 		// 		, isOpposed: isOpposed, isCrit: isCrit);
 
-		if(hpInforSO.currentHP <= 0)
-		{
-			_ = Death();
-		}
+		// if(hpInforSO.currentHP <= 0)
+		// {
+		// 	_ = Death();
+		// }
 	}
 
 

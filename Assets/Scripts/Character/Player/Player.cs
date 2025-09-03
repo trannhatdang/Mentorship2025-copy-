@@ -153,10 +153,10 @@ public class Player : CharacterBase
         // Play hit sfx
         PlaySFX(_hitSFX);
 
-        if (hpInforSO.currentHP <= 0)
-        {
-            Death();
-        }
+        // if (hpInforSO.currentHP <= 0)
+        // {
+        //     Death();
+        // }
     }
 
     public void BounceBackDmg(float inDamage)
@@ -218,8 +218,9 @@ public class Player : CharacterBase
         if (!isUsedCard) fPInforSO.HealFPEachTurn();
     }
 
-    void Death()
+    public override void Death()
     {
+        base.Death();
         gameEndEventSO.RaiseEvent(false);
     }
     #endregion

@@ -62,6 +62,7 @@ public class Health : MonoBehaviour
                 if (_hpInforSO.currentHP <= 0)
                 {
                     // Handle death logic here if needed.
+                    _hpInforSO.OnDeathEvent?.Invoke();
                 }
 
                 // Wait for the end of the frame before the next value.
