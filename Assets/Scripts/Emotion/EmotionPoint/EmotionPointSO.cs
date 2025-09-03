@@ -16,7 +16,7 @@ public class EmotionPointSO : ScriptableObject
 	[Header("CharStat")]
 	[SerializeField] float _baseATK = 25f;
 	[SerializeField] float _baseDEF = 20f;
-	[SerializeField] float _baseDodge = 10f;
+	[SerializeField] float _baseDodge = 0f;
 	[SerializeField] float _baseCrit = 15f;
 
 	[Header("Insight")]

@@ -10,7 +10,7 @@ public class FearEmotion : EmotionBase
     public override void RegisterEffect()
     {
         base.RegisterEffect();
-        _actualDodgeAmount = _charStatSO.GetStat(CharStat.Dodge) * (_dodgeAmount / 100f);
+        _actualDodgeAmount = _dodgeAmount;
         _charStatSO.SetStat(CharStat.Dodge, _actualDodgeAmount);
     }
     

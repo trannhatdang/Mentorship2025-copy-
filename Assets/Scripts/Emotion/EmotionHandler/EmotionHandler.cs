@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class EmotionHandler : MonoBehaviour
@@ -45,7 +46,7 @@ public class EmotionHandler : MonoBehaviour
     }
 
     // Main method to change emotion.
-    public virtual void ChangeEmotion(EmotionState emotion)
+    public async virtual void ChangeEmotion(EmotionState emotion)
     {
         if (currentEmotion == null)
         {
@@ -62,20 +63,25 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         currentEmotion.UnregisterEffect();
-        
+
+        bool isPlayer = character is Player ? true : false;
         switch (emotion)
         {
             case EmotionState.Joy:
                 currentEmotion = joyEmotion;
+
                 break;
             case EmotionState.Sorrow:
                 currentEmotion = sorrowEmotion;
+
                 break;
             case EmotionState.Anger:
                 currentEmotion = angerEmotion;
+
                 break;
             case EmotionState.Fear:
                 currentEmotion = fearEmotion;
+
                 break;
             case EmotionState.Neutral:
                 currentEmotion = neutralEmotion;
@@ -85,9 +91,11 @@ public class EmotionHandler : MonoBehaviour
                 return;
         }
 
+        // Notify UI about the emotion change.
         emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
         ChangeBgMusic();
+        await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer)));
         currentEmotion.RegisterEffect();
     }
 

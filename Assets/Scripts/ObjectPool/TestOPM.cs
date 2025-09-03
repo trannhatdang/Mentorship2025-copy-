@@ -3,10 +3,11 @@ using UnityEngine;
 
 public class TestOPM : MonoBehaviour
 {
-    public CharacterBase player;
+    public EmotionState emotionState;
+    public bool isPlayer;
     public void test()
     {
-        player.GetHit(10, EmotionState.Neutral);
+        EmotionPopupInfoEvent.RaiseEvent(emotionState, isPlayer);
     }
     
 }
