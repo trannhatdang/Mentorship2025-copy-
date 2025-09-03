@@ -91,11 +91,15 @@ public class EmotionHandler : MonoBehaviour
                 return;
         }
 
-        // Notify UI about the emotion change.
-        emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+        if (currentEmotion.GetCurrentEmotion() != emotion)
+        {
+            // Notify UI about the emotion change.
+            emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
-        ChangeBgMusic();
-        await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
+            ChangeBgMusic();
+            await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
+        }
+
         currentEmotion.RegisterEffect();
     }
 
