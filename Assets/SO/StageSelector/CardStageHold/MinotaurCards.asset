@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 598066048d4af1243b2dfb9bb8b0f339, type: 3}
   m_Name: MinotaurCards
   m_EditorClassIdentifier: 
-  cardStageHoldSlots: {fileID: 11400000, guid: ee7d0e5fe245cf14ea95b329ce69fc7b, type: 2}
-  cardHoldEachStage: []
+  cardStageHoldSlot: {fileID: 11400000, guid: ee7d0e5fe245cf14ea95b329ce69fc7b, type: 2}
+  cardHoldList:
+  - {fileID: 1693143640294921281, guid: 66e4bf04cb66fc44ab73d864e2cf6a27, type: 3}
+  - {fileID: 8702438314495547085, guid: ce443a8bfd406b943b372929de01b3fc, type: 3}
+  - {fileID: 3901021324895981033, guid: 4200617f15b919b4caac9c5e4b5ac3b7, type: 3}

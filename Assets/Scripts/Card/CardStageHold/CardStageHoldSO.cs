@@ -6,8 +6,8 @@ public class CardStageHoldSO : ScriptableObject
 {
     [Header("Stage Slot")]
     [Description("The stage slot holding these cards")]
-    public StageSlotInfoSO cardStageHoldSlots;
+    public StageSlotInfoSO cardStageHoldSlot;
     [Header("Cards Held")]
     [Description("List of card that can be held in this stage slot.")]
-    public CardInfoSO[] cardHoldEachStage;
+    public GameObject[] cardHoldList;
 }
