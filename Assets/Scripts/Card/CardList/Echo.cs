@@ -15,7 +15,7 @@ public class Echo : CardBase
         // Apply the card effect for UI
         onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
 
-        // Change player's emotion to Anger
+        // Change player's emotion to Sorrow
         playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 
         // Get the last dmg taken from player
