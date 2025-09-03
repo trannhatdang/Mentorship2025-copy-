@@ -171,7 +171,7 @@ public class Player : CharacterBase
     #endregion
 
     #region Attack
-    public override void Attack()
+    public override void HandleAtkRequest()
     {
         if (!canATK) return;
 

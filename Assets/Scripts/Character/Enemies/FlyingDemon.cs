@@ -68,7 +68,7 @@ public class FlyingDemon : EnemyBase
 		await UniTask.Delay(1000);
 		EndTurn();
 	}
-	public override void Attack()
+	public override void HandleAtkRequest()
 	{
         if (cardEffectController.CheckStun())
         {

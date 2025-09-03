@@ -112,7 +112,7 @@ public class Mushroom : EnemyBase
 			_turnsInSorrow = 0;
 		}
 	}
-	public override void Attack()
+	public override void HandleAtkRequest()
 	{
 		if (cardEffectController.CheckStun())
 		{

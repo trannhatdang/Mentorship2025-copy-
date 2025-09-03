@@ -100,7 +100,7 @@ public class EnemyBase : CharacterBase
     }
     #endregion
     #region ATK
-    public override void Attack()
+    public override void HandleAtkRequest()
     {
         if (cardEffectController.CheckStun())
         {

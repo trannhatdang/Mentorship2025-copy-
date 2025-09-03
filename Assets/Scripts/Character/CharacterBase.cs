@@ -45,7 +45,14 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
 
     public abstract void EndTurn();
 
-    public abstract void Attack();
+    // Used to raise attack in order.
+    public void Attack()
+    {
+        AtkOrderEventChannel.RaiseEvent(this);
+    }
+    
+    // Main function to handle attack.
+    public virtual void HandleAtkRequest() { }
 
     public abstract void GetHit(float inDamage, EmotionState emotionState);
 

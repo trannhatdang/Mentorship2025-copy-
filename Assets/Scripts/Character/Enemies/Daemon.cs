@@ -118,7 +118,7 @@ public class Daemon : EnemyBase
 			ChangeToRandomEmotion();
 		}
 	}
-	public override void Attack()
+	public override void HandleAtkRequest()
 	{
 		if (cardEffectController.CheckStun())
 		{

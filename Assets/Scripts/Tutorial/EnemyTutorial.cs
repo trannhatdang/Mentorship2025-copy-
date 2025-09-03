@@ -57,7 +57,7 @@ public class EnemyTutorial : EnemyBase
         hpInforSO.OnEndChangeHPEvent?.Invoke();
     }
 
-    public override void Attack()
+    public override void HandleAtkRequest()
     {
         if (cardEffectController.CheckStun())
         {
