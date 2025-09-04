@@ -20,28 +20,27 @@ public class FlashBack : CardBase
 
         // Set the _cardSelectSFX based on the last round's emotion
         // (NOTE: ENSURE THAT THE INDEX IN THE LIST GOES TOGETHER WITH THE INDEX IN THE EmotionState's enum)
-        switch (emotionLastRound)
-        {
-            case EmotionState.Joy:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Joy];
-                break;
-            case EmotionState.Sorrow:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Sorrow];
-                break;
-            case EmotionState.Anger:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Anger];
-                break;
-            case EmotionState.Fear:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Fear];
-                break;
-            default:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Neutral];
-                break;
-        }
+        // switch (emotionLastRound)
+        // {
+        //     case EmotionState.Joy:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Joy];
+        //         break;
+        //     case EmotionState.Sorrow:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Sorrow];
+        //         break;
+        //     case EmotionState.Anger:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Anger];
+        //         break;
+        //     case EmotionState.Fear:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Fear];
+        //         break;
+        //     default:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Neutral];
+        //         break;
+        // }
 
         // Update both data and UI
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionLastRound);
-        playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(playableListInforSO.player.hpInforSO.currentHP + dmgTakenLastRound);
+        playableListInforSO.player.hpInforSO.OnChangeHPEvent?.Invoke(dmgTakenLastRound);
         playableListInforSO.player.hpInforSO.OnEndChangeHPEvent?.Invoke();
 
         // Update the card info's emotion
@@ -49,6 +48,8 @@ public class FlashBack : CardBase
 
         // Add for synergy
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionLastRound);
 
         //Debug
         Debug.Log($"Flash Back: Player's HP and Emotion have been reverted to last round. HP: {playableListInforSO.player.hpInforSO.currentHP}, Emotion: {emotionLastRound}");

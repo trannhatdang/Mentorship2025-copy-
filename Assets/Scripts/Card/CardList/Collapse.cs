@@ -10,13 +10,14 @@ public class Collapse : CardBase
         playableListInforSO.player.isUsedCard = true;
 
         // Get 20% of current player's hp
-        float hp = playableListInforSO.player.hpInforSO.currentHP * 0.2f;
+        float hp = playableListInforSO.player.hpInforSO.currentHP * cardInfo.hpHeal.percentAmount / 100f;
 
         // Use Bounceback as a trigger
         _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.BounceBackDmg, value: hp));
 
         // Reduce hp
         playableListInforSO.player.hpInforSO.OnChangeHPEvent(-hp);
+
 
         if (cardInfo.emotionChange != EmotionState.None)
         {

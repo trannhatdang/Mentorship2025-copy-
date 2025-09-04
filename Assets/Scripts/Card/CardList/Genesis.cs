@@ -18,6 +18,7 @@ public class Genesis : CardBase
         _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.EnemyBackToNeutral));
 
         cardInfo.emotionChange = EmotionState.Neutral; // This card's emotion is always Neutral
+
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
     }

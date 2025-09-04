@@ -11,9 +11,6 @@ public class ThankYouNote : CardBase
     {
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
-        // Change the player's emotion to Joy
-        // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
 
         float random = Random.Range(0f, 100f);
         if (random < 50)
@@ -29,6 +26,10 @@ public class ThankYouNote : CardBase
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Joy
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
         return this.cardInfo;
     }
 } 

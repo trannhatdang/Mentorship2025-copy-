@@ -24,10 +24,6 @@ public class EnemyTutorial : EnemyBase
         base.Awake();
     }
     // Update is called once per frame
-    void Update()
-    {
-
-    }
 
     public override void TurnBeginSkill()
     {
@@ -64,6 +60,7 @@ public class EnemyTutorial : EnemyBase
             Debug.LogWarning("EnemyTutorial: Stunned, cannot attack.");
             return;
         }
-        base.Attack();
+        
+        base.HandleAtkRequest();
     }
 }

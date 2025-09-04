@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using CustomObjectPool;
 using UnityEngine;
-using UnityEngine.Purchasing;
+
 
 public class Player : CharacterBase
 {
@@ -19,6 +19,7 @@ public class Player : CharacterBase
     public FPInforSO fPInforSO;
 
     protected int _getHitAnimTrigger = Animator.StringToHash("getHit");
+    protected int _atkAnimTrigger = Animator.StringToHash("atk");
 
     // Used to inactive atk button.
     public Action OnATKEnd;
@@ -176,7 +177,7 @@ public class Player : CharacterBase
         if (!canATK) return;
 
         canATK = false;
-
+        animator.SetTrigger(_atkAnimTrigger);
         // Implement the logic for player attack.
         OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK), emotionHandler.currentEmotion.GetCurrentEmotion());
 
