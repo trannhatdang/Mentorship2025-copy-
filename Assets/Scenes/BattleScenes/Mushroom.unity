@@ -1712,6 +1712,10 @@ PrefabInstance:
       propertyPath: _hpInforSO
       value: 
       objectReference: {fileID: 11400000, guid: 50827f1f40951304a9828e6589df109c, type: 2}
+    - target: {fileID: 102557254467829699, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 1413284868407870378, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_Name
       value: Shakeable UI
