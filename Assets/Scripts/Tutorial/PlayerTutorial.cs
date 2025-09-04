@@ -26,14 +26,14 @@ public class PlayerTutorial : Player
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
 		Debug.Log("GetHit called in PlayerTutorial");
-		bool isOpposed = false;
-		bool isCrit = false;
+		// bool isOpposed = false;
+		// bool isCrit = false;
 
 		// Used to modify combat text pos.
 		Vector3 offset = new Vector3(0.5f, 1f, 0);
 
 		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		if (finalDamage != inDamage) isOpposed = true;
+		// if (finalDamage != inDamage) isOpposed = true;
 
 		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
@@ -43,7 +43,7 @@ public class PlayerTutorial : Player
 		{
 			// Increase damage by 25%.
 			finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-			isCrit = true;
+			// isCrit = true;
 		}
 
 		// Check dodge.

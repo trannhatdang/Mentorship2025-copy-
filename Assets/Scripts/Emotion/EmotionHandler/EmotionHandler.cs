@@ -101,8 +101,10 @@ public class EmotionHandler : MonoBehaviour
             emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
             ChangeBgMusic();
-            if(emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion) await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.5f));
+            if (emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion)
+                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.2f));
             currentEmotion.RegisterEffect();
+            Debug.Log($"<EmotionHandler.cs>: {character.name} changed emotion to {currentEmotion.GetCurrentEmotion()}");
         }
 
 
