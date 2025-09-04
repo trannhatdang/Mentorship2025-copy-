@@ -25,12 +25,12 @@ public class BirthdayPresent : CardBase
         if (random <= 0.5f)
         {
             _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 1));
-            Debug.Log("BirthdayPresent: Healed 5 HP.");
+            Debug.Log("<BirthdayPresent>: Applied. Player's ATK increased by " + cardInfo.atkBoost.percentAmount + "% for 1 round." );
         }
         else
         {
             _playerCardEffectController.AddEffect(new StatBoost(CharStat.Crit, cardInfo.critBoost.percentAmount, BoostType.Percentage, 1));
-            Debug.Log("BirthdayPresent: Gained 1 Energy.");
+            Debug.Log("<BirthdayPresent>: Applied. Player's Crit increased by " + cardInfo.critBoost.percentAmount + "% for 1 round.");
         } 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);

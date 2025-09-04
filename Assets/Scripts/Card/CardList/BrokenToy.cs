@@ -28,7 +28,7 @@ public class BrokenToy : CardBase
         }
 
         // Decrease enemy's atk by 25%
-        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.enemy.charStatSO.GetStat(CharStat.ATK) * cardInfo.eAtkBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.eAtkBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
+        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.enemy.charStatSO.GetStat(CharStat.ATK) * cardInfo.eAtkBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.eAtkBoost.numberOfRounds, roundAdjustmentForTurnOrder: false));
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);

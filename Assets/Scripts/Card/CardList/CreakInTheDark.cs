@@ -16,7 +16,7 @@ public class CreakInTheDark : CardBase
         // The UI is handler by the EmotionHandler also
         playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
 
-        // Increase Dodge by 35% (moved into SetStatWithRounds)
+        // Increase Def by 35% 
         if (!_enemyCardEffectController)
         {
             Debug.LogError("Enemy Card Effect Controller is not assigned in CreakInTheDark card.");

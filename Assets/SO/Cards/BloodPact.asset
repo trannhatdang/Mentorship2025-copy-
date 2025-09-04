@@ -15,25 +15,49 @@ MonoBehaviour:
   cardName: Blood Pact
   cardDescription: "\u201CI trade strength for survival \u2014 a pact written in
     my own blood.\u201D"
-  cardEffectDescription: 'Sacrifice 20% of your damage output for 2 rounds. In exchange,
-    your body restores 10% of current HP each round. '
+  cardEffectDescription: 'Sacrifice 20% of your damage. In exchange, your body restores
+    10% of current HP each round in 2 rounds.. '
   shortDescription: "Next 2R: -20% DMG \u2192 +10% Current HP"
   fpCost: 4
   cardIcon: {fileID: 0}
   emotionChange: 5
   hpHeal:
-    percentAmount: 0
+    percentAmount: 10
     flatAmount: 0
-    numberOfRounds: 0
+    numberOfRounds: 2
   atkBoost:
-    percentAmount: 0
+    percentAmount: -20
     flatAmount: 0
-    numberOfRounds: 0
+    numberOfRounds: 2
   defBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
   dodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  critBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0

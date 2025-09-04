@@ -20,24 +20,24 @@ public class FlashBack : CardBase
 
         // Set the _cardSelectSFX based on the last round's emotion
         // (NOTE: ENSURE THAT THE INDEX IN THE LIST GOES TOGETHER WITH THE INDEX IN THE EmotionState's enum)
-        switch (emotionLastRound)
-        {
-            case EmotionState.Joy:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Joy];
-                break;
-            case EmotionState.Sorrow:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Sorrow];
-                break;
-            case EmotionState.Anger:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Anger];
-                break;
-            case EmotionState.Fear:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Fear];
-                break;
-            default:
-                _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Neutral];
-                break;
-        }
+        // switch (emotionLastRound)
+        // {
+        //     case EmotionState.Joy:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Joy];
+        //         break;
+        //     case EmotionState.Sorrow:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Sorrow];
+        //         break;
+        //     case EmotionState.Anger:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Anger];
+        //         break;
+        //     case EmotionState.Fear:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Fear];
+        //         break;
+        //     default:
+        //         _cardSelectSFX = _cardSelectAudioList[(int)EmotionState.Neutral];
+        //         break;
+        // }
 
         // Update both data and UI
         playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionLastRound);
