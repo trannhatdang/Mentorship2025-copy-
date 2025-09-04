@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CustomObjectPool;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -9,6 +10,9 @@ public class CardContainer : MonoBehaviour
     [SerializeField] protected CombatCardDeckSO _combatCardDeckSO;
     [SerializeField] protected Image _fadeImage;
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
+
+    [SerializeField] protected FPInforSO _fpInforSO;
+    protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
 
     // Contains all cards which can be drawn (including duplicates).
@@ -20,7 +24,7 @@ public class CardContainer : MonoBehaviour
     protected virtual void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-	InitUserCards();
+        InitUserCards();
         ShuffleCardsInList();
         InitCurCards();
 
@@ -32,7 +36,7 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerBeginTurn()
     {
-	DrawCard();
+        DrawCard();
     }
 
     private void ShuffleCardsInList()
@@ -92,12 +96,18 @@ public class CardContainer : MonoBehaviour
 
     public virtual void DrawCard()
     {
+        if (_fpInforSO.currentFP < _fpDrawCost)
+        {
+            ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
+            return;   
+        }
         if (!CanDrawCard || _currentActiveCards.Count >= _maxActiveCards) return;
-	if(_userCards.Count == 0)
-	{
-		InitUserCards();
-	}
+        if (_userCards.Count == 0)
+        {
+            InitUserCards();
+        }
         CanDrawCard = false;
+        _fpInforSO.OnChangeFPEvent(-_fpDrawCost);
         var newCard = _userCards[0];
         _currentActiveCards.Add(newCard);
         _userCards.RemoveAt(0);
@@ -131,11 +141,11 @@ public class CardContainer : MonoBehaviour
     {
         foreach (var card in _combatCardDeckSO.GetCombatCards())
         {
-		GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
-		cardInstance.SetActive(false);
-		var newCard = cardInstance.GetComponent<CardBase>();
-		newCard.SetCardContainer(this);
-		_userCards.Add(newCard);
+            GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
+            cardInstance.SetActive(false);
+            var newCard = cardInstance.GetComponent<CardBase>();
+            newCard.SetCardContainer(this);
+            _userCards.Add(newCard);
         }
     }
 
