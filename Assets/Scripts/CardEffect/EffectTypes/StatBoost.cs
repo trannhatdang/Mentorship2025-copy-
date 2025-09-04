@@ -10,6 +10,7 @@ public class StatBoost : ICardEffect
     protected BoostType boostType;
     private bool isAppliedEachRound;
     public bool isExpired { get; private set; }
+    private float _flatValueOnApply;
     public StatBoost(CharStat stat, float value, BoostType boostType, int rounds, bool isAppliedEachRound = false, bool roundAdjustmentForTurnOrder = false)
     {
         this.stat = stat;
@@ -33,10 +34,12 @@ public class StatBoost : ICardEffect
         {
             // Convert percentage to flat value based on current stat
             float currentStatValue = controller.charStatSO.GetStat(stat);
-            addAmount = currentStatValue * ((100f + value) / 100f);
+            _flatValueOnApply = currentStatValue * (value / 100f);
+            addAmount = currentStatValue + _flatValueOnApply;
         }
         else
         {
+            _flatValueOnApply = value;
             addAmount = value + controller.charStatSO.GetStat(stat);
         }
         controller.charStatSO.SetStat(stat, addAmount, init: false);
@@ -59,8 +62,8 @@ public class StatBoost : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Reset the stat to its original value
-        controller.charStatSO.SetStat(stat, -value, init: false);
-        Debug.Log("Statboost of " + stat + " by " + value + " has expired.");
+        controller.charStatSO.SetStat(stat, controller.charStatSO.GetStat(stat) - _flatValueOnApply, init: false);
+        Debug.Log("Statboost of " + stat + " by " + _flatValueOnApply + " has expired.");
     }
 
 }

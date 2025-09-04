@@ -13,10 +13,10 @@ public class BloodPact : CardBase
         playableListInforSO.player.isUsedCard = true;
 
         // Reduce 20% ATK in 2 rounds
-        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * 0.8f, BoostType.Flat, 2, roundAdjustmentForTurnOrder: false));
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount, BoostType.Flat, 2, roundAdjustmentForTurnOrder: false));
 
         // Heal 20% HP each round for 2 rounds
-        _playerCardEffectController.AddEffect(new HPChange(20f, BoostType.Percentage, 2, true));
+        _playerCardEffectController.AddEffect(new HPChange(cardInfo.hpHeal.percentAmount, BoostType.Percentage, (int) cardInfo.hpHeal.numberOfRounds, true));
 
         // If the card has an emotion change, register for synergy check
         if (cardInfo.emotionChange != EmotionState.None)

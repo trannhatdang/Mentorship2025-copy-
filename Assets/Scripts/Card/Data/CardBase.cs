@@ -15,7 +15,7 @@ public abstract class CardBase : MonoBehaviour
 {
     protected CardEffectController _playerCardEffectController;
     protected CardEffectController _enemyCardEffectController;
-    [SerializeField] protected AudioClipSO _cardSelectSFX;
+    // [SerializeField] protected AudioClipSO _cardSelectSFX;
     [SerializeField] protected PlayAudioEventSO playAudioEventChannel;
     [SerializeField] protected CardInfoSO cardInfo; // Serialized field for card information
 
@@ -86,7 +86,7 @@ public abstract class CardBase : MonoBehaviour
     public void PlayCardSelectSFX()
     {
         Debug.Log("play sfx");
-        playAudioEventChannel.RaiseEvent(_cardSelectSFX);
+        // playAudioEventChannel.RaiseEvent(_cardSelectSFX);
     }
     // Abstract method to get the effect of the card
     // This method must be implemented by derived classes to define specific card effects
