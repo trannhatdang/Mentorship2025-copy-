@@ -42,7 +42,7 @@ public class StatBoost : ICardEffect
             _flatValueOnApply = value;
             addAmount = value + controller.charStatSO.GetStat(stat);
         }
-        controller.charStatSO.SetStat(stat, addAmount, init: false);
+        controller.charStatSO.SetStat(stat, addAmount, init: true);
     }
 
     public void OnTurnStart(CardEffectController controller)
@@ -62,7 +62,7 @@ public class StatBoost : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Reset the stat to its original value
-        controller.charStatSO.SetStat(stat, controller.charStatSO.GetStat(stat) - _flatValueOnApply, init: false);
+        controller.charStatSO.SetStat(stat, -_flatValueOnApply, init: false);
         Debug.Log("Statboost of " + stat + " by " + _flatValueOnApply + " has expired.");
     }
 

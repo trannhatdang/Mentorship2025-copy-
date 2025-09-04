@@ -16,24 +16,26 @@ public class BirthdayPresent : CardBase
     {
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
-
-        // Change the player's emotion to Joy
-        // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
         
         float random = Random.Range(0f, 1f);
         if (random <= 0.5f)
         {
+            // Increase ATK by a percentage for 1 round
             _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 1));
             Debug.Log("<BirthdayPresent>: Applied. Player's ATK increased by " + cardInfo.atkBoost.percentAmount + "% for 1 round." );
         }
         else
         {
+            // Increase Crit by a percentage for 1 round
             _playerCardEffectController.AddEffect(new StatBoost(CharStat.Crit, cardInfo.critBoost.percentAmount, BoostType.Percentage, 1));
             Debug.Log("<BirthdayPresent>: Applied. Player's Crit increased by " + cardInfo.critBoost.percentAmount + "% for 1 round.");
         } 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Joy
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
 
         return this.cardInfo;
     }

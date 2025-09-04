@@ -12,9 +12,6 @@ public class PushedTooFar : CardBase
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
         
-        // Change the player's emotion to Anger
-        // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
 
         // Increase ATK by 25% and CRIT chance by 60% (moved into SetStatWithRounds)
         if (!_playerCardEffectController)
@@ -27,6 +24,10 @@ public class PushedTooFar : CardBase
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Anger, and attack also
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
 
         return this.cardInfo;
     }
