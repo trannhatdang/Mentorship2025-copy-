@@ -20,10 +20,12 @@ public class FirstFight : CardBase
         if (!_playerCardEffectController)
         {
             Debug.LogError("<FirstFight>: Player Card Effect Controller is not assigned in FirstFight card.");
+            return this.cardInfo;
         }
         if (!_enemyCardEffectController)
         {
             Debug.LogError("<FirstFight>: Enemy Card Effect Controller is not assigned in FirstFight card.");
+            return this.cardInfo;
         }
 
         // Add an emotion lock in 2 rounds

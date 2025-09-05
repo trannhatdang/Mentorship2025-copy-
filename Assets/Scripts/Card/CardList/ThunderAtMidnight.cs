@@ -18,10 +18,6 @@ public class ThunderAtMidnight : CardBase
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
 
-        // Change the player's emotion to Sorrow
-        // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
-
         float random = Random.Range(0f, 100f);
         if (random < 50)
         {
@@ -32,11 +28,15 @@ public class ThunderAtMidnight : CardBase
         else
         {
             // Decrease ATK by 10%
-            _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, BoostType.Flat, (int)cardInfo.atkBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
+            _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount / 100f, BoostType.Flat, (int)cardInfo.atkBoost.numberOfRounds, roundAdjustmentForTurnOrder: false));
         }
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Sorrow
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
         return this.cardInfo;
     }
 }

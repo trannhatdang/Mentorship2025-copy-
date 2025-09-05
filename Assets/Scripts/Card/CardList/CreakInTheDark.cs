@@ -12,10 +12,6 @@ public class CreakInTheDark : CardBase
         base.GetEffect();
         playableListInforSO.player.isUsedCard = true;
 
-        // Change the player's emotion to Fear
-        // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
-
         // Increase Def by 35% 
         if (!_enemyCardEffectController)
         {
@@ -26,6 +22,11 @@ public class CreakInTheDark : CardBase
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Fear
+        // The UI is handler by the EmotionHandler also
+        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+
         return this.cardInfo;
     }
 }

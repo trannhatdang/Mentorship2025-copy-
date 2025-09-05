@@ -13,7 +13,7 @@ public class BloodPact : CardBase
         playableListInforSO.player.isUsedCard = true;
 
         // Reduce 20% ATK in 2 rounds
-        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, playableListInforSO.player.charStatSO.GetStat(CharStat.ATK) * cardInfo.atkBoost.percentAmount, BoostType.Flat, 2, roundAdjustmentForTurnOrder: false));
+        _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 2, roundAdjustmentForTurnOrder: false));
 
         // Heal 20% HP each round for 2 rounds
         _playerCardEffectController.AddEffect(new HPChange(cardInfo.hpHeal.percentAmount, BoostType.Percentage, (int) cardInfo.hpHeal.numberOfRounds, true));
