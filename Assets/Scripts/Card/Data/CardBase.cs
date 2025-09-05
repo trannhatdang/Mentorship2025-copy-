@@ -118,7 +118,9 @@ public abstract class CardBase : MonoBehaviour
         }
 
         // Prevent drawing new cards while this card is being used.
-        if (cardContainer != null) cardContainer.CanDrawCard = false; 
+        if (cardContainer != null) cardContainer.CanDrawCard = false;
+
+        UpdateCardUIEvent.ReduceCurNum();
 
         // Deduct the FP cost, both logically and visually
         playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
