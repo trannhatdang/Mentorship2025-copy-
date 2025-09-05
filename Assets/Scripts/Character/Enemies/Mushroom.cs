@@ -105,12 +105,9 @@ public class Mushroom : EnemyBase
 	}
 	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState emotionState)
 	{
-		if(emotionState == EmotionState.Joy)
-		{
-			emotionHandler.ChangeEmotion(EmotionState.Joy);
-			_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
-			_turnsInSorrow = 0;
-		}
+		emotionHandler.ChangeEmotion(EmotionState.Joy);
+		_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
+		_turnsInSorrow = 0;
 	}
 	public override void HandleAtkRequest()
 	{

@@ -50,9 +50,12 @@ public class CardInventory : MonoBehaviour
 	void CheckBoundaries()
 	{
 		RectTransform _lastChildRect = (_rows[_rows.Count-1].transform as RectTransform);
-		if(_recttransform.sizeDelta.y > (-_lastChildRect.anchoredPosition.y + _lastChildRect.sizeDelta.y))
+		if(_recttransform.sizeDelta.y < ((_lastChildRect.sizeDelta.y) * _rows.Count))
 		{
-			_recttransform.DOSizeDelta(_recttransform.sizeDelta + new Vector2(0, _lastChildRect.sizeDelta.y * 1.2f), 1f);
+			Debug.Log(_recttransform.sizeDelta.y);
+			Debug.Log(_lastChildRect.sizeDelta.y);
+			_recttransform.sizeDelta = new Vector2(_recttransform.sizeDelta.x, (_lastChildRect.sizeDelta.y) * _rows.Count + 100);
+			//_recttransform.DOSizeDelta(_recttransform.sizeDelta + new Vector2(0, _lastChildRect.sizeDelta.y * 1.2f), 0f).OnComplete(DebugCallback);
 		}
 
 		if(!_firstBoundaryOpen)
@@ -62,5 +65,11 @@ public class CardInventory : MonoBehaviour
 			_scrollbar.SetActive(true);
 		}
 
+	}
+
+	void DebugCallback()
+	{
+		Debug.Log("incallback");
+		Debug.Log(_recttransform.sizeDelta.y);
 	}
 }

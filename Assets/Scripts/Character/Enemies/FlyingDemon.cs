@@ -70,14 +70,14 @@ public class FlyingDemon : EnemyBase
 	}
 	public override void HandleAtkRequest()
 	{
-        if (cardEffectController.CheckStun())
-        {
-            Debug.Log("EnemyBase: Stunned, skipping attack.");
-            canATK = false;
-        }
+		if (cardEffectController.CheckStun())
+		{
+		    Debug.Log("EnemyBase: Stunned, skipping attack.");
+		    canATK = false;
+		}
 		else
 		{
-			canATK = true;
+		    canATK = true;
 		}
 		if (!canATK) return;
 		float modifier = 1.0f;
