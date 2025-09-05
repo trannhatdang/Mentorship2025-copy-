@@ -27,7 +27,11 @@ public class CardContainer : MonoBehaviour
         InitUserCards();
         ShuffleCardsInList();
         InitCurCards();
-
+        UpdateCardUIEvent.UpdateMaxNum(_maxActiveCards);
+    }
+    protected virtual void Start()
+    {
+        UpdateCardUIEvent.UpdateCurNum(_currentActiveCards.Count);
     }
     private void OnDestroy()
     {
@@ -38,7 +42,7 @@ public class CardContainer : MonoBehaviour
     {
         DrawCard();
     }
-
+    
     private void ShuffleCardsInList()
     {
         for (int i = 0; i < _userCards.Count; i++)
@@ -113,6 +117,7 @@ public class CardContainer : MonoBehaviour
         _userCards.RemoveAt(0);
         newCard.SetCardSlot(GetNewSlot());
         newCard.gameObject.SetActive(true);
+        UpdateCardUIEvent.UpdateCurNum(_currentActiveCards.Count);
         CanDrawCard = true;
     }
 
