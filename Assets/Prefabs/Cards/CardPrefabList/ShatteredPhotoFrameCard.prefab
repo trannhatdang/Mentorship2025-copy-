@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 7912924859221144459}
   - component: {fileID: 6153958005053664970}
   - component: {fileID: 4216379641433398657}
+  - component: {fileID: 8801990016948701676}
   m_Layer: 0
   m_Name: ShatteredPhotoFrameCard
   m_TagString: Untagged
@@ -598,13 +599,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed87bec068cec084488d30a76b700439, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerCardEffectController: {fileID: 0}
-  _enemyCardEffectController: {fileID: 0}
-  _cardSelectSFX: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: b0aac79954785144b81794e04824c0ca, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &4216379641433398657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -623,6 +622,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 9029342382335384117}
   _notEnoughFPUI: {fileID: 1943152771571317498}
   cardFpText: {fileID: 7768941495795409201}
+--- !u!114 &8801990016948701676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8232243778706885661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1001 &8521962601376283997
 PrefabInstance:
   m_ObjectHideFlags: 0

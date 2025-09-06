@@ -2,20 +2,11 @@ using UnityEngine;
 
 public class AudioTrigger : MonoBehaviour
 {
-    public static AudioTrigger Instance { get; private set; }
     [SerializeField] private AudioClipSO _audioClipSO;
     [SerializeField] private PlayAudioEventSO _playAudioEventSO;
     public bool triggerOnStart = false, triggerOnEnable = false, triggerOnDisable = false, triggerOnDestroy = false;
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(this.gameObject);
-        }
     }
     private void Start()
     {

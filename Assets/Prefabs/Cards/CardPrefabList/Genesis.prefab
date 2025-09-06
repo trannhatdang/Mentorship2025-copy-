@@ -253,6 +253,7 @@ GameObject:
   - component: {fileID: 8875292980066156457}
   - component: {fileID: 4504052896924728028}
   - component: {fileID: 3112401458467302234}
+  - component: {fileID: 7146991116128672591}
   m_Layer: 0
   m_Name: Genesis
   m_TagString: Untagged
@@ -406,11 +407,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a5b253f79eb69048bdbeb57676e57b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cardSelectSFX: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: f1d106bd62e2a2f4d8c697262a88cc72, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &3112401458467302234
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,6 +430,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 1160904243765966631}
   _notEnoughFPUI: {fileID: 1315663596071649791}
   cardFpText: {fileID: 2295568096715015635}
+--- !u!114 &7146991116128672591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5253633188025084007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &6337078800460960426
 GameObject:
   m_ObjectHideFlags: 0

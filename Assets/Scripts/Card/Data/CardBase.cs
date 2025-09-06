@@ -85,7 +85,7 @@ public abstract class CardBase : MonoBehaviour
     }
     public void PlayCardSelectSFX()
     {
-        Debug.Log("play sfx");
+        // Debug.Log("play sfx");
         // playAudioEventChannel.RaiseEvent(_cardSelectSFX);
     }
     // Abstract method to get the effect of the card

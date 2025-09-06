@@ -179,6 +179,7 @@ GameObject:
   - component: {fileID: 6205615522181160560}
   - component: {fileID: 4092936736072162882}
   - component: {fileID: 1276527793497841307}
+  - component: {fileID: -3450468787510308420}
   m_Layer: 0
   m_Name: ThunderAtMidnightCard
   m_TagString: Untagged
@@ -387,13 +388,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6bba38b2991e604f80c2d9ec6653c3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerCardEffectController: {fileID: 0}
-  _enemyCardEffectController: {fileID: 0}
-  _cardSelectSFX: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: b0cf5ae811496c546a3769d74e358c8b, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &1276527793497841307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -412,6 +411,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 6205187029577127227}
   _notEnoughFPUI: {fileID: 5537439818371417216}
   cardFpText: {fileID: 1914306199271481196}
+--- !u!114 &-3450468787510308420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696920886646738223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &5481948830038756458
 GameObject:
   m_ObjectHideFlags: 0

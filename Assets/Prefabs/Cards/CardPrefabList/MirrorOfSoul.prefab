@@ -314,6 +314,7 @@ GameObject:
   - component: {fileID: 6961949649955276966}
   - component: {fileID: 7916727795041162108}
   - component: {fileID: 2914542208414981474}
+  - component: {fileID: -8285520645719319872}
   m_Layer: 0
   m_Name: MirrorOfSoul
   m_TagString: Untagged
@@ -467,11 +468,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d716685ec771b643b2607d63a24e002, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cardSelectSFX: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: 82d026d091268404ca011a1f8b9c277d, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &2914542208414981474
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490,6 +491,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 2808804950701381253}
   _notEnoughFPUI: {fileID: 8747306780652319692}
   cardFpText: {fileID: 3524696836815713746}
+--- !u!114 &-8285520645719319872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8702438314495547085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &8747306780652319692
 GameObject:
   m_ObjectHideFlags: 0
