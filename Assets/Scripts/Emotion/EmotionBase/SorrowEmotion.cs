@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class SorrowEmotion : EmotionBase
@@ -6,15 +7,15 @@ public class SorrowEmotion : EmotionBase
                                          // [SerializeField] private CharStatSO _charStatSO;
                                          // private float _defAmount = 7f; // Amount of defense to increase each turn
     [SerializeField] private PlayableListInforSO _playableListInforSO;
-    public override void RegisterEffect()
+    public async override UniTask RegisterEffect()
     {
-        base.RegisterEffect();
+        await base.RegisterEffect();
         // _charStatSO.SetStat(CharStat.DEF, _charStatSO.GetStat(CharStat.DEF) + _defAmount);
 
     }
-    public override void UnregisterEffect()
+    public async override UniTask UnregisterEffect()
     {
-        base.UnregisterEffect();
+        await base.UnregisterEffect();
         // _charStatSO.SetStat(CharStat.DEF, _charStatSO.GetStat(CharStat.DEF) - _defAmount);
 
     }

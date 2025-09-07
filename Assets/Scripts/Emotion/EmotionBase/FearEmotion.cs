@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
 
 public class FearEmotion : EmotionBase
@@ -7,16 +9,16 @@ public class FearEmotion : EmotionBase
     // Increase 50% dodge rate.
     private float _dodgeAmount = 50f;
     private float _actualDodgeAmount;
-    public override void RegisterEffect()
+    public async override UniTask RegisterEffect()
     {
-        base.RegisterEffect();
+        await base.RegisterEffect();
         _actualDodgeAmount = _dodgeAmount;
         _charStatSO.SetStat(CharStat.Dodge, _actualDodgeAmount);
     }
     
-    public override void UnregisterEffect()
+    public async override UniTask UnregisterEffect()
     {
-        base.UnregisterEffect();
+        await base.UnregisterEffect();
         _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
     }
 }

@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class JoyEmotion : EmotionBase
@@ -6,15 +7,15 @@ public class JoyEmotion : EmotionBase
     // [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
     // [SerializeField] private HPInforSO _hpInforSO;
     private float _healAmount = 20f; // Amount of health to heal each turn
-    public override void RegisterEffect()
+    public async override UniTask RegisterEffect()
     {
-        base.RegisterEffect();
+        await base.RegisterEffect();
         // _startTotalTurnEventSO.EventChannel += GetEffect;
         if(emotionHandler.previousEmotion != EmotionState.Joy) emotionHandler.GetCharacter().hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
     }
-    public override void UnregisterEffect()
+    public async override UniTask UnregisterEffect()
     {
-        base.UnregisterEffect();
+        await base.UnregisterEffect();
         // _startTotalTurnEventSO.EventChannel -= GetEffect;
     }
     // private void GetEffect()

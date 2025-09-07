@@ -1,18 +1,19 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class AngerEmotion : EmotionBase
 {
     // [SerializeField] private CharStatSO _charStatSO;
     // [SerializeField] private float _atkAmount = 9f; // Amount of attack
-    public override void RegisterEffect()
+    public async override UniTask RegisterEffect()
     {
-        base.RegisterEffect();
+        await base.RegisterEffect();
         // _charStatSO.SetStat(CharStat.ATK, _atkAmount);
         emotionHandler.GetCharacter().Attack(); // Immediately attack when anger is registered.
     }
-    public override void UnregisterEffect()
+    public async override UniTask UnregisterEffect()
     {
-        base.UnregisterEffect();
+        await base.UnregisterEffect();
         // _charStatSO.SetStat(CharStat.ATK, -_atkAmount);
     }
 
