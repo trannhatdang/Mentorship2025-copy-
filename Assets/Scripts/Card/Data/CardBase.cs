@@ -100,6 +100,10 @@ public abstract class CardBase : MonoBehaviour
         cardContainer?.RemoveCardFromHand(this);
         return this.cardInfo;
     }
+    public CardInfoSO GetCardInfo()
+    {
+	    return this.cardInfo;
+    }
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
