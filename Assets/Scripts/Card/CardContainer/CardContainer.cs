@@ -7,6 +7,7 @@ public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
     [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
+    [SerializeField] protected VoidEventChannelSO _onPlayerEndTurn;
     [SerializeField] protected CombatCardDeckSO _combatCardDeckSO;
     [SerializeField] protected Image _fadeImage;
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
@@ -22,10 +23,40 @@ public class CardContainer : MonoBehaviour
 
     // Currently active cards in hand.
     protected List<CardBase> _cardsInHand = new List<CardBase>();
+    public List<CardBase> RemainingCardsInDeck
+    {
+	    get
+	    {
+		List<CardBase> ans = _cardsInDeck;
+
+		ans.Sort(delegate(CardBase x, CardBase y)
+			{
+				int xFP = x.GetCardInfo().fpCost;
+				int yFP = y.GetCardInfo().fpCost;
+				if(xFP > yFP)
+				{
+					return 1;
+				}
+				else if(xFP == yFP)
+				{
+					return 0;
+				}
+				else 
+				{
+					return -1;
+				}
+		});
+
+		return ans;
+	    }
+	    set 
+	    {;}
+    }
     public bool CanDrawCard { get; set; } = true;
     protected virtual void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
+	_onPlayerEndTurn.EventChannel += OnPlayerEndTurn;
         InitDeck();
         ShuffleCardsInDeck();
 	InitHandCards();
@@ -38,6 +69,7 @@ public class CardContainer : MonoBehaviour
     private void OnDestroy()
     {
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
+	_onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
     }
 
     protected virtual void OnPlayerBeginTurn()
@@ -45,8 +77,12 @@ public class CardContainer : MonoBehaviour
 	for(int i = 0; i < 4; ++i)
 	{
 		DrawCard();
-		Debug.Log("hi" + i.ToString());
 	}
+    }
+
+    protected virtual void OnPlayerEndTurn()
+    {
+	RemoveAllCardsFromHand();
     }
 
     private void ShuffleCardsInDeck()
@@ -87,7 +123,7 @@ public class CardContainer : MonoBehaviour
         return null;
     }
 
-    public void ActiveCardsInHand(bool val = true)
+    public void ActivateCardsInHand(bool val = true)
     {
         if (val)
         {
@@ -150,6 +186,14 @@ public class CardContainer : MonoBehaviour
                 }
             }
         }
+    }
+
+    void RemoveAllCardsFromHand()
+    {
+	foreach(CardBase card in _cardsInHand)
+	{
+		RemoveCardFromHand(card);
+	}
     }
 
     void InitDeck()

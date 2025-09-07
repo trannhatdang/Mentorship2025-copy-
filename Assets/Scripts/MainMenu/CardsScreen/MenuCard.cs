@@ -18,8 +18,6 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _fpCostText;
-	
-	[SerializeField] GameObject InfoPanel;
 
 	void Start()
 	{

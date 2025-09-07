@@ -369,6 +369,7 @@ GameObject:
   - component: {fileID: 5632223289162962135}
   - component: {fileID: 3516692256756913515}
   - component: {fileID: 3395649904410257280}
+  - component: {fileID: 4132560854549267293}
   m_Layer: 5
   m_Name: EnemyPanel
   m_TagString: Untagged
@@ -420,7 +421,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -454,6 +455,18 @@ MonoBehaviour:
   angerEffect: {fileID: 8959624394531267932}
   sorrowEffect: {fileID: 8163230959829854747}
   fearEffect: {fileID: 8615869120767407641}
+--- !u!225 &4132560854549267293
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3045208910775594203}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &3299210710988158865
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,7 +25,7 @@ public class ChoicePanel : MonoBehaviour
     private void SetActiveChoicePanel(bool val)
     {
         _choiceContainer.SetActive(val);
-        _cardContainer.ActiveCardsInHand(val);
+        _cardContainer.ActivateCardsInHand(val);
     }
 
     // Used thru end-turn button.

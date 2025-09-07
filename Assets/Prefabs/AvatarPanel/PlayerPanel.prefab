@@ -1527,6 +1527,7 @@ GameObject:
   - component: {fileID: 555441986257487477}
   - component: {fileID: 4731561222449915131}
   - component: {fileID: 4947163920251451664}
+  - component: {fileID: 3439176004605544521}
   m_Layer: 5
   m_Name: PlayerPanel
   m_TagString: Untagged
@@ -1578,7 +1579,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1618,6 +1619,18 @@ MonoBehaviour:
   _joySprite: {fileID: 4303198799250779213, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   _sorrowSprite: {fileID: -7180174100902759510, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   _emotionImage: {fileID: 6466457968067804076}
+--- !u!225 &3439176004605544521
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5185548832411114740}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &5304758888104710006
 GameObject:
   m_ObjectHideFlags: 0
