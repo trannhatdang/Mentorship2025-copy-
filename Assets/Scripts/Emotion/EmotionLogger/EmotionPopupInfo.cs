@@ -46,7 +46,7 @@ public class EmotionPopupInfo : MonoBehaviour
         _isDisplaying = true;
         while (_eventQueue.TryDequeue(out var eventData))// item1 = emotionState, item2 = isPlayer, item3 = hasEffect.
         {
-            if (eventData.Item3)// hasEffect == true.
+            // if (eventData.Item3)// hasEffect == true.
             {
                 _lineBG.GetEffect(eventData.Item1.GetCurrentEmotion(), _duration);
                 _container.GetEffect(eventData.Item1.GetCurrentEmotion(), _startPos.position, _midPos.position, _endPos.position, _duration, eventData.Item2);

@@ -383,7 +383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Anger: attack opponent'
+  m_text: 'Anger: attacks opponent'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
   m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
@@ -1368,7 +1368,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 675164341763845867, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
+    m_HighlightedSprite: {fileID: -5384209891387262913, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -1417,6 +1417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 177920252442444069}
   - component: {fileID: 3048940326723699311}
+  - component: {fileID: 619856413612954705}
   m_Layer: 5
   m_Name: Fear
   m_TagString: Untagged
@@ -1462,7 +1463,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -1480,6 +1481,19 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &619856413612954705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2957958670081847064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71752cc0a854a95419b9d6e370c9f3aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _vidFileName: Vid/FearOverview.mp4
 --- !u!1 &3062737938594033930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2209,7 +2223,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 675164341763845867, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
+    m_HighlightedSprite: {fileID: -5384209891387262913, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -2416,6 +2430,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4545438179667468688}
   - component: {fileID: 159965430764885450}
+  - component: {fileID: 4137834597700154980}
   m_Layer: 5
   m_Name: Joy
   m_TagString: Untagged
@@ -2461,7 +2476,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -2479,6 +2494,19 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &4137834597700154980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5379798098121578555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71752cc0a854a95419b9d6e370c9f3aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _vidFileName: Vid/JoyOverview.mp4
 --- !u!1 &5583287017771941293
 GameObject:
   m_ObjectHideFlags: 0
@@ -2889,7 +2917,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 675164341763845867, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
+    m_HighlightedSprite: {fileID: -5384209891387262913, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -3130,6 +3158,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6498196742183989230}
   - component: {fileID: 8588046269677788315}
+  - component: {fileID: 2308404497379219582}
   m_Layer: 5
   m_Name: Sorrow
   m_TagString: Untagged
@@ -3175,7 +3204,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -3193,6 +3222,19 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &2308404497379219582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6261827535656113230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71752cc0a854a95419b9d6e370c9f3aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _vidFileName: Vid/SorrowOverview.mp4
 --- !u!1 &6376002900588991329
 GameObject:
   m_ObjectHideFlags: 0
@@ -4322,7 +4364,7 @@ MonoBehaviour:
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 675164341763845867, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
+    m_HighlightedSprite: {fileID: -5384209891387262913, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
@@ -4644,8 +4686,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7082019957200033604}
   - component: {fileID: 628079923945782136}
+  - component: {fileID: 4723008873392630040}
   m_Layer: 5
-  m_Name: Anger
+  m_Name: AngerVid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4689,7 +4732,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 2
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -4701,9 +4744,22 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 01
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 1
-  m_WaitForFirstFrame: 1
+  m_WaitForFirstFrame: 0
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &4723008873392630040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9214022151533393142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71752cc0a854a95419b9d6e370c9f3aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _vidFileName: Vid/AngerOverview.mp4
