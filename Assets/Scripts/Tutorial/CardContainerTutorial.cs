@@ -25,11 +25,14 @@ public class CardContainerTutorial : CardContainer
 			cardInstance.SetActive(false);
 			var newCard = cardInstance.GetComponent<CardBase>();
 			newCard.SetCardContainer(this);
-			_userCards.Add(newCard);
+			_cardsInDeck.Add(newCard);
 		}
 	}
 	protected override void OnPlayerBeginTurn()
-    {
-        DrawCard();
-    }
+	{
+		for(int i = 0; i < 4; ++i)
+		{
+			DrawCard();
+		}
+	}
 }

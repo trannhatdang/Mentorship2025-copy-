@@ -79,10 +79,6 @@ public abstract class CardBase : MonoBehaviour
         });
         
     }
-    public RectTransform GetCardSlot()
-    {
-        return cardSlot;
-    }
     public void PlayCardSelectSFX()
     {
         // Debug.Log("play sfx");

@@ -12,26 +12,28 @@ public class CardContainer : MonoBehaviour
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
 
     [SerializeField] protected FPInforSO _fpInforSO;
+    [Header("Discard Pile")]
+    [SerializeField] protected DiscardPile _discardPile;
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
 
     // Contains all cards which can be drawn (including duplicates).
-    [SerializeField] protected List<CardBase> _userCards = new List<CardBase>();
+    protected List<CardBase> _cardsInDeck = new List<CardBase>();
 
     // Currently active cards in hand.
-    protected List<CardBase> _currentActiveCards = new List<CardBase>();
+    protected List<CardBase> _cardsInHand = new List<CardBase>();
     public bool CanDrawCard { get; set; } = true;
     protected virtual void Awake()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-        InitUserCards();
-        ShuffleCardsInList();
-        InitCurCards();
+        InitDeck();
+        ShuffleCardsInDeck();
+	InitHandCards();
         UpdateCardUIEvent.UpdateMaxNum(_maxActiveCards);
     }
     protected virtual void Start()
     {
-        UpdateCardUIEvent.UpdateCurNum(_currentActiveCards.Count);
+        UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
     }
     private void OnDestroy()
     {
@@ -40,31 +42,35 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerBeginTurn()
     {
-        // DrawCard();
+	for(int i = 0; i < 4; ++i)
+	{
+		DrawCard();
+	}
     }
-    
-    private void ShuffleCardsInList()
+
+    private void ShuffleCardsInDeck()
     {
-        for (int i = 0; i < _userCards.Count; i++)
+        for (int i = 0; i < _cardsInDeck.Count; i++)
         {
-            CardBase temp = _userCards[i];
-            int randomIndex = Random.Range(0, _userCards.Count);
-            _userCards[i] = _userCards[randomIndex];
-            _userCards[randomIndex] = temp;
+            CardBase temp = _cardsInDeck[i];
+            int randomIndex = Random.Range(0, _cardsInDeck.Count);
+            _cardsInDeck[i] = _cardsInDeck[randomIndex];
+            _cardsInDeck[randomIndex] = temp;
         }
     }
 
-    protected void InitCurCards()
+    protected void InitHandCards()
     {
         for (int i = 0; i < _maxActiveCards; i++)
         {
-            _currentActiveCards.Add(_userCards[0]);
-            _userCards.RemoveAt(0);
+            _cardsInHand.Add(_cardsInDeck[0]);
+            _cardsInDeck.RemoveAt(0);
         }
-        for (int i = 0; i < _currentActiveCards.Count; i++)
+
+        for (int i = 0; i < _cardsInHand.Count; i++)
         {
-            _currentActiveCards[i].SetCardSlot(GetNewSlot());
-            _currentActiveCards[i].AlignToSlot();
+            _cardsInHand[i].SetCardSlot(GetNewSlot());
+            _cardsInHand[i].AlignToSlot();
         }
     }
     private RectTransform GetNewSlot()
@@ -79,15 +85,16 @@ public class CardContainer : MonoBehaviour
         }
         return null;
     }
+
     public void ActiveCardsInHand(bool val = true)
     {
         if (val)
         {
-            for (int i = 0; i < _currentActiveCards.Count; i++)
+            for (int i = 0; i < _cardsInHand.Count; i++)
             {
-                // _currentActiveCards[i].SetCardSlot(GetNewSlot());
-                _currentActiveCards[i].AlignToSlot();
-                _currentActiveCards[i].gameObject.SetActive(true);
+                // _cardsInHand[i].SetCardSlot(GetNewSlot());
+                _cardsInHand[i].AlignToSlot();
+                _cardsInHand[i].gameObject.SetActive(true);
             }
             _fadeImage.gameObject.SetActive(true);
             _fadeImage.raycastTarget = false;
@@ -103,56 +110,69 @@ public class CardContainer : MonoBehaviour
         if (_fpInforSO.currentFP < _fpDrawCost)
         {
             ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
-            return;   
+            return;
         }
-        if (!CanDrawCard || _currentActiveCards.Count >= _maxActiveCards) return;
-        if (_userCards.Count == 0)
+        if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
+        if (_cardsInDeck.Count == 0)
         {
-            InitUserCards();
+		ShuffleDiscardPileBackToDeck();
         }
+
         CanDrawCard = false;
-        _fpInforSO.OnChangeFPEvent(-_fpDrawCost);
-        var newCard = _userCards[0];
-        _currentActiveCards.Add(newCard);
-        _userCards.RemoveAt(0);
+        //_fpInforSO.OnChangeFPEvent(-_fpDrawCost);
+        var newCard = _cardsInDeck[0];
+        _cardsInHand.Add(newCard);
+        _cardsInDeck.RemoveAt(0);
         newCard.SetCardSlot(GetNewSlot());
         newCard.gameObject.SetActive(true);
-        UpdateCardUIEvent.UpdateCurNum(_currentActiveCards.Count);
+        UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
         CanDrawCard = true;
     }
 
     public void RemoveCardFromHand(CardBase card)
     {
-        if (_currentActiveCards.Contains(card))
+        if (_cardsInHand.Contains(card))
         {
             // Inactive the last slot.
-            _cardSlots[_currentActiveCards.Count - 1].gameObject.SetActive(false);
+            _cardSlots[_cardsInHand.Count - 1].gameObject.SetActive(false);
 
             // Remove the card from current active cards in hand.
-            _currentActiveCards.Remove(card);
+            _cardsInHand.Remove(card);
+	    _discardPile.Add(card);
 
             // Realign the remaining cards.
-            for (int i = 0; i < _currentActiveCards.Count; i++)
+            for (int i = 0; i < _cardsInHand.Count; i++)
             {
                 if (_cardSlots[i].gameObject.activeSelf)
                 {
-                    _currentActiveCards[i].SetCardSlot(_cardSlots[i]);
+                    _cardsInHand[i].SetCardSlot(_cardSlots[i]);
                 }
             }
         }
     }
 
-    void InitUserCards()
+    void InitDeck()
     {
-        foreach (var card in _combatCardDeckSO.GetCombatCards())
+	List<CardBase> _combatCards = _combatCardDeckSO.GetCombatCards();
+
+        foreach (var card in _combatCards)
         {
             GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
             cardInstance.SetActive(false);
             var newCard = cardInstance.GetComponent<CardBase>();
             newCard.SetCardContainer(this);
-            _userCards.Add(newCard);
+            _cardsInDeck.Add(newCard);
         }
     }
 
-
+    void ShuffleDiscardPileBackToDeck()
+    {
+	List<CardBase> _discardList = _discardPile.CardList;
+	foreach(var card in _discardList)
+	{
+		_cardsInDeck.Add(card);
+	}
+	_discardPile.Clear();
+	ShuffleCardsInDeck();
+    }
 }
