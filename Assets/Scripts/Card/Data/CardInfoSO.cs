@@ -29,7 +29,8 @@ public class CardInfoSO : ScriptableObject
     public StatsModifier dodgeBoost; // Flat amount or percentage of Dodge to boost or reduce
     public StatsModifier critBoost; // Flat amount or percentage of Crit to boost or reduce
 
-    [Header("Enemy Stats Effects")]
+    [Header("Enemy Effects")]
+    public EmotionState eEmotionChange; // The emotion that this card will change the enemy's emotion to
     public StatsModifier eHpHeal; // Flat amount or percentage of HP to heal or reduce
     public StatsModifier eAtkBoost; // Flat amount or percentage of ATK to boost or reduce
     public StatsModifier eDefBoost; // Flat amount or percentage of DEF to boost or reduce

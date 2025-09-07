@@ -27,8 +27,8 @@ public class FirstFight : CardBase
         }
 
         // Add an emotion lock in 2 rounds
-        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, 2));
-        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, 2));
+        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int) cardInfo.specialEffectRounds));
+        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int) cardInfo.specialEffectRounds));
 
         // Register into the SynergyManager to check for synergies (consider this card as an Anger card)
         SynergyManager.Instance.RegisterCard(cardInfo);

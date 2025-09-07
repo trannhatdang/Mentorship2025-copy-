@@ -29,6 +29,10 @@ public class CardEffectController : MonoBehaviour
     {
         onTurnStartEventChannelSO.EventChannel += OnTurnStart;
     }
+    void OnDisable()
+    {
+        onTurnStartEventChannelSO.EventChannel -= OnTurnStart;
+    }
     public void AddEffect(ICardEffect effect)
     {
         _activeEffects.Add(effect);
