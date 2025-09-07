@@ -17,7 +17,7 @@ public class EmotionHandler : MonoBehaviour
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
-    public EmotionState previousEmotion {get; private set;}
+    public EmotionState previousEmotion { get; private set; }
     protected virtual void Start()
     {
         SetDefaultEmotion();
@@ -42,7 +42,7 @@ public class EmotionHandler : MonoBehaviour
     protected virtual void SetDefaultEmotion()
     {
         currentEmotion = neutralEmotion;
-        currentEmotion.RegisterEffect();
+        _ = currentEmotion.RegisterEffect();
         emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
     }
 
@@ -67,7 +67,7 @@ public class EmotionHandler : MonoBehaviour
         previousEmotion = currentEmotion.GetCurrentEmotion();
         // if (previousEmotion != emotion)
         {
-            currentEmotion.UnregisterEffect();
+            await currentEmotion.UnregisterEffect();
 
             bool isPlayer = character is Player ? true : false;
             switch (emotion)
@@ -101,8 +101,11 @@ public class EmotionHandler : MonoBehaviour
             emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
             if (emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion)
-                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.2f));
-            currentEmotion.RegisterEffect();
+            {
+                // This includes calling registerEffect of currentEmotion.
+                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer) + 0.5f));
+            }
+            // await currentEmotion.RegisterEffect();
             Debug.Log($"<EmotionHandler.cs>: {character.name} changed emotion to {currentEmotion.GetCurrentEmotion()}");
         }
 

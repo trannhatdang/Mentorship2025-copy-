@@ -40,7 +40,7 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerBeginTurn()
     {
-        DrawCard();
+        // DrawCard();
     }
     
     private void ShuffleCardsInList()

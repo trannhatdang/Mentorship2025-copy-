@@ -1,15 +1,22 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class EmotionBase : MonoBehaviour
 {
     [SerializeField] protected EmotionState currentEmotion;
     protected EmotionHandler emotionHandler;
-    public virtual void RegisterEffect() { }
-    public virtual void UnregisterEffect(){}
+    public async virtual UniTask RegisterEffect()
+    {
+        await UniTask.CompletedTask;
+    }
+    public async virtual UniTask UnregisterEffect()
+    {
+        await UniTask.CompletedTask;
+    }
     private void Awake()
     {
         emotionHandler = transform.parent.GetComponent<EmotionHandler>();
-        if(emotionHandler == null)
+        if (emotionHandler == null)
         {
             Debug.LogError("EmotionHandler not found in parent.");
         }
@@ -18,10 +25,10 @@ public class EmotionBase : MonoBehaviour
     {
         return currentEmotion;
     }
-    
+
     public void SetCurrentEmotion(EmotionState emotion)
     {
         currentEmotion = emotion;
     }
-    
+
 }

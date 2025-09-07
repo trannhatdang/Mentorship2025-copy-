@@ -13,4 +13,7 @@ public class OptionsButtons : MonoBehaviour
             _panel.transform.parent.SetAsLastSibling();
         }
     }
+    private void OnDestroy() {
+        Debug.LogWarning("back Button");
+    }
 }

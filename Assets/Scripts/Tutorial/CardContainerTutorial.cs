@@ -6,26 +6,30 @@ using UnityEngine;
 using UnityEngine.UI;
 public class CardContainerTutorial : CardContainer
 {
-    protected override void Awake()
-    {
-	RectTransform[] templist = GetComponentsInChildren<RectTransform>(true);
-
-	foreach(var rect in templist)
+	protected override void Awake()
 	{
-		if(rect.parent.parent == this.gameObject.transform)
+		RectTransform[] templist = GetComponentsInChildren<RectTransform>(true);
+
+		foreach (var rect in templist)
 		{
-			_cardSlots.Add(rect);
+			if (rect.parent.parent == this.gameObject.transform)
+			{
+				_cardSlots.Add(rect);
+			}
+		}
+
+		_onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
+		foreach (var card in _combatCardDeckSO.GetCombatCards())
+		{
+			GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
+			cardInstance.SetActive(false);
+			var newCard = cardInstance.GetComponent<CardBase>();
+			newCard.SetCardContainer(this);
+			_userCards.Add(newCard);
 		}
 	}
-
-        _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-        foreach (var card in _combatCardDeckSO.GetCombatCards())
-        {
-		GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
-		cardInstance.SetActive(false);
-		var newCard = cardInstance.GetComponent<CardBase>();
-		newCard.SetCardContainer(this);
-		_userCards.Add(newCard);
-        }
+	protected override void OnPlayerBeginTurn()
+    {
+        DrawCard();
     }
 }

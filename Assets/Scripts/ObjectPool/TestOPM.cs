@@ -7,7 +7,7 @@ public class TestOPM : MonoBehaviour
     public bool isPlayer;
     public void test()
     {
-        EmotionPopupInfoEvent.RaiseEvent(emotionState, isPlayer);
+        // EmotionPopupInfoEvent.RaiseEvent(emotionState, isPlayer);
     }
     
 }
