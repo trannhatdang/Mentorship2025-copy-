@@ -4,13 +4,11 @@ public class Echo : CardBase
 {
     public Echo(CardInfoSO cardInfo) : base(cardInfo)
     {
-    } 
-   
+    }
+
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        
-        playableListInforSO.player.isUsedCard = true;
 
         // Apply the card effect for UI
         onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
@@ -26,5 +24,5 @@ public class Echo : CardBase
         playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 
         return this.cardInfo;
-    }   
+    }
 }

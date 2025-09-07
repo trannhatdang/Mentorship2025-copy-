@@ -10,7 +10,6 @@ public class PushedTooFar : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
         
 
         // Increase ATK by 25% and CRIT chance by 60% (moved into SetStatWithRounds)

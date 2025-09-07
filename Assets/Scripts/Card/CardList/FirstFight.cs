@@ -14,9 +14,7 @@ public class FirstFight : CardBase
     }
     public override CardInfoSO GetEffect()
     {
-        base.GetEffect();    
-        playableListInforSO.player.isUsedCard = true;
-
+        base.GetEffect();
         if (!_playerCardEffectController)
         {
             Debug.LogError("<FirstFight>: Player Card Effect Controller is not assigned in FirstFight card.");

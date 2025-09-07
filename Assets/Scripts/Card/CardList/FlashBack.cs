@@ -11,7 +11,6 @@ public class FlashBack : CardBase
 
     public override CardInfoSO GetEffect()
     {
-        playableListInforSO.player.isUsedCard = true;
         base.GetEffect();
 
         // Get last round data

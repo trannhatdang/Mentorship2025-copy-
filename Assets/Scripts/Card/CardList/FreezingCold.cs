@@ -10,7 +10,6 @@ public class FreezingCold : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
 
         if (_enemyCardEffectController is null)
         {

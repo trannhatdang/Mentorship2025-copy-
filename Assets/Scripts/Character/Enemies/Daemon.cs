@@ -34,7 +34,7 @@ public class Daemon : EnemyBase
 	{
 		TurnBeginSkill();
 
-		if(!_superAnger)
+		if (!_superAnger)
 		{
 			// EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
 		}
@@ -45,28 +45,28 @@ public class Daemon : EnemyBase
 		EndTurn();
 	}
 
-	public int AngerCounter 
+	public int AngerCounter
 	{
-		get {return _angerCounter;}
-		private set {;}
+		get { return _angerCounter; }
+		private set {; }
 	}
 
 	public bool SuperAnger
 	{
-		get{return _superAnger;}
-		private set{;}
+		get { return _superAnger; }
+		private set {; }
 	}
 	public override void TurnBeginSkill()
 	{
 		_currTurn++;
-		if(_currTurn == 1)
+		if (_currTurn == 1)
 		{
 			_passiveEventChannel?.RaiseEvent("AngerCounter", true, 0);
 			ChangeToRandomEmotion();
 		}
 
 
-		if(hpInforSO.currentHP/ hpInforSO.maxHP <= 0.3f)
+		if (hpInforSO.currentHP / hpInforSO.maxHP <= 0.3f)
 		{
 			emotionHandler.ChangeEmotion(EmotionState.Fear);
 			_angerCounter = 0;
@@ -85,7 +85,7 @@ public class Daemon : EnemyBase
 	{
 		_angerCounter++;
 		_passiveEventChannel?.RaiseEvent("AngerCounter", true, _angerCounter);
-		if(_angerCounter >= 3)
+		if (_angerCounter >= 3)
 		{
 			_superAnger = true;
 			emotionHandler.ChangeEmotion(EmotionState.Anger);
@@ -94,7 +94,7 @@ public class Daemon : EnemyBase
 			_passiveEventChannel?.RaiseEvent("AngerCounter", false, 0);
 		}
 
-		if(_chagingEmotion && _currTurn - _lastEmoTurn >= 2)
+		if (_chagingEmotion && _currTurn - _lastEmoTurn >= 2)
 		{
 			ChangeToRandomEmotion();
 		}
@@ -102,13 +102,13 @@ public class Daemon : EnemyBase
 
 	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState)
 	{
-		if(!_superAnger && isOpposed)
+		if (!_superAnger && isOpposed)
 		{
 			_angerCounter--;
 			_passiveEventChannel?.RaiseEvent("AngerCounter", true, _angerCounter);
 		}
 
-		if(_superAnger && isCrit)
+		if (_superAnger && isCrit)
 		{
 			_superAnger = false;
 			_angerCounter = 0;
@@ -132,7 +132,7 @@ public class Daemon : EnemyBase
 		float modifier = 1.0f;
 		if (!canATK) return;
 
-		if(_superAnger)
+		if (_superAnger)
 		{
 			modifier = 2.5f;
 		}
@@ -149,32 +149,28 @@ public class Daemon : EnemyBase
 	{
 		bool isOpposed = false;
 		bool isCrit = false;
-		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		// if (finalDamage != inDamage) 
-		// {
-		// 	isOpposed = true;
-		// }
-		// else
-		// {
-		// 	finalDamage = 0.1f * finalDamage;
-		// }
+		float finalDamage = inDamage;
+		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+		{
+			finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+		}       
 
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
-		
+
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
 		{
-		    finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-		    isCrit = true;
+			finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
+			isCrit = true;
 		}
 
 		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
 		{
-		    // EmotionManager.OnDodgeEvent(emotionHandler);
+			// EmotionManager.OnDodgeEvent(emotionHandler);
 			GetDodgeAnim(2, 0.15f);
-		    // CombatTextManager.Instance?
+			// CombatTextManager.Instance?
 			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		    .GetCombatTextEffect("Dodge", transform.position);
-		    return; 
+			.GetCombatTextEffect("Dodge", transform.position);
+			return;
 		}
 
 		BeforeHitSkill(isOpposed, isCrit, emotionState);
@@ -205,17 +201,17 @@ public class Daemon : EnemyBase
 
 	void ChangeToRandomEmotion()
 	{
-		if(_superAnger) return;
+		if (_superAnger) return;
 		_lastEmoTurn = _currTurn;
 
 		EmotionState currEmo = emotionHandler.currentEmotion.GetCurrentEmotion();
 		EmotionState randomEmo = currEmo;
 
-		while(randomEmo == currEmo)
+		while (randomEmo == currEmo)
 		{
 			int rand = Random.Range(0, 2);
 
-			switch(rand)
+			switch (rand)
 			{
 				case 0:
 					randomEmo = EmotionState.Joy;

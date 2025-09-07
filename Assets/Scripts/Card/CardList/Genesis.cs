@@ -10,7 +10,6 @@ public class Genesis : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
 
         // Add the effect to _enemyCardEffectController
         // playableListInforSO.enemy.GetEmotionHandler().Change2NeutralEmotion(); 

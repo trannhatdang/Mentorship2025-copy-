@@ -105,8 +105,7 @@ public class EmotionHandler : MonoBehaviour
                 // This includes calling registerEffect of currentEmotion.
                 await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer) + 0.5f));
             }
-            // await currentEmotion.RegisterEffect();
-            Debug.Log($"<EmotionHandler.cs>: {character.name} changed emotion to {currentEmotion.GetCurrentEmotion()}");
+            
         }
 
 

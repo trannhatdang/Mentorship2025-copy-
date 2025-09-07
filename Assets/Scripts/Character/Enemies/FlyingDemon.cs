@@ -101,15 +101,11 @@ public class FlyingDemon : EnemyBase
 		bool isOpposed = false;
 		bool isCrit = false;
 		Vector3 combatTxtoffset = new Vector3(-1, 1, 0);
-		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		// if (finalDamage != inDamage) 
-		// {
-		// 	isOpposed = true;
-		// }
-		// else
-		// {
-		// 	finalDamage = 0.1f * finalDamage;
-		// }
+		float finalDamage = inDamage;
+        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        {
+            finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+        }
 
 		// Apply DEF to the final damage.
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);

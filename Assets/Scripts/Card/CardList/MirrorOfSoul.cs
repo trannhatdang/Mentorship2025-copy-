@@ -10,7 +10,6 @@ public class MirrorOfSoul : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
 
         EmotionState playerEmotion = playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
         EmotionState enemyEmotion = playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion();

@@ -9,16 +9,14 @@ public class FallenPetal : CardBase
 
     public override CardInfoSO GetEffect()
     {
-        base.GetEffect();        
-        playableListInforSO.player.isUsedCard = true;
-
+        base.GetEffect();
         if (!_playerCardEffectController)
         {
             Debug.LogError("Player Card Effect Controller is not assigned in FallenPetal card.");
         }
 
         // Decrease enemy's DEF by 25% in 2 Rounds
-        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.DEF, playableListInforSO.enemy.charStatSO.GetStat(CharStat.DEF) * cardInfo.eDefBoost.percentAmount / 100f, BoostType.Flat, (int) cardInfo.eDefBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
+        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.DEF, playableListInforSO.enemy.charStatSO.GetStat(CharStat.DEF) * cardInfo.eDefBoost.percentAmount / 100f, BoostType.Flat, (int)cardInfo.eDefBoost.numberOfRounds, roundAdjustmentForTurnOrder: true));
 
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);

@@ -10,7 +10,6 @@ public class BloodPact : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
 
         // Reduce 20% ATK in 2 rounds
         _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 2, roundAdjustmentForTurnOrder: false));

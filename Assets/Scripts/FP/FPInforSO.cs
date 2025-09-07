@@ -5,7 +5,7 @@ public class FPInforSO : ScriptableObject
 {
     public float maxFP = 10f;
     public float currentFP;
-    private float _healFPIfNoUseCard = 3f;
+    public float healFPIfNoUseCardAmount { get; set; } = 3f;
 
     // Event to notify when HP begins to change, usually used to update hp data.
     public Action<float> OnChangeFPEvent;
@@ -14,6 +14,6 @@ public class FPInforSO : ScriptableObject
     public Action OnEndChangeFPEvent;
     public void HealFPEachTurn()
     {
-        OnChangeFPEvent?.Invoke(_healFPIfNoUseCard);
+        OnChangeFPEvent?.Invoke(healFPIfNoUseCardAmount);
     }
 }

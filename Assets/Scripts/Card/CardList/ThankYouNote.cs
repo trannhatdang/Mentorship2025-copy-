@@ -10,7 +10,6 @@ public class ThankYouNote : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
 
         float random = Random.Range(0f, 100f);
         if (random < 50)

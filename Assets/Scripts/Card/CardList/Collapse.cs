@@ -7,8 +7,6 @@ public class Collapse : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
-
         // Get 20% of current player's hp
         float hp = playableListInforSO.player.hpInforSO.currentHP * cardInfo.hpHeal.percentAmount / 100f;
 

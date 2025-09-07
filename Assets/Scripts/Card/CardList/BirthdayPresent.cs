@@ -15,7 +15,6 @@ public class BirthdayPresent : CardBase
     public override CardInfoSO GetEffect()
     {
         base.GetEffect();
-        playableListInforSO.player.isUsedCard = true;
         
         float random = Random.Range(0f, 1f);
         if (random <= 0.5f)

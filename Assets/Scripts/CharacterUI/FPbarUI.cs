@@ -61,7 +61,7 @@ public class FPbarUI : MonoBehaviour
 		float fpDifference = _mainFPSlider.value - _fpInforSO.currentFP;
 		if (fpDifference > 0) // Descrease FP.
 		{
-			Debug.Log("fp des");
+			// Debug.Log("fp des");
 			_effectFPSlider.value = _mainFPSlider.value;
 			_mainFPSlider.value = _fpInforSO.currentFP;
 
@@ -73,7 +73,7 @@ public class FPbarUI : MonoBehaviour
 		else if (fpDifference < 0) // Increase FP.
 		{
 			// When healing, both sliders should update instantly.
-			Debug.Log("fp inc");
+			// Debug.Log("fp inc");
 
 			_cancellationSource?.Cancel();
 			_cancellationSource = new CancellationTokenSource();

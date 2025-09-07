@@ -14,8 +14,11 @@ public class Player : CharacterBase
     [SerializeField] protected PlayAudioEventSO _playAudioEventSO;
     // Used for card effect.
     [SerializeField] protected VoidEventChannelSO _playerBeginTurnEventSO;
+    [SerializeField] private VoidEventChannelSO _onPlayerEndTurnEventSO;
+
     [SerializeField] protected VoidEventChannelSO _onDodge;
     [SerializeField] protected EmotionPointSO _emotionPointSO;
+    [SerializeField] private BoolEventChannelSO _onEndTurnWithoutUseCardEventSO;
     public FPInforSO fPInforSO;
 
     protected int _getHitAnimTrigger = Animator.StringToHash("getHit");
@@ -23,7 +26,7 @@ public class Player : CharacterBase
 
     // Used to inactive atk button.
     public Action OnATKEnd;
-    public bool isUsedCard = false;
+    private bool isUsedCard = false;
 
     // Ref in Player class.
     [SerializeField] protected BoolEventChannelSO _activeChoicePanelEventSO;
@@ -50,11 +53,13 @@ public class Player : CharacterBase
     {
         base.OnEnable();
         _specialEffectEventChannelSO.OnSpecialEffectApplied += ReceiveSpecialEffect;
+        _onPlayerEndTurnEventSO.EventChannel += EndTurn;
     }
     protected override void OnDisable()
     {
         base.OnDisable();
         _specialEffectEventChannelSO.OnSpecialEffectApplied -= ReceiveSpecialEffect;
+        _onPlayerEndTurnEventSO.EventChannel -= EndTurn;
     }
 
     #region Special Effect Handler
@@ -171,6 +176,19 @@ public class Player : CharacterBase
     }
     #endregion
 
+    #region Use Card
+    // Used to notify the UI to update.
+    // The card being used will calls this method.
+    public void IsUseCard()
+    {
+        isUsedCard = true;
+        _onEndTurnWithoutUseCardEventSO.RaiseEvent(false);
+
+    }
+    #endregion
+
+
+
     #region Attack
     public override void HandleAtkRequest()
     {
@@ -193,10 +211,11 @@ public class Player : CharacterBase
     #region Turn API
     public override void BeginTurn()
     {
-        Debug.Log("player turn");
+        // Debug.Log("player turn");
         isUsedCard = false;
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();
+        _onEndTurnWithoutUseCardEventSO.RaiseEvent(true);
 
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.

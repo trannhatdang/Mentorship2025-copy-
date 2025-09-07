@@ -84,16 +84,12 @@ public class Minotaur : EnemyBase
 
 		bool isOpposed = false;
 		bool isCrit = false;
-
-		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
-		// if (finalDamage != inDamage) 
-		// {
-		// 	isOpposed = true;
-		// }
-		// else
-		// {
-		// 	finalDamage = 0.1f * finalDamage;
-		// }
+		
+		float finalDamage = inDamage;
+		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+		{
+			finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+		}
 
 		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 

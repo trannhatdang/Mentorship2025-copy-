@@ -98,6 +98,7 @@ public abstract class CardBase : MonoBehaviour
             return null;
         }
         cardContainer?.RemoveCardFromHand(this);
+        playableListInforSO.player.IsUseCard();
         return this.cardInfo;
     }
     public CardInfoSO GetCardInfo()
