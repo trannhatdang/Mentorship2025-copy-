@@ -18,6 +18,7 @@ public class EmotionLock : ICardEffect
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
+        ApplyEffect(controller);
         if (remainingRounds <= 0)
         {
             // OnExpire(controller);

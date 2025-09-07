@@ -356,6 +356,7 @@ GameObject:
   - component: {fileID: 3622230368863045440}
   - component: {fileID: 8544629524102310352}
   - component: {fileID: 8558902759628407273}
+  - component: {fileID: 7450056663640370699}
   m_Layer: 0
   m_Name: BloodPact
   m_TagString: Untagged
@@ -509,11 +510,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45829872b616501418c50f28160cce94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cardSelectSFX: {fileID: 11400000, guid: f84205753cfd81541b2d50c591be96f0, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: f9cfb3737e835dc4bab08b81b9d05ce0, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &8558902759628407273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -532,6 +533,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 7222482112222881859}
   _notEnoughFPUI: {fileID: 5979492838876324643}
   cardFpText: {fileID: 6206624097747384064}
+--- !u!114 &7450056663640370699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3901021324895981033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: a05c9b1146860924ba12b7731a959f05, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &3907836096283949806
 GameObject:
   m_ObjectHideFlags: 0

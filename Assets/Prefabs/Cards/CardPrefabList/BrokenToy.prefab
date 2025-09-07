@@ -225,6 +225,7 @@ GameObject:
   - component: {fileID: 2835106396681958890}
   - component: {fileID: 429974501371005629}
   - component: {fileID: 945109679298676050}
+  - component: {fileID: 3041222074590757884}
   m_Layer: 0
   m_Name: BrokenToy
   m_TagString: Untagged
@@ -433,13 +434,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7af6930ce886fd4469de202741ad1a3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerCardEffectController: {fileID: 0}
-  _enemyCardEffectController: {fileID: 0}
-  _cardSelectSFX: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: f9675ae7d508cd24b802b6656e3e2fe5, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &945109679298676050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,6 +457,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 7241379321957931480}
   _notEnoughFPUI: {fileID: 518571827955060721}
   cardFpText: {fileID: 4938580076121604485}
+--- !u!114 &3041222074590757884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3323830499535309949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: 56d0da63599587b40b6d81f73d139684, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &3338315221842302153
 GameObject:
   m_ObjectHideFlags: 0

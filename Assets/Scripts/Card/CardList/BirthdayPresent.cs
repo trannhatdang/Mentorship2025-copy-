@@ -26,10 +26,11 @@ public class BirthdayPresent : CardBase
         }
         else
         {
-            // Increase Crit by a percentage for 1 round
-            _playerCardEffectController.AddEffect(new StatBoost(CharStat.Crit, cardInfo.critBoost.percentAmount, BoostType.Percentage, 1));
-            Debug.Log("<BirthdayPresent>: Applied. Player's Crit increased by " + cardInfo.critBoost.percentAmount + "% for 1 round.");
+            // Increase DEF by a percentage for 1 round
+            _playerCardEffectController.AddEffect(new StatBoost(CharStat.DEF, cardInfo.defBoost.percentAmount, BoostType.Percentage, 1, roundAdjustmentForTurnOrder: true));
+            Debug.Log("<BirthdayPresent>: Applied. Player's DEF increased by " + cardInfo.defBoost.percentAmount + "% for 1 round.");
         } 
+
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
 

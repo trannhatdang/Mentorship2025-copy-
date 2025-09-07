@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Birthday Present
   cardDescription: '"My parents gave me a super cool present on my birthday."'
-  cardEffectDescription: Players randomly gain either 25% ATK, or 50% CRIT chance
+  cardEffectDescription: Players randomly gain either 25% attack damage, or 50% defense
     for 1 round.
-  shortDescription: "Gain Joy \u2192 50% ATK / 50% CRIT (1R)"
+  shortDescription: Joy + 25% ATK / 50% DEF (1R)
   fpCost: 3
   cardIcon: {fileID: 7889630682203576722, guid: 9694df06ab4d68a44a305e953ffe1081, type: 3}
   emotionChange: 1
@@ -29,17 +29,17 @@ MonoBehaviour:
     flatAmount: 0
     numberOfRounds: 1
   defBoost:
-    percentAmount: 0
+    percentAmount: 50
     flatAmount: 0
-    numberOfRounds: 0
+    numberOfRounds: 1
   dodgeBoost:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
   critBoost:
-    percentAmount: 50
+    percentAmount: 0
     flatAmount: 0
-    numberOfRounds: 1
+    numberOfRounds: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

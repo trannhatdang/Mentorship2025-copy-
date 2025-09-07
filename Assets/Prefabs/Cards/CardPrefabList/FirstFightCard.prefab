@@ -225,6 +225,7 @@ GameObject:
   - component: {fileID: 4770930837229397582}
   - component: {fileID: 5705871589588138820}
   - component: {fileID: 2575950897917476382}
+  - component: {fileID: -669966498154089120}
   m_Layer: 0
   m_Name: FirstFightCard
   m_TagString: Untagged
@@ -433,13 +434,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97e0159f10d76c547989a8fd7b25a405, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerCardEffectController: {fileID: 0}
-  _enemyCardEffectController: {fileID: 0}
-  _cardSelectSFX: {fileID: 11400000, guid: 9cb69b1aaf6c9a0428c8d26f212ab07a, type: 2}
   playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
   cardInfo: {fileID: 11400000, guid: 9635b5976786f9d42a50eda20bbe0aaf, type: 2}
   playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  cardSlot: {fileID: 0}
 --- !u!114 &2575950897917476382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,6 +457,24 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 7113017953584179030}
   _notEnoughFPUI: {fileID: 3471028843976317324}
   cardFpText: {fileID: 8601011389291937845}
+--- !u!114 &-669966498154089120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3717662962785624507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d6fcae61b8e78844af10561fe7be8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioClipSO: {fileID: 11400000, guid: 9cb69b1aaf6c9a0428c8d26f212ab07a, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  triggerOnStart: 0
+  triggerOnEnable: 0
+  triggerOnDisable: 0
+  triggerOnDestroy: 1
 --- !u!1 &5786963563193489797
 GameObject:
   m_ObjectHideFlags: 0

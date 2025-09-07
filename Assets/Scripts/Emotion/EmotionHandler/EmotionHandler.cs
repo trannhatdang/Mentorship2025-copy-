@@ -100,7 +100,6 @@ public class EmotionHandler : MonoBehaviour
             // Notify UI about the emotion change.
             emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
-            ChangeBgMusic();
             if (emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion)
                 await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion.GetCurrentEmotion(), isPlayer) + 0.2f));
             currentEmotion.RegisterEffect();
@@ -143,7 +142,6 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Joy);
-        ChangeBgMusic();
     }
     public void Change2SorrowEmotion()
     {
@@ -152,7 +150,6 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Sorrow);
-        ChangeBgMusic();
     }
     public void Change2AngerEmotion()
     {
@@ -161,7 +158,6 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Anger);
-        ChangeBgMusic();
     }
     public void Change2FearEmotion()
     {
@@ -170,7 +166,6 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Fear);
-        ChangeBgMusic();
     }
     public void Change2NeutralEmotion()
     {
@@ -179,16 +174,5 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Neutral);
-        ChangeBgMusic();
-    }
-
-    // (DEPRECATED UPDATE IN 3/9/2025)
-    private void ChangeBgMusic()
-    {
-        // Change the background music
-        // if (AudioTrigger.Instance != null && (character is Player || character is PlayerTutorial))
-        // {
-        //     AudioTrigger.Instance.TriggerAudio(currentEmotion.GetCurrentEmotion());
-        // }
     }
 }
