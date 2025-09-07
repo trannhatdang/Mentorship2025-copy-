@@ -132,7 +132,6 @@ public abstract class CardBase : MonoBehaviour
                 // After the click effect is done, apply the card effect
                 GetEffect();
                 if (cardContainer != null) cardContainer.CanDrawCard = true; 
-		Destroy(this.gameObject); //dang: kill card hahahaha
             });
 
         // Inactive card.
