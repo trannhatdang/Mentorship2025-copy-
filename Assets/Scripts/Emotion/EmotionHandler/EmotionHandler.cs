@@ -100,10 +100,11 @@ public class EmotionHandler : MonoBehaviour
             // Notify UI about the emotion change.
             emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
 
-            if (emotion != EmotionState.Neutral && emotion != EmotionState.None && previousEmotion != emotion)
+            if (emotion != EmotionState.Neutral && emotion != EmotionState.None)
             {
+                bool hasEffect = previousEmotion != emotion ? true : false;
                 // This includes calling registerEffect of currentEmotion.
-                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer) + 0.5f));
+                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer, hasEffect) + 0.5f));
             }
             
         }
