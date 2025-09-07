@@ -16,7 +16,7 @@ public class CardInventory : MonoBehaviour
 		foreach(CardBase card in _list)
 		{
 			GameObject gb = Instantiate(_menuCard, this.transform);
-			gb.GetComponent<MenuCard>().SetParam(card.GetCardInfo());
+			gb.GetComponent<MenuCard>().SetParams(card.GetCardInfo());
 		}
 	}
 }

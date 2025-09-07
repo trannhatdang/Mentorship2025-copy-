@@ -36,7 +36,7 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 		}
 	}
 
-	public void SetParam(CardInfoSO CardInfo)
+	public void SetParams(CardInfoSO CardInfo)
 	{
 		if(_initialized) return;
 		_initialized = true;

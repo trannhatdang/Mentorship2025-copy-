@@ -45,6 +45,7 @@ public class CardContainer : MonoBehaviour
 	for(int i = 0; i < 4; ++i)
 	{
 		DrawCard();
+		Debug.Log("hi" + i.ToString());
 	}
     }
 
