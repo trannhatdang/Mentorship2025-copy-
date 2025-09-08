@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'First Fight '
   cardDescription: "\"I shouted first. I didn\u2019t want to. But it just came out.\""
-  cardEffectDescription: Change Player and Enemy's emotions to Anger in 2 rounds.
+  cardEffectDescription: "In 2 rounds: Player \u2192 Anger, Enemy \u2192 Fear."
   shortDescription: "Player, Enemy \u2192 Anger (2R)"
   fpCost: 4
   cardIcon: {fileID: -2427127022427892022, guid: a0d970bcae7dc5b43aa1d72da87336d5, type: 3}
@@ -39,6 +39,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 4
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

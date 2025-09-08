@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Pushed Too Far
   cardDescription: "\"I stayed calm... until I couldn\u2019t.\""
-  cardEffectDescription: +25% Damage and +60% Crit chance for 1 round, emotion changes
-    to Anger
+  cardEffectDescription: "+25% DMG and +60% CRIT chance for 1 round. Emotion \u2192
+    Anger."
   shortDescription: "+25% DMG, +60% CRIT (1R) \u2192 Anger"
   fpCost: 3
   cardIcon: {fileID: -2734988831583642034, guid: 07e0f4f08f16a2f4c9bf653f59234a20, type: 3}
@@ -40,6 +40,26 @@ MonoBehaviour:
     percentAmount: 60
     flatAmount: 0
     numberOfRounds: 1
+  eHpHeal:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eAtkBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDefBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eDodgeBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
+  eCritBoost:
+    percentAmount: 0
+    flatAmount: 0
+    numberOfRounds: 0
   specialEffectType: 0
   specialEffectRounds: 0
   level: 0
