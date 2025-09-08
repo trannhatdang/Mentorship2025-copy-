@@ -36,7 +36,7 @@ public class AtkOrderManager : MonoBehaviour
         while (atkOrderQueue.TryDequeue(out IPlayable playable))
         {
             playable.HandleAtkRequest();
-            await UniTask.Delay(1000); // Wait for 1 second before processing the next request
+            await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy()); // Wait for 1 second before processing the next request
         }
         isProcessing = false;
     }

@@ -50,7 +50,7 @@ public class EmotionPopupInfo : MonoBehaviour
             {
                 _lineBG.GetEffect(eventData.Item1.GetCurrentEmotion(), _duration);
                 _container.GetEffect(eventData.Item1.GetCurrentEmotion(), _startPos.position, _midPos.position, _endPos.position, _duration, eventData.Item2);
-                await UniTask.Delay(TimeSpan.FromSeconds(_duration));
+                await UniTask.Delay(TimeSpan.FromSeconds(_duration), cancellationToken: this.GetCancellationTokenOnDestroy());
             }
 
             await eventData.Item1.RegisterEffect();
