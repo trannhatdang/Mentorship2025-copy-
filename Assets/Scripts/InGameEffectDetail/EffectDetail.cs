@@ -1,8 +1,11 @@
 using UnityEngine.UI;
 using UnityEngine; 
 using DG.Tweening;
+using TMPro;
 public class EffectDetail : MonoBehaviour
 {
+    [SerializeField] TextMeshProUGUI effectNameText;
+    [SerializeField] TextMeshProUGUI effectRemainingRoundText;
     private Image _thisImage;
     private void Awake()
     {
@@ -19,5 +22,11 @@ public class EffectDetail : MonoBehaviour
         {
             _thisImage.DOFade(0, 0.5f);
         }
+    }
+
+    public void UpdateDetail(string effectName, int remainingRounds)
+    {
+        effectNameText.text = effectName;
+        effectRemainingRoundText.text = remainingRounds.ToString();
     }
 }

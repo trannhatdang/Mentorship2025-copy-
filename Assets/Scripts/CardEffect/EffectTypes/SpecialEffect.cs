@@ -6,10 +6,10 @@ using UnityEngine;
 
 public class SpecialEffect : ICardEffect
 {
+    public int remainingRounds { get; set; } // Number of rounds the effect lasts
     public bool isExpired { get; private set; } = false;
     public SpecialEffectType effectType { get; private set; }
     public float value { get; private set; }
-    public int remainingRounds { get; private set; }
     public BoostType boostType { get; private set; }
 
     // PRIVATE FIELD

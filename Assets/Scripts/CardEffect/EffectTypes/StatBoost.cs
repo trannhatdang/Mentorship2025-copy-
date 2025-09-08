@@ -1,11 +1,11 @@
 using UnityEngine;
 
-public class StatBoost : ICardEffect 
+public class StatBoost : ICardEffect
 {
-    protected CharStat stat;
+    public CharStat stat { get; private set; } // The stat to be boosted
     protected float value;
 
-    protected int remainingRounds;
+    public int remainingRounds { get; set; } // Number of rounds the effect lasts
 
     protected BoostType boostType;
     private bool isAppliedEachRound;
@@ -64,6 +64,11 @@ public class StatBoost : ICardEffect
         // Reset the stat to its original value
         controller.charStatSO.SetStat(stat, -_flatValueOnApply, init: false);
         Debug.Log("Statboost of " + stat + " by " + _flatValueOnApply + " has expired.");
+    }
+
+    public int GetRemainingRounds()
+    {
+        return remainingRounds;
     }
 
 }

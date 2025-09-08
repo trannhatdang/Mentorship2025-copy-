@@ -5,7 +5,7 @@ public class HPChange : ICardEffect
 
     protected float value;
 
-    protected int remainingRounds;
+    public int remainingRounds { get; set; } // Number of rounds the effect lasts
 
     protected BoostType boostType;
     private bool isAppliedEachRound;
