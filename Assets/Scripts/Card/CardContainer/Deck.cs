@@ -11,11 +11,26 @@ public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IP
 	[SerializeField] GameObject _mainPanel;
 	[SerializeField] GameObject _deckPanel;
 	[SerializeField] GameObject _menuCard;
+	[Header("Event Channels")]
+	[SerializeField] VoidEventChannelSO _playerBeginTurn;
+	[SerializeField] VoidEventChannelSO _playerEndTurn;
+	private bool _clickable = false;
+	private int _maxNum;
 	private List<MenuCard> _menuCards = new List<MenuCard>();
 	private Sprite _normal;
 	private Image _img;
-	private int _maxNum;
 
+	void OnEnable()
+	{
+		_playerBeginTurn.EventChannel += triggerClickable;
+		_playerEndTurn.EventChannel += triggerClickable;
+	}
+
+	void OnDisable()
+	{
+		_playerBeginTurn.EventChannel -= triggerClickable;
+		_playerEndTurn.EventChannel -= triggerClickable;
+	}
 	void Start()
 	{
 		_maxNum = _combatCardDeckSO.maxCardsBeforeCombat;
@@ -27,6 +42,12 @@ public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IP
 			_menuCards.Add(Instantiate(_menuCard, _deckPanel.transform).GetComponent<MenuCard>());
 			_menuCards[i].gameObject.SetActive(false);
 		}
+	}
+
+
+	void triggerClickable()
+	{
+		_clickable = !_clickable;
 	}
 
 	void updatePanel()
@@ -53,5 +74,4 @@ public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IP
 	{
 		_img.sprite = _normal;
 	}
-
 }

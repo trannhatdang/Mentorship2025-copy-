@@ -25,13 +25,30 @@ public abstract class CardBase : MonoBehaviour
 
     protected CardUIBase thisCardUI;
 
+    [Header("CardSlots")]
     [SerializeField] protected RectTransform cardSlot;
     protected CardContainer cardContainer;
+
+    private bool _clickable = true;
+
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {
         this.cardInfo = cardInfo;
     }
+
+    void OnEnable()
+    {
+	_playerBeginTurn.EventChannel += triggerClickable;
+	_playerEndTurn.EventChannel += triggerClickable;
+    }
+
+    void OnDisable()
+    {
+	_playerBeginTurn.EventChannel -= triggerClickable;
+	_playerEndTurn.EventChannel -= triggerClickable;
+    }
+
 
     protected virtual void Awake()
     {
@@ -51,6 +68,12 @@ public abstract class CardBase : MonoBehaviour
         CardDetailPopupManager.Instance?.HideCardDetail();
         onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
     }
+
+    void triggerClickable()
+    {
+		_clickable = !_clickable;
+    }
+
     public void SetCardContainer(CardContainer container)
     {
         cardContainer = container;
@@ -61,23 +84,46 @@ public abstract class CardBase : MonoBehaviour
 	this.transform.parent = slot;
         AlignToSlot();
     }
-    public void AlignToSlot()
+    public void AlignToSlot(bool shrink = false, bool setInactive = false)
     {
-        if(Vector3.Distance((transform as RectTransform).position, cardSlot.position) <= 0.01f) return;
+	RectTransform rect = transform as RectTransform;
+        if(Vector3.Distance(rect.position, cardSlot.position) <= 0.01f) 
+	{
+		return;
+	}
 
         // Move anim.
-        (transform as RectTransform).DOAnchorPos3D((transform as RectTransform).parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
+        rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
 
         // Rotate anim.
         float rotateAngle = 30f;
-        if ((transform as RectTransform).position.x - cardSlot.position.x > 0) transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
-        else transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
-        (transform as RectTransform).DOLocalRotate(Vector3.zero, 0.25f)
-        .OnComplete(() =>
-        {
-            (transform as RectTransform).localRotation = Quaternion.Euler(0, 0, 0);
-        });
-        
+        if (rect.position.x - cardSlot.position.x > 0) 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+	}
+        else 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+	}
+
+        rect.DOLocalRotate(Vector3.zero, 0.25f)
+		.OnComplete(() =>
+		{
+		    rect.localRotation = Quaternion.Euler(0, 0, 0);
+		});
+
+	if(shrink)
+	{
+		rect.DOScale(Vector3.zero, 0.25f).
+			OnComplete(() =>
+			{
+				rect.scale = Vector3.one;
+				if(setInactive)
+				{
+					rect.gameObject.SetActive(false);
+				}
+			})
+	}
     }
     public void PlayCardSelectSFX()
     {
@@ -106,6 +152,7 @@ public abstract class CardBase : MonoBehaviour
     // This method applies the card's effect and deactivates the card
     public void OnMouseDown()
     {
+	if(!_clickable) return;
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)

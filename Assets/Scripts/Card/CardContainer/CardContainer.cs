@@ -13,8 +13,9 @@ public class CardContainer : MonoBehaviour
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
 
     [SerializeField] protected FPInforSO _fpInforSO;
-    [Header("Discard Pile")]
+    [Header("Discard Pile & Deck")]
     [SerializeField] protected DiscardPile _discardPile;
+    [SerializeField] protected Deck _deck;
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
 
@@ -35,7 +36,7 @@ public class CardContainer : MonoBehaviour
 				int yFP = y.GetCardInfo().fpCost;
 				if(xFP > yFP)
 				{
-					return 1;
+					return -1;
 				}
 				else if(xFP == yFP)
 				{
@@ -43,7 +44,7 @@ public class CardContainer : MonoBehaviour
 				}
 				else 
 				{
-					return -1;
+					return 1;
 				}
 		});
 
@@ -164,6 +165,7 @@ public class CardContainer : MonoBehaviour
         newCard.gameObject.SetActive(true);
         UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
         CanDrawCard = true;
+	ActivateCardsInHand(true);
     }
 
     public void RemoveCardFromHand(CardBase card)
@@ -190,9 +192,12 @@ public class CardContainer : MonoBehaviour
 
     void RemoveAllCardsFromHand()
     {
+	RectTransform discardRect = _discardPile.gameObject.transform as RectTransform;
 	foreach(CardBase card in _cardsInHand)
 	{
 		RemoveCardFromHand(card);
+		card.SetCardSlot(discardRect);
+		card.AlignToSlot();
 	}
     }
 
@@ -219,5 +224,15 @@ public class CardContainer : MonoBehaviour
 	}
 	_discardPile.Clear();
 	ShuffleCardsInDeck();
+
+	RectTransform rect = _deck.gameObject.transform as RectTransform;
+
+	foreach(var card in _cardsInDeck)
+	{	
+		(card.gameObject.transform as RectTransform).scale = .2f;
+		card.gameObject.SetActive(true);
+		card.SetCardSlot(rect);
+		card.AlignToSlot(false, true);
+	}
     }
 }

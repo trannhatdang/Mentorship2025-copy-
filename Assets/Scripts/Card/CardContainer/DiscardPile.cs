@@ -10,18 +10,33 @@ public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 	[SerializeField] MenuCard _menuCard;
 	[SerializeField] CombatCardDeckSO _combatCardDeckSO;
 	[SerializeField] Sprite _hover;
+	[Header("Event Channels")]
+	[SerializeField] VoidEventChannelSO _playerBeginTurnSO;
+	[SerializeField] VoidEventChannelSO _playerEndTurnSO;
 	public List<CardBase> CardList 
 	{
 		get => _cardList;
 		set {;}
 	}
-	private List<CardBase> _cardList = new List<CardBase>();
-
-	private List<MenuCard> _menuCards = new List<MenuCard>();
+	private bool _clickable = false;
 	private int _maxCards;
 	private int _currActiveIndex = 0;
 	private Sprite _normal;
 	private Image _img;
+	private List<CardBase> _cardList = new List<CardBase>();
+	private List<MenuCard> _menuCards = new List<MenuCard>();
+
+	void OnEnable()
+	{
+		_playerBeginTurn.EventChannel += triggerClickable;
+		_playerEndTurn.EventChannel += triggerClickable;
+	}
+
+	void OnDisable()
+	{
+		_playerBeginTurn.EventChannel -= triggerClickable;
+		_playerEndTurn.EventChannel -= triggerClickable;
+	}
 
 	void Start()
 	{
@@ -34,6 +49,11 @@ public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 			_menuCards.Add(Instantiate(_menuCard, _discardPanel.transform).GetComponent<MenuCard>());
 			_menuCards[i].gameObject.SetActive(false);
 		}
+	}
+
+	void triggerClickable()
+	{
+		_clickable = !_clickable;
 	}
 
 	public void Add(CardBase card)
