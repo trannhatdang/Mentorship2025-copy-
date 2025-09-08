@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7724181484250442621}
   - component: {fileID: 4433874843511599284}
   - component: {fileID: 6316641567278321602}
+  - component: {fileID: 1204419920595708448}
   m_Layer: 5
   m_Name: StunIcon
   m_TagString: Untagged
@@ -75,3 +76,17 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1204419920595708448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4731659189022170461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a216e968ac9a6b24eb444edde10293c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  _effectDetail: {fileID: 0}
