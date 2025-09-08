@@ -21,6 +21,18 @@ public class CombatCardDeckSO : ScriptableObject
         _combatCards.Add(card);
         return true;
     }
+    public int GetCardCount(CardBase _in)
+    {
+	int retval = 0;
+	foreach(var card in _combatCards)
+	{
+		if(card == _in)
+		{
+			retval++;
+		}
+	}
+	return retval;
+    }
     void CheckDupe()
     {
 	Dictionary<CardBase, int> _duplicateDict = new Dictionary<CardBase, int>();

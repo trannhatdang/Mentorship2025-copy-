@@ -10,8 +10,9 @@ using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public abstract class CardBase : MonoBehaviour
+public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler
 {
     protected CardEffectController _playerCardEffectController;
     protected CardEffectController _enemyCardEffectController;
@@ -29,26 +30,15 @@ public abstract class CardBase : MonoBehaviour
     [SerializeField] protected RectTransform cardSlot;
     protected CardContainer cardContainer;
 
-    private bool _clickable = true;
+    public bool Interactable {get; private set;} = true;
+
+    private bool _dragging = false;
 
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
     {
         this.cardInfo = cardInfo;
     }
-
-    void OnEnable()
-    {
-	_playerBeginTurn.EventChannel += triggerClickable;
-	_playerEndTurn.EventChannel += triggerClickable;
-    }
-
-    void OnDisable()
-    {
-	_playerBeginTurn.EventChannel -= triggerClickable;
-	_playerEndTurn.EventChannel -= triggerClickable;
-    }
-
 
     protected virtual void Awake()
     {
@@ -69,11 +59,6 @@ public abstract class CardBase : MonoBehaviour
         onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
     }
 
-    void triggerClickable()
-    {
-		_clickable = !_clickable;
-    }
-
     public void SetCardContainer(CardContainer container)
     {
         cardContainer = container;
@@ -81,14 +66,16 @@ public abstract class CardBase : MonoBehaviour
     public void SetCardSlot(RectTransform slot)
     {
         cardSlot = slot;
-	this.transform.parent = slot;
+	this.transform.SetParent(slot);
         AlignToSlot();
     }
-    public void AlignToSlot(bool shrink = false, bool setInactive = false)
+    public void AlignToSlot()
     {
+	Interactable = false;
 	RectTransform rect = transform as RectTransform;
         if(Vector3.Distance(rect.position, cardSlot.position) <= 0.01f) 
 	{
+		Interactable = true;
 		return;
 	}
 
@@ -110,20 +97,76 @@ public abstract class CardBase : MonoBehaviour
 		.OnComplete(() =>
 		{
 		    rect.localRotation = Quaternion.Euler(0, 0, 0);
+		    Interactable = true;
+		});
+    }
+    public void AlignToDeck(RectTransform deck)
+    {
+	Interactable = false;
+	RectTransform rect = transform as RectTransform;
+	SetCardSlot(deck);
+        rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(deck.position), .15f).SetEase(Ease.InOutQuad);
+
+        // Rotate anim.
+        float rotateAngle = 30f;
+        if (rect.position.x - cardSlot.position.x > 0) 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+	}
+        else 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+	}
+
+        rect.DOLocalRotate(Vector3.zero, 0.15f/2)
+		.OnComplete(() =>
+		{
+		    rect.localRotation = Quaternion.Euler(0, 0, 0);
 		});
 
-	if(shrink)
-	{
-		rect.DOScale(Vector3.zero, 0.25f).
-			OnComplete(() =>
-			{
-				rect.scale = Vector3.one;
-				if(setInactive)
+	rect.localScale = Vector3.zero;
+
+	rect.DOScale(Vector3.one, .15f/2).
+		OnComplete(() =>
+		{
+			rect.DOScale(Vector3.zero, .15f/2).
+				OnComplete(() =>
 				{
 					rect.gameObject.SetActive(false);
-				}
-			})
+					rect.localScale = Vector3.one;
+					Interactable = true;
+				});
+		});
+
+
+    }
+    public void AlignToDiscard(RectTransform discard)
+    {
+	Interactable = false;
+	RectTransform rect = transform as RectTransform;
+	SetCardSlot(discard);
+        rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(discard.position), .25f).SetEase(Ease.InOutQuad);
+
+        // Rotate anim.
+        float rotateAngle = 30f;
+        if (rect.position.x - cardSlot.position.x > 0) 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
 	}
+        else 
+	{
+		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+	}
+
+
+	rect.DOScale(Vector3.zero, .25f).
+		OnComplete(() =>
+		{
+			rect.gameObject.SetActive(false);
+			rect.localScale = Vector3.one;
+			Interactable = true;
+		});
+
     }
     public void PlayCardSelectSFX()
     {
@@ -150,9 +193,13 @@ public abstract class CardBase : MonoBehaviour
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
-    public void OnMouseDown()
+
+    void OnUseCard()
     {
-	if(!_clickable) return;
+	if(!Interactable) 
+	{
+		return;
+	}
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
@@ -184,6 +231,43 @@ public abstract class CardBase : MonoBehaviour
 
         // Inactive card.
         thisCardUI.OnUseCard();
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+	if(!Interactable) 
+	{
+		return;
+	}
+	_dragging = true;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+	if(!Interactable) 
+	{
+		return;
+	}
+	RectTransform rectTransform = transform as RectTransform;
+	rectTransform.position = eventData.position;
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+	if(!Interactable) 
+	{
+		return;
+	}
+	_dragging = false;
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
     }
 
     // Method to apply a stat boost with rounds

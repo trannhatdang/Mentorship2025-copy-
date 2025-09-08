@@ -1,8 +1,11 @@
+using System;
 using System.Collections.Generic;
 using CustomObjectPool;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using DG.Tweening;
+using Cysharp.Threading.Tasks;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
@@ -20,15 +23,20 @@ public class CardContainer : MonoBehaviour
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
 
     // Contains all cards which can be drawn (including duplicates).
-    protected List<CardBase> _cardsInDeck = new List<CardBase>();
+    [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
 
     // Currently active cards in hand.
-    protected List<CardBase> _cardsInHand = new List<CardBase>();
+    [SerializeField] protected List<CardBase> _cardsInHand = new List<CardBase>();
     public List<CardBase> RemainingCardsInDeck
     {
 	    get
 	    {
-		List<CardBase> ans = _cardsInDeck;
+		List<CardBase> ans = new List<CardBase>();
+
+		foreach(var card in _cardsInDeck)
+		{
+			ans.Add(card);
+		}
 
 		ans.Sort(delegate(CardBase x, CardBase y)
 			{
@@ -54,10 +62,18 @@ public class CardContainer : MonoBehaviour
 	    {;}
     }
     public bool CanDrawCard { get; set; } = true;
-    protected virtual void Awake()
+    void OnEnable()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
 	_onPlayerEndTurn.EventChannel += OnPlayerEndTurn;
+    }
+    void OnDisable()
+    {
+        _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
+	_onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
+    }
+    protected virtual void Awake()
+    {
         InitDeck();
         ShuffleCardsInDeck();
 	InitHandCards();
@@ -67,17 +83,12 @@ public class CardContainer : MonoBehaviour
     {
         UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
     }
-    private void OnDestroy()
-    {
-        _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
-	_onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
-    }
 
-    protected virtual void OnPlayerBeginTurn()
+    protected virtual async void OnPlayerBeginTurn()
     {
 	for(int i = 0; i < 4; ++i)
 	{
-		DrawCard();
+		await DrawCard();
 	}
     }
 
@@ -91,7 +102,7 @@ public class CardContainer : MonoBehaviour
         for (int i = 0; i < _cardsInDeck.Count; i++)
         {
             CardBase temp = _cardsInDeck[i];
-            int randomIndex = Random.Range(0, _cardsInDeck.Count);
+            int randomIndex = UnityEngine.Random.Range(0, _cardsInDeck.Count);
             _cardsInDeck[i] = _cardsInDeck[randomIndex];
             _cardsInDeck[randomIndex] = temp;
         }
@@ -143,18 +154,18 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    public virtual void DrawCard()
+    public async virtual UniTask DrawCard()
     {
+        if (_cardsInDeck.Count == 0)
+        {
+		await ShuffleDiscardPileBackToDeck();
+        }
         if (_fpInforSO.currentFP < _fpDrawCost)
         {
             ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
             return;
         }
         if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
-        if (_cardsInDeck.Count == 0)
-        {
-		ShuffleDiscardPileBackToDeck();
-        }
 
         CanDrawCard = false;
         //_fpInforSO.OnChangeFPEvent(-_fpDrawCost);
@@ -193,11 +204,11 @@ public class CardContainer : MonoBehaviour
     void RemoveAllCardsFromHand()
     {
 	RectTransform discardRect = _discardPile.gameObject.transform as RectTransform;
-	foreach(CardBase card in _cardsInHand)
+	int count = _cardsInHand.Count;
+	for(int i = 0; i < count; ++i)
 	{
-		RemoveCardFromHand(card);
-		card.SetCardSlot(discardRect);
-		card.AlignToSlot();
+		_cardsInHand[0].AlignToDiscard(discardRect);
+		RemoveCardFromHand(_cardsInHand[0]);
 	}
     }
 
@@ -207,7 +218,7 @@ public class CardContainer : MonoBehaviour
 
         foreach (var card in _combatCards)
         {
-            GameObject cardInstance = Instantiate(card.gameObject, _fadeImage.rectTransform);
+            GameObject cardInstance = Instantiate(card.gameObject, _deck.gameObject.transform);
             cardInstance.SetActive(false);
             var newCard = cardInstance.GetComponent<CardBase>();
             newCard.SetCardContainer(this);
@@ -215,24 +226,19 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    void ShuffleDiscardPileBackToDeck()
+    async UniTask ShuffleDiscardPileBackToDeck()
     {
 	List<CardBase> _discardList = _discardPile.CardList;
+	RectTransform rect = _deck.gameObject.transform as RectTransform;
 	foreach(var card in _discardList)
 	{
 		_cardsInDeck.Add(card);
+		card.gameObject.SetActive(true);
+		card.AlignToDeck(rect);
+		await UniTask.Delay(TimeSpan.FromSeconds(.05f), ignoreTimeScale:false);
 	}
+	await UniTask.Delay(TimeSpan.FromSeconds(.2f), ignoreTimeScale: false);
 	_discardPile.Clear();
 	ShuffleCardsInDeck();
-
-	RectTransform rect = _deck.gameObject.transform as RectTransform;
-
-	foreach(var card in _cardsInDeck)
-	{	
-		(card.gameObject.transform as RectTransform).scale = .2f;
-		card.gameObject.SetActive(true);
-		card.SetCardSlot(rect);
-		card.AlignToSlot(false, true);
-	}
     }
 }

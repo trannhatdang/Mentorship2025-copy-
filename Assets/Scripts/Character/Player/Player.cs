@@ -53,13 +53,11 @@ public class Player : CharacterBase
     {
         base.OnEnable();
         _specialEffectEventChannelSO.OnSpecialEffectApplied += ReceiveSpecialEffect;
-        _onPlayerEndTurnEventSO.EventChannel += EndTurn;
     }
     protected override void OnDisable()
     {
         base.OnDisable();
         _specialEffectEventChannelSO.OnSpecialEffectApplied -= ReceiveSpecialEffect;
-        _onPlayerEndTurnEventSO.EventChannel -= EndTurn;
     }
 
     #region Special Effect Handler
@@ -235,6 +233,7 @@ public class Player : CharacterBase
         // Handle end of turn logic for the player.
         _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
+	_onPlayerEndTurnEventSO.RaiseEvent();
         if (!isUsedCard) fPInforSO.HealFPEachTurn();
     }
 

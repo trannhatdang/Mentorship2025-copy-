@@ -9,7 +9,7 @@ using UnityEngine;
 using DG.Tweening;
 using TMPro;
 using UnityEngine.EventSystems;
-public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [SerializeField] protected PlayableListInforSO playableListInforSO; // Reference to the playable list information scriptable object
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
@@ -22,6 +22,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     [SerializeField] protected GameObject _notEnoughFPUI; // UI to show when not enough FP
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
     private Vector3 _originalScale;
+    private CardBase _cardBase;
 
     // void Update()
     // {
@@ -31,6 +32,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // CheckFPStatus(); // Check the FP status when the card UI is enabled
         playableListInforSO.player.fPInforSO.OnEndChangeFPEvent += CheckFPStatus;
+	_cardBase = this.gameObject.GetComponent<CardBase>();
     }
     protected virtual void OnDestroy()
     {
@@ -90,15 +92,13 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             cardShortDescriptionText.text = cardInfo.shortDescription;
         }
         _originalScale = transform.localScale;
+	_cardBase = this.gameObject.GetComponent<CardBase>();
     }
 
     /* 
     This method is called when the card is clicked.
     Performs an animation to scale the card down to zero before deactivating it.
     */
-    public void OnMouseDown()
-    {
-    }
     public void OnUseCard()
     {
         gameObject.SetActive(false); // Deactivate the card UI 
@@ -108,6 +108,10 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
+	if(!_cardBase.Interactable)
+	{
+		return;
+	}
         transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
         if (CardDetailPopupManager.Instance == null)
         {
@@ -115,13 +119,17 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             return;
         }
         Vector3 offset = new Vector3(0, 155f, 0);
-        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (transform as RectTransform).position + offset); // Show card detail popup
+        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (Vector3)eventData.position + offset); // Show card detail popup
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         // Handle mouse exit event, e.g., hide hover UI
         // Debug.Log("Mouse exited card: " + cardInfo.cardName);
+	if(!_cardBase.Interactable)
+	{
+		return;
+	}
         transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
         if (CardDetailPopupManager.Instance == null)
         {
@@ -129,5 +137,20 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             return;
         }
         CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+    }
+
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+
     }
 }

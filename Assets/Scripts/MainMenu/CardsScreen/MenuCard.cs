@@ -36,7 +36,6 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
 	public void SetParams(CardInfoSO CardInfo)
 	{
-		if(_initialized) return;
 		_initialized = true;
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();

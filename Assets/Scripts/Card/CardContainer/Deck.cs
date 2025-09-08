@@ -53,9 +53,17 @@ public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IP
 	void updatePanel()
 	{
 		List<CardBase> remcards = _cardContainer.RemainingCardsInDeck;
-		for(int i = 0; i < remcards.Count; ++i)
+		for(int i = 0; i < _maxNum; ++i)
 		{
-			_menuCards[i].SetParams(remcards[i].GetCardInfo());
+			if(i < remcards.Count)
+			{
+				_menuCards[i].SetParams(remcards[i].GetCardInfo());
+				_menuCards[i].gameObject.SetActive(true);
+			}
+			else
+			{
+				_menuCards[i].gameObject.SetActive(false);
+			}
 		}
 	}
 

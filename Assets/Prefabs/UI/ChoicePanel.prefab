@@ -422,10 +422,10 @@ RectTransform:
   - {fileID: 2769853502662689980}
   m_Father: {fileID: 8735577961041710582}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00003559122, y: 0.00091553}
-  m_SizeDelta: {x: 1051.4, y: 668.35}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -308.1597}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7608683183595753493
 MonoBehaviour:
@@ -449,8 +449,8 @@ MonoBehaviour:
   m_StartAxis: 0
   m_CellSize: {x: 280, y: 400}
   m_Spacing: {x: 0, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_Constraint: 1
+  m_ConstraintCount: 4
 --- !u!114 &6756491436741934139
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1179,6 +1179,8 @@ MonoBehaviour:
   _menuCard: {fileID: 6446955668821144336}
   _combatCardDeckSO: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _hover: {fileID: 21300000, guid: a938b2dd4058b0440aea0a58806cb6df, type: 3}
+  _onPlayerBeginTurn: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
+  _onPlayerEndTurn: {fileID: 11400000, guid: 08bde13abb2863443aae023c495d5043, type: 2}
 --- !u!222 &949449409679723991
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1283,6 +1285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4849996061636762246}
   - component: {fileID: 574674659544158465}
+  - component: {fileID: 119090313554659267}
   m_Layer: 5
   m_Name: Parent
   m_TagString: Untagged
@@ -1329,6 +1332,14 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!222 &119090313554659267
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3945660116102284075}
+  m_CullTransparentMesh: 1
 --- !u!1 &4112805055603935339
 GameObject:
   m_ObjectHideFlags: 0
@@ -1362,9 +1373,9 @@ RectTransform:
   - {fileID: 8859952122923958259}
   m_Father: {fileID: 8172943691245729519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.00003559122, y: 0.00091553}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: -0.00003559122, y: -333.99908}
   m_SizeDelta: {x: 1051.4, y: 668.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &334141869122759661
@@ -1591,6 +1602,8 @@ MonoBehaviour:
   _mainPanel: {fileID: 8241280590020419976}
   _deckPanel: {fileID: 4112805055603935339}
   _menuCard: {fileID: 1687327992266252182}
+  _playerBeginTurn: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
+  _playerEndTurn: {fileID: 11400000, guid: 08bde13abb2863443aae023c495d5043, type: 2}
 --- !u!1 &5139334868576561590
 GameObject:
   m_ObjectHideFlags: 0
@@ -1607,7 +1620,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &804777936029620812
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1970,8 +1983,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 3.14, y: 7.8501}
-  m_SizeDelta: {x: 1051.4307, y: 668.3463}
+  m_AnchoredPosition: {x: 3.14, y: -18.162}
+  m_SizeDelta: {x: 1051.4307, y: 616.32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2468835189012479460
 MonoBehaviour:
@@ -2141,7 +2154,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 315}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 652.894, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3981284184867008492
 CanvasRenderer:
@@ -2193,7 +2206,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2205,7 +2218,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -2389,7 +2402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2573,6 +2586,9 @@ MonoBehaviour:
   - {fileID: 8369082733881441180}
   _fpInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
   _discardPile: {fileID: 5398120129098953034}
+  _deck: {fileID: 922730413165290542}
+  _cardsInDeck: []
+  _cardsInHand: []
 --- !u!1 &8852336945733828809
 GameObject:
   m_ObjectHideFlags: 0
