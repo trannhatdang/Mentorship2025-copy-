@@ -32,12 +32,20 @@ public class AtkOrderManager : MonoBehaviour
     }
     private async void ProcessAtkRequest()
     {
-        isProcessing = true;
-        while (atkOrderQueue.TryDequeue(out IPlayable playable))
+        try
         {
-            playable.HandleAtkRequest();
-            await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy()); // Wait for 1 second before processing the next request
+            isProcessing = true;
+            while (atkOrderQueue.TryDequeue(out IPlayable playable))
+            {
+                playable.HandleAtkRequest();
+                await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy()); // Wait for 1 second before processing the next request
+            }
+            isProcessing = false;
         }
-        isProcessing = false;
+        catch (OperationCanceledException)
+        {
+
+        }
+
     }
 }
