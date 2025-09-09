@@ -75,11 +75,17 @@ public class StatBoost : ICardEffect
     {
         if (boostType == BoostType.Percentage)
         {
-            return $"Boost {stat} by {value}% ({_flatValueOnApply}) for {remainingRounds} rounds.";
+            if (value > 0)
+                return $"Boost {stat} by {value}% (+{_flatValueOnApply}) for {remainingRounds} rounds.";
+            else
+                return $"Reduce {stat} by {value}% ({_flatValueOnApply}) for {remainingRounds} rounds.";
         }
         else
         {
-            return $"Boost {stat} by {value} for {remainingRounds} rounds.";
+            if (value > 0)
+                return $"Boost {stat} by {value} for {remainingRounds} rounds.";
+            else
+                return $"Reduce {stat} by {value} for {remainingRounds} rounds.";
         }
     }
 
