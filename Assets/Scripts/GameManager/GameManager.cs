@@ -58,6 +58,17 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CardStageHoldSO _cardStageHoldSO;
     [Header("Player Current Cards")]
     [SerializeField] private TotalCardDeckSO _playerCurrentCards;
+
+
+
+    private CardBase _cardReward;
+    private GameObject _cardRewardObj;
+    private void Awake()
+    {
+        _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[0]);
+        _cardRewardObj.SetActive(false);
+        _cardReward = _cardRewardObj.GetComponent<CardBase>();
+    }
     private void OnEnable()
     {
         _turnEndEventSO.EventChannel += OnTurnEnd;
@@ -140,9 +151,10 @@ public class GameManager : MonoBehaviour
                 Debug.LogWarning("<GameManager.cs>: No cards left to unlock in the card stage hold.");
                 return;
             }
-            GameObject unlockedCard = _cardStageHoldSO.cardHoldList[0];
+
             _cardStageHoldSO.cardHoldList = _cardStageHoldSO.cardHoldList[1..];
-            _playerCurrentCards.AddCard(unlockedCard.GetComponent<CardBase>());
+            RewardEvent.RaiseEvent(_cardRewardObj, true);
+            _playerCurrentCards.AddCard(_cardReward);
         }
         else
         {

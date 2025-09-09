@@ -3,11 +3,12 @@ using UnityEngine;
 
 public class TestOPM : MonoBehaviour
 {
-    public EmotionState emotionState;
-    public bool isPlayer;
+    public GameObject reward;
     public void test()
     {
-        // EmotionPopupInfoEvent.RaiseEvent(emotionState, isPlayer);
+        reward = Instantiate(reward);
+        reward.gameObject.SetActive(false);
+        RewardEvent.RaiseEvent(reward, true);
     }
     
 }
