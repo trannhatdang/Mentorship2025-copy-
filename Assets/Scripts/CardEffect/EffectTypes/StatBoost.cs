@@ -71,4 +71,16 @@ public class StatBoost : ICardEffect
         return remainingRounds;
     }
 
+    public string ToStringEffect()
+    {
+        if (boostType == BoostType.Percentage)
+        {
+            return $"Boost {stat} by {value}% ({_flatValueOnApply}) for {remainingRounds} rounds.";
+        }
+        else
+        {
+            return $"Boost {stat} by {value} for {remainingRounds} rounds.";
+        }
+    }
+
 }

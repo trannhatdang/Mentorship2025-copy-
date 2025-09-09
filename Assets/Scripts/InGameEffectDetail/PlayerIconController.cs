@@ -14,6 +14,7 @@ public class PlayerIconController : BaseIconController
 
     private void OnPlayerReceivedEffect(ICardEffect effect)
     {
+        Debug.LogError("Player received effect: " + effect.ToStringEffect());
         // Handle the received effect and update the corresponding icon
         GameObject createdIcon = null;
         if (effect is HPChange hpChange)

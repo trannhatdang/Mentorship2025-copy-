@@ -4,8 +4,7 @@ using DG.Tweening;
 using TMPro;
 public class EffectDetail : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI effectNameText;
-    [SerializeField] TextMeshProUGUI effectRemainingRoundText;
+    [SerializeField] TextMeshProUGUI effectContent;
     private Image _thisImage;
     private void Awake()
     {
@@ -24,9 +23,8 @@ public class EffectDetail : MonoBehaviour
         }
     }
 
-    public void UpdateDetail(string effectName, int remainingRounds)
+    public void UpdateDetail(string effectContent)
     {
-        effectNameText.text = effectName;
-        effectRemainingRoundText.text = remainingRounds.ToString();
+        this.effectContent.text = effectContent;
     }
 }

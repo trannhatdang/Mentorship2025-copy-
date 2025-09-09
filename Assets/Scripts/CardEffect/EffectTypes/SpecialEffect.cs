@@ -28,7 +28,7 @@ public class SpecialEffect : ICardEffect
 
     public void ApplyEffect(CardEffectController controller)
     {
-        controller._specialEffectEventChannel.RaiseEvent(this); 
+        controller._specialEffectEventChannel.RaiseEvent(this);
     }
 
     public void OnTurnStart(CardEffectController controller)
@@ -48,5 +48,10 @@ public class SpecialEffect : ICardEffect
     {
         // Implement effect expiration logic here
         Debug.Log($"SpecialEffect: {effectType} has expired.");
+    }
+    
+    public string ToStringEffect()
+    {
+        return $"SpecialEffect: {effectType.ToString()}, Value: {value}, Remaining Rounds: {remainingRounds}, BoostType: {boostType}, IsAppliedEachRound: {isAppliedEachRound}";
     }
 }

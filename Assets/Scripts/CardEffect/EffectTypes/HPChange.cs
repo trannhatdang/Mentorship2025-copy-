@@ -48,4 +48,9 @@ public class HPChange : ICardEffect
     {
         Debug.Log("Healing of " + value + " in " + remainingRounds + " rounds has expired.");
     }
+
+    public string ToStringEffect()
+    {
+        return "HP Change: " + (boostType == BoostType.Percentage ? value + "%" : value.ToString()) + ", Rounds: " + remainingRounds + (isAppliedEachRound ? " (Each Round)" : "");
+    }
 }

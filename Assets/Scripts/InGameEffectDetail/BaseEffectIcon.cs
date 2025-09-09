@@ -21,7 +21,7 @@ public class BaseEffectIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         var effectDetailComponent = _effectDetail.GetComponent<EffectDetail>();
         if (effectDetailComponent != null)
         {
-            effectDetailComponent.UpdateDetail(_effectData.GetType().Name, _remainingRounds);
+            effectDetailComponent.UpdateDetail(_effectData.ToStringEffect());
         }
     }
 
