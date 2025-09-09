@@ -4,10 +4,9 @@ The main effect controller for cards effects.
 */
 using System.Collections.Generic;
 using UnityEngine;
-
 public class CardEffectController : MonoBehaviour
 {
-    // Event channels fired when a special effect is applied (not needed yet, so commented out)
+    // [SerializeField] nels fired when a special effect is applied (not needed yet, so commented out)
     public SpecialEffectEventChannel _specialEffectEventChannel;
 
     // Event channel fired when a round starts
@@ -20,20 +19,20 @@ public class CardEffectController : MonoBehaviour
     public HPInforSO hpInfoSO;
 
     // List of current active card effects
-    private List<ICardEffect> _activeEffects = new List<ICardEffect>();
+    protected List<ICardEffect> _activeEffects = new List<ICardEffect>();
 
     // Emotion handler of player or enemy for emotion lock
     public EmotionHandler characterEmotionHandler;
 
-    void OnEnable()
+    protected void OnEnable()
     {
         onTurnStartEventChannelSO.EventChannel += OnTurnStart;
     }
-    void OnDisable()
+    protected void OnDisable()
     {
         onTurnStartEventChannelSO.EventChannel -= OnTurnStart;
     }
-    public void AddEffect(ICardEffect effect)
+    public virtual void AddEffect(ICardEffect effect)
     {
         _activeEffects.Add(effect);
         // The hp change effect should only be applied each round only

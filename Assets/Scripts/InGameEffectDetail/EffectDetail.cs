@@ -1,8 +1,10 @@
 using UnityEngine.UI;
 using UnityEngine; 
 using DG.Tweening;
+using TMPro;
 public class EffectDetail : MonoBehaviour
 {
+    [SerializeField] TextMeshProUGUI effectContent;
     private Image _thisImage;
     private void Awake()
     {
@@ -19,5 +21,10 @@ public class EffectDetail : MonoBehaviour
         {
             _thisImage.DOFade(0, 0.5f);
         }
+    }
+
+    public void UpdateDetail(string effectContent)
+    {
+        this.effectContent.text = effectContent;
     }
 }
