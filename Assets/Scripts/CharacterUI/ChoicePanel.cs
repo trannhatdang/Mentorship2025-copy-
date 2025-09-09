@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Cysharp.Threading.Tasks;
 
 
 public class ChoicePanel : MonoBehaviour
@@ -22,8 +24,12 @@ public class ChoicePanel : MonoBehaviour
     {
         SetActiveChoicePanel(false);
     }
-    private void SetActiveChoicePanel(bool val)
+    private async void SetActiveChoicePanel(bool val)
     {
+	if(!val)
+	{
+		await UniTask.Delay(TimeSpan.FromSeconds(.22f), ignoreTimeScale: false);
+	}
         _choiceContainer.SetActive(val);
         _cardContainer.ActivateCardsInHand(val);
     }

@@ -12,7 +12,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler
+public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     protected CardEffectController _playerCardEffectController;
     protected CardEffectController _enemyCardEffectController;
@@ -137,8 +137,6 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 					Interactable = true;
 				});
 		});
-
-
     }
     public void AlignToDiscard(RectTransform discard)
     {
@@ -194,11 +192,11 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
 
-    void OnUseCard()
+    bool OnUseCard()
     {
 	if(!Interactable) 
 	{
-		return;
+		return false;
 	}
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
@@ -209,7 +207,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
             // GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).position, isWorldPos: false);
             ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to use card.");
-            return; // Not enough FP to apply the effect
+            return false; // Not enough FP to apply the effect
         }
 
         // Prevent drawing new cards while this card is being used.
@@ -231,6 +229,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
         // Inactive card.
         thisCardUI.OnUseCard();
+	return true;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -259,14 +258,13 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 		return;
 	}
 	_dragging = false;
+	if(!OnUseCard())
+	{
+		AlignToSlot();
+	}
     }
 
-    public void OnPointerDown(PointerEventData eventData)
-    {
-
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
+    public void OnPointerClick(PointerEventData eventData)
     {
     }
 

@@ -1,22 +1,25 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EndTurnButton : MonoBehaviour
 {
-
+    [SerializeField] private VoidEventChannelSO _onPlayerStartTurnEventSO;
     [SerializeField] private VoidEventChannelSO _onPlayerEndTurnEventSO;
     [SerializeField] private BoolEventChannelSO _onEndTurnWithoutUseCardEventSO;
     [SerializeField] private TextMeshProUGUI _buttonText;
     [SerializeField] private FPInforSO _fpInforSO;
+    private Button _btn;
     private void Awake() {
+	_btn = GetComponent<Button>();
         _onEndTurnWithoutUseCardEventSO.EventChannel += DisplayTxtWithoutUseCard;
+	_onPlayerStartTurnEventSO.EventChannel += ActiveButton;
+	_onPlayerEndTurnEventSO.EventChannel += InactiveButton;
     }
     private void OnDestroy() {
         _onEndTurnWithoutUseCardEventSO.EventChannel -= DisplayTxtWithoutUseCard;
-    }
-    public void EndTurn()
-    {
-        _onPlayerEndTurnEventSO.RaiseEvent();
+	_onPlayerStartTurnEventSO.EventChannel -= ActiveButton;
+	_onPlayerEndTurnEventSO.EventChannel -= InactiveButton;
     }
     private void DisplayTxtWithoutUseCard(bool val = true)
     {
@@ -28,5 +31,13 @@ public class EndTurnButton : MonoBehaviour
         {
             _buttonText.text = "End turn";
         }
+    }
+    private void ActiveButton()
+    {
+	_btn.interactable = true;
+    }
+    private void InactiveButton()
+    {
+	_btn.interactable = false;
     }
 }
