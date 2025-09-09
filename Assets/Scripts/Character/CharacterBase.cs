@@ -20,8 +20,6 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
 
     protected SpriteRenderer sprtRenderer;
 
-    public CardEffectController cardEffectController;
-
     public bool canATK { get; set; } = true;
     protected virtual void Awake()
     {

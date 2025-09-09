@@ -17,7 +17,7 @@ public class PlayerTutorial : Player
 
 	private void OnStatBoost(StatBoost statBoost)
 	{
-		_cardEffectController.AddEffect(statBoost);
+		cardEffectController.AddEffect(statBoost);
 	}
 	public override void HandleAtkRequest()
 	{

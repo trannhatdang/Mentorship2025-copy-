@@ -22,6 +22,7 @@ public class EmotionLock : ICardEffect
         if (remainingRounds <= 0)
         {
             // OnExpire(controller);
+            isExpired = true;
         }
     }
 
@@ -37,6 +38,6 @@ public class EmotionLock : ICardEffect
     
     public string ToStringEffect()
     {
-        return "Emotion Lock: " + lockedEmotion.ToString() + ", Remaining Rounds: " + remainingRounds;
+        return "Emotion Lock: " + lockedEmotion.ToString() + ", Remaining Rounds: " + (remainingRounds - 1);
     }
 }

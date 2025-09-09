@@ -1301,7 +1301,7 @@ PrefabInstance:
     - target: {fileID: 8970245809120677547, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
       propertyPath: effectContent
       value: 
-      objectReference: {fileID: 601288718336726363}
+      objectReference: {fileID: 0}
     - target: {fileID: 8970245809120677547, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
       propertyPath: effectNameText
       value: 
@@ -1314,22 +1314,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
---- !u!224 &177394688311858085 stripped
+--- !u!224 &9058807245106585653 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 7827857417628030443, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1397031150919001723, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
   m_PrefabInstance: {fileID: 7986035937463141966}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &601288718336726363 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7389331360128144149, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
-  m_PrefabInstance: {fileID: 7986035937463141966}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &8090832757136829082
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1836,7 +1825,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4249956856763238205, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 177394688311858085}
+      addedObject: {fileID: 9058807245106585653}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4292922418534108060, guid: 84570fe68c17f8f4488cbcc193436e32, type: 3}
       insertIndex: -1
