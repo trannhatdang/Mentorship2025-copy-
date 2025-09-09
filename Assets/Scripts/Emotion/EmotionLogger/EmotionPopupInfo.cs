@@ -43,18 +43,23 @@ public class EmotionPopupInfo : MonoBehaviour
     }
     private async void HandleEventQueue()
     {
-        _isDisplaying = true;
-        while (_eventQueue.TryDequeue(out var eventData))// item1 = emotionState, item2 = isPlayer, item3 = hasEffect.
+        try
         {
-            if (eventData.Item3)// hasEffect == true.
+            _isDisplaying = true;
+            while (_eventQueue.TryDequeue(out var eventData))// item1 = emotionState, item2 = isPlayer, item3 = hasEffect.
             {
-                _lineBG.GetEffect(eventData.Item1.GetCurrentEmotion(), _duration);
-                _container.GetEffect(eventData.Item1.GetCurrentEmotion(), _startPos.position, _midPos.position, _endPos.position, _duration, eventData.Item2);
-                await UniTask.Delay(TimeSpan.FromSeconds(_duration), cancellationToken: this.GetCancellationTokenOnDestroy());
-            }
+                if (eventData.Item3)// hasEffect == true.
+                {
+                    _lineBG.GetEffect(eventData.Item1.GetCurrentEmotion(), _duration);
+                    _container.GetEffect(eventData.Item1.GetCurrentEmotion(), _startPos.position, _midPos.position, _endPos.position, _duration, eventData.Item2);
+                    await UniTask.Delay(TimeSpan.FromSeconds(_duration), cancellationToken: this.GetCancellationTokenOnDestroy());
+                }
 
-            await eventData.Item1.RegisterEffect();
+                await eventData.Item1.RegisterEffect();
+            }
+            _isDisplaying = false;
         }
-        _isDisplaying = false;
+        catch (OperationCanceledException){}
+
     }
 }
