@@ -23,16 +23,13 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     // Used to get player, enemy.
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO onUseCardUIEventChannel; // Event channel for card usage
+    [SerializeField] protected BoolEventChannelSO setCardInteractableEventChannel;
 
     protected CardUIBase thisCardUI;
-
-    [Header("CardSlots")]
-    [SerializeField] protected RectTransform cardSlot;
+    protected RectTransform cardSlot;
     protected CardContainer cardContainer;
 
-    public bool Interactable {get; private set;} = true;
-
-    private bool _dragging = false;
+    public bool Interactable {get; private set;}
 
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
@@ -43,6 +40,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     protected virtual void Awake()
     {
         thisCardUI = GetComponent<CardUIBase>();
+	Interactable = true;
     }
     protected virtual void Start()
     {
@@ -52,13 +50,19 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     protected virtual void OnEnable()
     {
         onUseCardUIEventChannel.EventChannel += PlayCardSelectSFX;
+	setCardInteractableEventChannel.EventChannel += SetInteractable;
     }
     protected virtual void OnDisable()
     {
         CardDetailPopupManager.Instance?.HideCardDetail();
         onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
+	setCardInteractableEventChannel.EventChannel -= SetInteractable;
     }
 
+    public void SetInteractable(bool val)
+    {
+	Interactable = val;
+    }
     public void SetCardContainer(CardContainer container)
     {
         cardContainer = container;
@@ -66,19 +70,18 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     public void SetCardSlot(RectTransform slot)
     {
         cardSlot = slot;
-	this.transform.SetParent(slot);
+	transform.SetParent(slot);
         AlignToSlot();
     }
     public void AlignToSlot()
     {
-	Interactable = false;
 	RectTransform rect = transform as RectTransform;
         if(Vector3.Distance(rect.position, cardSlot.position) <= 0.01f) 
 	{
-		Interactable = true;
 		return;
 	}
 
+	setCardInteractableEventChannel.RaiseEvent(false);
         // Move anim.
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
 
@@ -97,12 +100,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 		.OnComplete(() =>
 		{
 		    rect.localRotation = Quaternion.Euler(0, 0, 0);
-		    Interactable = true;
+		    setCardInteractableEventChannel.RaiseEvent(true);
 		});
     }
     public void AlignToDeck(RectTransform deck)
     {
-	Interactable = false;
+	setCardInteractableEventChannel.RaiseEvent(false);
 	RectTransform rect = transform as RectTransform;
 	SetCardSlot(deck);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(deck.position), .15f).SetEase(Ease.InOutQuad);
@@ -134,13 +137,13 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 				{
 					rect.gameObject.SetActive(false);
 					rect.localScale = Vector3.one;
-					Interactable = true;
 				});
 		});
+	setCardInteractableEventChannel.RaiseEvent(true);
     }
     public void AlignToDiscard(RectTransform discard)
     {
-	Interactable = false;
+	setCardInteractableEventChannel.RaiseEvent(false);
 	RectTransform rect = transform as RectTransform;
 	SetCardSlot(discard);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(discard.position), .25f).SetEase(Ease.InOutQuad);
@@ -162,7 +165,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 		{
 			rect.gameObject.SetActive(false);
 			rect.localScale = Vector3.one;
-			Interactable = true;
+			setCardInteractableEventChannel.RaiseEvent(true);
 		});
 
     }
@@ -198,6 +201,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 	{
 		return false;
 	}
+
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
         if (playableListInforSO.player.fPInforSO.currentFP < cardInfo.fpCost)
@@ -210,8 +214,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             return false; // Not enough FP to apply the effect
         }
 
+	setCardInteractableEventChannel.RaiseEvent(false);
         // Prevent drawing new cards while this card is being used.
-        if (cardContainer != null) cardContainer.CanDrawCard = false;
+        if (cardContainer != null) 
+	{
+		cardContainer.CanDrawCard = false;
+	}
 
         UpdateCardUIEvent.ReduceCurNum();
 
@@ -224,8 +232,17 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 // After the click effect is done, apply the card effect
                 GetEffect();
-                if (cardContainer != null) cardContainer.CanDrawCard = true; 
+                if (cardContainer != null) 
+		{
+			cardContainer.CanDrawCard = true; 
+		}
+		setCardInteractableEventChannel.RaiseEvent(true);
             });
+
+	if(!ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>())
+	{
+		setCardInteractableEventChannel.RaiseEvent(true);
+	}
 
         // Inactive card.
         thisCardUI.OnUseCard();
@@ -238,7 +255,6 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 	{
 		return;
 	}
-	_dragging = true;
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -247,8 +263,9 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 	{
 		return;
 	}
+
 	RectTransform rectTransform = transform as RectTransform;
-	rectTransform.position = eventData.position;
+	rectTransform.position += (Vector3)eventData.delta;
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -257,7 +274,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 	{
 		return;
 	}
-	_dragging = false;
+	
 	if(!OnUseCard())
 	{
 		AlignToSlot();
@@ -266,6 +283,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     public void OnPointerClick(PointerEventData eventData)
     {
+
     }
 
     // Method to apply a stat boost with rounds

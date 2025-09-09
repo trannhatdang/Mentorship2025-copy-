@@ -9,7 +9,7 @@ using UnityEngine;
 using DG.Tweening;
 using TMPro;
 using UnityEngine.EventSystems;
-public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerMoveHandler
 {
     [SerializeField] protected PlayableListInforSO playableListInforSO; // Reference to the playable list information scriptable object
     [SerializeField] protected CardInfoSO cardInfo; // Reference to the card information scriptable object
@@ -21,6 +21,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     // [SerializeField] protected TextMeshPro cardEffectText; // Text component for displaying the card effect description
     [SerializeField] protected GameObject _notEnoughFPUI; // UI to show when not enough FP
     [SerializeField] protected TextMeshProUGUI cardFpText; // Text component for displaying the card FP cost
+    private bool _showingDetail;
     private Vector3 _originalScale;
     private CardBase _cardBase;
 
@@ -108,35 +109,54 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
+	
 	if(!_cardBase.Interactable)
 	{
 		return;
 	}
-        transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+	_showingDetail = true;
+	transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+    }
+
+    public void OnPointerMove(PointerEventData eventData)
+    {
+	if(!_cardBase.Interactable)
+	{
+		return;
+	}
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
-            return;
+	    return;
         }
-        Vector3 offset = new Vector3(0, 155f, 0);
-        CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (Vector3)eventData.position + offset); // Show card detail popup
+
+	if(_showingDetail)
+	{
+		Vector3 offset = new Vector3(0, 155f, 0);
+		CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (Vector3)eventData.position + offset); // Show card detail popup
+	}
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         // Handle mouse exit event, e.g., hide hover UI
         // Debug.Log("Mouse exited card: " + cardInfo.cardName);
+	_showingDetail = false;
 	if(!_cardBase.Interactable)
 	{
 		return;
 	}
-        transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
+
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
-            return;
         }
-        CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+	else
+	{
+		CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+	}
+	transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
+
     }
 
 
@@ -146,11 +166,23 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnDrag(PointerEventData eventData)
     {
+	_showingDetail = false;
+	if(!_cardBase.Interactable)
+	{
+		return;
+	}
 
+        if (CardDetailPopupManager.Instance == null)
+        {
+            Debug.LogWarning("CardDetailPopupManager instance is not available.");
+        }
+	else
+	{
+		CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+	}
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-
     }
 }

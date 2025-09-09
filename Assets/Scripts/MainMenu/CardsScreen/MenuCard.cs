@@ -9,6 +9,7 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
 	[SerializeField] CardInfoEventChannelSO _cardEnterEC;
 	[SerializeField] VoidEventChannelSO _cardExitEC;
+	[SerializeField] CardBaseEventChannelSO _cardChangeEC;
 	[SerializeField] CardMaterialsSO _cardMaterials;
 
 	private bool _initialized = false;
@@ -18,6 +19,8 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _fpCostText;
+
+	[SerializeField] CardBase _card;
 
 	void Start()
 	{
@@ -34,8 +37,13 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 		}
 	}
 
-	public void SetParams(CardInfoSO CardInfo)
+	public void SetParams(CardInfoSO CardInfo, CardBase _inCard = null)
 	{
+		if(_inCard)
+		{
+			_card = _inCard;
+		}
+
 		_initialized = true;
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
@@ -73,12 +81,13 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 	public void OnPointerEnter(PointerEventData eventData)
 	{
 		if(!_initialized) return;
-		_cardEnterEC.RaiseEvent(_cardInfo);
+		_cardEnterEC?.RaiseEvent(_cardInfo);
+		_cardChangeEC?.RaiseEvent(_card);
 	}
 
 	public void OnPointerExit(PointerEventData eventData_)
 	{
 		if(!_initialized) return;
-		_cardExitEC.RaiseEvent();
+		_cardExitEC?.RaiseEvent();
 	}
 }
