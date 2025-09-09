@@ -19,4 +19,9 @@ public class CardInventory : MonoBehaviour
 			gb.GetComponent<MenuCard>().SetParams(card.GetCardInfo());
 		}
 	}
+
+	void UpdatePanel()
+	{
+
+	}
 }

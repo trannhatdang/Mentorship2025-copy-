@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class EmotionLock : ICardEffect
 {
-    private EmotionState lockedEmotion;
-    private int remainingRounds;
+    public EmotionState lockedEmotion { get; private set; }
+    public int remainingRounds { get; set; }
     public bool isExpired { get; private set; }
 
     public EmotionLock(EmotionState emotion, int rounds)
@@ -33,5 +33,10 @@ public class EmotionLock : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         Debug.Log("Emotion lock on " + lockedEmotion + " has expired.");
+    }
+    
+    public string ToStringEffect()
+    {
+        return "Emotion Lock: " + lockedEmotion.ToString() + ", Remaining Rounds: " + remainingRounds;
     }
 }

@@ -160,11 +160,11 @@ public class CardContainer : MonoBehaviour
         {
 		await ShuffleDiscardPileBackToDeck();
         }
-        if (_fpInforSO.currentFP < _fpDrawCost)
+	/*if (_fpInforSO.currentFP < _fpDrawCost)
         {
             ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
             return;
-        }
+        }*/
         if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
 
         CanDrawCard = false;

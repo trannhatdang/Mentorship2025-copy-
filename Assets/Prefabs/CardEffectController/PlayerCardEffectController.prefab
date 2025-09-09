@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 793220798659898782}
+  - component: {fileID: 6134099253797347888}
   - component: {fileID: 9188871326380564126}
   m_Layer: 0
   m_Name: PlayerCardEffectController
@@ -32,6 +33,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6134099253797347888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7764390232157551761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 924ab057770efcc40b27f6a9d0150a6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _specialEffectEventChannel: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
+  onTurnStartEventChannelSO: {fileID: 11400000, guid: a5c3a5e815eb09f4b9daf8905115caba, type: 2}
+  charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
+  hpInfoSO: {fileID: 11400000, guid: 6ee974ca7cafeb844a854c633c97d674, type: 2}
+  characterEmotionHandler: {fileID: 0}
+  playerReceivedEffectEventChannel: {fileID: 11400000, guid: 4249b9779a0dc4141af66a5d27f62f28, type: 2}
 --- !u!114 &9188871326380564126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47,3 +66,5 @@ MonoBehaviour:
   _specialEffectEventChannel: {fileID: 11400000, guid: a597d8db3cc16e942b987faf68faa19f, type: 2}
   onTurnStartEventChannelSO: {fileID: 11400000, guid: a5c3a5e815eb09f4b9daf8905115caba, type: 2}
   charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
+  hpInfoSO: {fileID: 0}
+  characterEmotionHandler: {fileID: 0}

@@ -5,7 +5,7 @@ public class HPChange : ICardEffect
 
     protected float value;
 
-    protected int remainingRounds;
+    public int remainingRounds { get; set; } // Number of rounds the effect lasts
 
     protected BoostType boostType;
     private bool isAppliedEachRound;
@@ -47,5 +47,10 @@ public class HPChange : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         Debug.Log("Healing of " + value + " in " + remainingRounds + " rounds has expired.");
+    }
+
+    public string ToStringEffect()
+    {
+        return "HP Change: " + (boostType == BoostType.Percentage ? value + "%" : value.ToString()) + ", Rounds: " + remainingRounds + (isAppliedEachRound ? " (Each Round)" : "");
     }
 }

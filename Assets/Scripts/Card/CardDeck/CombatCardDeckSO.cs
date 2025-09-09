@@ -6,7 +6,7 @@ public class CombatCardDeckSO : ScriptableObject
 {
     [SerializeField] private List<CardBase> _combatCards;
     [SerializeField] private TotalCardDeckSO _totalCardDeckSO;
-    public int maxCardsBeforeCombat = 8;
+    public int maxCardsBeforeCombat = 40;
     public int DuplicateCardsLimit = 4;
 
     public List<CardBase> GetCombatCards()
@@ -20,6 +20,16 @@ public class CombatCardDeckSO : ScriptableObject
 
         _combatCards.Add(card);
         return true;
+    }
+    public bool RemoveCard(CardBase card)
+    {
+	if(!_combatCards.Contains(card))
+	{
+		return false;
+	}
+
+	_combatCards.Remove(card);
+	return true;
     }
     public int GetCardCount(CardBase _in)
     {

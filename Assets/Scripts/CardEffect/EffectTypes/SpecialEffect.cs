@@ -6,10 +6,10 @@ using UnityEngine;
 
 public class SpecialEffect : ICardEffect
 {
+    public int remainingRounds { get; set; } // Number of rounds the effect lasts
     public bool isExpired { get; private set; } = false;
     public SpecialEffectType effectType { get; private set; }
     public float value { get; private set; }
-    public int remainingRounds { get; private set; }
     public BoostType boostType { get; private set; }
 
     // PRIVATE FIELD
@@ -28,7 +28,7 @@ public class SpecialEffect : ICardEffect
 
     public void ApplyEffect(CardEffectController controller)
     {
-        controller._specialEffectEventChannel.RaiseEvent(this); 
+        controller._specialEffectEventChannel.RaiseEvent(this);
     }
 
     public void OnTurnStart(CardEffectController controller)
@@ -48,5 +48,10 @@ public class SpecialEffect : ICardEffect
     {
         // Implement effect expiration logic here
         Debug.Log($"SpecialEffect: {effectType} has expired.");
+    }
+    
+    public string ToStringEffect()
+    {
+        return $"SpecialEffect: {effectType.ToString()}, Value: {value}, Remaining Rounds: {remainingRounds}, BoostType: {boostType}, IsAppliedEachRound: {isAppliedEachRound}";
     }
 }
