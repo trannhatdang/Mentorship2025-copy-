@@ -310,7 +310,7 @@ GameObject:
   - component: {fileID: 8036392347428831845}
   - component: {fileID: 479946992879744443}
   - component: {fileID: 1355487118240213644}
-  - component: {fileID: 8817425595794267073}
+  - component: {fileID: 7141505831038176284}
   m_Layer: 3
   m_Name: LogoBackground
   m_TagString: Untagged
@@ -336,7 +336,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 20.559998}
-  m_SizeDelta: {x: 138.1, y: 154.6}
+  m_SizeDelta: {x: 177, y: 154.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &479946992879744443
 CanvasRenderer:
@@ -376,7 +376,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8817425595794267073
+--- !u!114 &7141505831038176284
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -385,10 +385,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2866880857053802254}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ShowMaskGraphic: 1
+  m_Padding: {x: 10, y: 10, z: 10, w: 10}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &3426910045196287844
 GameObject:
   m_ObjectHideFlags: 0
@@ -606,8 +607,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: FP Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
+  m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

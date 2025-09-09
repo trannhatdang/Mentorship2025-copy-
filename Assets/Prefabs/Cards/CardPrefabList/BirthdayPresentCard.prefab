@@ -217,8 +217,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: FP Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
+  m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -505,11 +505,11 @@ PrefabInstance:
     - target: {fileID: 750892427426604790, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
     - target: {fileID: 750892427426604790, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
     - target: {fileID: 750892427426604790, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
@@ -521,11 +521,11 @@ PrefabInstance:
     - target: {fileID: 2131545081635609708, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
     - target: {fileID: 2131545081635609708, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+      objectReference: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
     - target: {fileID: 2131545081635609708, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
@@ -642,6 +642,14 @@ PrefabInstance:
       propertyPath: m_SortingLayer
       value: 32709
       objectReference: {fileID: 0}
+    - target: {fileID: 7863886506093993359, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 177
+      objectReference: {fileID: 0}
+    - target: {fileID: 7863886506093993359, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.7905
+      objectReference: {fileID: 0}
     - target: {fileID: 8383752952664095988, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       propertyPath: m_SortingLayer
       value: 32709
@@ -671,14 +679,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6695386426612437977, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1965986819315056542}
+      addedObject: {fileID: 3301245944598931252}
   m_SourcePrefab: {fileID: 100100000, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
 --- !u!1 &8949610837728081 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6695386426612437977, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
   m_PrefabInstance: {fileID: 6698262102213691528}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1965986819315056542
+--- !u!114 &3301245944598931252
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -687,10 +695,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8949610837728081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ShowMaskGraphic: 1
+  m_Padding: {x: 10, y: 10, z: 10, w: 10}
+  m_Softness: {x: 0, y: 0}
 --- !u!224 &3591377677662082311 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7863886506093993359, guid: 889464fcbcc1ce840833f0f8de5b48b3, type: 3}
