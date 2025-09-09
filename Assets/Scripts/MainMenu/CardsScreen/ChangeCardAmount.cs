@@ -12,7 +12,6 @@ public class ChangeCardAmount : MonoBehaviour
 	void Start()
 	{
 		_btn = GetComponent<Button>();
-		// _card = 
 		if(_isAddition)
 		{
 			_btn.onClick.AddListener(Add);
@@ -26,7 +25,7 @@ public class ChangeCardAmount : MonoBehaviour
 
 	void Add()
 	{
-		// int currAmount = _combatCardDeck.GetCardAmount(_card);
+		int currAmount = _combatCardDeck.GetCardCount(_card);
 
 
 	}
