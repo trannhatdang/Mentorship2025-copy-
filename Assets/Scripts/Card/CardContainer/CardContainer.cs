@@ -86,15 +86,11 @@ public class CardContainer : MonoBehaviour
 
     protected virtual async void OnPlayerBeginTurn()
     {
-	for(int i = 0; i < 4; ++i)
-	{
-		await DrawCard();
-	}
+	DrawCard();
     }
 
     protected virtual void OnPlayerEndTurn()
     {
-	RemoveAllCardsFromHand();
     }
 
     private void ShuffleCardsInDeck()
