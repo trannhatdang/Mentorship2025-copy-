@@ -10,6 +10,7 @@ public class EnemyBase : CharacterBase
     // [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel; Use cardEffectController instead
     // [SerializeField] protected CardEffectController _cardEffectController;
     public EnemyCardEffectController cardEffectController;
+    [SerializeField] protected GameObject _stunVFX;
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
 
     [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel;
@@ -69,6 +70,8 @@ public class EnemyBase : CharacterBase
                 break;
             case SpecialEffectType.Stun:
                 // Handled in CardEffectController and Attack() function of each enemy
+                if (_stunVFX) _stunVFX.SetActive(true);
+                else Debug.LogWarning("No stun VFX assigned to enemy.");
                 break;
             case SpecialEffectType.EnemyBackToNeutral:
                 this.emotionHandler.Change2NeutralEmotion();
@@ -111,6 +114,7 @@ public class EnemyBase : CharacterBase
         else
         {
             canATK = true;
+            if (_stunVFX) _stunVFX.SetActive(false);
         }
         if (!canATK) return;
 
