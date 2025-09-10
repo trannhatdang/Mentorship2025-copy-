@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: Echo
+  m_Name: TremblingArms
   m_EditorClassIdentifier: 
-  cardName: Echo
-  cardDescription: "\u201CYour blow still lingers\u2026 let it return to you.\u201D"
+  cardName: TremblingArms
+  cardDescription: "\u201CHe pushed me. I raised my arm. He fell by himself. I got
+    so scared.\u201D"
   cardEffectDescription: "Reflect the enemy\u2019s last attack. Emotion \u2192 Fear."
   shortDescription: Bounce back the enemy's last attack, -> Fear
   fpCost: 5
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 9186626338219653456, guid: 56a4de38e35549c478ce5eafbf61ade6, type: 3}
   emotionChange: 4
   hpHeal:
     percentAmount: 0
@@ -39,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

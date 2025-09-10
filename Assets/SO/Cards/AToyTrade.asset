@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: MirrorOfSouls
+  m_Name: AToyTrade
   m_EditorClassIdentifier: 
-  cardName: MirrorOfSouls
-  cardDescription: '"Looking at the mirror, I miss my past own selff."'
+  cardName: A Toy Trade
+  cardDescription: '"My robot for its train engine. A fair trade."'
   cardEffectDescription: "Exchange Player\u2019s emotion with Enemy\u2019s emotion."
   shortDescription: Swap player and enemy's emotion
   fpCost: 5
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 4168309866854102967, guid: d154f2f1236b813439354d31abac7bee, type: 3}
   emotionChange: 5
   hpHeal:
     percentAmount: 0
@@ -39,6 +39,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

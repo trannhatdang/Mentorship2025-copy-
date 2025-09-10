@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: Flashback
+  m_Name: ATornPage
   m_EditorClassIdentifier: 
-  cardName: Flashback
-  cardDescription: "\u201CIf only I could go back\u2026\u201D"
+  cardName: A Torn Page
+  cardDescription: "\u201CThe drawing got smudged. I tore the page out, so I could
+    start over.\u201D"
   cardEffectDescription: "Revert Player\u2019s HP and emotion to the previous round."
   shortDescription: "HP&Emotion \u2192 state 1 turn ago"
   fpCost: 5
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 8828420553230932339, guid: e2535d0548b8889408fde066f8eb084a, type: 3}
   emotionChange: 2
   hpHeal:
     percentAmount: 0
@@ -39,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0
