@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: BloodPact
+  m_Name: TheLastWave
   m_EditorClassIdentifier: 
-  cardName: Blood Pact
-  cardDescription: "\u201CI trade strength for survival \u2014 a pact written in
-    my own blood.\u201D"
+  cardName: The Last Wave
+  cardDescription: "\u201CMy friend moved away. Waved goodbye, no tears. Sad but
+    grateful.\u201D"
   cardEffectDescription: Sacrifice 20% of your damage. Restore 10% current HP each
     round for 2 rounds.
   shortDescription: "Next 2R: -20% DMG \u2192 +10% Current HP"
   fpCost: 4
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: -3989855455606902959, guid: 373a3a2d9edc9cf4480bfdb914122c9a, type: 3}
   emotionChange: 5
   hpHeal:
     percentAmount: 10
@@ -41,6 +41,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

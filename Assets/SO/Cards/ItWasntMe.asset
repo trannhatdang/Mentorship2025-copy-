@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: Collapse
+  m_Name: ItWasntMe
   m_EditorClassIdentifier: 
-  cardName: Collapse
-  cardDescription: "\u201CIf I fall, I\u2019ll take you with me.\u201D"
+  cardName: It wasn't me
+  cardDescription: "\u201CThe window was broken. Wrongfully blamed. So I gave them
+    a reason.\u201D"
   cardEffectDescription: "Sacrifice 20% of Player\u2019s current HP to deal that
     amount as damage. Player\u2019s emotion \u2192 Anger."
   shortDescription: "Lose 20% Max HP \u2192 Deal lost HP dmg, \u2192 Anger"
   fpCost: 5
-  cardIcon: {fileID: 0}
+  cardIcon: {fileID: 7501914946298860365, guid: 75221f93cc976a4489e52b82f4e1a3f7, type: 3}
   emotionChange: 3
   hpHeal:
     percentAmount: -20
@@ -40,6 +41,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

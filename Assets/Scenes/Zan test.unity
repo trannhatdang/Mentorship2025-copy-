@@ -4841,6 +4841,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 481445931}
     m_Modifications:
+    - target: {fileID: 1050214202201636705, guid: e74f4359aae393a49bd30d268108dd6f, type: 3}
+      propertyPath: m_text
+      value: "\u201CThe window was broken. Wrongfully blamed. So I gave them a reason.\u201D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1050214202201636705, guid: e74f4359aae393a49bd30d268108dd6f, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
+    - target: {fileID: 1050214202201636705, guid: e74f4359aae393a49bd30d268108dd6f, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4927060537898439465, guid: e74f4359aae393a49bd30d268108dd6f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4947,7 +4959,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7374647313328500192, guid: e74f4359aae393a49bd30d268108dd6f, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
