@@ -36,7 +36,10 @@ public class AudioTrigger : MonoBehaviour
             _playAudioEventSO.RaiseEvent(_audioClipSO);
         }
     }
-
+    public void ExternalTriggerAudio()
+    {
+        _playAudioEventSO.RaiseEvent(_audioClipSO);
+    }
     // DEPRECATED UPDATE IN 3/9/2025
     // Used by buttons.
     // public void TriggerAudio(EmotionState emotionState)
