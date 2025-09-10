@@ -9,6 +9,7 @@ public class EnemyBase : CharacterBase
     // [SerializeField] protected CardEffectController _enemyCardEffectController;
     // [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel; Use cardEffectController instead
     // [SerializeField] protected CardEffectController _cardEffectController;
+    public EnemyCardEffectController cardEffectController;
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
 
     [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel;

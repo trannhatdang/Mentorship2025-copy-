@@ -23,8 +23,8 @@ public class EffectDetail : MonoBehaviour
         }
     }
 
-    public void UpdateDetail(string effectContent)
+    public void UpdateDetail(string effect)
     {
-        this.effectContent.text = effectContent;
+        this.effectContent.text = effect;
     }
 }

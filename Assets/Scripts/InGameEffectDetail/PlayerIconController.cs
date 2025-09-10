@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerIconController : BaseIconController
 {
     [SerializeField] private CardEffectEventChannel playerReceivedEffectEventChannel;
+    [SerializeField] private GameObject sharedEffectDetailPanel;
     private void OnEnable()
     {
         playerReceivedEffectEventChannel.eventChannel += OnPlayerReceivedEffect;
@@ -64,5 +65,6 @@ public class PlayerIconController : BaseIconController
             }
         }
         createdIcon?.GetComponent<BaseEffectIcon>()?.Init(effect);
+        createdIcon?.GetComponent<BaseEffectIcon>()?.SetEffectDetailPanel(sharedEffectDetailPanel);
     }
 }
