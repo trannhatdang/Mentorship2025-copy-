@@ -8,6 +8,10 @@ public enum EmotionState
     Sorrow,
     Anger,
     Fear,
+    Euphoria, // Special state of Joy, not used in current implementation
+    Despair,   // Special state of Sorrow, not used in current implementation
+    Rage,     // Special state of Anger, not used in current implementation
+    Paranoia, // Special state of Fear, not used in current implementation
     None
 }
 public static class EmotionManager
