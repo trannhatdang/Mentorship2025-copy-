@@ -6,7 +6,8 @@ public class CombatCardDeckSO : ScriptableObject
 {
     [SerializeField] private List<CardBase> _combatCards;
     [SerializeField] private TotalCardDeckSO _totalCardDeckSO;
-    public int maxCardsBeforeCombat = 40;
+    [SerializeField] private VoidEventChannelSO _onChangeCardsInDeck;
+    public int MaxCardsInDeck = 40;
     public int DuplicateCardsLimit = 4;
 
     public List<CardBase> GetCombatCards()
@@ -16,9 +17,13 @@ public class CombatCardDeckSO : ScriptableObject
     }
     public bool AddCard(CardBase card)
     {
-        if (_combatCards.Count >= maxCardsBeforeCombat || CheckDupe(card)) return false;
+        if (_combatCards.Count >= MaxCardsInDeck || CheckDupe(card)) 
+	{
+		return false;
+	}
 
         _combatCards.Add(card);
+	_onChangeCardsInDeck?.RaiseEvent();
         return true;
     }
     public bool RemoveCard(CardBase card)
@@ -29,6 +34,7 @@ public class CombatCardDeckSO : ScriptableObject
 	}
 
 	_combatCards.Remove(card);
+	_onChangeCardsInDeck?.RaiseEvent();
 	return true;
     }
     public int GetCardCount(CardBase _in)
@@ -94,15 +100,15 @@ public class CombatCardDeckSO : ScriptableObject
 	temp = 0;
 	if(_duplicateDict.TryGetValue(card, out temp))
 	{
-		if(temp > 4)
+		if(temp >= 4)
 		{
-			return false;
+			return true;
 		}
-		return true;
+		return false;
 	}
 	else
 	{
-		return true;
+		return false;
 	}
     }
     // This function is called to choose 8 cards from total card deck before getting combat.

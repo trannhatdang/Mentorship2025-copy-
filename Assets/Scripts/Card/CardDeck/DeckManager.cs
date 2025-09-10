@@ -1,0 +1,93 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class DeckManager : MonoBehaviour
+{
+	public static DeckManager Instance {get; private set;}
+	[SerializeField] CombatCardDeckSO _activeCombatCardDeck;
+	[SerializeField] TotalCardDeckSO _totalCardDeck;
+	[SerializeField] AllCardsSO _allCards;
+
+	[SerializeField] List<CombatCardDeckSO> _combatCardDeckProfiles;
+	[SerializeField] List<CombatCardDeckSO> _combatCardDeckPresets;
+
+	void Awake()
+	{
+		if(Instance && Instance != this)
+		{
+			Destroy(this.gameObject);
+		}
+		Instance = this;
+
+
+		DontDestroyOnLoad(this.gameObject);
+	}
+	public int GetCardCountInActiveDeck(CardBase _card)
+	{
+		return _activeCombatCardDeck.GetCardCount(_card);
+	}
+	public int GetCardCountInInventory(CardBase _card)
+	{
+		return _totalCardDeck.GetCardCount(_card);
+	}
+	public int GetMaxCardDupe()
+	{
+		return _activeCombatCardDeck.DuplicateCardsLimit;
+	}
+	public int GetMaxNumCardsInDeck()
+	{
+		return _activeCombatCardDeck.MaxCardsInDeck;
+	}
+	public List<CardBase> GetAllCards()
+	{
+		List<CardBase> retval = new List<CardBase>();
+		List<CardBase> allCards = _allCards.GetAllCards();
+		foreach(CardBase card in allCards)
+		{
+			retval.Add(card);
+		}
+		return retval;
+	}
+	public List<CardBase> GetActiveDeck()
+	{
+		List<CardBase> retval = new List<CardBase>();
+		List<CardBase> activeDeck = _activeCombatCardDeck.GetCombatCards();
+		foreach(CardBase card in activeDeck)
+		{
+			retval.Add(card);
+		}
+		return retval;
+	}
+	public List<CardBase> Search(string input)
+	{
+		return _allCards.Search(input);
+	}
+
+	public bool AddCard(CardBase _card)
+	{
+		int currNum = _activeCombatCardDeck.GetCardCount(_card);
+		int inventoryNum = _totalCardDeck.GetCardCount(_card);
+		int maxNum = _activeCombatCardDeck.DuplicateCardsLimit;
+
+		if(currNum >= maxNum || currNum >= inventoryNum)
+		{
+			return false;
+		}
+
+		_activeCombatCardDeck.AddCard(_card);
+		return true;
+	}
+
+	public bool RemoveCard(CardBase _card)
+	{
+		int currNum = _activeCombatCardDeck.GetCardCount(_card);
+		if(currNum <= 0)
+		{
+			return false;
+		}
+
+		_activeCombatCardDeck.RemoveCard(_card);
+		return true;
+
+	}
+}

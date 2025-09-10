@@ -237,6 +237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5752951757143600249}
   - component: {fileID: 3521489679290620885}
+  - component: {fileID: 796135749039756835}
   m_Layer: 0
   m_Name: MenuCard
   m_TagString: Untagged
@@ -280,14 +281,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cardEnterEC: {fileID: 11400000, guid: 16a9fb3569d58c748baa563335bfd5f6, type: 2}
-  _cardExitEC: {fileID: 11400000, guid: 58434533769875f42b9869d2db697738, type: 2}
+  _menuCardChangeEC: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8327465396122451876}
   _emotionLayer: {fileID: 5522568668844473753}
   _nameText: {fileID: 3186088398793486347}
   _fpCostText: {fileID: 2730262811503607859}
-  InfoPanel: {fileID: 0}
+--- !u!114 &796135749039756835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2470470108506688540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d02256daf84175945ae1431389b4070a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _isAddition: 0
+  _changeCountTrigger: {fileID: 11400000, guid: 633f5eaec29b26f499eba1ce004c4761, type: 2}
 --- !u!1 &3557201350041115388
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,6 +674,7 @@ GameObject:
   - component: {fileID: 2679190747301529713}
   - component: {fileID: 8657170843611743813}
   - component: {fileID: 7750382770950668625}
+  - component: {fileID: 2365067966668858094}
   m_Layer: 3
   m_Name: CardBackground
   m_TagString: Untagged
@@ -740,3 +754,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: 10, y: 10, z: 10, w: 10}
   m_Softness: {x: 125, y: 66}
+--- !u!114 &2365067966668858094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122258947550026605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1

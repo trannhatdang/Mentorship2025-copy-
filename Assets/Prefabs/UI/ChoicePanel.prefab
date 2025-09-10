@@ -1601,7 +1601,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _hover: {fileID: 21300000, guid: 237e03c57b976b84aaacf4b2126e0dfb, type: 3}
   _cardContainer: {fileID: 4372393666146680543}
-  _combatCardDeckSO: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _mainPanel: {fileID: 8241280590020419976}
   _deckPanel: {fileID: 4112805055603935339}
   _menuCard: {fileID: 1687327992266252182}
@@ -2587,7 +2586,7 @@ MonoBehaviour:
   - {fileID: 8369082733881441180}
   _fpInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
   _discardPile: {fileID: 5398120129098953034}
-  _deck: {fileID: 922730413165290542}
+  _inGameDeck: {fileID: 922730413165290542}
   _cardsInDeck: []
   _cardsInHand: []
 --- !u!1 &8852336945733828809

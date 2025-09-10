@@ -5,9 +5,10 @@ using UnityEngine.UI;
 public class CardInvenInfo : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-	[SerializeField] CardInfoEventChannelSO _cardInfoEC;
+	[Header("Event Channels")]
+	[SerializeField] CardBaseEventChannelSO _onMenuCardBaseChange;
+	[SerializeField] CardBaseEventChannelSO _onChangeCardCountInDeck;
 	[SerializeField] VoidEventChannelSO _exitMenuCard;
-	[SerializeField] CardMaterialsSO _cardMaterials;
 
 	private Sprite _icon;
 	private string _name = "";
@@ -15,37 +16,55 @@ public class CardInvenInfo : MonoBehaviour
 	private string _effect = "";
 	private int _fpCost = 0;
 
+	[Header("UI")]
+	[SerializeField] CardMaterialsSO _cardMaterials;
 	[SerializeField] Image _img;
 	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _descriptText;
 	[SerializeField] TMP_Text _effectText;
 	[SerializeField] TMP_Text _fpCostText;
+	[SerializeField] TMP_Text _cardCountInDeckText;
+	[SerializeField] TMP_Text _cardCountInInventoryText;
 	[SerializeField] EmotionState _cardEmotion;
 
+	[Header("Misc")]
 	[SerializeField] GameObject _infoPanel;
 	[SerializeField] GameObject _cardImage;
 
 	void OnEnable()
 	{
-		_cardInfoEC.EventChannel += UpdateCardInfo;
+		_onMenuCardBaseChange.EventChannel += UpdateCard;
+		_onChangeCardCountInDeck.EventChannel += UpdateCard;
 		_exitMenuCard.EventChannel += Hide;
 	}
 
 	void OnDisable()
 	{
-		_cardInfoEC.EventChannel -= UpdateCardInfo;
+		_onMenuCardBaseChange.EventChannel -= UpdateCard;
+		_onChangeCardCountInDeck.EventChannel -= UpdateCard;
 		_exitMenuCard.EventChannel -= Hide;
 	}
 
-    void UpdateCardInfo(CardInfoSO input)
+	void Awake()
+	{
+		_infoPanel.SetActive(false);
+		_cardImage.SetActive(false);
+	}
+
+    void UpdateCard(CardBase card)
     {
-	_icon = input.cardIcon;
-	_name = input.cardName;
-	_descript = input.cardDescription;
-	_effect = input.cardEffectDescription;
-	_fpCost = input.fpCost;
-	_cardEmotion = input.emotionChange;
+	if(!card) return;
+	CardInfoSO _cardInfo = card.GetCardInfo();
+
+	_icon = _cardInfo.cardIcon;
+	_name = _cardInfo.cardName;
+	_descript = _cardInfo.cardDescription;
+	_effect = _cardInfo.cardEffectDescription;
+	_fpCost = _cardInfo.fpCost;
+	_cardEmotion = _cardInfo.emotionChange;
+	_cardCountInDeckText.text = "In Deck: " + DeckManager.Instance?.GetCardCountInActiveDeck(card).ToString() + "/" + DeckManager.Instance?.GetMaxCardDupe().ToString();
+	_cardCountInInventoryText.text = "In Inventory: " + DeckManager.Instance?.GetCardCountInInventory(card).ToString();
 
 	UpdatePanel();
 	Show();
@@ -70,6 +89,7 @@ public class CardInvenInfo : MonoBehaviour
 	_descriptText.text = _descript;
 	_effectText.text = _effect;
 	_fpCostText.text = _fpCost.ToString();
+
 	switch(_cardEmotion)
 	{
 		case EmotionState.Joy:

@@ -18,7 +18,7 @@ public class CardContainer : MonoBehaviour
     [SerializeField] protected FPInforSO _fpInforSO;
     [Header("Discard Pile & Deck")]
     [SerializeField] protected DiscardPile _discardPile;
-    [SerializeField] protected Deck _deck;
+    [SerializeField] protected InGameDeck _inGameDeck;
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
 
@@ -58,7 +58,7 @@ public class CardContainer : MonoBehaviour
 
 		return ans;
 	    }
-	    set 
+	    private set 
 	    {;}
     }
     public bool CanDrawCard { get; set; } = true;
@@ -218,7 +218,7 @@ public class CardContainer : MonoBehaviour
 
         foreach (var card in _combatCards)
         {
-            GameObject cardInstance = Instantiate(card.gameObject, _deck.gameObject.transform);
+            GameObject cardInstance = Instantiate(card.gameObject, _inGameDeck.gameObject.transform);
             cardInstance.SetActive(false);
             var newCard = cardInstance.GetComponent<CardBase>();
             newCard.SetCardContainer(this);
@@ -229,7 +229,7 @@ public class CardContainer : MonoBehaviour
     async UniTask ShuffleDiscardPileBackToDeck()
     {
 	List<CardBase> _discardList = _discardPile.CardList;
-	RectTransform rect = _deck.gameObject.transform as RectTransform;
+	RectTransform rect = _inGameDeck.gameObject.transform as RectTransform;
 	foreach(var card in _discardList)
 	{
 		_cardsInDeck.Add(card);

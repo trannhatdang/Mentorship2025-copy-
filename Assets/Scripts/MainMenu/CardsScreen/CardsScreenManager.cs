@@ -4,7 +4,7 @@ namespace CardsScreen
 {
 	public enum CardsScreenTabs
 	{
-		addCardTab,
+		inventoryTab,
 		cardInfoTab
 	}
 	public class CardsScreenManager : MonoBehaviour
@@ -16,7 +16,7 @@ namespace CardsScreen
 		{
 			switch(tab)
 			{
-				case CardsScreenTabs.addCardTab:
+				case CardsScreenTabs.inventoryTab:
 					_addCardTab.SetActive(true);
 					_cardInfoTab.SetActive(false);
 					break;

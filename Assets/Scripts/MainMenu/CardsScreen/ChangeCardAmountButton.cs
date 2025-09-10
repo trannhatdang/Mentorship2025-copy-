@@ -5,16 +5,16 @@ public class ChangeCardAmountButton : MonoBehaviour
 {
 	[SerializeField] bool _isAddition = true;
 	[SerializeField] CardBaseEventChannelSO _cardChangeEC;
-	[SerializeField] DeckSetupManager _manager;
+	[SerializeField] CardBaseEventChannelSO _onCardChangeCount;
 	private Button _btn;
 	private CardBase _card;
 
-	void OnEnable()
+	void Awake()
 	{
 		_cardChangeEC.EventChannel += changeCard;
 	}
 
-	void OnDisable()
+	void OnDestroy()
 	{
 		_cardChangeEC.EventChannel -= changeCard;
 
@@ -40,11 +40,14 @@ public class ChangeCardAmountButton : MonoBehaviour
 
 	void addCard()
 	{
-		_manager.AddCard(_card);
+		Debug.Log(_card.name);
+		DeckManager.Instance.AddCard(_card);
+		_onCardChangeCount.RaiseEvent(_card);
 	}
 
 	void removeCard()
 	{
-		_manager.RemoveCard(_card);
+		DeckManager.Instance.RemoveCard(_card);
+		_onCardChangeCount.RaiseEvent(_card);
 	}
 }

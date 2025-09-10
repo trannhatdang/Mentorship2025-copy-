@@ -5,46 +5,36 @@ using System.Linq;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler
 {
-	[SerializeField] CardInfoEventChannelSO _cardEnterEC;
-	[SerializeField] VoidEventChannelSO _cardExitEC;
-	[SerializeField] CardBaseEventChannelSO _cardChangeEC;
+	[SerializeField] CardBaseEventChannelSO _menuCardChangeEC;
 	[SerializeField] CardMaterialsSO _cardMaterials;
-
-	private bool _initialized = false;
-	private CardInfoSO _cardInfo;
 
 	[SerializeField] Image _img;
 	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _fpCostText;
 
-	[SerializeField] CardBase _card;
+	public CardBase card {get; private set;}
+
+	private bool _initialized = false;
+	private CardInfoSO _cardInfo;
+	private Outline _outline;
 
 	void Start()
 	{
-		List<Transform> children = GetComponentsInChildren<Transform>().ToList();
-
-		if(_initialized) return;
-		foreach(var child in children)
-		{
-			if(child == this.gameObject.transform) 
-			{
-				continue;
-			}
-			child.gameObject.SetActive(false);
-		}
+		_outline = GetComponentInChildren<Outline>();
+		_outline.enabled = false;
 	}
 
 	public void SetParams(CardInfoSO CardInfo, CardBase _inCard = null)
 	{
+		_initialized = false;
 		if(_inCard)
 		{
-			_card = _inCard;
+			card = _inCard;
 		}
 
-		_initialized = true;
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
 
@@ -76,18 +66,29 @@ public class MenuCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 			default:
 				break;
 		}
+		_initialized = true;
+	}
+
+	public void OnPointerClick(PointerEventData eventData)
+	{
+		if(!_initialized) return;
+		//_menuCardEnterEC?.RaiseEvent(_cardInfo);
+		_menuCardChangeEC?.RaiseEvent(card);
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		if(!_initialized) return;
-		_cardEnterEC?.RaiseEvent(_cardInfo);
-		_cardChangeEC?.RaiseEvent(_card);
+		if(_outline)
+		{
+			_outline.enabled = true;
+		}
 	}
 
-	public void OnPointerExit(PointerEventData eventData_)
+	public void OnPointerExit(PointerEventData eventData)
 	{
-		if(!_initialized) return;
-		_cardExitEC?.RaiseEvent();
+		if(_outline)
+		{
+			_outline.enabled = false;
+		}
 	}
 }

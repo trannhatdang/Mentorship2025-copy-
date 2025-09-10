@@ -3,15 +3,16 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 
-public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class InGameDeck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
 	[SerializeField] Sprite _hover;
 	[SerializeField] CardContainer _cardContainer;
-	[SerializeField] CombatCardDeckSO _combatCardDeckSO;
 	[SerializeField] GameObject _mainPanel;
 	[SerializeField] GameObject _deckPanel;
 	[SerializeField] GameObject _menuCard;
+
 	[Header("Event Channels")]
+
 	[SerializeField] VoidEventChannelSO _playerBeginTurn;
 	[SerializeField] VoidEventChannelSO _playerEndTurn;
 	private bool _clickable = false;
@@ -33,7 +34,7 @@ public class Deck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IP
 	}
 	void Start()
 	{
-		_maxNum = _combatCardDeckSO.maxCardsBeforeCombat;
+		_maxNum = DeckManager.Instance.GetMaxNumCardsInDeck();
 		_img = GetComponent<Image>();
 		_normal = _img.sprite;
 

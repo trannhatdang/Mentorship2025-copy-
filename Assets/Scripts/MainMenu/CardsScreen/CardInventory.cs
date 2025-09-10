@@ -1,27 +1,64 @@
-using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
-using DG.Tweening;
+using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using TMPro;
 
-public class CardInventory : MonoBehaviour
+public class CardInventory : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-	[SerializeField] private GameObject _menuCard;
-	[SerializeField] private CombatCardDeckSO _cardDeck;
-	
-	void Start()
-	{
-		List<CardBase> _list = _cardDeck.GetCombatCards();
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] TMP_InputField _inputField;
+    [SerializeField] GameObject _resultCard;
+    [SerializeField] BoolEventChannelSO _enterExitCardInventory;
+    List<CardBase> _cardsToDisplay = new List<CardBase>();
+    List<MenuCard> _cardsDisplaying = new List<MenuCard>();
+    void OnEnable()
+    {
+	_inputField.onValueChanged.AddListener(onValueChange);
+    }
 
-		foreach(CardBase card in _list)
-		{
-			GameObject gb = Instantiate(_menuCard, this.transform);
-			gb.GetComponent<MenuCard>().SetParams(card.GetCardInfo());
-		}
+    void Start()
+    {
+	List<CardBase> _allCards = DeckManager.Instance.GetAllCards();
+	foreach(CardBase card in _allCards)
+	{
+		GameObject gb = Instantiate(_resultCard, transform);
+		_cardsDisplaying.Add(gb.GetComponentInChildren<MenuCard>());
+		_cardsDisplaying[_cardsDisplaying.Count-1].SetParams(card.GetCardInfo(), card);
+		gb.GetComponentInChildren<TMP_Text>().text = card.name;
+	}
+	_resultCard.SetActive(false);
+    }
+
+    void onValueChange(string input)
+    {
+	_cardsToDisplay = DeckManager.Instance.Search(input);
+
+	if(_cardsToDisplay == null) return;
+
+	int i = 0;
+	for(i = 0; i < _cardsToDisplay.Count; ++i)
+	{
+		_cardsDisplaying[i].SetParams(_cardsToDisplay[i].GetCardInfo(), _cardsToDisplay[i]);
+		_cardsDisplaying[i].gameObject.transform.parent.GetComponentInChildren<TMP_Text>().text = _cardsToDisplay[i].name;
+		_cardsDisplaying[i].gameObject.transform.parent.gameObject.SetActive(true);
 	}
 
-	void UpdatePanel()
+	for(; i < _cardsDisplaying.Count; ++i)
 	{
-
+		_cardsDisplaying[i].gameObject.transform.parent.gameObject.SetActive(false);
 	}
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+	_enterExitCardInventory.RaiseEvent(true);
+    }
+    public void OnPointerExit(PointerEventData eventData)
+    {
+	_enterExitCardInventory.RaiseEvent(false);
+    }
+
+
+
 }
