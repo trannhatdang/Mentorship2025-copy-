@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SorrowEmotion : EmotionBase
 {
-    private float _sharedDamRatio = 30f; // Share 50% of the damage taken to the opponent.
+    protected float _sharedDamRatio = 30f; // Share 50% of the damage taken to the opponent.
                                          // [SerializeField] private CharStatSO _charStatSO;
                                          // private float _defAmount = 7f; // Amount of defense to increase each turn
     [SerializeField] private PlayableListInforSO _playableListInforSO;
