@@ -29,7 +29,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     protected RectTransform cardSlot;
     protected CardContainer cardContainer;
 
-    public bool Interactable {get; private set;}
+    public bool Interactable { get; private set; }
 
     // Constructor to initialize the card with its information
     public CardBase(CardInfoSO cardInfo)
@@ -40,7 +40,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     protected virtual void Awake()
     {
         thisCardUI = GetComponent<CardUIBase>();
-	Interactable = true;
+        Interactable = true;
     }
     protected virtual void Start()
     {
@@ -50,18 +50,18 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     protected virtual void OnEnable()
     {
         onUseCardUIEventChannel.EventChannel += PlayCardSelectSFX;
-	setCardInteractableEventChannel.EventChannel += SetInteractable;
+        setCardInteractableEventChannel.EventChannel += SetInteractable;
     }
     protected virtual void OnDisable()
     {
         CardDetailPopupManager.Instance?.HideCardDetail();
         onUseCardUIEventChannel.EventChannel -= PlayCardSelectSFX;
-	setCardInteractableEventChannel.EventChannel -= SetInteractable;
+        setCardInteractableEventChannel.EventChannel -= SetInteractable;
     }
 
     public void SetInteractable(bool val)
     {
-	Interactable = val;
+        Interactable = val;
     }
     public void SetCardContainer(CardContainer container)
     {
@@ -70,103 +70,103 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     public void SetCardSlot(RectTransform slot)
     {
         cardSlot = slot;
-	transform.SetParent(slot);
+        transform.SetParent(slot);
         AlignToSlot();
     }
     public void AlignToSlot()
     {
-	RectTransform rect = transform as RectTransform;
-        if(Vector3.Distance(rect.position, cardSlot.position) <= 0.01f) 
-	{
-		return;
-	}
+        RectTransform rect = transform as RectTransform;
+        if (Vector3.Distance(rect.position, cardSlot.position) <= 0.01f)
+        {
+            return;
+        }
 
-	setCardInteractableEventChannel.RaiseEvent(false);
+        setCardInteractableEventChannel.RaiseEvent(false);
         // Move anim.
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
 
         // Rotate anim.
         float rotateAngle = 30f;
-        if (rect.position.x - cardSlot.position.x > 0) 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
-	}
-        else 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
-	}
+        if (rect.position.x - cardSlot.position.x > 0)
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+        }
+        else
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+        }
 
         rect.DOLocalRotate(Vector3.zero, 0.25f)
-		.OnComplete(() =>
-		{
-		    rect.localRotation = Quaternion.Euler(0, 0, 0);
-		    setCardInteractableEventChannel.RaiseEvent(true);
-		});
+        .OnComplete(() =>
+        {
+            rect.localRotation = Quaternion.Euler(0, 0, 0);
+            setCardInteractableEventChannel.RaiseEvent(true);
+        });
     }
     public void AlignToDeck(RectTransform deck)
     {
-	setCardInteractableEventChannel.RaiseEvent(false);
-	RectTransform rect = transform as RectTransform;
-	SetCardSlot(deck);
+        setCardInteractableEventChannel.RaiseEvent(false);
+        RectTransform rect = transform as RectTransform;
+        SetCardSlot(deck);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(deck.position), .15f).SetEase(Ease.InOutQuad);
 
         // Rotate anim.
         float rotateAngle = 30f;
-        if (rect.position.x - cardSlot.position.x > 0) 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
-	}
-        else 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
-	}
+        if (rect.position.x - cardSlot.position.x > 0)
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+        }
+        else
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+        }
 
-        rect.DOLocalRotate(Vector3.zero, 0.15f/2)
-		.OnComplete(() =>
-		{
-		    rect.localRotation = Quaternion.Euler(0, 0, 0);
-		});
+        rect.DOLocalRotate(Vector3.zero, 0.15f / 2)
+        .OnComplete(() =>
+        {
+            rect.localRotation = Quaternion.Euler(0, 0, 0);
+        });
 
-	rect.localScale = Vector3.zero;
+        rect.localScale = Vector3.zero;
 
-	rect.DOScale(Vector3.one, .15f/2).
-		OnComplete(() =>
-		{
-			rect.DOScale(Vector3.zero, .15f/2).
-				OnComplete(() =>
-				{
-					rect.gameObject.SetActive(false);
-					rect.localScale = Vector3.one;
-				});
-		});
-	setCardInteractableEventChannel.RaiseEvent(true);
+        rect.DOScale(Vector3.one, .15f / 2).
+            OnComplete(() =>
+            {
+                rect.DOScale(Vector3.zero, .15f / 2).
+                    OnComplete(() =>
+                    {
+                        rect.gameObject.SetActive(false);
+                        rect.localScale = Vector3.one;
+                    });
+            });
+        setCardInteractableEventChannel.RaiseEvent(true);
     }
     public void AlignToDiscard(RectTransform discard)
     {
-	setCardInteractableEventChannel.RaiseEvent(false);
-	RectTransform rect = transform as RectTransform;
-	SetCardSlot(discard);
+        setCardInteractableEventChannel.RaiseEvent(false);
+        RectTransform rect = transform as RectTransform;
+        SetCardSlot(discard);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(discard.position), .25f).SetEase(Ease.InOutQuad);
 
         // Rotate anim.
         float rotateAngle = 30f;
-        if (rect.position.x - cardSlot.position.x > 0) 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
-	}
-        else 
-	{
-		transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
-	}
+        if (rect.position.x - cardSlot.position.x > 0)
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, rotateAngle);
+        }
+        else
+        {
+            transform.localRotation = Quaternion.Euler(0, 0, -rotateAngle);
+        }
 
 
-	rect.DOScale(Vector3.zero, .25f).
-		OnComplete(() =>
-		{
-			rect.gameObject.SetActive(false);
-			rect.localScale = Vector3.one;
-			setCardInteractableEventChannel.RaiseEvent(true);
-		});
+        rect.DOScale(Vector3.zero, .25f).
+            OnComplete(() =>
+            {
+                rect.gameObject.SetActive(false);
+                rect.localScale = Vector3.one;
+                setCardInteractableEventChannel.RaiseEvent(true);
+            });
 
     }
     public void PlayCardSelectSFX()
@@ -189,18 +189,17 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     }
     public CardInfoSO GetCardInfo()
     {
-	    return this.cardInfo;
+        return this.cardInfo;
     }
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
-
-    bool OnUseCard()
+    public bool OnUseCard()
     {
-	if(!Interactable) 
-	{
-		return false;
-	}
+        if (!Interactable)
+        {
+            return false;
+        }
 
         // Implement the effect logic for BirthdayPresent here
         // Check if the current fp is enough to use this card
@@ -214,12 +213,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             return false; // Not enough FP to apply the effect
         }
 
-	setCardInteractableEventChannel.RaiseEvent(false);
+        setCardInteractableEventChannel.RaiseEvent(false);
         // Prevent drawing new cards while this card is being used.
-        if (cardContainer != null) 
-	{
-		cardContainer.CanDrawCard = false;
-	}
+        if (cardContainer != null)
+        {
+            cardContainer.CanDrawCard = false;
+        }
 
         UpdateCardUIEvent.ReduceCurNum();
 
@@ -232,53 +231,55 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 // After the click effect is done, apply the card effect
                 GetEffect();
-                if (cardContainer != null) 
-		{
-			cardContainer.CanDrawCard = true; 
-		}
-		setCardInteractableEventChannel.RaiseEvent(true);
+                if (cardContainer != null)
+                {
+                    cardContainer.CanDrawCard = true;
+                }
+                setCardInteractableEventChannel.RaiseEvent(true);
+                // Inactive card.
+                thisCardUI.OnUseCard();
             });
 
-	if(!ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>())
-	{
-		setCardInteractableEventChannel.RaiseEvent(true);
-	}
+        if (!ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>())
+        {
+            setCardInteractableEventChannel.RaiseEvent(true);
+        }
 
         // Inactive card.
-        thisCardUI.OnUseCard();
-	return true;
+        // thisCardUI.OnUseCard();
+        return true;
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-	if(!Interactable) 
-	{
-		return;
-	}
+        if (!Interactable)
+        {
+            return;
+        }
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-	if(!Interactable) 
-	{
-		return;
-	}
+        if (!Interactable)
+        {
+            return;
+        }
 
-	RectTransform rectTransform = transform as RectTransform;
-	rectTransform.position += (Vector3)eventData.delta;
+        RectTransform rectTransform = transform as RectTransform;
+        rectTransform.position += (Vector3)eventData.delta;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-	if(!Interactable) 
-	{
-		return;
-	}
-	
-	if(!OnUseCard())
-	{
-		AlignToSlot();
-	}
+        if (!Interactable)
+        {
+            return;
+        }
+
+        if (!OnUseCard())
+        {
+            AlignToSlot();
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)

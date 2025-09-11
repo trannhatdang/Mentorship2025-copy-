@@ -3,12 +3,10 @@ using UnityEngine;
 
 public class TestOPM : MonoBehaviour
 {
-    public GameObject reward;
+    public CardBase card;
     public void test()
     {
-        reward = Instantiate(reward);
-        reward.gameObject.SetActive(false);
-        RewardEvent.RaiseEvent(reward, true);
+        card.OnUseCard();
     }
     
 }

@@ -33,7 +33,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // CheckFPStatus(); // Check the FP status when the card UI is enabled
         playableListInforSO.player.fPInforSO.OnEndChangeFPEvent += CheckFPStatus;
-	_cardBase = this.gameObject.GetComponent<CardBase>();
+        _cardBase = this.gameObject.GetComponent<CardBase>();
     }
     protected virtual void OnDestroy()
     {
@@ -93,7 +93,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             cardShortDescriptionText.text = cardInfo.shortDescription;
         }
         _originalScale = transform.localScale;
-	_cardBase = this.gameObject.GetComponent<CardBase>();
+        _cardBase = this.gameObject.GetComponent<CardBase>();
     }
 
     /* 
@@ -109,53 +109,53 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         // Handle mouse enter event, e.g., show hover UI with card details
         // Debug.Log("Mouse entered card: " + cardInfo.cardName);
-	
-	if(!_cardBase.Interactable)
-	{
-		return;
-	}
-	_showingDetail = true;
-	transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
+
+        if (!_cardBase.Interactable)
+        {
+            return;
+        }
+        _showingDetail = true;
+        transform.DOScale(new Vector3(_originalScale.x * 1.1f, _originalScale.y * 1.1f, _originalScale.z), 0.2f).SetEase(Ease.OutBack); // Scale up the card
     }
 
     public void OnPointerMove(PointerEventData eventData)
     {
-	if(!_cardBase.Interactable)
-	{
-		return;
-	}
+        if (!_cardBase.Interactable)
+        {
+            return;
+        }
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
-	    return;
+            return;
         }
 
-	if(_showingDetail)
-	{
-		Vector3 offset = new Vector3(0, 155f, 0);
-		CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (Vector3)eventData.position + offset); // Show card detail popup
-	}
+        if (_showingDetail)
+        {
+            Vector3 offset = new Vector3(0, 155f, 0);
+            CardDetailPopupManager.Instance.ShowCardDetail(cardInfo, (Vector3)eventData.position + offset); // Show card detail popup
+        }
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         // Handle mouse exit event, e.g., hide hover UI
         // Debug.Log("Mouse exited card: " + cardInfo.cardName);
-	_showingDetail = false;
-	if(!_cardBase.Interactable)
-	{
-		return;
-	}
+        _showingDetail = false;
+        if (!_cardBase.Interactable)
+        {
+            return;
+        }
 
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
         }
-	else
-	{
-		CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
-	}
-	transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
+        else
+        {
+            CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+        }
+        transform.DOScale(_originalScale, 0.2f).SetEase(Ease.OutBack); // Scale down the card
 
     }
 
@@ -166,20 +166,20 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnDrag(PointerEventData eventData)
     {
-	_showingDetail = false;
-	if(!_cardBase.Interactable)
-	{
-		return;
-	}
+        _showingDetail = false;
+        if (!_cardBase.Interactable)
+        {
+            return;
+        }
 
         if (CardDetailPopupManager.Instance == null)
         {
             Debug.LogWarning("CardDetailPopupManager instance is not available.");
         }
-	else
-	{
-		CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
-	}
+        else
+        {
+            CardDetailPopupManager.Instance.HideCardDetail(); // Hide card detail popup
+        }
     }
 
     public void OnEndDrag(PointerEventData eventData)
