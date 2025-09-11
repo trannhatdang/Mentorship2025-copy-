@@ -95,6 +95,28 @@ public class SynergyManager : MonoBehaviour
     {
         try
         {
+            // Check if the total cards are greater than 3 to change to special emotion
+            if (cards.Count > 3)
+            {
+                switch (emotion)
+                {
+                    case EmotionState.Anger:
+                        // playableListInforSO.player.cardEffectController.AddEffect()
+                        break;
+                    case EmotionState.Fear:
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Paranoia);
+                        break;
+                    case EmotionState.Joy:
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Euphoria);
+                        break;
+                    case EmotionState.Sorrow:
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Despair);
+                        break;
+                    default:
+                        Debug.LogWarning("No special emotion for this state");
+                        break;
+                }
+            }
             // For all emotion synergies, reduce FP cost by half of total FP cost of all cards
             int totalFPCost = 0;
             foreach (var card in cards)
