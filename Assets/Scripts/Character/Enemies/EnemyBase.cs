@@ -79,6 +79,12 @@ public class EnemyBase : CharacterBase
             case SpecialEffectType.EmotionExchange:
                 // emotion exchange is handled in the MirrorOfSoul card directly
                 break;
+            case SpecialEffectType.LoopBounceBackDmgWithHeal:
+                ReceiveBounceBackDamage(effect.value);
+                break;
+            case SpecialEffectType.ReduceHP:
+                hpInforSO.OnChangeHPEvent?.Invoke(-effect.value);
+                break;
             default:
                 break;
         }
