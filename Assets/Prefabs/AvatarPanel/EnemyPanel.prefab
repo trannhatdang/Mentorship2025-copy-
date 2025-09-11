@@ -1676,6 +1676,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3337198440063964792}
   - component: {fileID: 6453792486501088415}
+  - component: {fileID: 2121027676398061935}
   m_Layer: 5
   m_Name: Icon Container
   m_TagString: Untagged
@@ -1727,6 +1728,24 @@ MonoBehaviour:
   m_Spacing: {x: 5, y: 5}
   m_Constraint: 0
   m_ConstraintCount: 2
+--- !u!114 &2121027676398061935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9064946962082862259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ce0900fc7c08274db83373438128410, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  joyIcon: {fileID: 8782531266300615845, guid: c699943eda938d94c8272efe265397c5, type: 3}
+  angerIcon: {fileID: 850237473367132447, guid: 8700a4c6f718d444694c474fd298d1a0, type: 3}
+  sorrowIcon: {fileID: 5054253083837594656, guid: 45f18bac97423404ab354339551569b6, type: 3}
+  fearIcon: {fileID: 5501501585322947121, guid: 28108be8b9a6be2488ae0a63b45d3985, type: 3}
+  enemyReceivedEffectEventChannel: {fileID: 11400000, guid: 92d249eb8c43667478abf5dd3aca61bd, type: 2}
+  sharedEffectDetailPanel: {fileID: 625747750540776227}
 --- !u!1001 &1348071237386436414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1943,6 +1962,11 @@ PrefabInstance:
 --- !u!224 &132310607750256965 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1397031150919001723, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
+  m_PrefabInstance: {fileID: 1348071237386436414}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &625747750540776227 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1880910242350197789, guid: 90bd578347611714cb24cd1e32834df8, type: 3}
   m_PrefabInstance: {fileID: 1348071237386436414}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7026789259239493943

@@ -1484,6 +1484,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5346884830243221476, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: sharedEffectDetailPanel
+      value: 
+      objectReference: {fileID: 420895934}
     - target: {fileID: 5497439354892441111, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1960,6 +1964,11 @@ RectTransform:
 --- !u!224 &420895933 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5824343974469830344, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+  m_PrefabInstance: {fileID: 420895931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &420895934 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8416749115053173331, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
   m_PrefabInstance: {fileID: 420895931}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &523656886
