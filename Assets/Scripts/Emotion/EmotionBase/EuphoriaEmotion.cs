@@ -22,4 +22,11 @@ public class EuphoriaEmotion : JoyEmotion
         }
         await base.RegisterEffect();
     }
+    public async override UniTask UnregisterEffect()
+    {
+        Player currentPlayer = emotionHandler.GetCharacter() as Player;
+        currentPlayer.cardEffectController.AddEffect(new StatBoost(CharStat.DEF, -50, BoostType.Percentage, 2, true, true));
+        currentPlayer.cardEffectController.AddEffect(new EmotionLock(EmotionState.Neutral, 1));
+        await base.UnregisterEffect();
+    }
 }

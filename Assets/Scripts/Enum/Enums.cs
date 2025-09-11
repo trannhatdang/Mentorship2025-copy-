@@ -7,8 +7,11 @@ public enum SpecialEffectType
     EmotionExchange,
     EnemyBackToNeutral,
     BounceBackDmg,
+    LoopBounceBackDmgWithHeal,
     RevertPlayerHPAndEmotion,
-    EmotionLock
+    EmotionLock,
+    ReduceHP,
+    HealFromAttack
 }
 
 public enum BoostType

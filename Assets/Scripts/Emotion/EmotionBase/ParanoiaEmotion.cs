@@ -13,5 +13,8 @@ public class ParanoiaEmotion : FearEmotion
     {
         await base.UnregisterEffect();
         _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
+        Player currentPlayer = emotionHandler.GetCharacter() as Player;
+        currentPlayer.cardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, 1, 0, BoostType.Flat, true, true));
+        currentPlayer.cardEffectController.AddEffect(new EmotionLock(EmotionState.Neutral, 1));
     }
 }
