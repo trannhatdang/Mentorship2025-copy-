@@ -96,21 +96,21 @@ public class SynergyManager : MonoBehaviour
         try
         {
             // Check if the total cards are greater than 3 to change to special emotion
-            if (cards.Count > 3)
+            if (cards.Count >= 3)
             {
                 switch (emotion)
                 {
                     case EmotionState.Anger:
-                        // playableListInforSO.player.cardEffectController.AddEffect()
+                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Rage, 2));
                         break;
                     case EmotionState.Fear:
-                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Paranoia);
+                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Paranoia, 2));
                         break;
                     case EmotionState.Joy:
-                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Euphoria);
+                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Euphoria, 2));
                         break;
                     case EmotionState.Sorrow:
-                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Despair);
+                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Despair, 2));
                         break;
                     default:
                         Debug.LogWarning("No special emotion for this state");
