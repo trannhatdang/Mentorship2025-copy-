@@ -25,7 +25,6 @@ public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 	{
 		if(_playerInven.Contains(card))
 		{
-			Debug.Log(card.name);
 			GameObject gb = Instantiate(_resultCard, transform);
 			_cardsDisplaying.Add(gb.GetComponentInChildren<MenuCard>());
 			_cardsDisplaying[_cardsDisplaying.Count-1].SetParams(card);

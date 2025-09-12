@@ -20,7 +20,10 @@ public class DeckManager : MonoBehaviour
 		{
 			Destroy(this.gameObject);
 		}
-		Instance = this;
+		else
+		{
+			Instance = this;
+		}
 
 
 		DontDestroyOnLoad(this.gameObject);

@@ -11,6 +11,7 @@ public class InventoryView : MonoBehaviour
 	void OnEnable()
 	{
 		SceneManager.sceneLoaded += OnSceneLoaded;
+		initPanel();
 	}
 	void OnDisable()
 	{
@@ -18,7 +19,6 @@ public class InventoryView : MonoBehaviour
 	}
 	void Start()
 	{
-		initPanel();
 	}
 
 	void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -28,6 +28,7 @@ public class InventoryView : MonoBehaviour
 
 	void initPanel()
 	{
+		_menuCards.Clear();
 		List<CardBase> _playerInven = DeckManager.Instance.GetPlayerInventory();
 		List<CardBase> _allCards = DeckManager.Instance.GetAllCards();
 

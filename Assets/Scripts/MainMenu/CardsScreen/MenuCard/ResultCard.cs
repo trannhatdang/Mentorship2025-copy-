@@ -4,11 +4,7 @@ using UnityEngine.EventSystems;
 public class ResultCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private MenuCard _menuCard;
-    void Start()
-    {
-	_menuCard = GetComponentInChildren<MenuCard>();
-    }
+    [SerializeField] private MenuCard _menuCard;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
