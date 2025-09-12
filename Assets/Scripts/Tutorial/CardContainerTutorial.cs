@@ -28,11 +28,4 @@ public class CardContainerTutorial : CardContainer
 			_cardsInDeck.Add(newCard);
 		}
 	}
-	protected override void OnPlayerBeginTurn()
-	{
-		for(int i = 0; i < 4; ++i)
-		{
-			DrawCard();
-		}
-	}
 }

@@ -59,10 +59,8 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
 
     [Header("Tutorial")]
-    [SerializeField] CardContainerTutorial _cardContainer;
+    [SerializeField] CardContainer _cardContainer;
     [SerializeField] TutorialNode _currNode;
-    [SerializeField] GameObject _drawButton;
-    public int DrawCount {get; set;} = 0;
     public static TutorialManager instance {get; private set;}
 
     private void OnEnable()
@@ -117,7 +115,6 @@ public class TutorialManager : MonoBehaviour
         }
 	if(_playableListInfor.GetCurrentPlayable() is Player && _currNode)
 	{
-		_drawButton.SetActive(_currNode.EnableDrawThisTurn);
 		_currNode = await _currNode.StartTutorialNode();
 	}
 

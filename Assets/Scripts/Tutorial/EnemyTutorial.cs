@@ -25,7 +25,7 @@ public class EnemyTutorial : EnemyBase
     }
     // Update is called once per frame
 
-    public override void TurnBeginSkill()
+    protected override void TurnBeginSkill()
     {
         if (cardEffectController.CheckStun())
         {
@@ -60,7 +60,6 @@ public class EnemyTutorial : EnemyBase
             Debug.LogWarning("EnemyTutorial: Stunned, cannot attack.");
             return;
         }
-        
         base.HandleAtkRequest();
     }
 }

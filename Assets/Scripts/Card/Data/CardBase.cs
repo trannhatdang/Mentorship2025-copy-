@@ -24,6 +24,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     [SerializeField] protected PlayableListInforSO playableListInforSO;
     [SerializeField] protected VoidEventChannelSO onUseCardUIEventChannel; // Event channel for card usage
     [SerializeField] protected BoolEventChannelSO setCardInteractableEventChannel;
+    [SerializeField] protected CardBaseEventChannelSO onUseCardEventChannel;
 
     protected CardUIBase thisCardUI;
     protected RectTransform cardSlot;
@@ -244,6 +245,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         {
             setCardInteractableEventChannel.RaiseEvent(true);
         }
+	onUseCardEventChannel.RaiseEvent(this);
 
         // Inactive card.
         // thisCardUI.OnUseCard();

@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3751886258134924941}
-  - component: {fileID: 5580097912723017299}
   - component: {fileID: 8475928665807060510}
+  - component: {fileID: 5580097912723017299}
   - component: {fileID: 7362281863819198343}
   m_Layer: 0
   m_Name: PushedTooFar
@@ -39,6 +39,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 280, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8475928665807060510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184129421132846801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2cd49e6ec879b54bbcdcc37511a42c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
+  cardInfo: {fileID: 11400000, guid: ddc7a414abddacd4cbb6441afaae75dc, type: 2}
+  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
+  setCardInteractableEventChannel: {fileID: 11400000, guid: 8960c9381dd50c6488f2495c298f40d0, type: 2}
+  onUseCardEventChannel: {fileID: 11400000, guid: 2f446fa1d423a50479813c8b13df227c, type: 2}
 --- !u!114 &5580097912723017299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57,23 +75,6 @@ MonoBehaviour:
   cardShortDescriptionText: {fileID: 7077827801330102954}
   _notEnoughFPUI: {fileID: 6989935378276730571}
   cardFpText: {fileID: 1057056189913471407}
---- !u!114 &8475928665807060510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 184129421132846801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2cd49e6ec879b54bbcdcc37511a42c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playAudioEventChannel: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
-  cardInfo: {fileID: 11400000, guid: ddc7a414abddacd4cbb6441afaae75dc, type: 2}
-  playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
-  onUseCardUIEventChannel: {fileID: 11400000, guid: 136acecf7b173514485434307b19265f, type: 2}
-  setCardInteractableEventChannel: {fileID: 11400000, guid: 8960c9381dd50c6488f2495c298f40d0, type: 2}
 --- !u!114 &7362281863819198343
 MonoBehaviour:
   m_ObjectHideFlags: 0

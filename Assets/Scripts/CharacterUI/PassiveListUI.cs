@@ -38,7 +38,15 @@ public class PassiveListUI : MonoBehaviour
 
     public void SetPassive(string name, bool val, int counter = 0)
     {
-	    if(_passives.TryGetValue(name, out PassiveUI value))
+	    if(name == "all")
+	    {
+		foreach(var child in list)
+		{
+			child.SetActive(val, counter);
+		}
+		return;
+	    }
+	    else if(_passives.TryGetValue(name, out PassiveUI value))
 	    {
 		value.SetActive(val, counter);
 		return;

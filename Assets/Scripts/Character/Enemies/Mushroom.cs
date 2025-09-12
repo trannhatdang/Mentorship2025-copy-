@@ -9,8 +9,10 @@ public class Mushroom : EnemyBase
 	private int _currTurn = 0;
 	private int _turnsInSorrow = 0;
 	private int _turnsInDespair = 0;
+
+	private float _damageThisTurn = 0;
+	private float _defPreDespair;
 	private float _maxDef;
-	[SerializeField] VoidEventChannelSO _onMissedAttack;
 
 	protected override void Awake()
 	{
@@ -21,39 +23,14 @@ public class Mushroom : EnemyBase
 		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 		_maxDef = 18 * stageSlotInfoSO.scaleDam;
 	}
-	protected override void OnEnable()
+	protected override void TurnBeginSkill()
 	{
-		base.OnEnable();
-		_onMissedAttack.EventChannel += ChangeToSorrow;
-	}
-
-	protected override void OnDisable()
-	{
-		base.OnDisable();
-		_onMissedAttack.EventChannel -= ChangeToSorrow;
-	}
-	public async override void BeginTurn()
-	{
-		TurnBeginSkill();
+		_damageThisTurn = 0;
 		if (charStatSO.GetStat(CharStat.DEF) >= _maxDef)
 		{
 			charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
 		}
 
-
-		if (!_deepInDespair)
-		{
-			// EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler());
-		}
-
-		// Implement the logic for beginning the enemy's turn.
-		await UniTask.Delay(2000);
-		Attack();
-		await UniTask.Delay(1000);
-		EndTurn();
-	}
-	public override void TurnBeginSkill()
-	{
 		_currTurn++;
 		if (_currTurn == 1)
 		{
@@ -70,8 +47,13 @@ public class Mushroom : EnemyBase
 		{
 			_startedTurnInSorrow = true;
 		}
+		
+		if(_deepInDespair)
+		{
+			HandleAtkRequest();
+		}
 	}
-	public override void TurnEndSkill()
+	protected override void TurnEndSkill()
 	{
 		if (!_deepInDespair && _startedTurnInSorrow && emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
 		{
@@ -81,11 +63,12 @@ public class Mushroom : EnemyBase
 
 		if (!_deepInDespair && _turnsInSorrow >= 2)
 		{
-			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 3);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
+			_passiveEventChannel.RaiseEvent("DeepInDespair", true, 3);
 			_deepInDespair = true;
 			_turnsInDespair = 0;
 			_turnsInSorrow = -1;
+			_defPreDespair = charStatSO.GetStat(CharStat.DEF);
 		}
 		else if (_turnsInDespair >= 2)
 		{
@@ -94,6 +77,7 @@ public class Mushroom : EnemyBase
 			_turnsInSorrow = 0;
 			_passiveEventChannel.RaiseEvent("DeepInDespair", false);
 			_passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
+			charStatSO.SetStat(CharStat.DEF, _defPreDespair);
 		}
 		else if (_deepInDespair)
 		{
@@ -103,105 +87,26 @@ public class Mushroom : EnemyBase
 
 		_startedTurnInSorrow = false;
 	}
-	public override void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState emotionState)
+	protected override void BeforeHitSkill(bool isCrit, EmotionState emotionState)
 	{
-		emotionHandler.ChangeEmotion(EmotionState.Joy);
-		_passiveEventChannel.RaiseEvent("SorrowCounter", false, 0);
-		_turnsInSorrow = 0;
+		if(_deepInDespair)
+		{
+			charStatSO.SetStat(CharStat.DEF, 2147483647);
+		}
+		else if(isCrit)
+		{
+			emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+		}
 	}
-	public override void HandleAtkRequest()
+	protected override void AfterHitSkill(float damage, EmotionState currEmotion)
 	{
-		if (cardEffectController.CheckStun())
+		_damageThisTurn += damage;
+
+		if(_damageThisTurn >= 50)
 		{
-			Debug.Log("EnemyBase: Stunned, skipping attack.");
-			canATK = false;
+			_passiveEventChannel.RaiseEvent("all", false, 0);
+			_passiveEventChannel.RaiseEvent("SorrowCounter", true, --_turnsInSorrow);
+			_startedTurnInSorrow = false;
 		}
-		else
-		{
-			canATK = true;
-		}
-		if (!canATK) return;
-
-		canATK = false;
-		animator.SetTrigger("Attack");
-		OnAttackEvent?.Invoke(charStatSO.GetStat(CharStat.ATK)
-				, emotionHandler.currentEmotion.GetCurrentEmotion());
-
-		canATK = true;
-	}
-	public override void GetHit(float inDamage, EmotionState emotionState)
-	{
-		Vector3 combatTxtoffset = new Vector3(-1, 2, 0);
-		if (_deepInDespair)
-		{
-			// CombatTextManager.Instance?
-			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-				.GetCombatTextEffect("Invulnerable!", transform.position + combatTxtoffset);
-			return;
-		}
-
-		bool isOpposed = false;
-		bool isCrit = false;
-
-		float finalDamage = inDamage;
-		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
-		{
-			finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
-		}
-
-		// Apply DEF to the final damage.
-		finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
-
-		// Check crit.
-		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
-		{
-			// Increase damage by 25%.
-			finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-			isCrit = true;
-			if (emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Sorrow)
-			{
-				emotionHandler.ChangeEmotion(EmotionState.Sorrow);
-			}
-			if (_turnsInSorrow < 0)
-			{
-				_passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
-				_turnsInSorrow = 0;
-			}
-		}
-
-		// Check dodge.
-		if (Utils.GetPercent(charStatSO.GetStat(CharStat.Dodge)))
-		{
-			// Player dodged the attack.
-			GetDodgeAnim(2, 0.15f);
-			// CombatTextManager.Instance?
-			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-			.GetCombatTextEffect("Dodge", transform.position + combatTxtoffset);
-			return; // No damage taken.
-		}
-
-		BeforeHitSkill(isOpposed, isCrit, emotionState);
-		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
-		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
-		animator.SetTrigger("Hit");
-		Vector3 hitOffset = new Vector3(-1, 0, 0);
-		// HitEffectManager.Instance?
-		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
-		.GetHitEffect(transform.position + hitOffset);
-
-		// CombatTextManager.Instance?
-		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		// .GetCombatTextEffect((-finalDamage).ToString(), transform.position + combatTxtoffset
-		// 		, isOpposed: isOpposed, isCrit: isCrit);
-
-		// if(hpInforSO.currentHP <= 0)
-		// {
-		// 	_ = Death();
-		// }
-	}
-
-	void ChangeToSorrow()
-	{
-		emotionHandler.ChangeEmotion(EmotionState.Sorrow);
 	}
 }

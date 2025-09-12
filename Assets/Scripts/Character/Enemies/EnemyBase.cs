@@ -14,6 +14,8 @@ public class EnemyBase : CharacterBase
     [SerializeField] protected StageSlotInfoSO stageSlotInfoSO;
 
     [SerializeField] protected SpecialEffectEventChannel _specialEffectEventChannel;
+    [SerializeField] protected CardBaseEventChannelSO _onPlayerPlayedCard;
+    [SerializeField] VoidEventChannelSO _onMissedAttack;
     // PRIVATE FIELD
     private Dictionary<EnemyDataLog, float> _enemyDataLog = new Dictionary<EnemyDataLog, float>()
     {
@@ -37,17 +39,26 @@ public class EnemyBase : CharacterBase
     {
         base.OnEnable();
         _specialEffectEventChannel.OnSpecialEffectApplied += ReceiveSpecialEffect;
+	emotionHandler.emotionStateEventChannelSO.EventChannel += OnEmotionChange;
+	_onMissedAttack.EventChannel += OnMissedAttack;
+	_onPlayerPlayedCard.EventChannel += OnPlayerPlayedCard;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         _specialEffectEventChannel.OnSpecialEffectApplied -= ReceiveSpecialEffect;
+	emotionHandler.emotionStateEventChannelSO.EventChannel -= OnEmotionChange;
+	_onMissedAttack.EventChannel -= OnMissedAttack;
+	_onPlayerPlayedCard.EventChannel -= OnPlayerPlayedCard;
     }
-    public virtual void TurnBeginSkill() { }
-    public virtual void TurnEndSkill() { }
-    public virtual void BeforeHitSkill(bool isOpposed, bool isCrit, EmotionState hitState) { }
-    public virtual void AfterHitSkill(EmotionState currState) { }
+    protected virtual void TurnBeginSkill() { }
+    protected virtual void TurnEndSkill() { }
+    protected virtual void BeforeHitSkill(bool isCrit, EmotionState hitState) { }
+    protected virtual void AfterHitSkill(float finalDam, EmotionState currState) { }
+    protected virtual void OnPlayerPlayedCard(CardBase card) {}
+    protected virtual void OnMissedAttack() {}
+    protected virtual void OnEmotionChange(EmotionState emo) {}
 
     #region GET DATA LOG
     public float GetDataLog(EnemyDataLog type)
@@ -137,7 +148,6 @@ public class EnemyBase : CharacterBase
     #region Turn API
     public async override void BeginTurn()
     {
-        TurnBeginSkill();
 
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.
@@ -149,8 +159,10 @@ public class EnemyBase : CharacterBase
 
         // Implement the logic for beginning the enemy's turn.
         await UniTask.Delay(2000);
-        Attack();
+        TurnBeginSkill();
         await UniTask.Delay(1000);
+	TurnEndSkill();
+	await UniTask.Delay(1000);
         EndTurn();
     }
 
@@ -199,7 +211,7 @@ public class EnemyBase : CharacterBase
             return; // No damage taken.
         }
 
-        BeforeHitSkill(isOpposed, isCrit, emotionState);
+        BeforeHitSkill(isCrit, emotionState);
 
         // Apply the final damage to the player's health.
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
@@ -220,7 +232,7 @@ public class EnemyBase : CharacterBase
 
         // Get passive emotion change.
         // EmotionManager.OnHitEvent(emotionHandler);
-        AfterHitSkill(emotionHandler.currentEmotion.GetCurrentEmotion());
+        AfterHitSkill(finalDamage, emotionHandler.currentEmotion.GetCurrentEmotion());
 
         // if (hpInforSO.currentHP <= 0)
         // {
@@ -230,6 +242,7 @@ public class EnemyBase : CharacterBase
     }
     public override async void Death()
     {
+	
         base.Death();
         animator.SetTrigger("Death");
         await UniTask.Delay(1500);
