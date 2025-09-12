@@ -66,6 +66,12 @@ public class Player : CharacterBase
         if (specialEffect == null) return;
         switch (specialEffect.effectType)
         {
+            case SpecialEffectType.HealFromAttack:
+                this.hpInforSO.OnChangeHPEvent?.Invoke(_playerDataLog[PlayerDataLog.DamageTakenLastRound]);
+                break;
+            case SpecialEffectType.Stun:
+                canATK = false;
+                break;
             default:
                 Debug.LogWarning("<Player.cs>: Special effect type " + specialEffect.effectType + " not handled.");
                 break;
@@ -190,7 +196,7 @@ public class Player : CharacterBase
     #region Attack
     public override void HandleAtkRequest()
     {
-        if (!canATK) return;
+        if (!canATK || cardEffectController.CheckStun()) return;
 
         canATK = false;
         animator.SetTrigger(_atkAnimTrigger);
