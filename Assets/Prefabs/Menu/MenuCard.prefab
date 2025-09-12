@@ -237,7 +237,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5752951757143600249}
   - component: {fileID: 3521489679290620885}
-  - component: {fileID: 796135749039756835}
   m_Layer: 0
   m_Name: MenuCard
   m_TagString: Untagged
@@ -287,20 +286,6 @@ MonoBehaviour:
   _emotionLayer: {fileID: 5522568668844473753}
   _nameText: {fileID: 3186088398793486347}
   _fpCostText: {fileID: 2730262811503607859}
---- !u!114 &796135749039756835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2470470108506688540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02256daf84175945ae1431389b4070a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _isAddition: 0
-  _changeCountTrigger: {fileID: 11400000, guid: 633f5eaec29b26f499eba1ce004c4761, type: 2}
 --- !u!1 &3557201350041115388
 GameObject:
   m_ObjectHideFlags: 0
