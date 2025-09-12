@@ -91,6 +91,7 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerEndTurn()
     {
+
     }
 
     private void ShuffleCardsInDeck()

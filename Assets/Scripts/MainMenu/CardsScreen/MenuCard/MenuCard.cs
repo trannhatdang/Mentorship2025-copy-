@@ -27,13 +27,18 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		_outline.enabled = false;
 	}
 
-	public void SetParams(CardInfoSO CardInfo, CardBase _inCard = null)
+	public void SetParams(CardBase _inCard = null)
 	{
 		_initialized = false;
-		if(_inCard)
+		if(!_inCard)
+		{
+			return;
+		}
+		else
 		{
 			card = _inCard;
 		}
+		_cardInfo = card.GetCardInfo();
 
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
@@ -42,8 +47,6 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		{
 			child.gameObject.SetActive(true);
 		}
-
-		_cardInfo = CardInfo;
 
 		_img.sprite = _cardInfo.cardIcon;
 		_nameText.text = _cardInfo.cardName;

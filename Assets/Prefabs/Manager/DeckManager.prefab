@@ -45,7 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeCombatCardDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
-  _totalCardDeck: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
+  _playerInventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _allCards: {fileID: 11400000, guid: fbe4e4c9e2fe7c949b5914b26739a74d, type: 2}
-  _combatCardDeckProfiles: []
+  _combatCardDeckProfiles:
+  - {fileID: 11400000, guid: 4d79623e98eb8e3409df1ac81151e6dd, type: 2}
+  - {fileID: 11400000, guid: 1011610432738b649abd2f2a696b2411, type: 2}
+  - {fileID: 11400000, guid: 2789e571a8110d143a298163f398149b, type: 2}
   _combatCardDeckPresets: []
+  _onCardChangeCount: {fileID: 11400000, guid: 40d54f1e5e942ad4b92e56e35a63b3cd, type: 2}
+  _onDeckChange: {fileID: 11400000, guid: b34112a093dc31046ae154258713c2c6, type: 2}
