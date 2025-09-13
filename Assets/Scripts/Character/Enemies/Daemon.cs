@@ -39,7 +39,7 @@ public class Daemon : EnemyBase
 				Debug.Log("something wrong in daemon");
 				break;
 		}
-		if(_counter % 3 == 0) HandleAtkRequest();
+		if (_counter % 3 == 0) Attack();
 	}
 
 	protected override void TurnEndSkill()

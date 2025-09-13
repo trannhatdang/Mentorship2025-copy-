@@ -43,7 +43,7 @@ public class Minotaur : EnemyBase
 		{
 			_startedTurnInJoy = true;
 		}
-		HandleAtkRequest();
+		Attack();
 	}
 
 	protected override void TurnEndSkill()

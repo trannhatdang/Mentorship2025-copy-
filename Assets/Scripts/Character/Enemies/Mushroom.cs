@@ -50,7 +50,7 @@ public class Mushroom : EnemyBase
 		
 		if(_deepInDespair)
 		{
-			HandleAtkRequest();
+			Attack();
 		}
 	}
 	protected override void TurnEndSkill()
