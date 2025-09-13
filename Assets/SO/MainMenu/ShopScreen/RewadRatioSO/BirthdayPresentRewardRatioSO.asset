@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: BirthdayPresentRewardRatioSO
   m_EditorClassIdentifier: 
   _reward: {fileID: 9212139629305202628, guid: d7cab6881915282449c3075539c53025, type: 3}
-  rewardPool: []
-  _weight: 30
+  rewardPool:
+  - {fileID: 0}
+  _weight: 40

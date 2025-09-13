@@ -7,7 +7,7 @@ public class RewardRatioSO : ScriptableObject
 {
     [SerializeField] private GameObject _reward;
 
-    [HideInInspector]
+    
     public List<GameObject> rewardPool = new List<GameObject>();
 
 
@@ -15,10 +15,11 @@ public class RewardRatioSO : ScriptableObject
 
     private int _initNum = 1;
 
-
+    public float ratio { get; set; }
     
     public void Init()
     {
+        rewardPool.Clear();
         for (int i = 0; i < _initNum; i++)
         {
             GameObject newReward = Instantiate(_reward);

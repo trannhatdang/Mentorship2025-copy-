@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "RatioRewardListSO", menuName = "RatioReward/RatioRewardListSO", order = 0)]
@@ -10,11 +11,20 @@ public class RatioRewardListSO : ScriptableObject
     private int _sumWeight = 0;
     public void Init()
     {
+        _sumWeight = 0;
         foreach (var rewardSO in rewardList)
         {
             rewardSO.Init();
             _sumWeight += rewardSO.GetWeight();
         }
+
+        float sumRatio = 0f;
+        for (int i = 0; i < rewardList.Count - 1; i++)
+        {
+            rewardList[i].ratio = (float)Math.Round((double)rewardList[i].GetWeight() / _sumWeight, 2);
+            sumRatio += rewardList[i].ratio;
+        }
+        rewardList[rewardList.Count - 1].ratio = 1f - sumRatio;
 
 
     }
