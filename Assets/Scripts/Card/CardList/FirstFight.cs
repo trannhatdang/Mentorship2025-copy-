@@ -39,8 +39,10 @@ public class FirstFight : CardBase
 
     private async UniTask EffectHelper()
     {
+        // Change to Anger emotion
         _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
         await UniTask.Delay(1000);
-        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int)cardInfo.specialEffectRounds));
+        // Reduce enemy DEF for 3 rounds
+        _enemyCardEffectController.AddEffect(new StatBoost(CharStat.DEF, cardInfo.eDefBoost.percentAmount, BoostType.Percentage, (int)cardInfo.specialEffectRounds, roundAdjustmentForTurnOrder: true));
     }
 }
