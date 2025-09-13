@@ -3,7 +3,7 @@ using UnityEngine;
 public class StatBoost : ICardEffect
 {
     public CharStat stat { get; private set; } // The stat to be boosted
-    protected float value;
+    public float value { get; private set; } // The amount to boost (can be flat or percentage)
 
     public int remainingRounds { get; set; } // Number of rounds the effect lasts
 
