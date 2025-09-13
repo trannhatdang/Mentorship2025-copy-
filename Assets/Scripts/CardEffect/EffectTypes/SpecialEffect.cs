@@ -47,6 +47,7 @@ public class SpecialEffect : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Implement effect expiration logic here
+        isExpired = true;
         Debug.Log($"SpecialEffect: {effectType} has expired.");
     }
     
