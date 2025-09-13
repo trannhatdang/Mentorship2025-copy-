@@ -16,7 +16,7 @@ public class DeckManager : MonoBehaviour
 
 	void Awake()
 	{
-		if(Instance && Instance != this)
+		if(Instance != null && Instance != this)
 		{
 			Destroy(this.gameObject);
 		}
@@ -24,9 +24,7 @@ public class DeckManager : MonoBehaviour
 		{
 			Instance = this;
 		}
-
-
-		DontDestroyOnLoad(this.gameObject);
+		// DontDestroyOnLoad(this.gameObject);
 	}
 	public int GetCardCountInActiveDeck(CardBase _card)
 	{

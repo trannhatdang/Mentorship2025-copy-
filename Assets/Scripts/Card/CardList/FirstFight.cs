@@ -5,6 +5,7 @@ DESCRIPTION: FirstFight class that inherits from CardBase.
 This class implements the effect logic for the FirstFight card.
 */
 using CustomObjectPool;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class FirstFight : CardBase
@@ -27,11 +28,19 @@ public class FirstFight : CardBase
         }
 
         // Add an emotion lock in 2 rounds
-        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int) cardInfo.specialEffectRounds));
-        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int) cardInfo.specialEffectRounds));
-
+        // _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
+        // _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int)cardInfo.specialEffectRounds));
+        _ = EffectHelper();
+        
         // Register into the SynergyManager to check for synergies (consider this card as an Anger card)
         SynergyManager.Instance.RegisterCard(cardInfo);
         return this.cardInfo;
+    }
+
+    private async UniTask EffectHelper()
+    {
+        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
+        await UniTask.Delay(1000);
+        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int)cardInfo.specialEffectRounds));
     }
 }
