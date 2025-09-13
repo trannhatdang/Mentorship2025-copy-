@@ -94,4 +94,10 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			_outline.enabled = false;
 		}
 	}
+
+	void OnDestroy()
+	{
+		Debug.Log("Destroyed" + _nameText.text);
+
+	}
 }

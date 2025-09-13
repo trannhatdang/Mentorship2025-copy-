@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
 public class DeckManager : MonoBehaviour
@@ -14,6 +15,9 @@ public class DeckManager : MonoBehaviour
 	[SerializeField] CardBaseEventChannelSO _onCardChangeCount;
 	[SerializeField] VoidEventChannelSO _onDeckChange;
 
+	private List<MenuCard> _deckMenuCards = new List<MenuCard>();
+	private List<MenuCard> _inventoryCards = new List<MenuCard>();
+
 	void Awake()
 	{
 		if(Instance && Instance != this)
@@ -28,6 +32,22 @@ public class DeckManager : MonoBehaviour
 
 		DontDestroyOnLoad(this.gameObject);
 	}
+
+	void Start()
+	{
+
+	}
+
+	public MenuCard GetDeckMenuCard()
+	{
+
+	}
+
+	public MenuCard GetInventoryMenuCard()
+	{
+
+	}
+
 	public int GetCardCountInActiveDeck(CardBase _card)
 	{
 		return _activeCombatCardDeck.GetCardCount(_card);

@@ -8,20 +8,7 @@ public class InventoryView : MonoBehaviour
 	private List<MenuCard> _menuCards = new List<MenuCard>();
 	[SerializeField] GameObject _menuCard;
 	[SerializeField] GameObject _fadeImage;
-	void OnEnable()
-	{
-		SceneManager.sceneLoaded += OnSceneLoaded;
-		initPanel();
-	}
-	void OnDisable()
-	{
-		SceneManager.sceneLoaded -= OnSceneLoaded;
-	}
 	void Start()
-	{
-	}
-
-	void OnSceneLoaded(Scene scene, LoadSceneMode mode)
 	{
 		initPanel();
 	}

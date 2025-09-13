@@ -8105,10 +8105,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd7ef3bba44aa0d4a8efa7624516bc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _menuCard: {fileID: 0}
+  _menuCard: {fileID: 7780294223726005284, guid: a5c9866c249745f4f9720c367292db89, type: 3}
   _onChangeCardInActiveDeck: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
   _onEnterExitCardDeckTab: {fileID: 11400000, guid: 633f5eaec29b26f499eba1ce004c4761, type: 2}
   _onDeckChange: {fileID: 11400000, guid: b34112a093dc31046ae154258713c2c6, type: 2}
+  _menuCards: []
 --- !u!1 &2640217388312914524
 GameObject:
   m_ObjectHideFlags: 0
@@ -10367,6 +10368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 032ff0b1af214bd40b2b77277e4245ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _menuCard: {fileID: 0}
 --- !u!1 &3626779618292555461
 GameObject:
   m_ObjectHideFlags: 0
@@ -21522,7 +21524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b6de18504638734398c9aedeaaa3a7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _menuCard: {fileID: 0}
+  _menuCard: {fileID: 1605958225817791658, guid: eae7b323ab1cf12418af75d69bc22e84, type: 3}
   _fadeImage: {fileID: 5915102306910569988}
 --- !u!1 &7680961496464132994
 GameObject:

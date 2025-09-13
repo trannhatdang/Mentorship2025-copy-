@@ -13,30 +13,20 @@ public class ActiveDeckView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 	[SerializeField] private BoolEventChannelSO _onEnterExitCardDeckTab;
 	[SerializeField] private VoidEventChannelSO _onDeckChange;
 
-	[SerializeField] private List<MenuCard> _menuCards = new List<MenuCard>();
-	
+	private List<MenuCard> _menuCards = new List<MenuCard>();
+	void Start()
+	{
+		initPanel();
+	}
+
 	void OnEnable()
 	{
 		_onChangeCardInActiveDeck.EventChannel += updatePanel;
 		_onDeckChange.EventChannel += updatePanel;
-		SceneManager.sceneLoaded += OnSceneLoaded;
-		initPanel();
 	}
 	void OnDisable()
 	{
 		_onChangeCardInActiveDeck.EventChannel -= updatePanel;
-		_onDeckChange.EventChannel -= updatePanel;
-		SceneManager.sceneLoaded -= OnSceneLoaded;
-	}
-	void Start()
-	{
-	}
-
-	void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-	{
-		Debug.Log("hi");
-		_menuCards.Clear();
-		initPanel();
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
@@ -59,10 +49,7 @@ public class ActiveDeckView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 			_menuCards.Add(gb.GetComponent<MenuCard>());
 			_menuCards[_menuCards.Count-1].SetParams(card);
 		}
-	}
-
-	void updateDeck()
-	{
+		Debug.Log("inited");
 	}
 
 	void updatePanel()
@@ -79,7 +66,6 @@ public class ActiveDeckView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 			}
 
 			CardBase card = _list[i];
-			Debug.Log(i);
 			_menuCards[i].SetParams(card);
 			_menuCards[i].gameObject.SetActive(true);
 		}
