@@ -5,24 +5,24 @@ namespace CardsScreen
 	public enum CardsScreenTabs
 	{
 		inventoryTab,
-		cardInfoTab
+		deckTab
 	}
 	public class CardsScreenManager : MonoBehaviour
 	{
-		[SerializeField] GameObject _addCardTab;
-		[SerializeField] GameObject _cardInfoTab;
+		[SerializeField] GameObject _deckTab;
+		[SerializeField] GameObject _inventoryTab;
 
 		public void ChangeTab(CardsScreenTabs tab)
 		{
 			switch(tab)
 			{
 				case CardsScreenTabs.inventoryTab:
-					_addCardTab.SetActive(true);
-					_cardInfoTab.SetActive(false);
+					_inventoryTab.SetActive(true);
+					_deckTab.SetActive(false);
 					break;
-				case CardsScreenTabs.cardInfoTab:
-					_addCardTab.SetActive(false);
-					_cardInfoTab.SetActive(true);
+				case CardsScreenTabs.deckTab:
+					_inventoryTab.SetActive(false);
+					_deckTab.SetActive(true);
 					break;
 				default:
 					break;

@@ -13,11 +13,15 @@ MonoBehaviour:
   m_Name: TutorialDeck
   m_EditorClassIdentifier: 
   _combatCards:
-  - {fileID: 5705871589588138820, guid: 7fa449757174fda468f86e74adb5ebad, type: 3}
-  - {fileID: 5175034623568489293, guid: f61ea9905f2001843b8bb865a67d43b1, type: 3}
-  - {fileID: 5175034623568489293, guid: f61ea9905f2001843b8bb865a67d43b1, type: 3}
-  - {fileID: 6211453692585415364, guid: ee9e1f532e55d9b44acc9a41e92e846f, type: 3}
-  - {fileID: 8475928665807060510, guid: d45487db42fa4ce47bb187d772e7f501, type: 3}
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
+  - {fileID: 8475928665807060510, guid: c11b4dda5b5299d4cb42732e4d68ad6d, type: 3}
+  - {fileID: 8475928665807060510, guid: c11b4dda5b5299d4cb42732e4d68ad6d, type: 3}
+  - {fileID: 8475928665807060510, guid: c11b4dda5b5299d4cb42732e4d68ad6d, type: 3}
+  - {fileID: 8475928665807060510, guid: c11b4dda5b5299d4cb42732e4d68ad6d, type: 3}
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
   _totalCardDeckSO: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
-  maxCardsBeforeCombat: 8
+  _onChangeCardsInDeck: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
+  MaxCardsInDeck: 40
   DuplicateCardsLimit: 4

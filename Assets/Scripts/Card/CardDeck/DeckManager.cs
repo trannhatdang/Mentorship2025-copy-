@@ -5,11 +5,14 @@ public class DeckManager : MonoBehaviour
 {
 	public static DeckManager Instance {get; private set;}
 	[SerializeField] CombatCardDeckSO _activeCombatCardDeck;
-	[SerializeField] TotalCardDeckSO _totalCardDeck;
+	[SerializeField] TotalCardDeckSO _playerInventory;
 	[SerializeField] AllCardsSO _allCards;
 
 	[SerializeField] List<CombatCardDeckSO> _combatCardDeckProfiles;
 	[SerializeField] List<CombatCardDeckSO> _combatCardDeckPresets;
+
+	[SerializeField] CardBaseEventChannelSO _onCardChangeCount;
+	[SerializeField] VoidEventChannelSO _onDeckChange;
 
 	void Awake()
 	{
@@ -17,7 +20,10 @@ public class DeckManager : MonoBehaviour
 		{
 			Destroy(this.gameObject);
 		}
-		Instance = this;
+		else
+		{
+			Instance = this;
+		}
 
 
 		DontDestroyOnLoad(this.gameObject);
@@ -28,7 +34,7 @@ public class DeckManager : MonoBehaviour
 	}
 	public int GetCardCountInInventory(CardBase _card)
 	{
-		return _totalCardDeck.GetCardCount(_card);
+		return _playerInventory.GetCardCount(_card);
 	}
 	public int GetMaxCardDupe()
 	{
@@ -43,6 +49,16 @@ public class DeckManager : MonoBehaviour
 		List<CardBase> retval = new List<CardBase>();
 		List<CardBase> allCards = _allCards.GetAllCards();
 		foreach(CardBase card in allCards)
+		{
+			retval.Add(card);
+		}
+		return retval;
+	}
+	public List<CardBase> GetPlayerInventory()
+	{
+		List<CardBase> retval = new List<CardBase>();
+		List<CardBase> playerInven = _playerInventory.GetAllCards();
+		foreach(CardBase card in playerInven)
 		{
 			retval.Add(card);
 		}
@@ -63,10 +79,15 @@ public class DeckManager : MonoBehaviour
 		return _allCards.Search(input);
 	}
 
+	public void ChangeDeck(int profileID)
+	{
+		_activeCombatCardDeck = _combatCardDeckProfiles[profileID];
+		_onDeckChange.RaiseEvent();
+	}
 	public bool AddCard(CardBase _card)
 	{
 		int currNum = _activeCombatCardDeck.GetCardCount(_card);
-		int inventoryNum = _totalCardDeck.GetCardCount(_card);
+		int inventoryNum = _playerInventory.GetCardCount(_card);
 		int maxNum = _activeCombatCardDeck.DuplicateCardsLimit;
 
 		if(currNum >= maxNum || currNum >= inventoryNum)
@@ -75,6 +96,7 @@ public class DeckManager : MonoBehaviour
 		}
 
 		_activeCombatCardDeck.AddCard(_card);
+		_onCardChangeCount.RaiseEvent(_card);
 		return true;
 	}
 
@@ -87,6 +109,7 @@ public class DeckManager : MonoBehaviour
 		}
 
 		_activeCombatCardDeck.RemoveCard(_card);
+		_onCardChangeCount.RaiseEvent(_card);
 		return true;
 
 	}

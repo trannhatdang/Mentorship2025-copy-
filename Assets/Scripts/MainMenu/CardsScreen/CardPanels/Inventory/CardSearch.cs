@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class CardInventory : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] TMP_InputField _inputField;
@@ -20,14 +20,19 @@ public class CardInventory : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     void Start()
     {
 	List<CardBase> _allCards = DeckManager.Instance.GetAllCards();
+	List<CardBase> _playerInven = DeckManager.Instance.GetPlayerInventory();
 	foreach(CardBase card in _allCards)
 	{
-		GameObject gb = Instantiate(_resultCard, transform);
-		_cardsDisplaying.Add(gb.GetComponentInChildren<MenuCard>());
-		_cardsDisplaying[_cardsDisplaying.Count-1].SetParams(card.GetCardInfo(), card);
-		gb.GetComponentInChildren<TMP_Text>().text = card.name;
+		if(_playerInven.Contains(card))
+		{
+			GameObject gb = Instantiate(_resultCard, transform);
+			_cardsDisplaying.Add(gb.GetComponentInChildren<MenuCard>());
+			_cardsDisplaying[_cardsDisplaying.Count-1].SetParams(card);
+			gb.SetActive(true);
+
+			gb.GetComponentInChildren<TMP_Text>().text = card.name;
+		}
 	}
-	_resultCard.SetActive(false);
     }
 
     void onValueChange(string input)
@@ -39,7 +44,7 @@ public class CardInventory : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 	int i = 0;
 	for(i = 0; i < _cardsToDisplay.Count; ++i)
 	{
-		_cardsDisplaying[i].SetParams(_cardsToDisplay[i].GetCardInfo(), _cardsToDisplay[i]);
+		_cardsDisplaying[i].SetParams(_cardsToDisplay[i]);
 		_cardsDisplaying[i].gameObject.transform.parent.GetComponentInChildren<TMP_Text>().text = _cardsToDisplay[i].name;
 		_cardsDisplaying[i].gameObject.transform.parent.gameObject.SetActive(true);
 	}

@@ -11,7 +11,6 @@ public class CardContainer : MonoBehaviour
     [Header("User Card Management")]
     [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
     [SerializeField] protected VoidEventChannelSO _onPlayerEndTurn;
-    [SerializeField] protected CombatCardDeckSO _combatCardDeckSO;
     [SerializeField] protected Image _fadeImage;
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
 
@@ -21,6 +20,7 @@ public class CardContainer : MonoBehaviour
     [SerializeField] protected InGameDeck _inGameDeck;
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
+    protected CombatCardDeckSO _combatCardDeckSO;
 
     // Contains all cards which can be drawn (including duplicates).
     [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
@@ -91,6 +91,7 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerEndTurn()
     {
+
     }
 
     private void ShuffleCardsInDeck()
@@ -210,7 +211,7 @@ public class CardContainer : MonoBehaviour
 
     void InitDeck()
     {
-	List<CardBase> _combatCards = _combatCardDeckSO.GetCombatCards();
+	List<CardBase> _combatCards = DeckManager.Instance.GetActiveDeck();
 
         foreach (var card in _combatCards)
         {

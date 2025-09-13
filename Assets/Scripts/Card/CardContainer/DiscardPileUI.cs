@@ -59,7 +59,7 @@ public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 	public void Add(CardBase card)
 	{
 		_cardList.Add(card);
-		_menuCards[_currActiveIndex].SetParams(card.GetCardInfo());
+		_menuCards[_currActiveIndex].SetParams(card);
 		_menuCards[_currActiveIndex++].gameObject.SetActive(true);
 	}
 
