@@ -21,10 +21,22 @@ public class ShopScreen : MonoBehaviour
     [Header("Rewards")]
     [SerializeField] private RatioRewardListSO _rewards;
 
-
+    [Header("View Ratio Screen")]
+    [SerializeField] private RectTransform _viewRatioContent;
+    [SerializeField] private GameObject _viewRatioObj;
     private float _recallDuration = 3f;
-    private void Awake() {
+    private void Awake()
+    {
         _rewards.Init();
+
+        foreach (var rewardSO in _rewards.rewardList)
+        {
+            GameObject ratioObj = Instantiate(_viewRatioObj, _viewRatioContent);
+            var obj = ratioObj.GetComponent<ViewRatioObj>();
+            GameObject newRe = rewardSO.GetReward();
+            obj.Init(rewardSO.GetReward(), rewardSO.ratio);
+        }
+        
     }
     private void OnEnable()
     {

@@ -39,26 +39,26 @@ public class EnemyBase : CharacterBase
     {
         base.OnEnable();
         _specialEffectEventChannel.OnSpecialEffectApplied += ReceiveSpecialEffect;
-	emotionHandler.emotionStateEventChannelSO.EventChannel += OnEmotionChange;
-	_onMissedAttack.EventChannel += OnMissedAttack;
-	_onPlayerPlayedCard.EventChannel += OnPlayerPlayedCard;
+        emotionHandler.emotionStateEventChannelSO.EventChannel += OnEmotionChange;
+        _onMissedAttack.EventChannel += OnMissedAttack;
+        _onPlayerPlayedCard.EventChannel += OnPlayerPlayedCard;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         _specialEffectEventChannel.OnSpecialEffectApplied -= ReceiveSpecialEffect;
-	emotionHandler.emotionStateEventChannelSO.EventChannel -= OnEmotionChange;
-	_onMissedAttack.EventChannel -= OnMissedAttack;
-	_onPlayerPlayedCard.EventChannel -= OnPlayerPlayedCard;
+        emotionHandler.emotionStateEventChannelSO.EventChannel -= OnEmotionChange;
+        _onMissedAttack.EventChannel -= OnMissedAttack;
+        _onPlayerPlayedCard.EventChannel -= OnPlayerPlayedCard;
     }
     protected virtual void TurnBeginSkill() { }
     protected virtual void TurnEndSkill() { }
     protected virtual void BeforeHitSkill(bool isCrit, EmotionState hitState) { }
     protected virtual void AfterHitSkill(float finalDam, EmotionState currState) { }
-    protected virtual void OnPlayerPlayedCard(CardBase card) {}
-    protected virtual void OnMissedAttack() {}
-    protected virtual void OnEmotionChange(EmotionState emo) {}
+    protected virtual void OnPlayerPlayedCard(CardBase card) { }
+    protected virtual void OnMissedAttack() { }
+    protected virtual void OnEmotionChange(EmotionState emo) { }
 
     #region GET DATA LOG
     public float GetDataLog(EnemyDataLog type)
@@ -123,16 +123,16 @@ public class EnemyBase : CharacterBase
     #region ATK
     public override void HandleAtkRequest()
     {
-        if (cardEffectController.CheckStun())
-        {
-            Debug.Log("EnemyBase: Stunned, skipping attack.");
-            canATK = false;
-        }
-        else
-        {
-            canATK = true;
-            if (_stunVFX) _stunVFX.SetActive(false);
-        }
+        // if (cardEffectController.CheckStun())
+        // {
+        //     Debug.Log("EnemyBase: Stunned, skipping attack.");
+        //     canATK = false;
+        // }
+        // else
+        // {
+        //     canATK = true;
+        //     if (_stunVFX) _stunVFX.SetActive(false);
+        // }
         if (!canATK) return;
 
         canATK = false;
@@ -157,12 +157,23 @@ public class EnemyBase : CharacterBase
         //     EmotionManager.OnLowHPEvent(emotionHandler, hpInforSO.currentHP, hpInforSO.maxHP);
         // }
 
+        if (cardEffectController.CheckStun())
+        {
+            Debug.Log("EnemyBase: Stunned, skipping attack.");
+            // canATK = false;
+        }
+        else
+        {
+            // canATK = true;
+            if (_stunVFX) _stunVFX.SetActive(false);
+        }
+
         // Implement the logic for beginning the enemy's turn.
         await UniTask.Delay(2000);
         TurnBeginSkill();
         await UniTask.Delay(1000);
-	TurnEndSkill();
-	await UniTask.Delay(1000);
+        TurnEndSkill();
+        await UniTask.Delay(1000);
         EndTurn();
     }
 
@@ -242,7 +253,7 @@ public class EnemyBase : CharacterBase
     }
     public override async void Death()
     {
-	
+
         base.Death();
         animator.SetTrigger("Death");
         await UniTask.Delay(1500);
