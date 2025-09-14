@@ -19,21 +19,27 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected RageEmotion rageEmotion;
     [SerializeField] protected ParanoiaEmotion paranoiaEmotion;
 
+
+    [Header("UI Events")]
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
+    public BoolEventChannelSO onHoverAvtPanelEventSO;
+
     public EmotionBase currentEmotion { get; private set; }
     public EmotionState previousEmotion { get; private set; }
+
+    
     protected virtual void Start()
     {
         SetDefaultEmotion();
     }
     protected virtual void OnEnable()
     {
-        // character.OnHitEvent += GetHit;
+        onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
     }
     protected virtual void OnDisable()
     {
-        // character.OnHitEvent -= GetHit;
+        onHoverAvtPanelEventSO.EventChannel -= OnHoverAvtPanel;
     }
 
     public CharacterBase GetCharacter()
@@ -119,11 +125,11 @@ public class EmotionHandler : MonoBehaviour
             if (emotion != EmotionState.Neutral && emotion != EmotionState.None)
             {
                 bool hasEffect = previousEmotion != emotion ? true : false;
-                
+
                 // This includes calling registerEffect of currentEmotion.
                 await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer, hasEffect) + 0.5f));
             }
-            
+
         }
 
 
@@ -194,5 +200,12 @@ public class EmotionHandler : MonoBehaviour
             player.LastRoundEmotion = currentEmotion.GetCurrentEmotion();
         }
         ChangeEmotion(EmotionState.Neutral);
+    }
+
+
+    private void OnHoverAvtPanel(bool isActive = true)
+    {
+        if (isActive) EmotionInforHoverEvent.RaiseActiveEvent(this);
+        else EmotionInforHoverEvent.RaiseInactiveEvent();
     }
 }
