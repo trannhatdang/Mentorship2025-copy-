@@ -1401,16 +1401,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_Size.x
-      value: 0.16
+      value: 0.36
       objectReference: {fileID: 0}
     - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_Size.y
-      value: 0.16
+      value: 0.59
       objectReference: {fileID: 0}
     - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4689240166119133576, guid: 3d671d8dc6831654c9a1b0febc97a647, type: 3}
+      objectReference: {fileID: 3496711349427586909, guid: feb9c7778d3beab419069aaf1094e614, type: 3}
     - target: {fileID: 3133957829683929149, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -2429,7 +2429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playAudioEventSO: {fileID: 11400000, guid: 7e7fdebd6cef3b84783117c2ee3a040c, type: 2}
-  audioVolume: 1
+  audioVolume: 0
 --- !u!82 &1036907689
 AudioSource:
   m_ObjectHideFlags: 0
