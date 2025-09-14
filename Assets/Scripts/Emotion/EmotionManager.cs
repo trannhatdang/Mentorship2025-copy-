@@ -16,13 +16,14 @@ public enum EmotionState
 }
 public static class EmotionManager
 {
-    public const string AngerInfoText = "";
+    public const string NeutralInfoText = "Neutral: does nothing.";
+    public const string AngerInfoText = "Anger: attacks opponent.";
     public const string RageInfoText = "";
-    public const string JoyInfoText = "";
-    public const string EUphoriaInfoText = "";
-    public const string FearInfoText = "";
+    public const string JoyInfoText = "Joy: heals HP.";
+    public const string EuphoriaInfoText = "";
+    public const string FearInfoText = "Fear: + Dodge rate.";
     public const string ParanoiaInfoText = "";
-    public const string SorrowInfoText = "";
+    public const string SorrowInfoText = "Sorrow: shares an amount of in-damage with opponent when getting hit.";
     public const string DespairInfoText = "";
 
 }

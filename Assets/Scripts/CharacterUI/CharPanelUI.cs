@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
-public class CharPanelUI : MonoBehaviour
+using UnityEngine.EventSystems;
+public class CharPanelUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Emotion Event")]
     // Ref in EmotionHandler.
@@ -14,6 +15,10 @@ public class CharPanelUI : MonoBehaviour
     [SerializeField] protected GameObject angerEffect;
     [SerializeField] protected GameObject sorrowEffect;
     [SerializeField] protected GameObject fearEffect;
+
+    [Header("UI Events")]
+    // Ref in EmotionHandler.
+    public BoolEventChannelSO onHoverAvtPanelEventSO;
 
     protected virtual void OnEnable()
     {
@@ -71,5 +76,15 @@ public class CharPanelUI : MonoBehaviour
                 fearEffect.SetActive(false);
                 break;
         }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        onHoverAvtPanelEventSO.RaiseEvent(true);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        onHoverAvtPanelEventSO.RaiseEvent(false);
     }
 }

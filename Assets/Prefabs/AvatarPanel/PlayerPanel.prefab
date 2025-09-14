@@ -297,8 +297,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -86.503, y: 0}
-  m_SizeDelta: {x: -173.01, y: 0}
+  m_AnchoredPosition: {x: -73.11663, y: 0}
+  m_SizeDelta: {x: -146.2372, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3596210548832125541
 CanvasRenderer:
@@ -584,8 +584,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 88.84884, y: 0}
-  m_SizeDelta: {x: -167.1516, y: 0}
+  m_AnchoredPosition: {x: 79.3668, y: 0}
+  m_SizeDelta: {x: -148.1876, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2667875453906083301
 CanvasRenderer:
@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1846,6 +1846,7 @@ MonoBehaviour:
   angerEffect: {fileID: 9011862494687424733}
   sorrowEffect: {fileID: 435213204587144821}
   fearEffect: {fileID: 2990806438395018678}
+  onHoverAvtPanelEventSO: {fileID: 11400000, guid: 3843a832dba54da4e88f2b3c22c44306, type: 2}
   _neutralSprite: {fileID: -7622426564920093679, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   _angerSprite: {fileID: 562486614681924773, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
   _fearSprite: {fileID: -7797158341031147075, guid: e68b37fe52ac39e4fa7d5a7a39f5d36b, type: 3}
@@ -1862,7 +1863,7 @@ CanvasGroup:
   m_Enabled: 1
   m_Alpha: 1
   m_Interactable: 1
-  m_BlocksRaycasts: 0
+  m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
 --- !u!1 &5304758888104710006
 GameObject:
