@@ -16,6 +16,10 @@ public class InventorySO : ScriptableObject
         _inventory.Add(card);
 	_onInventoryCardCountChange.RaiseEvent(card);
     }
+    public bool Contains(CardBase card)
+    {
+	return _inventory.Contains(card);
+    }
     public int GetCardCount(CardBase _in)
     {
 	int retval = 0;

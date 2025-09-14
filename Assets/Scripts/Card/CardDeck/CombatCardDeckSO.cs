@@ -5,6 +5,8 @@ using UnityEngine;
 public class CombatCardDeckSO : ScriptableObject
 {
     [SerializeField] private List<CardBase> _combatCards;
+    [SerializeField] private InventorySO _inventory;
+    [Header("EventChannels")]
     [SerializeField] private VoidEventChannelSO _onChangeCardsInDeck;
     public int MaxCardsInDeck = 40;
     public int DuplicateCardsLimit = 4;
@@ -25,7 +27,7 @@ public class CombatCardDeckSO : ScriptableObject
     }
     public bool AddCard(CardBase card)
     {
-        if (_combatCards.Count >= MaxCardsInDeck || CheckDupe(card)) 
+        if (_combatCards.Count >= MaxCardsInDeck || GetCardCount(card) >= _inventory.GetCardCount(card)|| CheckDupe(card)) 
 	{
 		return false;
 	}
