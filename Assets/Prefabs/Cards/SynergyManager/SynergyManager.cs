@@ -98,6 +98,7 @@ public class SynergyManager : MonoBehaviour
             // Check if the total cards are greater than 3 to change to special emotion
             if (cards.Count >= 3)
             {
+                Debug.LogWarning("Special Emotion Synergy Activated!");
                 switch (emotion)
                 {
                     case EmotionState.Anger:
@@ -134,7 +135,7 @@ public class SynergyManager : MonoBehaviour
             await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
             playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(reducedFPCost);
 
-            cardsThisTurn.Clear();
+            // cardsThisTurn.Clear();
         }
         catch (OperationCanceledException)
         {
