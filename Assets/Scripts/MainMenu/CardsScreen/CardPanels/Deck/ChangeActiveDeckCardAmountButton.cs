@@ -4,6 +4,8 @@ using UnityEngine.UI;
 public class ChangeActiveDeckCardAmountButton : MonoBehaviour
 {
 	[SerializeField] bool _isAddition = true;
+	[SerializeField] CombatCardDeckSO _activeDeck;
+	[Header("EventChannels")]
 	[SerializeField] CardBaseEventChannelSO _cardChangeEC;
 	[SerializeField] CardBaseEventChannelSO _onCardChangeCount;
 	private Button _btn;
@@ -40,12 +42,11 @@ public class ChangeActiveDeckCardAmountButton : MonoBehaviour
 
 	void addCard()
 	{
-		Debug.Log(_card.name);
-		DeckManager.Instance.AddCard(_card);
+		_activeDeck.AddCard(_card);
 	}
 
 	void removeCard()
 	{
-		DeckManager.Instance.RemoveCard(_card);
+		_activeDeck.AddCard(_card);
 	}
 }

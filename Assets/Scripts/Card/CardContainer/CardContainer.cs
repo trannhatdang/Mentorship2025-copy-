@@ -18,9 +18,10 @@ public class CardContainer : MonoBehaviour
     [Header("Discard Pile & Deck")]
     [SerializeField] protected DiscardPile _discardPile;
     [SerializeField] protected InGameDeck _inGameDeck;
+
+    [SerializeField] CombatCardDeckSO _activeDeck;
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
-    protected CombatCardDeckSO _combatCardDeckSO;
 
     // Contains all cards which can be drawn (including duplicates).
     [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
@@ -40,8 +41,8 @@ public class CardContainer : MonoBehaviour
 
 		ans.Sort(delegate(CardBase x, CardBase y)
 			{
-				int xFP = x.GetCardInfo().fpCost;
-				int yFP = y.GetCardInfo().fpCost;
+				int xFP = (int)x.GetCardInfo().emotionChange;
+				int yFP = (int)y.GetCardInfo().emotionChange;
 				if(xFP > yFP)
 				{
 					return -1;
@@ -86,12 +87,13 @@ public class CardContainer : MonoBehaviour
 
     protected virtual async void OnPlayerBeginTurn()
     {
+	ActivateCardsInHand(true);
 	DrawCard();
     }
 
     protected virtual void OnPlayerEndTurn()
     {
-
+	ActivateCardsInHand(false);
     }
 
     private void ShuffleCardsInDeck()
@@ -138,16 +140,17 @@ public class CardContainer : MonoBehaviour
         {
             for (int i = 0; i < _cardsInHand.Count; i++)
             {
-                // _cardsInHand[i].SetCardSlot(GetNewSlot());
                 _cardsInHand[i].AlignToSlot();
                 _cardsInHand[i].gameObject.SetActive(true);
             }
-            _fadeImage.gameObject.SetActive(true);
-            _fadeImage.raycastTarget = false;
         }
         else
         {
-            _fadeImage.gameObject.SetActive(false);
+            for (int i = 0; i < _cardsInHand.Count; i++)
+            {
+                _cardsInHand[i].AlignToSlot();
+                _cardsInHand[i].gameObject.SetActive(false);
+            }
         }
     }
 
@@ -211,8 +214,7 @@ public class CardContainer : MonoBehaviour
 
     void InitDeck()
     {
-	List<CardBase> _combatCards = DeckManager.Instance.GetActiveDeck();
-
+	List<CardBase> _combatCards = _activeDeck.GetCombatCards();
         foreach (var card in _combatCards)
         {
             GameObject cardInstance = Instantiate(card.gameObject, _inGameDeck.gameObject.transform);

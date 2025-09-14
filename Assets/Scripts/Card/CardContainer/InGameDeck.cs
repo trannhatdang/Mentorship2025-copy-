@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 public class InGameDeck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
+	[SerializeField] CombatCardDeckSO _deck;
 	[SerializeField] Sprite _hover;
 	[SerializeField] CardContainer _cardContainer;
 	[SerializeField] GameObject _mainPanel;
@@ -34,7 +35,7 @@ public class InGameDeck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 	}
 	void Start()
 	{
-		_maxNum = DeckManager.Instance.GetMaxNumCardsInDeck();
+		_maxNum = _deck.MaxCardsInDeck;
 		_img = GetComponent<Image>();
 		_normal = _img.sprite;
 

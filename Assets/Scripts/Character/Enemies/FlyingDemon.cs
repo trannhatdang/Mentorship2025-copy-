@@ -39,7 +39,7 @@ public class FlyingDemon : EnemyBase
 		{
 			charStatSO.SetStat(CharStat.ATK, 15 * stageSlotInfoSO.scaleDam);
 		}
-		HandleAtkRequest();
+		Attack();
 	}
 
 	protected override void TurnEndSkill()

@@ -4,14 +4,21 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CardSearch : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] TMP_InputField _inputField;
     [SerializeField] GameObject _resultCard;
+
+    [Header("Decks")]
+    [SerializeField] CombatCardDeckSO _activeDeck;
+    [SerializeField] InventorySO _inventory;
+    [SerializeField] AllCardsSO _allCards;
+
+    [Header("EventChannels")]
     [SerializeField] BoolEventChannelSO _enterExitCardInventory;
-    List<CardBase> _cardsToDisplay = new List<CardBase>();
-    List<MenuCard> _cardsDisplaying = new List<MenuCard>();
+
+    private List<MenuCard> _cardsDisplaying = new List<MenuCard>();
     void OnEnable()
     {
 	_inputField.onValueChanged.AddListener(onValueChange);
@@ -19,8 +26,8 @@ public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     void Start()
     {
-	List<CardBase> _allCards = DeckManager.Instance.GetAllCards();
-	List<CardBase> _playerInven = DeckManager.Instance.GetPlayerInventory();
+	List<CardBase> _inventory = _inventory.GetInventory();
+	List<CardBase> _playerInven = _activeDeck.GetCombatCards();
 	foreach(CardBase card in _allCards)
 	{
 		if(_playerInven.Contains(card))
@@ -37,15 +44,15 @@ public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     void onValueChange(string input)
     {
-	_cardsToDisplay = DeckManager.Instance.Search(input);
+	List<CardBase> cardsToDisplay = _allCards.Search(input);
 
-	if(_cardsToDisplay == null) return;
+	if(cardsToDisplay == null) return;
 
 	int i = 0;
-	for(i = 0; i < _cardsToDisplay.Count; ++i)
+	for(i = 0; i < cardsToDisplay.Count; ++i)
 	{
-		_cardsDisplaying[i].SetParams(_cardsToDisplay[i]);
-		_cardsDisplaying[i].gameObject.transform.parent.GetComponentInChildren<TMP_Text>().text = _cardsToDisplay[i].name;
+		_cardsDisplaying[i].SetParams(cardsToDisplay[i]);
+		_cardsDisplaying[i].gameObject.transform.parent.GetComponentInChildren<TMP_Text>().text = cardsToDisplay[i].GetCardInf().CardName;
 		_cardsDisplaying[i].gameObject.transform.parent.gameObject.SetActive(true);
 	}
 
@@ -63,7 +70,4 @@ public class CardSearch: MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
 	_enterExitCardInventory.RaiseEvent(false);
     }
-
-
-
 }

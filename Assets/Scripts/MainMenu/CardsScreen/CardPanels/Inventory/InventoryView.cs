@@ -3,11 +3,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class InventoryView : MonoBehaviour
+public class AllCardsView : MonoBehaviour
 {
 	private List<MenuCard> _menuCards = new List<MenuCard>();
 	[SerializeField] GameObject _menuCard;
 	[SerializeField] GameObject _fadeImage;
+	[SerializeField] InventorySO _inventory;
+	[SerializeField] AllCardsSO _playerAllCards;
 	void Start()
 	{
 		initPanel();
@@ -16,8 +18,8 @@ public class InventoryView : MonoBehaviour
 	void initPanel()
 	{
 		_menuCards.Clear();
-		List<CardBase> _playerInven = DeckManager.Instance.GetPlayerInventory();
-		List<CardBase> _allCards = DeckManager.Instance.GetAllCards();
+		List<CardBase> _inven = _inventory.GetInventory();
+		List<CardBase> _allCards = _playerAllCards.GetAllCards();
 
 		foreach(CardBase card in _allCards)
 		{

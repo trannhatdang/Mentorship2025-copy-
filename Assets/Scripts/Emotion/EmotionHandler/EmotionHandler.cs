@@ -14,6 +14,11 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected FearEmotion fearEmotion;
     [SerializeField] protected NeutralEmotion neutralEmotion;
 
+    [SerializeField] protected EuphoriaEmotion euphoriaEmotion;
+    [SerializeField] protected DespairEmotion despairEmotion;
+    [SerializeField] protected RageEmotion rageEmotion;
+    [SerializeField] protected ParanoiaEmotion paranoiaEmotion;
+
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public EmotionBase currentEmotion { get; private set; }
@@ -86,10 +91,21 @@ public class EmotionHandler : MonoBehaviour
                     break;
                 case EmotionState.Fear:
                     currentEmotion = fearEmotion;
-
                     break;
                 case EmotionState.Neutral:
                     currentEmotion = neutralEmotion;
+                    break;
+                case EmotionState.Euphoria:
+                    currentEmotion = euphoriaEmotion;
+                    break;
+                case EmotionState.Despair:
+                    currentEmotion = despairEmotion;
+                    break;
+                case EmotionState.Rage:
+                    currentEmotion = rageEmotion;
+                    break;
+                case EmotionState.Paranoia:
+                    currentEmotion = paranoiaEmotion;
                     break;
                 default:
                     Debug.LogWarning("Unknown emotion state.");

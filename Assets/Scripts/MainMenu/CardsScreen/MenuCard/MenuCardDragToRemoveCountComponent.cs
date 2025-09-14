@@ -45,7 +45,7 @@ public class MenuCardDragToRemoveCountComponent : MonoBehaviour, IBeginDragHandl
     {
 	if(!_canChangeCount)
 	{
-		DeckManager.Instance.RemoveCard(_menuCard.card);
+		//DeckManager.Instance.RemoveCard(_menuCard.card);
 	}
 	_rectTransform.position = _originalPosition;
     }

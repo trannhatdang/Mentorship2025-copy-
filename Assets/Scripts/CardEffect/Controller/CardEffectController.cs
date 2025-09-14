@@ -34,6 +34,10 @@ public class CardEffectController : MonoBehaviour
     }
     public virtual void AddEffect(ICardEffect effect)
     {
+        if (effect is EmotionLock emotionLock)
+        {
+            RemoveAllEmotionLocks(); // Only one emotion lock can exist at a time
+        }
         _activeEffects.Add(effect);
         // The hp change effect should only be applied each round only
         if (effect is HPChange hp)
@@ -67,5 +71,23 @@ public class CardEffectController : MonoBehaviour
     public bool CheckStun()
     {
         return _activeEffects.Exists(effect => effect is SpecialEffect specialEffect && specialEffect.effectType == SpecialEffectType.Stun);
+    }
+
+    public List<ICardEffect> GetCurrentEffects()
+    {
+        return _activeEffects;
+    }
+
+    public void RemoveAllEmotionLocks()
+    {
+        _activeEffects.RemoveAll(effect =>
+        {
+            if (effect is EmotionLock emotionLock)
+            {
+                emotionLock.OnExpire(this);
+                return true;
+            }
+            return false;
+        });
     }
 }

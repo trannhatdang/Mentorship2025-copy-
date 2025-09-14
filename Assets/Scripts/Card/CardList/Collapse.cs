@@ -14,7 +14,7 @@ public class Collapse : CardBase
         _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.BounceBackDmg, value: hp));
 
         // Reduce hp
-        playableListInforSO.player.hpInforSO.OnChangeHPEvent(-hp);
+        playableListInforSO.player.hpInforSO.OnChangeHPEvent(hp);
 
 
         if (cardInfo.emotionChange != EmotionState.None)

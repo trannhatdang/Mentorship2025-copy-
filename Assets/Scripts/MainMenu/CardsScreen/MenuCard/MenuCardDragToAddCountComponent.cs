@@ -43,7 +43,7 @@ public class MenuCardDragToAddCountComponent : MonoBehaviour, IBeginDragHandler,
 
     public void OnEndDrag(PointerEventData eventData)
     {
-		DeckManager.Instance.AddCard(_menuCard.card);
+	//DeckManager.Instance.AddCard(_menuCard.card);
 	_rectTransform.position = _originalPosition;
     }
 

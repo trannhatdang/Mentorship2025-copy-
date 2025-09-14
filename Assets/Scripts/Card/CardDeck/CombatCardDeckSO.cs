@@ -5,11 +5,19 @@ using UnityEngine;
 public class CombatCardDeckSO : ScriptableObject
 {
     [SerializeField] private List<CardBase> _combatCards;
-    [SerializeField] private TotalCardDeckSO _totalCardDeckSO;
     [SerializeField] private VoidEventChannelSO _onChangeCardsInDeck;
     public int MaxCardsInDeck = 40;
     public int DuplicateCardsLimit = 4;
 
+    public void Copy(CombatCardDeckSO other)
+    {
+	_combatCards.Clear();
+	foreach(var card in other.GetCombatCards())
+	{
+		_combatCards.Add(card);
+	}
+	_onChangeCardsInDeck?.RaiseEvent();
+    }
     public List<CardBase> GetCombatCards()
     {
 	CheckDupe();

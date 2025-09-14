@@ -1,6 +1,7 @@
 /*
 Lock the emotion of the target emotion effect controller's character
 */
+using UnityEditor.Rendering.Universal;
 using UnityEngine;
 
 public class EmotionLock : ICardEffect
@@ -12,17 +13,16 @@ public class EmotionLock : ICardEffect
     public EmotionLock(EmotionState emotion, int rounds)
     {
         lockedEmotion = emotion;
-        remainingRounds = rounds + 1; // Always add 1 to account for the current round
+        remainingRounds = rounds; // Always add 1 to account for the current round
     }
 
     public void OnTurnStart(CardEffectController controller)
     {
         remainingRounds--;
         ApplyEffect(controller);
-        if (remainingRounds <= 0)
+        if (remainingRounds < 0)
         {
-            // OnExpire(controller);
-            isExpired = true;
+            OnExpire(controller);
         }
     }
 
@@ -34,10 +34,11 @@ public class EmotionLock : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         Debug.Log("Emotion lock on " + lockedEmotion + " has expired.");
+        isExpired = true;
     }
     
     public string ToStringEffect()
     {
-        return "Emotion Lock: " + lockedEmotion.ToString() + ", Remaining Rounds: " + (remainingRounds - 1);
+        return "Emotion Lock: " + lockedEmotion.ToString() + ", Remaining Rounds: " + remainingRounds;
     }
 }
