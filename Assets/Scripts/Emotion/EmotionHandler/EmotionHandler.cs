@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class EmotionHandler : MonoBehaviour
 {
-    [Header("Events")]
-    [SerializeField] private EmotionStateEventChannelSO _specialEmotionEndEventSO;
+
     [Header("Character")]
     [SerializeField] protected CharacterBase character;
 
@@ -16,21 +15,16 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected FearEmotion fearEmotion;
     [SerializeField] protected NeutralEmotion neutralEmotion;
 
-    [SerializeField] protected EuphoriaEmotion euphoriaEmotion;
-    [SerializeField] protected DespairEmotion despairEmotion;
-    [SerializeField] protected RageEmotion rageEmotion;
-    [SerializeField] protected ParanoiaEmotion paranoiaEmotion;
-
 
     [Header("UI Events")]
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
     public BoolEventChannelSO onHoverAvtPanelEventSO;
 
-    public EmotionBase currentEmotion { get; private set; }
-    public EmotionState previousEmotion { get; private set; }
+    public EmotionBase currentEmotion { get; protected set; }
+    public EmotionState previousEmotion { get; protected set; }
 
-    
+
     protected virtual void Start()
     {
         SetDefaultEmotion();
@@ -38,18 +32,15 @@ public class EmotionHandler : MonoBehaviour
     protected virtual void OnEnable()
     {
         // character.OnHitEvent += GetHit;
-        _specialEmotionEndEventSO.EventChannel += OnSpecialEmotionEnd;
+        // _specialEmotionEndEventSO.EventChannel += OnSpecialEmotionEnd;
     }
     protected virtual void OnDisable()
     {
         // character.OnHitEvent -= GetHit;
-        _specialEmotionEndEventSO.EventChannel -= OnSpecialEmotionEnd;
-        onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
-    }
-    protected virtual void OnDisable()
-    {
+        // _specialEmotionEndEventSO.EventChannel -= OnSpecialEmotionEnd;
         onHoverAvtPanelEventSO.EventChannel -= OnHoverAvtPanel;
     }
+
 
     public CharacterBase GetCharacter()
     {
@@ -90,43 +81,8 @@ public class EmotionHandler : MonoBehaviour
             await currentEmotion.UnregisterEffect();
 
             bool isPlayer = character is Player ? true : false;
-            switch (emotion)
-            {
-                case EmotionState.Joy:
-                    currentEmotion = joyEmotion;
 
-                    break;
-                case EmotionState.Sorrow:
-                    currentEmotion = sorrowEmotion;
-
-                    break;
-                case EmotionState.Anger:
-                    currentEmotion = angerEmotion;
-
-                    break;
-                case EmotionState.Fear:
-                    currentEmotion = fearEmotion;
-                    break;
-                case EmotionState.Neutral:
-                    currentEmotion = neutralEmotion;
-                    break;
-                case EmotionState.Euphoria:
-                    currentEmotion = euphoriaEmotion;
-                    break;
-                case EmotionState.Despair:
-                    currentEmotion = despairEmotion;
-                    break;
-                case EmotionState.Rage:
-                    currentEmotion = rageEmotion;
-                    break;
-                case EmotionState.Paranoia:
-                    currentEmotion = paranoiaEmotion;
-                    break;
-                default:
-                    Debug.LogWarning("Unknown emotion state.");
-                    return;
-            }
-
+            SwitchEmotion(emotion);
 
             // Notify UI about the emotion change.
             emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
@@ -142,6 +98,32 @@ public class EmotionHandler : MonoBehaviour
         }
 
 
+    }
+    protected virtual void SwitchEmotion(EmotionState emotion)
+    {
+        switch (emotion)
+        {
+            case EmotionState.Joy:
+                currentEmotion = joyEmotion;
+
+                break;
+            case EmotionState.Sorrow:
+                currentEmotion = sorrowEmotion;
+
+                break;
+            case EmotionState.Anger:
+                currentEmotion = angerEmotion;
+
+                break;
+            case EmotionState.Fear:
+                currentEmotion = fearEmotion;
+                break;
+            case EmotionState.Neutral:
+                currentEmotion = neutralEmotion;
+                break;
+            default:
+                return;
+        }
     }
 
     /*
@@ -211,34 +193,7 @@ public class EmotionHandler : MonoBehaviour
         ChangeEmotion(EmotionState.Neutral);
     }
 
-    #region Special Emotion End
-    private void OnSpecialEmotionEnd(EmotionState emotionState)
-    {
-        Debug.Log("<EmotionHandler.cs>: Special emotion " + emotionState + " ended for " + character.name);
-        // switch (emotionState)
-        // {
-        //     case EmotionState.Euphoria:
-        //         await euphoriaEmotion.UnregisterEffect();
-        //         break;
-        //     case EmotionState.Despair:
-        //         await despairEmotion.UnregisterEffect();
-        //         break;
-        //     case EmotionState.Rage:
-        //         await rageEmotion.UnregisterEffect();
-        //         break;
-        //     case EmotionState.Paranoia:
-        //         await paranoiaEmotion.UnregisterEffect();
-        //         break;
-        //     default:
-        //         Debug.LogWarning("<EmotionHandler.cs>: Received OnSpecialEmotionEnd for non-special emotion " + emotionState);
-        //         break;
-        // }        
-        // currentEmotion = neutralEmotion;
-        // emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
-        ChangeEmotion(EmotionState.Neutral);
-        Debug.Log("<EmotionHandler.cs>: Changed to Neutral emotion for " + currentEmotion);
-    }
-    #endregion
+
 
     private void OnHoverAvtPanel(bool isActive = true)
     {

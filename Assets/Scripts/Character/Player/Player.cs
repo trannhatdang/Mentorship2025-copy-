@@ -98,9 +98,7 @@ public class Player : CharacterBase
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }
 
-
-        // bool isOpposed = false;
-        // bool isCrit = false;
+        hpInforSO.isCrit = false;
 
         // Used to modify combat text pos.
         Vector3 offset = new Vector3(0.5f, 1f, 0);
@@ -116,7 +114,7 @@ public class Player : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            // isCrit = true;
+            hpInforSO.isCrit = true;
         }
 
         // Check dodge.
@@ -154,19 +152,12 @@ public class Player : CharacterBase
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
         hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 
-        // // Get combat text effect.
-        // ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-        // .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3);
-
         // EmotionManager.OnHitEvent(emotionHandler);
 
         // Play hit sfx
         PlaySFX(_hitSFX);
 
-        // if (hpInforSO.currentHP <= 0)
-        // {
-        //     Death();
-        // }
+      
     }
 
     public void BounceBackDmg(float inDamage)

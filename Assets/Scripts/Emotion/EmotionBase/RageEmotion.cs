@@ -3,6 +3,14 @@ using Cysharp.Threading.Tasks;
 public class RageEmotion : AngerEmotion
 {
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
+    protected override void Awake()
+    {
+        emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
+        if (emotionHandler == null)
+        {
+            Debug.LogWarning("EmotionHandler not found in parent.");
+        }
+    }
     public async override UniTask RegisterEffect()
     {
         await base.RegisterEffect();

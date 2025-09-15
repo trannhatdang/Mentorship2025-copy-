@@ -6,7 +6,14 @@ public class DespairEmotion : SorrowEmotion
     // ------------ properties ------------
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
     private float _defMultiplier = 2f; // Despair causes 20% more damage
-
+    protected override void Awake()
+    {
+        emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
+        if (emotionHandler == null)
+        {
+            Debug.LogWarning("EmotionHandler not found in parent.");
+        }
+    }
     public async override UniTask RegisterEffect()
     {
         // if (emotionHandler.GetCharacter() is Player)

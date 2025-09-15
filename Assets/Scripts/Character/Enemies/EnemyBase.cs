@@ -191,8 +191,7 @@ public class EnemyBase : CharacterBase
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         // Implement the logic for when the enemy gets hit.
-        bool isOpposed = false;
-        bool isCrit = false;
+        hpInforSO.isCrit = false;
 
         float finalDamage = inDamage;
         if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
@@ -208,7 +207,7 @@ public class EnemyBase : CharacterBase
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-            isCrit = true;
+            hpInforSO.isCrit = true;
         }
 
         // Check dodge.
@@ -222,7 +221,7 @@ public class EnemyBase : CharacterBase
             return; // No damage taken.
         }
 
-        BeforeHitSkill(isCrit, emotionState);
+        BeforeHitSkill(hpInforSO.isCrit, emotionState);
 
         // Apply the final damage to the player's health.
         finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
