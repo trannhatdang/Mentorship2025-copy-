@@ -1,7 +1,6 @@
 /*
 Lock the emotion of the target emotion effect controller's character
 */
-using UnityEditor.Rendering.Universal;
 using UnityEngine;
 
 public class EmotionLock : ICardEffect

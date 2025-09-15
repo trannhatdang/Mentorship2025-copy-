@@ -92,7 +92,7 @@ public class EmotionHandler : MonoBehaviour
                 bool hasEffect = previousEmotion != emotion ? true : false;
 
                 // This includes calling registerEffect of currentEmotion.
-                await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer, hasEffect) + 0.5f));
+                if(hasEffect) await UniTask.Delay(TimeSpan.FromSeconds(EmotionPopupInfoEvent.RaiseEvent(currentEmotion, isPlayer, hasEffect) + 0.5f));
             }
 
         }
