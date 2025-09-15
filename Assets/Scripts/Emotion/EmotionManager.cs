@@ -20,7 +20,7 @@ public static class EmotionManager
     public const string AngerInfoText = "Anger: attacks opponent.";
     public const string RageInfoText = "";
     public const string JoyInfoText = "Joy: heals HP.";
-    public const string EuphoriaInfoText = "";
+    public const string EuphoriaInfoText = "Euphoria: steals 30% of opponent's current HP.\nTrade-off: -50% DEF.";
     public const string FearInfoText = "Fear: + Dodge rate.";
     public const string ParanoiaInfoText = "";
     public const string SorrowInfoText = "Sorrow: shares an amount of in-damage with opponent when getting hit.";

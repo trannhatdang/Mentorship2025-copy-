@@ -65,7 +65,7 @@ public abstract class CharacterBase : MonoBehaviour, IPlayable
     public void BeginHitEffect()
     {
         sprtRenderer.color = Color.red;
-        CamShakeEvent.RaiseEvent(0.5f, 0.5f);
+        CamShakeEvent.RaiseEvent(0.5f, 0.5f, true);
 
     }
     public void EndHitEffect()

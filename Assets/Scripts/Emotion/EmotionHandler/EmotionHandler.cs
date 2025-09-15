@@ -33,6 +33,7 @@ public class EmotionHandler : MonoBehaviour
     {
         // character.OnHitEvent += GetHit;
         // _specialEmotionEndEventSO.EventChannel += OnSpecialEmotionEnd;
+        onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
     }
     protected virtual void OnDisable()
     {
