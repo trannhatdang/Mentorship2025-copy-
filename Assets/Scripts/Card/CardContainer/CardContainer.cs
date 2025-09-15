@@ -255,4 +255,35 @@ public class CardContainer : MonoBehaviour
         ActivateCardsInHand(true);
         return true;
     }
+    public async UniTask ClearHandAndRedraw()
+    {
+        // Move all cards in hand to discard pile (or deck, as your game logic requires)
+        foreach (var card in _cardsInHand)
+        {
+            _cardsInDeck.Add(card);
+            card.gameObject.SetActive(false);
+            // Set active false to rect transform also
+        }
+        foreach (var slot in _cardSlots)
+        {
+            slot.gameObject.SetActive(false);
+        }
+        _cardsInHand.Clear();
+        UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
+
+        // Draw up to max hand size
+        for (int i = 0; i < _maxActiveCards; i++)
+        {
+            CanDrawCard = true;
+            await DrawCard();
+        }
+        // Realign the remaining cards.
+        for (int i = 0; i < _cardsInHand.Count; i++)
+        {
+            if (_cardSlots[i].gameObject.activeSelf)
+            {
+                _cardsInHand[i].SetCardSlot(_cardSlots[i]);
+            }
+        }
+    }
 }

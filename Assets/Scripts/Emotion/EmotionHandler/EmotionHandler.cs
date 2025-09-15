@@ -46,10 +46,6 @@ public class EmotionHandler : MonoBehaviour
         _specialEmotionEndEventSO.EventChannel -= OnSpecialEmotionEnd;
         onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
     }
-    protected virtual void OnDisable()
-    {
-        onHoverAvtPanelEventSO.EventChannel -= OnHoverAvtPanel;
-    }
 
     public CharacterBase GetCharacter()
     {
