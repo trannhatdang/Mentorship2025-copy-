@@ -10,25 +10,23 @@ using UnityEngine.EventSystems;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
-    [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
-    [SerializeField] protected VoidEventChannelSO _onPlayerEndTurn;
     [SerializeField] protected Image _fadeImage;
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
-
+    [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
+    [SerializeField] protected List<CardBase> _cardsInHand = new List<CardBase>();
     [SerializeField] protected FPInforSO _fpInforSO;
-    [Header("Discard Pile & Deck")]
-    [SerializeField] protected DiscardPile _discardPile;
-    [SerializeField] protected InGameDeck _inGameDeck;
 
-    [SerializeField] CombatCardDeckSO _activeDeck;
+    [Header("Discard Pile & Deck")]
+    [SerializeField] protected InGameDeck _inGameDeck;
+    [SerializeField] protected DiscardPileUI _discardPile;
+    [SerializeField] protected CombatCardDeckSO _activeDeck;
+
+    [Header("Event Channels")]
+    [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;
+    [SerializeField] protected VoidEventChannelSO _onPlayerEndTurn;
+
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
-
-    // Contains all cards which can be drawn (including duplicates).
-    [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
-
-    // Currently active cards in hand.
-    [SerializeField] protected List<CardBase> _cardsInHand = new List<CardBase>();
     public List<CardBase> RemainingCardsInDeck
     {
 	    get
@@ -201,17 +199,6 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    void RemoveAllCardsFromHand()
-    {
-	RectTransform discardRect = _discardPile.gameObject.transform as RectTransform;
-	int count = _cardsInHand.Count;
-	for(int i = 0; i < count; ++i)
-	{
-		_cardsInHand[0].AlignToDiscard(discardRect);
-		RemoveCardFromHand(_cardsInHand[0]);
-	}
-    }
-
     void InitDeck()
     {
 	List<CardBase> _combatCards = _activeDeck.GetCombatCards();
@@ -227,7 +214,7 @@ public class CardContainer : MonoBehaviour
 
     async UniTask ShuffleDiscardPileBackToDeck()
     {
-	List<CardBase> _discardList = _discardPile.CardList;
+	List<CardBase> _discardList = _discardPile.GetDiscardedCards();
 	RectTransform rect = _inGameDeck.gameObject.transform as RectTransform;
 	foreach(var card in _discardList)
 	{
