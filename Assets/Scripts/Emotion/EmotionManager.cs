@@ -18,7 +18,7 @@ public static class EmotionManager
 {
     public const string NeutralInfoText = "Neutral: does nothing.";
     public const string AngerInfoText = "Anger: attacks opponent.";
-    public const string RageInfoText = "Rage: ";
+    public const string RageInfoText = "Rage: inflicts 50% of opponent's max HP.\n But having 30% of hitting myself.\n This DMG can be affected by def, crit, dodge rate.";
     public const string JoyInfoText = "Joy: heals HP.";
     public const string EuphoriaInfoText = "Euphoria: steals 30% of opponent's current HP.\nTrade-off: -50% DEF.";
     public const string FearInfoText = "Fear: + Dodge rate.";

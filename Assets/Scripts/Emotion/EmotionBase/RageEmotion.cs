@@ -4,8 +4,8 @@ public class RageEmotion : EmotionBase
 {
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
     [SerializeField] private PlayableListInforSO _playableListInforSO;
-    // Rage inflicts 0.25% max HP of opponent.
-    private float _damMultiplier = 0.25f;
+    // Rage inflicts 50% max HP of opponent.
+    private float _damMultiplier = 0.5f;
 
     // Rage has 30% of hitting myself.
     private float _tradeoffRate = 0.3f;
