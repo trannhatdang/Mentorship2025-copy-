@@ -27,7 +27,7 @@ public class EmotionLock : ICardEffect
 
     public void ApplyEffect(CardEffectController controller)
     {
-        controller.characterEmotionHandler.ChangeEmotion(lockedEmotion);
+        if(!SynergyManager.Instance.isSpecialEmotion) controller.characterEmotionHandler.ChangeEmotion(lockedEmotion);
     }
 
     public void OnExpire(CardEffectController controller)

@@ -18,7 +18,7 @@ public static class EmotionManager
 {
     public const string NeutralInfoText = "Neutral: does nothing.";
     public const string AngerInfoText = "Anger: attacks opponent.";
-    public const string RageInfoText = "";
+    public const string RageInfoText = "Rage: ";
     public const string JoyInfoText = "Joy: heals HP.";
     public const string EuphoriaInfoText = "Euphoria: steals 30% of opponent's current HP.\nTrade-off: -50% DEF.";
     public const string FearInfoText = "Fear: + Dodge rate.";

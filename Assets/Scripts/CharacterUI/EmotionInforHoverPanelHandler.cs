@@ -72,7 +72,7 @@ public class EmotionInforHoverPanelHandler : MonoBehaviour
                 _infoContentTxt.text = EmotionManager.NeutralInfoText;
                 break;
         }
-        Debug.LogError(emotionHandler.GetCharacter() + " " + emotionHandler.currentEmotion.GetCurrentEmotion());
+        
         _infoPopupRect.gameObject.SetActive(true);
     }
     private void InactiveInfor()
