@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 618515e77bacd7c4ca2d93718060e1a5, type: 3}
   m_Name: SynergyTestSO
   m_EditorClassIdentifier: 
-  _combatCards: []
+  _combatCards:
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
+  - {fileID: 6211453692585415364, guid: d343d140f9e7f8048acad478c75e6512, type: 3}
+  - {fileID: 7332753045719424941, guid: 66e4bf04cb66fc44ab73d864e2cf6a27, type: 3}
+  - {fileID: 5175034623568489293, guid: d7cab6881915282449c3075539c53025, type: 3}
   _totalCardDeckSO: {fileID: 0}
   _onChangeCardsInDeck: {fileID: 0}
   MaxCardsInDeck: 40

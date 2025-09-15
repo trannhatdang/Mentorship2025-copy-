@@ -30,16 +30,16 @@ public abstract class BaseIconController : MonoBehaviour
         {
             switch (emotionLock.lockedEmotion)
             {
-                case EmotionState.Joy:
+                case EmotionState.Joy or EmotionState.Euphoria:
                     createdIcon = Instantiate(joyIcon, transform, false);
                     break;
-                case EmotionState.Anger:
+                case EmotionState.Anger or EmotionState.Rage:
                     createdIcon = Instantiate(angerIcon, transform, false);
                     break;
-                case EmotionState.Sorrow:
+                case EmotionState.Sorrow or EmotionState.Despair:
                     createdIcon = Instantiate(sorrowIcon, transform, false);
                     break;
-                case EmotionState.Fear:
+                case EmotionState.Fear or EmotionState.Paranoia:
                     createdIcon = Instantiate(fearIcon, transform, false);
                     break;
                 default:

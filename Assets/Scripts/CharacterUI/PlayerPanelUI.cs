@@ -28,6 +28,10 @@ public class PlayerPanelUI : CharPanelUI
 			EmotionState.Fear => _fearSprite,
 			EmotionState.Joy => _joySprite,
 			EmotionState.Sorrow => _sorrowSprite,
+			EmotionState.Euphoria => _joySprite, // Use joy sprite for euphoria
+			EmotionState.Despair => _sorrowSprite, // Use sorrow sprite for despair
+			EmotionState.Rage => _angerSprite, // Use anger sprite for rage
+			EmotionState.Paranoia => _fearSprite, // Use fear sprite for paranoia
 			_ => _neutralSprite // Default to neutral if no match
 		};
 	}

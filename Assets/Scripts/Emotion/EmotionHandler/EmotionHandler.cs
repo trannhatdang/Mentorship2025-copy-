@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EmotionHandler : MonoBehaviour
 {
+    [Header("Events")]
+    [SerializeField] private EmotionStateEventChannelSO _specialEmotionEndEventSO;
     [Header("Character")]
     [SerializeField] protected CharacterBase character;
 
@@ -35,6 +37,13 @@ public class EmotionHandler : MonoBehaviour
     }
     protected virtual void OnEnable()
     {
+        // character.OnHitEvent += GetHit;
+        _specialEmotionEndEventSO.EventChannel += OnSpecialEmotionEnd;
+    }
+    protected virtual void OnDisable()
+    {
+        // character.OnHitEvent -= GetHit;
+        _specialEmotionEndEventSO.EventChannel -= OnSpecialEmotionEnd;
         onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
     }
     protected virtual void OnDisable()
@@ -202,6 +211,34 @@ public class EmotionHandler : MonoBehaviour
         ChangeEmotion(EmotionState.Neutral);
     }
 
+    #region Special Emotion End
+    private void OnSpecialEmotionEnd(EmotionState emotionState)
+    {
+        Debug.Log("<EmotionHandler.cs>: Special emotion " + emotionState + " ended for " + character.name);
+        // switch (emotionState)
+        // {
+        //     case EmotionState.Euphoria:
+        //         await euphoriaEmotion.UnregisterEffect();
+        //         break;
+        //     case EmotionState.Despair:
+        //         await despairEmotion.UnregisterEffect();
+        //         break;
+        //     case EmotionState.Rage:
+        //         await rageEmotion.UnregisterEffect();
+        //         break;
+        //     case EmotionState.Paranoia:
+        //         await paranoiaEmotion.UnregisterEffect();
+        //         break;
+        //     default:
+        //         Debug.LogWarning("<EmotionHandler.cs>: Received OnSpecialEmotionEnd for non-special emotion " + emotionState);
+        //         break;
+        // }        
+        // currentEmotion = neutralEmotion;
+        // emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
+        ChangeEmotion(EmotionState.Neutral);
+        Debug.Log("<EmotionHandler.cs>: Changed to Neutral emotion for " + currentEmotion);
+    }
+    #endregion
 
     private void OnHoverAvtPanel(bool isActive = true)
     {

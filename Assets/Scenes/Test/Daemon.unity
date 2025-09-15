@@ -666,6 +666,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 155662154}
   m_CullTransparentMesh: 1
+--- !u!1 &164916741
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 164916742}
+  - component: {fileID: 164916743}
+  m_Layer: 0
+  m_Name: RageEmotion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &164916742
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164916741}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1630998067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &164916743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164916741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2626fbf95a2bb7d4ea9a0f2b372b8c9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentEmotion: 7
+  _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
 --- !u!1001 &175804844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1115,7 +1161,7 @@ PrefabInstance:
     - target: {fileID: 8124407427071256269, guid: 88c167de630160f4c88e8d4828a72c8e, type: 3}
       propertyPath: _activeCombatCardDeck
       value: 
-      objectReference: {fileID: 11400000, guid: 2f047704f126c7847bc5b5f5d51ac638, type: 2}
+      objectReference: {fileID: 11400000, guid: 106ca3c1e0b89a24c894a4ad5e462905, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2965,11 +3011,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3136954757037646202, guid: a44750954a3f3164ab6e693a954bcb28, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 50.99951
+      value: 50.999634
       objectReference: {fileID: 0}
     - target: {fileID: 3419439570301172290, guid: a44750954a3f3164ab6e693a954bcb28, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -45.99951
+      value: -45.999634
       objectReference: {fileID: 0}
     - target: {fileID: 8108324287101018000, guid: a44750954a3f3164ab6e693a954bcb28, type: 3}
       propertyPath: m_Name
@@ -3057,6 +3103,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: rageEmotion
+      value: 
+      objectReference: {fileID: 164916743}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: despairEmotion
+      value: 
+      objectReference: {fileID: 1461776713}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: euphoriaEmotion
+      value: 
+      objectReference: {fileID: 1895834904}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: paranoiaEmotion
+      value: 
+      objectReference: {fileID: 1436488125}
+    - target: {fileID: 6954669679697314365, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      propertyPath: _specialEmotionEndEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
     - target: {fileID: 7394897568502336157, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -3111,7 +3177,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4070965524567416433, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1895834903}
+    - targetCorrespondingSourceObject: {fileID: 4070965524567416433, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1461776712}
+    - targetCorrespondingSourceObject: {fileID: 4070965524567416433, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 164916742}
+    - targetCorrespondingSourceObject: {fileID: 4070965524567416433, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1436488124}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
 --- !u!114 &922333535 stripped
@@ -3542,6 +3620,53 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1436488123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1436488124}
+  - component: {fileID: 1436488125}
+  m_Layer: 0
+  m_Name: ParanoiaEmotion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1436488124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436488123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1630998067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1436488125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436488123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9490993af845bad499aed348d119ab55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentEmotion: 8
+  _charStatSO: {fileID: 11400000, guid: 5f94455d0c499004fb0108f7b9fe1c05, type: 2}
+  _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
 --- !u!1 &1436612136
 GameObject:
   m_ObjectHideFlags: 0
@@ -3629,6 +3754,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1461776711
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1461776712}
+  - component: {fileID: 1461776713}
+  m_Layer: 0
+  m_Name: DespairEmotion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1461776712
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461776711}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1630998067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1461776713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1461776711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 888ffc9dfb3252143a47727faed03208, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentEmotion: 6
+  _playableListInforSO: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
+  _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
 --- !u!1 &1482973453
 GameObject:
   m_ObjectHideFlags: 0
@@ -3969,6 +4141,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1630998067 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4070965524567416433, guid: e35db6c37cb27974c84176f689edf3cc, type: 3}
+  m_PrefabInstance: {fileID: 922333534}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1729286151
 GameObject:
   m_ObjectHideFlags: 0
@@ -4209,6 +4386,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4469abd7b69c6d4e8380b1c5c35764d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1895834902
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1895834903}
+  - component: {fileID: 1895834904}
+  m_Layer: 0
+  m_Name: EuphoriaEmotion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1895834903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1895834902}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1630998067}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1895834904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1895834902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf2ef2d69b8bd54395c4ddee331db5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentEmotion: 5
+  _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
 --- !u!1 &1928858269
 GameObject:
   m_ObjectHideFlags: 0

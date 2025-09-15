@@ -1,6 +1,6 @@
 using CustomObjectPool;
 using UnityEngine;
-
+using Cysharp.Threading.Tasks;
 public class ReunionHug : CardBase
 {
     public ReunionHug(CardInfoSO cardInfo) : base(cardInfo)

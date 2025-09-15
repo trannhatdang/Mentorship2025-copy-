@@ -7,14 +7,16 @@ using UnityEngine;
 
 public class EuphoriaEmotion : JoyEmotion
 {
+    [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
     // ------------ properties ------------
-    private float _healMultiplier = 2f; // Euphoria heals double the amount of Joy 
-
+    private float _healAmountUpgrade = 40f; // Euphoria heals double the amount of Joy
+    private bool _isUnregistering = false;
     public async override UniTask RegisterEffect()
     {
+        Debug.LogError("Euphoria RegisterEffect called");
         if (emotionHandler.GetCharacter() is Player)
         {
-            _healAmount *= _healMultiplier; // Double the heal amount
+            Debug.LogError("Euphoria registered, heal amount doubled from " + _healAmount + " to " + _healAmountUpgrade);
         }
         else
         {
@@ -24,9 +26,10 @@ public class EuphoriaEmotion : JoyEmotion
     }
     public async override UniTask UnregisterEffect()
     {
-        Player currentPlayer = emotionHandler.GetCharacter() as Player;
-        currentPlayer.cardEffectController.AddEffect(new StatBoost(CharStat.DEF, -50, BoostType.Percentage, 2, true, true));
-        currentPlayer.cardEffectController.AddEffect(new EmotionLock(EmotionState.Neutral, 1));
+        if (_isUnregistering) return;
+        _isUnregistering = true;
         await base.UnregisterEffect();
+        // _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
+        _isUnregistering = false;
     }
 }

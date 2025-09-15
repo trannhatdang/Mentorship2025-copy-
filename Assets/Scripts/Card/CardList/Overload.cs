@@ -16,9 +16,9 @@ public class Overload : CardBase
 
         if (cardInfo.emotionChange != EmotionState.None)
         {
-            // Register into the SynergyManager to check for synergies
-            SynergyManager.Instance.RegisterCard(cardInfo);
         }
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
 
         playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 

@@ -69,6 +69,30 @@ public class CharPanelUI : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                 sorrowEffect.SetActive(false);
                 fearEffect.SetActive(true);
                 break;
+            case EmotionState.Euphoria: // Treated as Joy
+                joyEffect.SetActive(true);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Despair: // Treated as Sorrow
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(true);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Rage: // Treated as Anger
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(true);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(false);
+                break;
+            case EmotionState.Paranoia: // Treated as Fear
+                joyEffect.SetActive(false);
+                angerEffect.SetActive(false);
+                sorrowEffect.SetActive(false);
+                fearEffect.SetActive(true);
+                break;
             default:// Neutral
                 joyEffect.SetActive(false);
                 angerEffect.SetActive(false);
