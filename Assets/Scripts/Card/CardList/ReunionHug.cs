@@ -8,17 +8,19 @@ public class ReunionHug : CardBase
     }
 
     public override CardInfoSO GetEffect()
-    { 
+    {
         base.GetEffect();
         // Apply the card effect for UI
         // onUseCardUIEventChannel.EventChannel?.Invoke(); // Notify that the card is used
 
-        // stay Joy for the next 2 rounds
-        _playerCardEffectController.AddEffect(new EmotionLock(EmotionState.Joy, (int) cardInfo.specialEffectRounds));
-
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
 
+        // stay Joy for the next 2 rounds
+        _playerCardEffectController.AddEffect(new EmotionLock(EmotionState.Joy, (int)cardInfo.specialEffectRounds));
+
+
+
         return this.cardInfo;
     }
-} 
+}

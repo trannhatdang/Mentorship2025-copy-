@@ -11,6 +11,13 @@ public class PlayerPanelUI : CharPanelUI
 	[SerializeField] private Sprite _joySprite;
 	[SerializeField] private Sprite _sorrowSprite;
 
+	[Header("Special Emotion Image")]
+	[SerializeField] private Sprite _EuphoriaSprite;
+	[SerializeField] private Sprite _RageSprite;
+	[SerializeField] private Sprite _DespairSprite;
+	[SerializeField] private Sprite _ParanoiaSprite;
+
+
 	[Header("Current Emotion Image")]
 	[SerializeField] private Image _emotionImage;
 	protected override void DisplayEmotion(EmotionState emotionState)
@@ -28,10 +35,10 @@ public class PlayerPanelUI : CharPanelUI
 			EmotionState.Fear => _fearSprite,
 			EmotionState.Joy => _joySprite,
 			EmotionState.Sorrow => _sorrowSprite,
-			EmotionState.Euphoria => _joySprite, // Use joy sprite for euphoria
-			EmotionState.Despair => _sorrowSprite, // Use sorrow sprite for despair
-			EmotionState.Rage => _angerSprite, // Use anger sprite for rage
-			EmotionState.Paranoia => _fearSprite, // Use fear sprite for paranoia
+			EmotionState.Euphoria => _EuphoriaSprite, // Use joy sprite for euphoria
+			EmotionState.Despair => _DespairSprite, // Use sorrow sprite for despair
+			EmotionState.Rage => _RageSprite, // Use anger sprite for rage
+			EmotionState.Paranoia => _ParanoiaSprite, // Use fear sprite for paranoia
 			_ => _neutralSprite // Default to neutral if no match
 		};
 	}

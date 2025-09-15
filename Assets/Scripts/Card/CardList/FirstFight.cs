@@ -26,14 +26,14 @@ public class FirstFight : CardBase
             Debug.LogError("<FirstFight>: Enemy Card Effect Controller is not assigned in FirstFight card.");
             return this.cardInfo;
         }
-
+        // Register into the SynergyManager to check for synergies (consider this card as an Anger card)
+        SynergyManager.Instance.RegisterCard(cardInfo);
         // Add an emotion lock in 2 rounds
         // _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
         // _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.eEmotionChange, (int)cardInfo.specialEffectRounds));
         _ = EffectHelper();
-        
-        // Register into the SynergyManager to check for synergies (consider this card as an Anger card)
-        SynergyManager.Instance.RegisterCard(cardInfo);
+
+
         return this.cardInfo;
     }
 

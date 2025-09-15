@@ -9,6 +9,7 @@ public class SynergyManager : MonoBehaviour
     [SerializeField] private StatBoostEventChannel _statBoostEventChannel;
     // Singleton instance for easy access
     public static SynergyManager Instance { get; private set; }
+    public bool isSpecialEmotion { get; set; } = false;
     private void Awake()
     {
         if (Instance == null)
@@ -90,33 +91,41 @@ public class SynergyManager : MonoBehaviour
         }
     }
 
+    #region Special emotion
     // Apply the synergy effect for the given emotion
     private async UniTask ApplyEmotionSynergy(EmotionState emotion, List<CardInfoSO> cards)
     {
         try
         {
+            isSpecialEmotion = false;
             // Check if the total cards are greater than 3 to change to special emotion
             if (cards.Count >= 3)
             {
+                isSpecialEmotion = true;
                 Debug.LogError("Special Emotion Synergy Activated!");
                 switch (emotion)
                 {
                     case EmotionState.Anger:
-                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Rage, 2));
+                        // playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Rage, 2));
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Rage);
                         break;
                     case EmotionState.Fear:
-                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Paranoia, 2));
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Paranoia);
+                        // playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Paranoia, 2));
                         break;
                     case EmotionState.Joy:
-                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Euphoria, 2));
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Euphoria);
+                        // playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Euphoria, 2));
                         break;
                     case EmotionState.Sorrow:
-                        playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Despair, 2));
+                        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(EmotionState.Despair);
+                        // playableListInforSO.player.cardEffectController.AddEffect(new EmotionLock(EmotionState.Despair, 2));
                         break;
                     default:
                         Debug.LogWarning("No special emotion for this state");
                         break;
                 }
+                return;
             }
             // For all emotion synergies, reduce FP cost by half of total FP cost of all cards
             int totalFPCost = 0;
@@ -143,6 +152,7 @@ public class SynergyManager : MonoBehaviour
         }
 
     }
+    #endregion
 
     // Check for stat synergies based on the cards played this turn
     private void CheckStatSynergy()

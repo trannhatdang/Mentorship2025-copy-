@@ -17,7 +17,7 @@ public class FreezingCold : CardBase
         }
         _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, (int) cardInfo.specialEffectRounds, roundAdjustmentForTurnOrder: true));
         SynergyManager.Instance.RegisterCard(cardInfo);
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+        if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
         return this.cardInfo;
     }
 }
