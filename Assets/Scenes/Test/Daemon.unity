@@ -712,6 +712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentEmotion: 7
   _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
+  _playableListInforSO: {fileID: 0}
 --- !u!1001 &175804844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1227,6 +1228,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 982684665848806550, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: _activeDeck
+      value: 
+      objectReference: {fileID: 11400000, guid: 48e4653ae0beefc4fa2dde6556f4f442, type: 2}
     - target: {fileID: 1184877494710640614, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1503,6 +1508,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4449799204312295015, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: _deck
+      value: 
+      objectReference: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
     - target: {fileID: 4529028552579680803, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4432,6 +4441,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentEmotion: 5
   _onSpecialEmotionEndEventSO: {fileID: 11400000, guid: 2a6b2abf13b840d48b5d084ce2b977a5, type: 2}
+  _playableListInforSO: {fileID: 0}
 --- !u!1 &1928858269
 GameObject:
   m_ObjectHideFlags: 0

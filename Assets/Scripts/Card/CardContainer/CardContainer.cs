@@ -29,54 +29,54 @@ public class CardContainer : MonoBehaviour
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
     public List<CardBase> RemainingCardsInDeck
     {
-	    get
-	    {
-		List<CardBase> ans = new List<CardBase>();
+        get
+        {
+            List<CardBase> ans = new List<CardBase>();
 
-		foreach(var card in _cardsInDeck)
-		{
-			ans.Add(card);
-		}
+            foreach (var card in _cardsInDeck)
+            {
+                ans.Add(card);
+            }
 
-		ans.Sort(delegate(CardBase x, CardBase y)
-			{
-				int xFP = (int)x.GetCardInfo().emotionChange;
-				int yFP = (int)y.GetCardInfo().emotionChange;
-				if(xFP > yFP)
-				{
-					return -1;
-				}
-				else if(xFP == yFP)
-				{
-					return 0;
-				}
-				else 
-				{
-					return 1;
-				}
-		});
+            ans.Sort(delegate (CardBase x, CardBase y)
+                {
+                    int xFP = (int)x.GetCardInfo().emotionChange;
+                    int yFP = (int)y.GetCardInfo().emotionChange;
+                    if (xFP > yFP)
+                    {
+                        return -1;
+                    }
+                    else if (xFP == yFP)
+                    {
+                        return 0;
+                    }
+                    else
+                    {
+                        return 1;
+                    }
+                });
 
-		return ans;
-	    }
-	    private set 
-	    {;}
+            return ans;
+        }
+        private set
+        {; }
     }
     public bool CanDrawCard { get; set; } = true;
     void OnEnable()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
-	_onPlayerEndTurn.EventChannel += OnPlayerEndTurn;
+        _onPlayerEndTurn.EventChannel += OnPlayerEndTurn;
     }
     void OnDisable()
     {
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
-	_onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
+        _onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
     }
     protected virtual void Awake()
     {
         InitDeck();
         ShuffleCardsInDeck();
-	InitHandCards();
+        InitHandCards();
         UpdateCardUIEvent.UpdateMaxNum(_maxActiveCards);
     }
     protected virtual void Start()
@@ -86,8 +86,8 @@ public class CardContainer : MonoBehaviour
 
     protected virtual async void OnPlayerBeginTurn()
     {
-	ActivateCardsInHand(true);
-	DrawCard();
+        ActivateCardsInHand(true);
+        await DrawCard();
     }
 
     protected virtual void OnPlayerEndTurn()
@@ -156,13 +156,13 @@ public class CardContainer : MonoBehaviour
     {
         if (_cardsInDeck.Count == 0)
         {
-		await ShuffleDiscardPileBackToDeck();
+            await ShuffleDiscardPileBackToDeck();
         }
-	/*if (_fpInforSO.currentFP < _fpDrawCost)
-        {
-            ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
-            return;
-        }*/
+        /*if (_fpInforSO.currentFP < _fpDrawCost)
+            {
+                ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
+                return;
+            }*/
         if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
 
         CanDrawCard = false;
@@ -174,7 +174,7 @@ public class CardContainer : MonoBehaviour
         newCard.gameObject.SetActive(true);
         UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
         CanDrawCard = true;
-	ActivateCardsInHand(true);
+        ActivateCardsInHand(true);
     }
 
     public void RemoveCardFromHand(CardBase card)
@@ -186,7 +186,7 @@ public class CardContainer : MonoBehaviour
 
             // Remove the card from current active cards in hand.
             _cardsInHand.Remove(card);
-	    _discardPile.Add(card);
+            _discardPile.Add(card);
 
             // Realign the remaining cards.
             for (int i = 0; i < _cardsInHand.Count; i++)
@@ -201,7 +201,7 @@ public class CardContainer : MonoBehaviour
 
     void InitDeck()
     {
-	List<CardBase> _combatCards = _activeDeck.GetCombatCards();
+        List<CardBase> _combatCards = _activeDeck.GetCombatCards();
         foreach (var card in _combatCards)
         {
             GameObject cardInstance = Instantiate(card.gameObject, _inGameDeck.gameObject.transform);
@@ -214,17 +214,45 @@ public class CardContainer : MonoBehaviour
 
     async UniTask ShuffleDiscardPileBackToDeck()
     {
-	List<CardBase> _discardList = _discardPile.GetDiscardedCards();
-	RectTransform rect = _inGameDeck.gameObject.transform as RectTransform;
-	foreach(var card in _discardList)
-	{
-		_cardsInDeck.Add(card);
-		card.gameObject.SetActive(true);
-		card.AlignToDeck(rect);
-		await UniTask.Delay(TimeSpan.FromSeconds(.05f), ignoreTimeScale:false);
-	}
-	await UniTask.Delay(TimeSpan.FromSeconds(.2f), ignoreTimeScale: false);
-	_discardPile.Clear();
-	ShuffleCardsInDeck();
+        List<CardBase> _discardList = _discardPile.GetDiscardedCards();
+        RectTransform rect = _inGameDeck.gameObject.transform as RectTransform;
+        foreach (var card in _discardList)
+        {
+            _cardsInDeck.Add(card);
+            card.gameObject.SetActive(true);
+            card.AlignToDeck(rect);
+            await UniTask.Delay(TimeSpan.FromSeconds(.05f), ignoreTimeScale: false);
+        }
+        await UniTask.Delay(TimeSpan.FromSeconds(.2f), ignoreTimeScale: false);
+        _discardPile.Clear();
+        ShuffleCardsInDeck();
+    }
+
+    public bool AddCardDirectlyToHand(CardBase card)
+    {
+        if (_cardsInHand.Count >= _maxActiveCards)
+        {
+            Debug.LogWarning("Hand is full. Cannot add card directly.");
+            return false;
+        }
+        if (_cardsInHand.Contains(card))
+        {
+            Debug.LogWarning("Card is already in hand.");
+            return false;
+        }
+        // Remove from deck if present
+        _cardsInDeck.Remove(card);
+
+        // Add to hand
+        _cardsInHand.Add(card);
+
+        // Assign slot and activate
+        card.SetCardSlot(GetNewSlot());
+        card.gameObject.SetActive(true);
+        card.AlignToSlot();
+
+        UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
+        ActivateCardsInHand(true);
+        return true;
     }
 }
