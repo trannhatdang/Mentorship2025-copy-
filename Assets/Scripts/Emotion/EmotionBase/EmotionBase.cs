@@ -13,7 +13,7 @@ public class EmotionBase : MonoBehaviour
     {
         await UniTask.CompletedTask;
     }
-    private void Awake()
+    protected virtual void Awake()
     {
         emotionHandler = transform.parent.GetComponent<EmotionHandler>();
         if (emotionHandler == null)

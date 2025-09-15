@@ -11,7 +11,8 @@ public class JoyEmotion : EmotionBase
     {
         await base.RegisterEffect();
         // _startTotalTurnEventSO.EventChannel += GetEffect;
-        if(emotionHandler.previousEmotion != EmotionState.Joy) emotionHandler.GetCharacter().hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
+        emotionHandler.GetCharacter().hpInforSO.OnChangeHPEvent?.Invoke(_healAmount);
+        
     }
     public async override UniTask UnregisterEffect()
     {

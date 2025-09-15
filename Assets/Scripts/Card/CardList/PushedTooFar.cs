@@ -26,7 +26,7 @@ public class PushedTooFar : CardBase
 
         // Change the player's emotion to Anger, and attack also
         // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
+        if(!SynergyManager.Instance.isSpecialEmotion)playableListInforSO.player.GetEmotionHandler().Change2AngerEmotion();
 
         return this.cardInfo;
     }

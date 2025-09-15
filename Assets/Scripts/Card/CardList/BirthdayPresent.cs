@@ -36,7 +36,7 @@ public class BirthdayPresent : CardBase
 
         // Change the player's emotion to Joy
         // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
+        if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
 
         return this.cardInfo;
     }

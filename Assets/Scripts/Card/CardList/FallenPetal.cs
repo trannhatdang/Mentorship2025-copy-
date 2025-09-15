@@ -23,7 +23,7 @@ public class FallenPetal : CardBase
 
         // Change the player's emotion to Sorrow
         // The UI is handler by the EmotionHandler also
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+        if(!SynergyManager.Instance.isSpecialEmotion)playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
         return this.cardInfo;
     }
 }

@@ -21,7 +21,7 @@ public class Echo : CardBase
         SynergyManager.Instance.RegisterCard(cardInfo);
 
         // Change player's emotion to the specified emotion 
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+        if(!SynergyManager.Instance.isSpecialEmotion)playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 
         return this.cardInfo;
     }

@@ -56,11 +56,23 @@ public class EmotionInforHoverPanelHandler : MonoBehaviour
             case EmotionState.Fear:
                 _infoContentTxt.text = EmotionManager.FearInfoText;
                 break;
+            case EmotionState.Euphoria:
+                _infoContentTxt.text = EmotionManager.EuphoriaInfoText;
+                break;
+            case EmotionState.Rage:
+                _infoContentTxt.text = EmotionManager.RageInfoText;
+                break;
+            case EmotionState.Despair:
+                _infoContentTxt.text = EmotionManager.DespairInfoText;
+                break;
+            case EmotionState.Paranoia:
+                _infoContentTxt.text = EmotionManager.ParanoiaInfoText;
+                break;
             default:
                 _infoContentTxt.text = EmotionManager.NeutralInfoText;
                 break;
         }
-        Debug.LogError(emotionHandler.GetCharacter() + " " + emotionHandler.currentEmotion.GetCurrentEmotion());
+        
         _infoPopupRect.gameObject.SetActive(true);
     }
     private void InactiveInfor()

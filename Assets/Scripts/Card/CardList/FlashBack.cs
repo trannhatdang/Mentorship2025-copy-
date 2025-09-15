@@ -48,7 +48,7 @@ public class FlashBack : CardBase
         // Add for synergy
         SynergyManager.Instance.RegisterCard(cardInfo);
 
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionLastRound);
+        if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().ChangeEmotion(emotionLastRound);
 
         //Debug
         Debug.Log($"Flash Back: Player's HP and Emotion have been reverted to last round. HP: {playableListInforSO.player.hpInforSO.currentHP}, Emotion: {emotionLastRound}");

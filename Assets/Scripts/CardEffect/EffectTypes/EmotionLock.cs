@@ -1,7 +1,6 @@
 /*
 Lock the emotion of the target emotion effect controller's character
 */
-using UnityEditor.Rendering.Universal;
 using UnityEngine;
 
 public class EmotionLock : ICardEffect
@@ -28,7 +27,7 @@ public class EmotionLock : ICardEffect
 
     public void ApplyEffect(CardEffectController controller)
     {
-        controller.characterEmotionHandler.ChangeEmotion(lockedEmotion);
+        if(!SynergyManager.Instance.isSpecialEmotion) controller.characterEmotionHandler.ChangeEmotion(lockedEmotion);
     }
 
     public void OnExpire(CardEffectController controller)

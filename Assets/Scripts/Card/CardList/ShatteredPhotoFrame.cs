@@ -14,7 +14,7 @@ public class ShatteredPhotoFrame : CardBase
     }
     public override CardInfoSO GetEffect()
     {
-        base.GetEffect();        
+        base.GetEffect();
 
         if (!_playerCardEffectController)
         {
@@ -24,13 +24,15 @@ public class ShatteredPhotoFrame : CardBase
         {
             Debug.LogError("Enemy Card Effect Controller is not assigned in ShatteredPhotoFrame card.");
         }
-
-        // Lock both player's and enemy's emotions
-        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int) cardInfo.specialEffectRounds));
-        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int) cardInfo.specialEffectRounds));
-
+        
         // Register into the SynergyManager to check for synergies
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Lock both player's and enemy's emotions
+        _playerCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
+        _enemyCardEffectController.AddEffect(new EmotionLock(cardInfo.emotionChange, (int)cardInfo.specialEffectRounds));
+
+
         return this.cardInfo;
     }
 }

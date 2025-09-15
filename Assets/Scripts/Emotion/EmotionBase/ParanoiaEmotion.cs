@@ -5,6 +5,14 @@ public class ParanoiaEmotion : FearEmotion
     // ------------ properties ------------
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
     private float _dodgeBoost = 100f; // Paranoia causes 100% dodge rate
+    protected override void Awake()
+    {
+        emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
+        if (emotionHandler == null)
+        {
+            Debug.LogWarning("EmotionHandler not found in parent.");
+        }
+    }
     public async override UniTask RegisterEffect()
     {
         await base.RegisterEffect();

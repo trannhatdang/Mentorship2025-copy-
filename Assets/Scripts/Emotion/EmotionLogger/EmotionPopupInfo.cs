@@ -32,9 +32,9 @@ public class EmotionPopupInfo : MonoBehaviour
     {
         EmotionPopupInfoEvent.OnDisplayEmotionPopupInfo -= DisplayEmotionLogger;
     }
-    private float DisplayEmotionLogger(EmotionBase emotionState, bool isPlayer = false, bool hasEffect = true)
+    private float DisplayEmotionLogger(EmotionBase emotionBase, bool isPlayer = false, bool hasEffect = true)
     {
-        _eventQueue.Enqueue(new Tuple<EmotionBase, bool, bool>(emotionState, isPlayer, hasEffect));
+        _eventQueue.Enqueue(new Tuple<EmotionBase, bool, bool>(emotionBase, isPlayer, hasEffect));
         if (!_isDisplaying)
         {
             HandleEventQueue();

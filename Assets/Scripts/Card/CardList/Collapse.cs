@@ -16,15 +16,16 @@ public class Collapse : CardBase
         // Reduce hp
         playableListInforSO.player.hpInforSO.OnChangeHPEvent(hp);
 
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
 
         if (cardInfo.emotionChange != EmotionState.None)
         {
             // Change emotion to Anger
-            playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
+            if (!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 
         }
-        // Register into the SynergyManager to check for synergies
-        SynergyManager.Instance.RegisterCard(cardInfo);
+
         return cardInfo;
     }
 }

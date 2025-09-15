@@ -14,4 +14,6 @@ public class HPInforSO : ScriptableObject
 
     public Action OnDeathEvent;
 
+    public bool isCrit{ get; set; } = false;
+
 }
