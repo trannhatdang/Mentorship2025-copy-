@@ -57,7 +57,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private StageSlotInfoSO _stageSlotInfoSO;
     [SerializeField] private CardStageHoldSO _cardStageHoldSO;
     [Header("Player Current Cards")]
-    [SerializeField] private TotalCardDeckSO _playerCurrentCards;
+    [SerializeField] private InventorySO _playerCurrentCards;
 
 
 

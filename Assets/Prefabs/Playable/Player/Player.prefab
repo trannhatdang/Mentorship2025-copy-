@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 4689240166119133576, guid: 3d671d8dc6831654c9a1b0febc97a647, type: 3}
+  m_Sprite: {fileID: 3496711349427586909, guid: feb9c7778d3beab419069aaf1094e614, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -307,6 +307,10 @@ PrefabInstance:
       propertyPath: neutralEmotion
       value: 
       objectReference: {fileID: 7149572138960991108}
+    - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
+      propertyPath: onHoverAvtPanelEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 3843a832dba54da4e88f2b3c22c44306, type: 2}
     - target: {fileID: 1174807263694194488, guid: 9db4dd8adbf3c04408ab8db7d03e538d, type: 3}
       propertyPath: emotionStateEventChannelSO
       value: 

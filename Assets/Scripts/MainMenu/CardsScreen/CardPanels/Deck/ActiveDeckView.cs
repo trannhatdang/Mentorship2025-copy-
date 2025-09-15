@@ -6,81 +6,54 @@ using System.Linq;
 using DG.Tweening;
 using UnityEngine.UI;
 
-public class ActiveDeckView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class ActiveDeckView : MonoBehaviour
 {
+	[SerializeField] CombatCardDeckSO _activeDeck;
 	[SerializeField] private GameObject _menuCard;
+	[Header("EventChannels")]
 	[SerializeField] private VoidEventChannelSO _onChangeCardInActiveDeck;
-	[SerializeField] private BoolEventChannelSO _onEnterExitCardDeckTab;
-	[SerializeField] private VoidEventChannelSO _onDeckChange;
 
-	[SerializeField] private List<MenuCard> _menuCards = new List<MenuCard>();
-	
+	private List<MenuCard> _menuCards = new List<MenuCard>();
+	void Start()
+	{
+		initPanel();
+	}
+
 	void OnEnable()
 	{
 		_onChangeCardInActiveDeck.EventChannel += updatePanel;
-		_onDeckChange.EventChannel += updatePanel;
-		SceneManager.sceneLoaded += OnSceneLoaded;
-		initPanel();
 	}
 	void OnDisable()
 	{
 		_onChangeCardInActiveDeck.EventChannel -= updatePanel;
-		_onDeckChange.EventChannel -= updatePanel;
-		SceneManager.sceneLoaded -= OnSceneLoaded;
-	}
-	void Start()
-	{
-	}
-
-	void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-	{
-		Debug.Log("hi");
-		_menuCards.Clear();
-		initPanel();
-	}
-
-	public void OnPointerEnter(PointerEventData eventData)
-	{
-		_onEnterExitCardDeckTab.RaiseEvent(true);
-	}
-
-	public void OnPointerExit(PointerEventData eventData)
-	{
-		_onEnterExitCardDeckTab.RaiseEvent(false);
 	}
 
 	void initPanel()
 	{
 		_menuCards.Clear();
-		List<CardBase> _list = DeckManager.Instance.GetActiveDeck();
-		foreach(CardBase card in _list)
+		for(int i = 0; i < _activeDeck.MaxCardsInDeck; ++i)
 		{
 			GameObject gb = Instantiate(_menuCard, this.transform);
 			_menuCards.Add(gb.GetComponent<MenuCard>());
-			_menuCards[_menuCards.Count-1].SetParams(card);
+			gb.SetActive(false);
 		}
-	}
 
-	void updateDeck()
-	{
+		List<CardBase> _deck = _activeDeck.GetCombatCards();
+		for(int i = 0; i < _deck.Count; ++i)
+		{
+			_menuCards[i].SetParams(_deck[i]);
+			_menuCards[i].gameObject.SetActive(true);
+		}
 	}
 
 	void updatePanel()
 	{
-		List<CardBase> _list = DeckManager.Instance.GetActiveDeck();
+		List<CardBase> _deck = _activeDeck.GetCombatCards();
 
 		int i = 0;
-		for(i = 0; i < _list.Count; ++i)
+		for(i = 0; i < _deck.Count; ++i)
 		{
-			if(i >= _menuCards.Count)
-			{
-				GameObject gb = Instantiate(_menuCard, this.transform);
-				_menuCards.Add(gb.GetComponent<MenuCard>());
-			}
-
-			CardBase card = _list[i];
-			Debug.Log(i);
-			_menuCards[i].SetParams(card);
+			_menuCards[i].SetParams(_deck[i]);
 			_menuCards[i].gameObject.SetActive(true);
 		}
 
@@ -88,6 +61,5 @@ public class ActiveDeckView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 		{
 			_menuCards[i].gameObject.SetActive(false);
 		}
-
 	}
 }

@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class CardContainerTutorial : CardContainer
 {
+	[SerializeField] CombatCardDeckSO _combatCardDeckSO;
 	protected override void Awake()
 	{
 		RectTransform[] templist = GetComponentsInChildren<RectTransform>(true);

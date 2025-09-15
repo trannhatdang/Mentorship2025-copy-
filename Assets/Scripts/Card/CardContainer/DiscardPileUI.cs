@@ -3,21 +3,18 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
-public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
+public class DiscardPileUI : MonoBehaviour, IPointerClickHandler
 {
 	[SerializeField] GameObject _mainPanel;
 	[SerializeField] GameObject _discardPanel;
 	[SerializeField] MenuCard _menuCard;
 	[SerializeField] CombatCardDeckSO _combatCardDeckSO;
-	[SerializeField] Sprite _hover;
+	[SerializeField] DiscardPileSO _discardPileSO;
 	[Header("Event Channels")]
 	[SerializeField] VoidEventChannelSO _onPlayerBeginTurn;
 	[SerializeField] VoidEventChannelSO _onPlayerEndTurn;
-	public List<CardBase> CardList 
-	{
-		get => _cardList;
-		set {;}
-	}
+	[SerializeField] VoidEventChannelSO _onDiscardPileChange;
+
 	private bool _clickable = false;
 	private int _maxCards;
 	private int _currActiveIndex = 0;
@@ -30,12 +27,19 @@ public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 	{
 		_onPlayerBeginTurn.EventChannel += triggerClickable;
 		_onPlayerEndTurn.EventChannel += triggerClickable;
+		_onDiscardPileChange.EventChannel += updateDiscardPanel;
 	}
 
 	void OnDisable()
 	{
 		_onPlayerBeginTurn.EventChannel -= triggerClickable;
 		_onPlayerEndTurn.EventChannel -= triggerClickable;
+		_onDiscardPileChange.EventChannel -= updateDiscardPanel;
+	}
+	
+	void OnDestroy()
+	{
+		_discardPileSO.Clear();
 	}
 
 	void Start()
@@ -51,40 +55,51 @@ public class DiscardPile : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 		}
 	}
 
+	public void Add(CardBase card)
+	{
+		_discardPileSO.Add(card);
+		updateDiscardPanel();
+	}
+
+	public void Clear()
+	{
+		_discardPileSO.Clear();
+		foreach(var card in _menuCards)
+		{
+			card.gameObject.SetActive(false);
+		}
+	}
+
+	public List<CardBase> GetDiscardedCards()
+	{
+		return _discardPileSO.GetDiscardedCards();
+	}
+
 	void triggerClickable()
 	{
 		_clickable = !_clickable;
 	}
 
-	public void Add(CardBase card)
-	{
-		_cardList.Add(card);
-		_menuCards[_currActiveIndex].SetParams(card);
-		_menuCards[_currActiveIndex++].gameObject.SetActive(true);
-	}
 
-	public void Clear()
+	void updateDiscardPanel()
 	{
-		foreach(var card in _menuCards)
+		List<CardBase> _discardedCards = _discardPileSO.GetDiscardedCards();
+
+		int i = 0;
+		for(; i < _discardedCards.Count; ++i)
 		{
-			card.gameObject.SetActive(false);
+			_menuCards[i].SetParams(_discardedCards[i]);
+			_menuCards[i].gameObject.SetActive(true);
 		}
-		_cardList.Clear();
-		_currActiveIndex = 0;
+
+		for(; i < _menuCards.Count; ++i)
+		{
+			_menuCards[i].gameObject.SetActive(false);
+		}
 	}
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
 		_mainPanel.SetActive(true);
-	}
-
-	public void OnPointerEnter(PointerEventData eventData)
-	{
-		_img.sprite = _hover;
-	}
-
-	public void OnPointerExit(PointerEventData eventData)
-	{
-		_img.sprite = _normal;
 	}
 }

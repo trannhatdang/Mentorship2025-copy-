@@ -7,15 +7,19 @@ using TMPro;
 
 public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler
 {
-	[SerializeField] CardBaseEventChannelSO _menuCardChangeEC;
+	[SerializeField] CombatCardDeckSO _activeDeck;
 	[SerializeField] CardMaterialsSO _cardMaterials;
-
 	[SerializeField] Image _img;
 	[SerializeField] Image _emotionLayer;
 	[SerializeField] TMP_Text _nameText;
 	[SerializeField] TMP_Text _fpCostText;
+	[SerializeField] TMP_Text _shortDescription;
 
-	public CardBase card {get; private set;}
+	[Header("EventChannels")]
+	[SerializeField] CardBaseEventChannelSO _menuCardChanged;
+	[SerializeField] CardBaseEventChannelSO _menuCardClicked;
+
+	public CardBase Card {get; private set;}
 
 	private bool _initialized = false;
 	private CardInfoSO _cardInfo;
@@ -24,7 +28,11 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	void Start()
 	{
 		_outline = GetComponentInChildren<Outline>();
-		_outline.enabled = false;
+
+		if(_outline)
+		{
+			_outline.enabled = false;
+		}
 	}
 
 	public void SetParams(CardBase _inCard = null)
@@ -36,9 +44,9 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		}
 		else
 		{
-			card = _inCard;
+			Card = _inCard;
 		}
-		_cardInfo = card.GetCardInfo();
+		_cardInfo = Card.GetCardInfo();
 
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
@@ -51,6 +59,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		_img.sprite = _cardInfo.cardIcon;
 		_nameText.text = _cardInfo.cardName;
 		_fpCostText.text = _cardInfo.fpCost.ToString();
+		_shortDescription.text = _cardInfo.shortDescription;
 		
 		switch(_cardInfo.emotionChange)
 		{
@@ -76,7 +85,12 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	{
 		if(!_initialized) return;
 		//_menuCardEnterEC?.RaiseEvent(_cardInfo);
-		_menuCardChangeEC?.RaiseEvent(card);
+		_menuCardClicked.RaiseEvent(Card);
+
+		if(eventData.clickCount == 2)
+		{
+			_activeDeck.AddCard(Card);
+		}
 	}
 
 	public void OnPointerEnter(PointerEventData eventData)
@@ -85,6 +99,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		{
 			_outline.enabled = true;
 		}
+		_menuCardChanged.RaiseEvent(Card);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)

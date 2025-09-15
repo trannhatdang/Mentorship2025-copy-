@@ -43,6 +43,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         thisCardUI = GetComponent<CardUIBase>();
         Interactable = true;
     }
+
     protected virtual void Start()
     {
         _playerCardEffectController = playableListInforSO.player.cardEffectController;
@@ -286,7 +287,13 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     public void OnPointerClick(PointerEventData eventData)
     {
+	Debug.Log("hi");
+	if(!Interactable)
+	{
+		return;
+	}
 
+	OnUseCard();
     }
 
     // Method to apply a stat boost with rounds

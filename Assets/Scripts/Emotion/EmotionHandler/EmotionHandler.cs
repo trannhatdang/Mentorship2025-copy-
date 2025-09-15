@@ -21,10 +21,16 @@ public class EmotionHandler : MonoBehaviour
     [SerializeField] protected RageEmotion rageEmotion;
     [SerializeField] protected ParanoiaEmotion paranoiaEmotion;
 
+
+    [Header("UI Events")]
     // Ref in CharPanelUI.
     public EmotionStateEventChannelSO emotionStateEventChannelSO;
+    public BoolEventChannelSO onHoverAvtPanelEventSO;
+
     public EmotionBase currentEmotion { get; private set; }
     public EmotionState previousEmotion { get; private set; }
+
+    
     protected virtual void Start()
     {
         SetDefaultEmotion();
@@ -38,6 +44,11 @@ public class EmotionHandler : MonoBehaviour
     {
         // character.OnHitEvent -= GetHit;
         _specialEmotionEndEventSO.EventChannel -= OnSpecialEmotionEnd;
+        onHoverAvtPanelEventSO.EventChannel += OnHoverAvtPanel;
+    }
+    protected virtual void OnDisable()
+    {
+        onHoverAvtPanelEventSO.EventChannel -= OnHoverAvtPanel;
     }
 
     public CharacterBase GetCharacter()
@@ -228,4 +239,10 @@ public class EmotionHandler : MonoBehaviour
         Debug.Log("<EmotionHandler.cs>: Changed to Neutral emotion for " + currentEmotion);
     }
     #endregion
+
+    private void OnHoverAvtPanel(bool isActive = true)
+    {
+        if (isActive) EmotionInforHoverEvent.RaiseActiveEvent(this);
+        else EmotionInforHoverEvent.RaiseInactiveEvent();
+    }
 }
