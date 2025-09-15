@@ -5,12 +5,15 @@ Inherits from JoyEmotion. This is a special state of Joy.
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-public class EuphoriaEmotion : JoyEmotion
+public class EuphoriaEmotion : EmotionBase
 {
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
+    [SerializeField] private PlayableListInforSO _playableListInforSO;
     // ------------ properties ------------
-    private float _healAmountUpgrade = 40f; // Euphoria heals double the amount of Joy
-    private bool _isUnregistering = false;
+
+    // Euphoria steals 30% of enemy's current hp to heals hp of player.
+    private float _stollenHealAmount = 0.3f;
+    // private bool _isUnregistering = false;
     protected override void Awake()
     {
         emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
@@ -21,22 +24,25 @@ public class EuphoriaEmotion : JoyEmotion
     }
     public async override UniTask RegisterEffect()
     {
-        if (emotionHandler.GetCharacter() is Player)
-        {
-            Debug.LogError("Euphoria registered, heal amount doubled from " + _healAmount + " to " + _healAmountUpgrade);
-        }
-        else
-        {
-            Debug.LogWarning("EuphoriaEmotion is not applied to Player.");
-        }
         await base.RegisterEffect();
+        CharacterBase myselfChar = emotionHandler.GetCharacter() is Player ?
+                                _playableListInforSO.player : _playableListInforSO.enemy;
+        CharacterBase opponentChar = emotionHandler.GetCharacter() is Player ?
+                                _playableListInforSO.enemy : _playableListInforSO.player;
+
+        float amount = opponentChar.hpInforSO.currentHP * _stollenHealAmount;
+        opponentChar.hpInforSO.OnChangeHPEvent(-amount);
+        myselfChar.hpInforSO.OnChangeHPEvent(amount);
+        CamShakeEvent.RaiseEvent(0.5f, 0.5f, true);
+        
+        // await base.RegisterEffect();
     }
-    public async override UniTask UnregisterEffect()
-    {
-        if (_isUnregistering) return;
-        _isUnregistering = true;
-        await base.UnregisterEffect();
-        // _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
-        _isUnregistering = false;
-    }
+    // public async override UniTask UnregisterEffect()
+    // {
+    //     if (_isUnregistering) return;
+    //     _isUnregistering = true;
+    //     await base.UnregisterEffect();
+    //     // _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
+    //     _isUnregistering = false;
+    // }
 }

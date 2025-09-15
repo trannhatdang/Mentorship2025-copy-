@@ -65,6 +65,15 @@ namespace EmotionPopupInfoNS
                     _emotionLogText.text += "Joy\nHeals HP!";
                     _emotionLogText.color = Color.magenta;
                     break;
+                case EmotionState.Euphoria:
+                    _emotionLogText.text = "Special Emotion Euphoria\nSteals HP!";
+                    break;
+                case EmotionState.Rage:
+                    break;
+                case EmotionState.Paranoia:
+                    break;
+                case EmotionState.Despair:
+                    break;
                 default:
                     break;
             }
