@@ -5,7 +5,9 @@ public class DespairEmotion : SorrowEmotion
 {
     // ------------ properties ------------
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
-    private float _defMultiplier = 2f; // Despair causes 20% more damage
+    // Trade-off: decreases 50% DEF in 2 rounds;
+    private float _tradeoffAtkAmount = 0.5f;
+    private int _tradeoffRound = 3;
     protected override void Awake()
     {
         emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
@@ -16,33 +18,17 @@ public class DespairEmotion : SorrowEmotion
     }
     public async override UniTask RegisterEffect()
     {
-        // if (emotionHandler.GetCharacter() is Player)
-        // {
-        //     _sharedDamRatio *= _defMultiplier; // Increase the shared damage ratio
-        // }
-        // else
-        // {
-        //     Debug.LogWarning("DespairEmotion is not applied to Player.");
-        // }
-        // Player currentPlayer = emotionHandler.GetCharacter() as Player;
-        // currentPlayer.cardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.LoopBounceBackDmgWithHeal, 2, 0, BoostType.Flat, true, true));
-        // currentPlayer.cardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.HealFromAttack, 2, 0, BoostType.Flat, true, true));
         await base.RegisterEffect();
+        _sharedDamRatio = 100f;
+        (emotionHandler.GetCharacter() as Player).cardEffectController.AddEffect(
+                new StatBoost(CharStat.ATK
+                , emotionHandler.GetCharacter().charStatSO.GetStat(CharStat.ATK) * -_tradeoffAtkAmount
+                , BoostType.Flat, _tradeoffRound));
     }
     public async override UniTask UnregisterEffect()
     {
-        _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
-        // if (emotionHandler.GetCharacter() is Player)
-        // {
-        //     _sharedDamRatio /= _defMultiplier; // Revert the shared damage ratio
-        // }
-        // else
-        // {
-        //     Debug.LogWarning("DespairEmotion is not applied to Player.");
-        // }
-        // Player currentPlayer = emotionHandler.GetCharacter() as Player;
-        // currentPlayer.cardEffectController.AddEffect(new EmotionLock(EmotionState.Neutral, 1));
-        // currentPlayer.cardEffectController.AddEffect(new StatBoost(CharStat.ATK, -50, BoostType.Percentage, 2, true, false));
+        // _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
         await base.UnregisterEffect();
+        _sharedDamRatio = 30f;
     }
 }

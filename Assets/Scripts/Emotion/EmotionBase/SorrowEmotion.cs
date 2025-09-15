@@ -20,7 +20,7 @@ public class SorrowEmotion : EmotionBase
 
     }
     
-    public float ShareInDam(float damage)
+    public virtual float ShareInDam(float damage)
     {
         float sharedDamage = damage * (_sharedDamRatio / 100f);
         if (emotionHandler.GetCharacter() is Player)

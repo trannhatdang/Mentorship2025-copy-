@@ -9,7 +9,7 @@ public class SynergyManager : MonoBehaviour
     [SerializeField] private StatBoostEventChannel _statBoostEventChannel;
     // Singleton instance for easy access
     public static SynergyManager Instance { get; private set; }
-    public bool isSpecialEmotion { get; set; } = false;
+    public bool isSpecialEmotion  = false;
     private void Awake()
     {
         if (Instance == null)
@@ -44,6 +44,8 @@ public class SynergyManager : MonoBehaviour
     private void OnPlayerBeginTurn()
     {
         cardsThisTurn.Clear(); // Clear the list at the start of each turn
+        isSpecialEmotion = false;
+
     }
 
     // Method to register a card played this turn.

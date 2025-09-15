@@ -75,7 +75,7 @@ namespace EmotionPopupInfoNS
                     _emotionLogText.text = "Special Emotion Euphoria\nSteals HP!";
                     break;
                 case EmotionState.Despair:
-                    _emotionLogText.text = "Special Emotion Euphoria\nSteals HP!";
+                    _emotionLogText.text = "Special Emotion Despair\nFull DMG share!";
                     break;
                 default:
                     break;

@@ -93,7 +93,7 @@ public class Player : CharacterBase
     public override void GetHit(float inDamage, EmotionState emotionState)
     {
         float finalDamage = inDamage;
-        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        if (emotionHandler.currentEmotion is SorrowEmotion)
         {
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }
@@ -157,7 +157,7 @@ public class Player : CharacterBase
         // Play hit sfx
         PlaySFX(_hitSFX);
 
-      
+
     }
 
     public void BounceBackDmg(float inDamage)
@@ -230,7 +230,7 @@ public class Player : CharacterBase
         // Handle end of turn logic for the player.
         _activeChoicePanelEventSO.RaiseEvent(false);
         turnEndEventSO.RaiseEvent();
-	_onPlayerEndTurnEventSO.RaiseEvent();
+        _onPlayerEndTurnEventSO.RaiseEvent();
         if (!isUsedCard) fPInforSO.HealFPEachTurn();
     }
 
