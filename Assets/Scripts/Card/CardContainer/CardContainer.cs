@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 using UnityEngine.UI;
 using DG.Tweening;
 using Cysharp.Threading.Tasks;
+using UnityEngine.EventSystems;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
@@ -93,7 +94,6 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerEndTurn()
     {
-	ActivateCardsInHand(false);
     }
 
     private void ShuffleCardsInDeck()
