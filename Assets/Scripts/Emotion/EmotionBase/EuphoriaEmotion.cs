@@ -13,7 +13,10 @@ public class EuphoriaEmotion : EmotionBase
 
     // Euphoria steals 30% of enemy's current hp to heals hp of player.
     private float _stollenHealAmount = 0.3f;
-    // private bool _isUnregistering = false;
+
+    // Trade-off: decreases 50% DEF in 2 rounds;
+    private float _tradeoffDefAmount = 0.5f;
+    private int _tradeoffRound = 2;
     protected override void Awake()
     {
         emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
@@ -25,24 +28,32 @@ public class EuphoriaEmotion : EmotionBase
     public async override UniTask RegisterEffect()
     {
         await base.RegisterEffect();
-        CharacterBase myselfChar = emotionHandler.GetCharacter() is Player ?
-                                _playableListInforSO.player : _playableListInforSO.enemy;
-        CharacterBase opponentChar = emotionHandler.GetCharacter() is Player ?
-                                _playableListInforSO.enemy : _playableListInforSO.player;
 
+        // Define player, opponent;
+        CharacterBase myselfChar, opponentChar;
+        if (emotionHandler.GetCharacter() is Player)
+        {
+            myselfChar = _playableListInforSO.player;
+            opponentChar = _playableListInforSO.enemy;
+
+            (myselfChar as Player).cardEffectController.AddEffect(
+                new StatBoost(CharStat.DEF
+                , myselfChar.charStatSO.GetStat(CharStat.DEF) * -_tradeoffDefAmount
+                , BoostType.Flat, _tradeoffRound));
+        }
+        else
+        {
+            myselfChar = _playableListInforSO.enemy;
+            opponentChar = _playableListInforSO.player;
+        }
+
+        // Steals HP and then heals HP.
         float amount = opponentChar.hpInforSO.currentHP * _stollenHealAmount;
         opponentChar.hpInforSO.OnChangeHPEvent(-amount);
         myselfChar.hpInforSO.OnChangeHPEvent(amount);
+
         CamShakeEvent.RaiseEvent(0.5f, 0.5f, true);
-        
-        // await base.RegisterEffect();
+
     }
-    // public async override UniTask UnregisterEffect()
-    // {
-    //     if (_isUnregistering) return;
-    //     _isUnregistering = true;
-    //     await base.UnregisterEffect();
-    //     // _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
-    //     _isUnregistering = false;
-    // }
+
 }
