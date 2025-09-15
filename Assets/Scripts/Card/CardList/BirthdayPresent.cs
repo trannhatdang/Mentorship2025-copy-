@@ -4,6 +4,7 @@ DATE: 2025-07-28
 DESCRIPTION: BirthdayPresent class that inherits from CardBase.
 This class implements the effect logic for the BirthdayPresent card.
 */
+using Cysharp.Threading.Tasks;
 using CustomObjectPool;
 using UnityEngine;
 

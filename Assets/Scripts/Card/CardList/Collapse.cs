@@ -22,9 +22,9 @@ public class Collapse : CardBase
             // Change emotion to Anger
             playableListInforSO.player.GetEmotionHandler().ChangeEmotion(cardInfo.emotionChange);
 
-            // Register into the SynergyManager to check for synergies
-            SynergyManager.Instance.RegisterCard(cardInfo);
         }
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
         return cardInfo;
     }
 }

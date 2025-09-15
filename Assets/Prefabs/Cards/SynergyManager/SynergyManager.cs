@@ -49,11 +49,11 @@ public class SynergyManager : MonoBehaviour
     // When get effect of card, call this method.
     public void RegisterCard(CardInfoSO cardInfo)
     {
-        if (!cardsThisTurn.Contains(cardInfo))
-        {
-            cardsThisTurn.Add(cardInfo);
-            CheckSynergies();
-        }
+        // if (!cardsThisTurn.Contains(cardInfo))
+        // {
+        // }
+        cardsThisTurn.Add(cardInfo);
+        CheckSynergies();
     }
 
     // Method to check for synergies after cards are played
@@ -98,7 +98,7 @@ public class SynergyManager : MonoBehaviour
             // Check if the total cards are greater than 3 to change to special emotion
             if (cards.Count >= 3)
             {
-                Debug.LogWarning("Special Emotion Synergy Activated!");
+                Debug.LogError("Special Emotion Synergy Activated!");
                 switch (emotion)
                 {
                     case EmotionState.Anger:
@@ -130,7 +130,7 @@ public class SynergyManager : MonoBehaviour
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
             // CombatTextManager.Instance?.
             GetCombatTextEffect("FP RESTORE", transform.position);
-            
+
 
             await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
             playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(reducedFPCost);
@@ -235,6 +235,6 @@ public class SynergyManager : MonoBehaviour
         // playableListInforSO.player.charStatSO.SetStatWithRounds(stat, totalBoost, 1); // Apply the boost for 1 round
         _statBoostEventChannel.RaiseEvent(new StatBoost(stat, totalBoost, BoostType.Flat, 1)); // Apply the boost for 1 round
 
-        cardsThisTurn.Clear();
+        // cardsThisTurn.Clear();
     }
 }

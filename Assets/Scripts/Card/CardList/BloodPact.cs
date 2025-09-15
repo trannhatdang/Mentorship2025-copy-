@@ -1,8 +1,8 @@
 using UnityEngine;
-
+using Cysharp.Threading.Tasks;
 public class BloodPact : CardBase
 {
-   public BloodPact(CardInfoSO cardInfo) : base(cardInfo)
+    public BloodPact(CardInfoSO cardInfo) : base(cardInfo)
     {
 
     }
@@ -15,14 +15,19 @@ public class BloodPact : CardBase
         _playerCardEffectController.AddEffect(new StatBoost(CharStat.ATK, cardInfo.atkBoost.percentAmount, BoostType.Percentage, 2, roundAdjustmentForTurnOrder: false));
 
         // Heal 20% HP each round for 2 rounds
-        _playerCardEffectController.AddEffect(new HPChange(cardInfo.hpHeal.percentAmount, BoostType.Percentage, (int) cardInfo.hpHeal.numberOfRounds, true));
+        _playerCardEffectController.AddEffect(new HPChange(cardInfo.hpHeal.percentAmount, BoostType.Percentage, (int)cardInfo.hpHeal.numberOfRounds, true));
 
-        // If the card has an emotion change, register for synergy check
+        _ = EffectHelper();
         if (cardInfo.emotionChange != EmotionState.None)
         {
             // Register into the SynergyManager to check for synergies
-            SynergyManager.Instance.RegisterCard(cardInfo);
         }
         return this.cardInfo;
     } 
+    private async UniTask EffectHelper()
+    {
+        await UniTask.Delay(500);
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
+    }
 }
