@@ -11,7 +11,9 @@ public enum SpecialEffectType
     RevertPlayerHPAndEmotion,
     EmotionLock,
     ReduceHP,
-    HealFromAttack
+    HealFromAttack,
+    RetriveDiscardedCard,
+    ReshuffleAllCards
 }
 
 public enum BoostType

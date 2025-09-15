@@ -27,10 +27,10 @@ public class CombatCardDeckSO : ScriptableObject
     }
     public bool AddCard(CardBase card)
     {
-        if (_combatCards.Count >= MaxCardsInDeck || GetCardCount(card) >= _inventory.GetCardCount(card)|| CheckDupe(card)) 
-	{
-		return false;
-	}
+        if (_combatCards.Count >= MaxCardsInDeck || GetCardCount(card) >= _inventory.GetCardCount(card) || CheckDupe(card))
+		{
+			return false;
+		}
 
         _combatCards.Add(card);
 	_onChangeCardsInDeck?.RaiseEvent();

@@ -287,7 +287,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     public void OnPointerClick(PointerEventData eventData)
     {
-	Debug.Log("hi");
+	// Debug.Log("hi");
 	if(!Interactable)
 	{
 		return;
