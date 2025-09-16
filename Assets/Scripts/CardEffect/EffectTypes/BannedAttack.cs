@@ -2,17 +2,14 @@ using UnityEngine;
 
 public class BannedAttack : ICardEffect
 {
-    public CharStat stat { get; private set; } // The stat to be boosted
-    public float value { get; private set; } // The amount to boost (can be flat or percentage)
+    public CharacterBase characterBase { get; private set; }
+    
 
     public int remainingRounds { get; set; } // Number of rounds the effect lasts
-
-    public BannedAttack(CharStat stat, float value, BoostType boostType, int rounds, bool isAppliedEachRound = false, bool roundAdjustmentForTurnOrder = false)
+    public bool isExpired { get; private set; }
+    public BannedAttack(CharacterBase character, int rounds, bool roundAdjustmentForTurnOrder = false)
     {
-        this.stat = stat;
-        this.value = value;
-        this.boostType = boostType;
-        this.isAppliedEachRound = isAppliedEachRound;
+        characterBase = character;
         if (roundAdjustmentForTurnOrder)
         {
             this.remainingRounds = rounds + 1;
@@ -25,20 +22,8 @@ public class BannedAttack : ICardEffect
     }
     public void ApplyEffect(CardEffectController controller)
     {
-        float addAmount = 0f;
-        if (boostType == BoostType.Percentage)
-        {
-            // Convert percentage to flat value based on current stat
-            float currentStatValue = controller.charStatSO.GetStat(stat);
-            _flatValueOnApply = currentStatValue * (value / 100f);
-            addAmount = currentStatValue + _flatValueOnApply;
-        }
-        else
-        {
-            _flatValueOnApply = value;
-            addAmount = value + controller.charStatSO.GetStat(stat);
-        }
-        controller.charStatSO.SetStat(stat, addAmount, init: true);
+     
+        
     }
 
     public void OnTurnStart(CardEffectController controller)
@@ -49,7 +34,7 @@ public class BannedAttack : ICardEffect
             isExpired = true;
             OnExpire(controller);
         }
-        if (isAppliedEachRound && !isExpired)
+        if (!isExpired)
         {
             ApplyEffect(controller);
         }
@@ -58,8 +43,7 @@ public class BannedAttack : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Reset the stat to its original value
-        controller.charStatSO.SetStat(stat, -_flatValueOnApply, init: false);
-        Debug.Log("Statboost of " + stat + " by " + _flatValueOnApply + " has expired.");
+        
         isExpired = true;
     }
 
@@ -70,20 +54,7 @@ public class BannedAttack : ICardEffect
 
     public string ToStringEffect()
     {
-        if (boostType == BoostType.Percentage)
-        {
-            if (value > 0)
-                return $"Boost {stat} by {value}% (+{_flatValueOnApply}) for {remainingRounds} rounds.";
-            else
-                return $"Reduce {stat} by {value}% ({_flatValueOnApply}) for {remainingRounds} rounds.";
-        }
-        else
-        {
-            if (value > 0)
-                return $"Boost {stat} by {value} for {remainingRounds} rounds.";
-            else
-                return $"Reduce {stat} by {value} for {remainingRounds} rounds.";
-        }
+        return "";
     }
 
 }
