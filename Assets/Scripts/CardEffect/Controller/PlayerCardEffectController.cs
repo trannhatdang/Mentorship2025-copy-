@@ -9,4 +9,17 @@ public class PlayerCardEffectController : CardEffectController
         base.AddEffect(effect);
         playerReceivedEffectEventChannel?.RaiseEvent(effect);
     }
+
+    // Check if the player currently has a DisArm effect
+    public bool ContainDisArmEffect()
+    {
+        foreach (var effect in _activeEffects)
+        {
+            if (effect is SpecialEffect specialEffect && specialEffect.effectType == SpecialEffectType.DisArm)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }

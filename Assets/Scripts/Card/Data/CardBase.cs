@@ -215,6 +215,14 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             return false; // Not enough FP to apply the effect
         }
 
+        // Check if the player is Disarmed and trying to use an Anger card
+        if (playableListInforSO.player.cardEffectController.ContainDisArmEffect() && cardInfo.emotionChange == EmotionState.Anger)
+        {
+            Debug.LogWarning("You are Disarmed! Cannot use Anger cards.");
+            ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("You are Disarmed! Cannot use Anger cards.");
+            return false; // Cannot use Anger cards when Disarmed
+        }
+
         setCardInteractableEventChannel.RaiseEvent(false);
         // Prevent drawing new cards while this card is being used.
         if (cardContainer != null)
