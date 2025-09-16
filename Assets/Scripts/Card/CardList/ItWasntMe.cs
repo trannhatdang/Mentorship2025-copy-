@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Collapse : CardBase
+public class ItWasntMe : CardBase
 {
-    public Collapse(CardInfoSO cardInfo) : base(cardInfo)
+    public ItWasntMe(CardInfoSO cardInfo) : base(cardInfo)
     { }
     public override CardInfoSO GetEffect()
     {

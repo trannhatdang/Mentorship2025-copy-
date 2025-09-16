@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Echo : CardBase
+public class TremblingArms : CardBase
 {
-    public Echo(CardInfoSO cardInfo) : base(cardInfo)
+    public TremblingArms(CardInfoSO cardInfo) : base(cardInfo)
     {
     }
 

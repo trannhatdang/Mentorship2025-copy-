@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class MirrorOfSoul : CardBase
+public class AToyTrade : CardBase
 {
-    public MirrorOfSoul(CardInfoSO cardInfo) : base(cardInfo)
+    public AToyTrade(CardInfoSO cardInfo) : base(cardInfo)
     {
 
     }

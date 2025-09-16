@@ -5,6 +5,7 @@ public class ParanoiaEmotion : FearEmotion
     // ------------ properties ------------
     [SerializeField] private EmotionStateEventChannelSO _onSpecialEmotionEndEventSO;
     private float _dodgeBoost = 100f; // Paranoia causes 100% dodge rate
+    private float _prevDodge;
     protected override void Awake()
     {
         emotionHandler = transform.parent.parent.GetComponent<EmotionHandler>();
@@ -15,17 +16,14 @@ public class ParanoiaEmotion : FearEmotion
     }
     public async override UniTask RegisterEffect()
     {
-        await base.RegisterEffect();
-        // _actualDodgeAmount = _dodgeBoost;
-        // _charStatSO.SetStat(CharStat.Dodge, _actualDodgeAmount);
+        // _prevDodge = emotionHandler.GetCharacter().charStatSO.GetStat(CharStat.Dodge);
+        emotionHandler.GetCharacter().charStatSO.SetStat(CharStat.Dodge, _dodgeBoost, init: true);
+        await UniTask.CompletedTask;
+
     }
     public async override UniTask UnregisterEffect()
     {
-        _onSpecialEmotionEndEventSO?.RaiseEvent(this.currentEmotion);
-        await base.UnregisterEffect();
-        // _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
-        // Player currentPlayer = emotionHandler.GetCharacter() as Player;
-        // currentPlayer.cardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.Stun, 1, 0, BoostType.Flat, true, true));
-        // currentPlayer.cardEffectController.AddEffect(new EmotionLock(EmotionState.Neutral, 1));
+        emotionHandler.GetCharacter().charStatSO.SetStat(CharStat.Dodge, 0, init: true);
+        await UniTask.CompletedTask;
     }
 }

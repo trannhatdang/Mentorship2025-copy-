@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GenesisCardUI : CardUIBase
+public class CallATimeoutCardUI : CardUIBase
 {
     protected override void Start()
     {

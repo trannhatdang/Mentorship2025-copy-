@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Genesis : CardBase
+public class CallATimeout : CardBase
 {
-    public Genesis(CardInfoSO cardInfo) : base(cardInfo)
+    public CallATimeout(CardInfoSO cardInfo) : base(cardInfo)
     {
 
     }

@@ -1,8 +1,8 @@
 using UnityEngine;
 using Cysharp.Threading.Tasks;
-public class BloodPact : CardBase
+public class TheLastWave : CardBase
 {
-    public BloodPact(CardInfoSO cardInfo) : base(cardInfo)
+    public TheLastWave(CardInfoSO cardInfo) : base(cardInfo)
     {
 
     }

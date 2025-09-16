@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class OverloadCardUI : CardUIBase
+public class ShoutingLouderCardUI : CardUIBase
 {
     protected override void Start()
     {

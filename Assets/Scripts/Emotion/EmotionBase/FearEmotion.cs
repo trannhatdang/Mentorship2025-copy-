@@ -18,6 +18,6 @@ public class FearEmotion : EmotionBase
     public async override UniTask UnregisterEffect()
     {
         await base.UnregisterEffect();
-        _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
+       if(emotionHandler.previousEmotion != EmotionState.Fear) _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
     }
 }

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Overload : CardBase
+public class ShoutingLouder : CardBase
 {
-    public Overload(CardInfoSO cardInfo) : base(cardInfo)
+    public ShoutingLouder(CardInfoSO cardInfo) : base(cardInfo)
     {
 
     } 

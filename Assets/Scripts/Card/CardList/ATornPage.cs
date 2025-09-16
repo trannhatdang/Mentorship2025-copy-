@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using DG.Tweening.Core.Easing;
 using UnityEngine;
 
-public class FlashBack : CardBase
+public class ATornPage : CardBase
 {
     [SerializeField] AudioClipSO[] _cardSelectAudioList;
-    public FlashBack(CardInfoSO cardInfo) : base(cardInfo)
+    public ATornPage(CardInfoSO cardInfo) : base(cardInfo)
     {
     }
 

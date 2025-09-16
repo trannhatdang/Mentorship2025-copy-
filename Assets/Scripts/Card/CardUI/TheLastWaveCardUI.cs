@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BloodPactCardUI : CardUIBase
+public class TheLastWaveCardUI : CardUIBase
 {
    protected override void Start()
     {
