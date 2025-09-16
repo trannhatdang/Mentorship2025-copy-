@@ -72,10 +72,10 @@ namespace EmotionPopupInfoNS
                     _emotionLogText.text = "Special Emotion Rage\nGamble Strike!";
                     break;
                 case EmotionState.Paranoia:
-                    _emotionLogText.text = "Special Emotion Euphoria\nSteals HP!";
+                    _emotionLogText.text = "Special Emotion Paranoia\n100% Dodge!";
                     break;
                 case EmotionState.Despair:
-                    _emotionLogText.text = "Special Emotion Despair\nFull DMG share!";
+                    _emotionLogText.text = "Special Emotion Despair\n50% DMG share!";
                     break;
                 default:
                     break;

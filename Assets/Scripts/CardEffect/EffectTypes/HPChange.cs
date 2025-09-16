@@ -3,7 +3,7 @@ using UnityEngine;
 public class HPChange : ICardEffect
 {
 
-    protected float value;
+    public float value;
 
     public int remainingRounds { get; set; } // Number of rounds the effect lasts
 

@@ -3,7 +3,6 @@ using UnityEngine;
 public class BannedAttack : ICardEffect
 {
     public CharacterBase characterBase { get; private set; }
-    
 
     public int remainingRounds { get; set; } // Number of rounds the effect lasts
     public bool isExpired { get; private set; }
@@ -22,8 +21,7 @@ public class BannedAttack : ICardEffect
     }
     public void ApplyEffect(CardEffectController controller)
     {
-     
-        
+        characterBase.canATK = false;
     }
 
     public void OnTurnStart(CardEffectController controller)
@@ -43,7 +41,7 @@ public class BannedAttack : ICardEffect
     public void OnExpire(CardEffectController controller)
     {
         // Reset the stat to its original value
-        
+        characterBase.canATK = true;
         isExpired = true;
     }
 
@@ -54,7 +52,7 @@ public class BannedAttack : ICardEffect
 
     public string ToStringEffect()
     {
-        return "";
+        return $"Can not attack for {remainingRounds} rounds.";;
     }
 
 }

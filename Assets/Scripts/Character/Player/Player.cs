@@ -98,6 +98,11 @@ public class Player : CharacterBase
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }
 
+        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Despair)
+        {
+            (emotionHandler.currentEmotion as DespairEmotion).ApplyBloodLossWhenGetHit();
+        }
+
         hpInforSO.isCrit = false;
 
         // Used to modify combat text pos.

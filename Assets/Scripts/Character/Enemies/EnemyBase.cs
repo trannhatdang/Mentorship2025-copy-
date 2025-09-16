@@ -196,7 +196,7 @@ public class EnemyBase : CharacterBase
         hpInforSO.isCrit = false;
 
         float finalDamage = inDamage;
-        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        if (emotionHandler.currentEmotion is SorrowEmotion)
         {
             finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
         }

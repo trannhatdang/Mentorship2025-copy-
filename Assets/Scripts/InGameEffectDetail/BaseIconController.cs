@@ -14,6 +14,9 @@ public abstract class BaseIconController : MonoBehaviour
     [SerializeField] protected GameObject atkDebuffIcon;
     [SerializeField] protected GameObject defDebuffIcon;
     [SerializeField] protected GameObject critDebuffIcon;
+    [SerializeField] protected GameObject bannedAttackIcon;
+    [SerializeField] protected GameObject hpChangeIcon;
+    [SerializeField] protected GameObject bloodLossIcon;
 
     [SerializeField] protected GameObject sharedEffectDetailPanel;
     
@@ -24,7 +27,8 @@ public abstract class BaseIconController : MonoBehaviour
         GameObject createdIcon = null;
         if (effect is HPChange hpChange)
         {
-            createdIcon = Instantiate(joyIcon, transform, false);
+            if (hpChange.value >= 0) createdIcon = Instantiate(hpChangeIcon, transform, false);
+            else createdIcon = Instantiate(bloodLossIcon, transform, false);
         }
         else if (effect is EmotionLock emotionLock)
         {
@@ -77,6 +81,11 @@ public abstract class BaseIconController : MonoBehaviour
                     break;
             }
         }
+        else if (effect is BannedAttack bannedAttack)
+        {
+            createdIcon = Instantiate(bannedAttackIcon, transform, false);
+        }
+
         createdIcon?.GetComponent<BaseEffectIcon>()?.Init(effect);
         createdIcon?.GetComponent<BaseEffectIcon>()?.SetEffectDetailPanel(sharedEffectDetailPanel);
     }
