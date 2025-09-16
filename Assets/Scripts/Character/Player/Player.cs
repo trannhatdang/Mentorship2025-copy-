@@ -207,6 +207,11 @@ public class Player : CharacterBase
     public override void BeginTurn()
     {
         // Debug.Log("player turn");
+        if (cardEffectController.CheckStun())
+        {
+            EndTurn();
+            return;
+        }
         isUsedCard = false;
         // Implement the logic for beginning the player's turn.
         _playerBeginTurnEventSO.RaiseEvent();

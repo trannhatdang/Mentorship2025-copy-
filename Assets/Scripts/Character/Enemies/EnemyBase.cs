@@ -161,6 +161,8 @@ public class EnemyBase : CharacterBase
         {
             Debug.Log("EnemyBase: Stunned, skipping attack.");
             // canATK = false;
+            EndTurn();
+            return;
         }
         else
         {
