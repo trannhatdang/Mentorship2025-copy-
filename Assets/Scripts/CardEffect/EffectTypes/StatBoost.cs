@@ -52,7 +52,7 @@ public class StatBoost : ICardEffect
         if (remainingRounds <= 0)
         {
             isExpired = true;
-            OnExpire(controller);
+            // OnExpire(controller);
         }
         if (isAppliedEachRound && !isExpired)
         {
