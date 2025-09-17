@@ -283,7 +283,7 @@ GameObject:
   - component: {fileID: 7259605058243497971}
   - component: {fileID: 4026003317930602441}
   m_Layer: 5
-  m_Name: TotalTurnUICounter
+  m_Name: RoundUICounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -322,5 +322,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea6e02ab1a85059428c1ad6dc0e7ee09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _onTotalTurnChangeEventSO: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
+  _onRoundChangeEventSO: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
   _turnTxt: {fileID: 2308160113907656696}

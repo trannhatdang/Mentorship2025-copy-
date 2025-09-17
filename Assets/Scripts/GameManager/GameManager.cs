@@ -25,11 +25,11 @@ public class GameManager : MonoBehaviour
     - A total turn means both player and enemy have finished their turns.
     */
     // Ref in JoyEmotion.
-    [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
-    [SerializeField] private VoidEventChannelSO _endTotalTurnEventSO;
+    [SerializeField] private VoidEventChannelSO _onRoundStartEventChannelSO;
+    [SerializeField] private VoidEventChannelSO _onRoundEndEventChannelSO;
 
-    // Ref in TurnCounterUI.
-    [SerializeField] private IntEventChannelSO _onTotalTurnChangeEventSO;
+    // Ref in RoundCounterUI.
+    [SerializeField] private IntEventChannelSO _onRoundChangeEventSO;
     private int _currentTotalTurn = 0;
 
     // Used to track when starting a new total turn.
@@ -75,7 +75,7 @@ public class GameManager : MonoBehaviour
         _turnStartEventSO.EventChannel += OnTurnStart;
         _startGameEventSO.EventChannel += StartGame;
         _endGameEventSO.EventChannel += EndGame;
-        _startTotalTurnEventSO.EventChannel += IncreaseTotalTurn;
+        _onRoundStartEventChannelSO.EventChannel += IncreaseRound;
     }
 
     private void OnDisable()
@@ -84,7 +84,7 @@ public class GameManager : MonoBehaviour
         _turnStartEventSO.EventChannel -= OnTurnStart;
         _startGameEventSO.EventChannel -= StartGame;
         _endGameEventSO.EventChannel -= EndGame;
-        _startTotalTurnEventSO.EventChannel -= IncreaseTotalTurn;
+        _onRoundStartEventChannelSO.EventChannel -= IncreaseRound;
 
         // ObjectPoolManager.ClearAllPools();
     }
@@ -106,7 +106,7 @@ public class GameManager : MonoBehaviour
         // Check if the current playable is the start of a total turn.
         if (_totalTurnMark == _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable()))
         {
-            _startTotalTurnEventSO.RaiseEvent();
+            _onRoundStartEventChannelSO.RaiseEvent();
         }
     }
     private void OnTurnEnd()
@@ -119,8 +119,8 @@ public class GameManager : MonoBehaviour
     #region Game State
     private void StartGame()
     {
-        // Start a new total turn.
-        _startTotalTurnEventSO.RaiseEvent();
+        // Start a new round.
+        _onRoundStartEventChannelSO.RaiseEvent();
 
         // Get next playable and begin its turn.
         _turnStartEventSO.RaiseEvent();
@@ -163,9 +163,11 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    private void IncreaseTotalTurn()
+    private void IncreaseRound()
     {
         _currentTotalTurn++;
-        _onTotalTurnChangeEventSO.RaiseEvent(_currentTotalTurn);
+        
+        // Update UI.
+        _onRoundChangeEventSO.RaiseEvent(_currentTotalTurn);
     }
 }

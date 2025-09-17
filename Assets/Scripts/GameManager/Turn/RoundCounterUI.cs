@@ -2,18 +2,18 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-public class TurnCounterUI : MonoBehaviour
+public class RoundCounterUI : MonoBehaviour
 {
     // Ref in GameManager.
-    [SerializeField] private IntEventChannelSO _onTotalTurnChangeEventSO;
+    [SerializeField] private IntEventChannelSO _onRoundChangeEventSO;
     [SerializeField] private TextMeshProUGUI _turnTxt;
     private void OnEnable() {
-        _onTotalTurnChangeEventSO.EventChannel += ChangeTurn;
+        _onRoundChangeEventSO.EventChannel += ChangeRound;
     }
     private void OnDisable() {
-        _onTotalTurnChangeEventSO.EventChannel -= ChangeTurn;
+        _onRoundChangeEventSO.EventChannel -= ChangeRound;
     }
-    private void ChangeTurn(int num)
+    private void ChangeRound(int num)
     {
         _turnTxt.text = num.ToString();
         Vector3 _extraScaleOut = Vector3.one * 2;
