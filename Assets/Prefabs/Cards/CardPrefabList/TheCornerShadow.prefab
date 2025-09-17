@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 3d64274762ec9f148b6bddca3598c489, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -446,15 +446,15 @@ RectTransform:
   m_GameObject: {fileID: 5428818755627238415}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.1, y: 1.1, z: 0}
+  m_LocalScale: {x: 1.2416975, y: 1.1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1195765026799127074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 270.99316, y: 159.14383}
+  m_AnchoredPosition: {x: 2.2, y: -3.5564}
+  m_SizeDelta: {x: 154.49, y: 134.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &973829984952582965
 CanvasRenderer:
@@ -484,7 +484,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -7586126106536403898, guid: 48f3feb302e1c3548b2efb0bd064fb99, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -734,7 +734,7 @@ GameObject:
   - component: {fileID: 1668768769093125720}
   - component: {fileID: 7908969260194800198}
   m_Layer: 0
-  m_Name: ForgottenTreasure
+  m_Name: TheCornerShadow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -797,7 +797,6 @@ MonoBehaviour:
   setCardInteractableEventChannel: {fileID: 11400000, guid: 8960c9381dd50c6488f2495c298f40d0, type: 2}
   onUseCardEventChannel: {fileID: 11400000, guid: 2f446fa1d423a50479813c8b13df227c, type: 2}
   _discardPileSO: {fileID: 11400000, guid: 4c38e6c6ce4195241b2e6806b2c7f98e, type: 2}
-  _cardsInHandSO: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
 --- !u!114 &7908969260194800198
 MonoBehaviour:
   m_ObjectHideFlags: 0

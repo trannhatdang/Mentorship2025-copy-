@@ -10,17 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cf8f2e667d47044826e683974b5159, type: 3}
-  m_Name: NewChapter
+  m_Name: BackToSchool
   m_EditorClassIdentifier: 
-  cardName: New Chapter
-  cardDescription: "\u201CI turn the page. The past mixes into the unknown, and the
-    story begins again.\u201D"
+  cardName: Back To School
+  cardDescription: '"Summer is over. A brand new school year is waiting ahead."'
   cardEffectDescription: Reshuffle all cards in your hand back into the deck and
     redraw the same number.
-  shortDescription: Reshuffle active cards.
+  shortDescription: "Reshuffle active cards. Player \u2192 Joy."
   fpCost: 5
-  cardIcon: {fileID: 0}
-  emotionChange: 9
+  cardIcon: {fileID: -4873031417675027792, guid: 37352828245ec1048afd18d190a3cadb, type: 3}
+  emotionChange: 1
   hpHeal:
     percentAmount: 0
     flatAmount: 0

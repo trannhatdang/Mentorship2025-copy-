@@ -1,10 +1,9 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class ForgottenTreasure : CardBase
+public class TheCornerShadow : CardBase
 {
     [SerializeField] private DiscardPileSO _discardPileSO;
-    public ForgottenTreasure(CardInfoSO cardInfo) : base(cardInfo)
+    public TheCornerShadow(CardInfoSO cardInfo) : base(cardInfo)
     {
     }
     public override CardInfoSO GetEffect()
@@ -50,8 +49,13 @@ public class ForgottenTreasure : CardBase
         {
             Debug.Log("<ForgottenTreasure>: Failed to add the retrieved card to hand. Hand might be full or duplicate limit reached.");
         }
-        // This card does not change the player's emotion. Because of this, the synergy manager should not consider this card as a special emotion card.
-        // SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Register into the SynergyManager to check for synergies
+        SynergyManager.Instance.RegisterCard(cardInfo);
+
+        // Change the player's emotion to Joy
+        // The UI is handler by the EmotionHandler also
+        if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().Change2FearEmotion();
         return this.cardInfo;
     } 
 }

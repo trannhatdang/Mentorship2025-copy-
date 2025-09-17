@@ -2280,13 +2280,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 209841c2d7bb00b41ab3849e456261d5, type: 2}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _onRoundChangeEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _startTotalTurnEventSO
       value: 
       objectReference: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
     - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _onRoundEndEventChannelSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 209841c2d7bb00b41ab3849e456261d5, type: 2}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: _onTotalTurnChangeEventSO
       value: 
       objectReference: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
+    - target: {fileID: 2523605382783436045, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
+      propertyPath: _onRoundStartEventChannelSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
     - target: {fileID: 4049171041424262326, guid: fa606c2f33725874380de96b2fe38ca1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3202,6 +3214,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5518946921476541583, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: _onRoundChangeEventSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
     - target: {fileID: 5556978765373975787, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewChapterCardUI : CardUIBase
+public class BackToShoolCardUI : CardUIBase
 {
     protected override void Start()
      {

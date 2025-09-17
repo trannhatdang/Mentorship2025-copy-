@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ForgottenTreasureCardUI : CardUIBase
+public class TheCornerShadowCardUI : CardUIBase
 {
    protected override void Start()
     {
