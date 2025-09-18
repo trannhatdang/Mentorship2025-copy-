@@ -47,9 +47,12 @@ MonoBehaviour:
   _playableListInfor: {fileID: 11400000, guid: 2adf2f7d94433164f8ef1e3f54632119, type: 2}
   _turnStartEventSO: {fileID: 11400000, guid: a5c3a5e815eb09f4b9daf8905115caba, type: 2}
   _turnEndEventSO: {fileID: 11400000, guid: bdc339762d1d608418e36d1605705905, type: 2}
-  _startTotalTurnEventSO: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
-  _endTotalTurnEventSO: {fileID: 11400000, guid: 209841c2d7bb00b41ab3849e456261d5, type: 2}
-  _onTotalTurnChangeEventSO: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
+  _onRoundStartEventChannelSO: {fileID: 11400000, guid: 0ff65caa0ecf2104fa56db4ef8a54229, type: 2}
+  _onRoundEndEventChannelSO: {fileID: 11400000, guid: 209841c2d7bb00b41ab3849e456261d5, type: 2}
+  _onRoundChangeEventSO: {fileID: 11400000, guid: 9212bb2692eb58648b524d529e0f812f, type: 2}
   _startGameEventSO: {fileID: 11400000, guid: 1f47bfd88aa50084e99f6ee4716e9bc8, type: 2}
   _endGameEventSO: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
   _insightSO: {fileID: 11400000, guid: a141e97de02a8dd40a66ab1f73ea9322, type: 2}
+  _stageSlotInfoSO: {fileID: 11400000, guid: ee7d0e5fe245cf14ea95b329ce69fc7b, type: 2}
+  _cardStageHoldSO: {fileID: 11400000, guid: 3159cd5a4e2dcef4e965443b70b0bb21, type: 2}
+  _playerCurrentCards: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}

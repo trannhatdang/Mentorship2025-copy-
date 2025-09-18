@@ -61,7 +61,7 @@ public class CardContainer : MonoBehaviour
         private set
         {; }
     }
-    public bool CanDrawCard { get; set; } = true;
+    public bool CanDrawCard = true;
     void OnEnable()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
@@ -72,7 +72,7 @@ public class CardContainer : MonoBehaviour
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
         _onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
     }
-    protected virtual void Awake()
+    protected virtual async void Awake()
     {
         InitDeck();
         ShuffleCardsInDeck();
@@ -92,6 +92,7 @@ public class CardContainer : MonoBehaviour
 
     protected virtual void OnPlayerEndTurn()
     {
+	ActivateCardsInHand(false);
     }
 
     private void ShuffleCardsInDeck()
@@ -105,9 +106,9 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    protected void InitHandCards()
+    protected async void InitHandCards()
     {
-        for (int i = 0; i < _maxActiveCards; i++)
+        /*for (int i = 0; i < _maxActiveCards; i++)
         {
             _cardsInHand.Add(_cardsInDeck[0]);
             _cardsInDeck.RemoveAt(0);
@@ -117,7 +118,12 @@ public class CardContainer : MonoBehaviour
         {
             _cardsInHand[i].SetCardSlot(GetNewSlot());
             _cardsInHand[i].AlignToSlot();
-        }
+        }*/
+
+	for(int i = 0; i < _maxActiveCards; ++i)
+	{
+		await DrawCard();
+	}
     }
     private RectTransform GetNewSlot()
     {
@@ -134,22 +140,11 @@ public class CardContainer : MonoBehaviour
 
     public void ActivateCardsInHand(bool val = true)
     {
-        if (val)
-        {
-            for (int i = 0; i < _cardsInHand.Count; i++)
-            {
-                _cardsInHand[i].AlignToSlot();
-                _cardsInHand[i].gameObject.SetActive(true);
-            }
-        }
-        else
-        {
-            for (int i = 0; i < _cardsInHand.Count; i++)
-            {
-                _cardsInHand[i].AlignToSlot();
-                _cardsInHand[i].gameObject.SetActive(false);
-            }
-        }
+	for (int i = 0; i < _cardsInHand.Count; i++)
+	{
+		_cardsInHand[i].AlignToSlot();
+		_cardsInHand[i].gameObject.SetActive(val);
+	}
     }
 
     public async virtual UniTask DrawCard()
@@ -165,14 +160,19 @@ public class CardContainer : MonoBehaviour
             }*/
         if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
 
-        CanDrawCard = false;
         //_fpInforSO.OnChangeFPEvent(-_fpDrawCost);
-        var newCard = _cardsInDeck[0];
+	
+        CanDrawCard = false;
+	var newCard = _cardsInDeck[0];
+
         _cardsInHand.Add(newCard);
         _cardsInDeck.RemoveAt(0);
+
         newCard.SetCardSlot(GetNewSlot());
         newCard.gameObject.SetActive(true);
+
         UpdateCardUIEvent.UpdateCurNum(_cardsInHand.Count);
+
         CanDrawCard = true;
         ActivateCardsInHand(true);
     }
@@ -199,7 +199,7 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    void InitDeck()
+    protected void InitDeck()
     {
         List<CardBase> _combatCards = _activeDeck.GetCombatCards();
         foreach (var card in _combatCards)

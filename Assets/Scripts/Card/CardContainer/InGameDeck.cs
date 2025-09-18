@@ -35,7 +35,7 @@ public class InGameDeck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 	}
 	void Start()
 	{
-		_maxNum = _deck.MaxCardsInDeck;
+		_maxNum = CombatCardDeckSO.MaxCardsInDeck;
 		_img = GetComponent<Image>();
 		_normal = _img.sprite;
 

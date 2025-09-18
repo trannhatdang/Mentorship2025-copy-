@@ -22,7 +22,6 @@ public class ChoicePanel : MonoBehaviour
     }
     private void Start()
     {
-        SetActiveChoicePanel(false);
     }
     private async void SetActiveChoicePanel(bool val)
     {

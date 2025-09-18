@@ -3,16 +3,29 @@ using UnityEngine.UI;
 
 public class TutorialCard : MonoBehaviour
 {
-	private Button _button;
+	[SerializeField] InterruptTNEventChannelSO _onInterruptTN;
+	[SerializeField] CardBaseEventChannelSO _onUseCardEventChannel;
 
-	void Awake()
-	{
-		_button = GetComponent<Button>();
-		_button.onClick.AddListener(SendCardInterrupt);
-	}
+	private CardBase _card;
 
-	void SendCardInterrupt()
+	void Start()
 	{
-		TutorialManager.instance.SendTNInterrupt(InterruptTN.CARDS);
+		_card = GetComponent<CardBase>();
 	}
+	void OnEnable()
+	{
+		_onUseCardEventChannel.EventChannel += OnUseCard;
+	}
+	void OnDisable()
+	{
+		_onUseCardEventChannel.EventChannel -= OnUseCard;
+	}
+	public void OnUseCard(CardBase card)
+	{
+		if(card != _card)
+		{
+			return;
+		}
+		_onInterruptTN.RaiseEvent(InterruptTN.CARDS);
+ 	}
 } 

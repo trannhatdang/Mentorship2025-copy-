@@ -26,7 +26,7 @@ public class CardSearch : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
 	void Start()
 	{
-		for(int i = 0; i < _activeDeck.MaxCardsInDeck; ++i)
+		for(int i = 0; i < CombatCardDeckSO.MaxCardsInDeck; ++i)
 		{
 			ResultCard rc = Instantiate(_resultCard, transform);
 			_cardsDisplaying.Add(rc);
