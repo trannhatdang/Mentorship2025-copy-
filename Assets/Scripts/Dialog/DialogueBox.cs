@@ -28,27 +28,29 @@ public class DialogueBox : MonoBehaviour, IPointerDownHandler
 			_textToCrawl.text = _textToCrawl.text + " " + _text;
 		}
 
-		if(_name)
-		{
-			_name.text = _dialogue.SpeakerName;
-			_textToCrawl.text = "";
-		}
-		else if(_dialogue.SpeakerName.Length > 0)
-		{
-			_textToCrawl.text = _dialogue.SpeakerName + ": ";
-		}
+		_name.text = _dialogue.SpeakerName;
+		_textToCrawl.text = _text;
+		_textToCrawl.color = Color.clear;
+		_textToCrawl.ForceMeshUpdate();
 
-		await UniTask.NextFrame();
-
-		foreach (char word in _text)
+		for(int i = 0; i < _textToCrawl.textInfo.characterCount; ++i)
 		{
-			if(_skipped) 
+			int meshIndex = _textToCrawl.textInfo.characterInfo[i].materialReferenceIndex;
+			int vertexIndex = _textToCrawl.textInfo.characterInfo[i].vertexIndex;
+			Color32[] vertexColors = _textToCrawl.textInfo.meshInfo[meshIndex].colors32;
+
+			for(int j = 0; j < 4; ++j)
+			{
+				vertexColors[vertexIndex + j] = Color.white;
+			}
+			_textToCrawl.UpdateVertexData(TMP_VertexDataUpdateFlags.All);
+
+			if(_dialogue.Skippable && _skipped)
 			{
 				break;
 			}
 
-			_textToCrawl.text += word;
-			for(int i = 0; i < _dialogue.DelayInFrames; ++i)
+			for(int j = 0; j < _dialogue.DelayInFrames; ++j)
 			{
 				if(_dialogue.Skippable && _skipped)
 				{
@@ -58,14 +60,18 @@ public class DialogueBox : MonoBehaviour, IPointerDownHandler
 				await UniTask.NextFrame();
 			}
 		}
+		_textToCrawl.color = Color.white;
+		_textToCrawl.UpdateVertexData(TMP_VertexDataUpdateFlags.All);
+		_skipped = false;
 
-		await UniTask.NextFrame();
 		while(true)
 		{
-			if(_skipped) break;
+			if(_skipped) 
+			{
+				break;
+			}
 			await UniTask.NextFrame();
 		}
-		await UniTask.NextFrame();
 	}
 	public void OnPointerDown(PointerEventData eventData)
 	{
