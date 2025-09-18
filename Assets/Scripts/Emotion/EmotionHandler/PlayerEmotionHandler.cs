@@ -44,7 +44,7 @@ public class PlayerEmotionHandler : EmotionHandler
         // }        
         // currentEmotion = neutralEmotion;
         // emotionStateEventChannelSO.RaiseEvent(currentEmotion.GetCurrentEmotion());
-        ChangeEmotion(EmotionState.Neutral);
+        // ChangeEmotion(EmotionState.Neutral);
         Debug.Log("<EmotionHandler.cs>: Changed to Neutral emotion for " + currentEmotion);
     }
     protected override void SwitchEmotion(EmotionState emotion)
