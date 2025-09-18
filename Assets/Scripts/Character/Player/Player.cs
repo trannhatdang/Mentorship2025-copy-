@@ -34,7 +34,7 @@ public class Player : CharacterBase
 
     // PRIVATE FIELD
     // Used to store player data logs
-    private Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
+    protected Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
     {
         { PlayerDataLog.HealthLastRound, 0 },
         { PlayerDataLog.DamageTakenLastRound, 0 }

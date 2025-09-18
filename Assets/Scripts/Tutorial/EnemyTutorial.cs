@@ -32,8 +32,9 @@ public class EnemyTutorial : EnemyBase
             Debug.Log("EnemyTutorial: Stunned, skipping turn.");
             return;
         }
-	emotionHandler.ChangeEmotion(EmotionState.Anger);
-	HandleAtkRequest();
+        emotionHandler.ChangeEmotion(EmotionState.Anger);
+        // HandleAtkRequest();
+        Attack();
     }
 
     public override void GetHit(float inDamage, EmotionState emotionState)

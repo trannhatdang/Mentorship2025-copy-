@@ -25,14 +25,23 @@ public class PlayerTutorial : Player
 	}
 	public override void GetHit(float inDamage, EmotionState emotionState)
 	{
-		Debug.Log("GetHit called in PlayerTutorial");
-		// bool isOpposed = false;
-		// bool isCrit = false;
+		float finalDamage = inDamage;
+		if (emotionHandler.currentEmotion is SorrowEmotion)
+		{
+			finalDamage = (emotionHandler.currentEmotion as SorrowEmotion).ShareInDam(inDamage);
+		}
+
+		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Despair)
+		{
+			(emotionHandler.currentEmotion as DespairEmotion).ApplyBloodLossWhenGetHit();
+		}
+
+		hpInforSO.isCrit = false;
 
 		// Used to modify combat text pos.
 		Vector3 offset = new Vector3(0.5f, 1f, 0);
 
-		float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
+		// float finalDamage = OnHitEvent?.Invoke(inDamage, emotionState) ?? inDamage;
 		// if (finalDamage != inDamage) isOpposed = true;
 
 		// Apply DEF to the final damage.
@@ -43,7 +52,7 @@ public class PlayerTutorial : Player
 		{
 			// Increase damage by 25%.
 			finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);
-			// isCrit = true;
+			hpInforSO.isCrit = true;
 		}
 
 		// Check dodge.
@@ -51,18 +60,25 @@ public class PlayerTutorial : Player
 		{
 			// Player dodged the attack.
 			// EmotionManager.OnDodgeEvent(emotionHandler);
+
+			// Dodge animation.
 			GetDodgeAnim(-2, 0.15f);
+
 			PlaySFX(_dodgeSFX);
-			// CombatTextManager.Instance?
+
+			// CombatText effect.
 			ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
 			.GetCombatTextEffect("Dodge", transform.position + offset * 3);
+
 			_onDodge?.RaiseEvent();
+			// Set latest damage taken to 0
+			_playerDataLog[PlayerDataLog.DamageTakenLastRound] = 0;
 			return; // No damage taken.
 		}
+		// Set the latest damage taken
+		_playerDataLog[PlayerDataLog.DamageTakenLastRound] = finalDamage;
 
-		// Apply the final damage to the player's health.
-		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
-		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
+		// Hit animation.
 		animator.SetTrigger(_getHitAnimTrigger);
 
 		// Get hit effect.
@@ -70,23 +86,14 @@ public class PlayerTutorial : Player
 		ObjectPoolManager.GetPoolingObject<HitEffectManager>()?
 		.GetHitEffect(transform.position + offset, isPlayer: true);
 
-		// Get combat text effect.
-		// CombatTextManager.Instance?
-		// ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-		// .GetCombatTextEffect((-finalDamage).ToString("F1"), transform.position + offset * 3
-		// 		, isOpposed: isOpposed, isCrit: isCrit);
+		// Apply the final damage to the player's health.
+		finalDamage = CalDamManager.PurifyFinalDam(finalDamage);
+		hpInforSO.OnChangeHPEvent?.Invoke(-finalDamage);
 
 		// EmotionManager.OnHitEvent(emotionHandler);
 
 		// Play hit sfx
 		PlaySFX(_hitSFX);
-
-		// For the tutorial, revive the player if HP drops to 0
-		if (hpInforSO.currentHP <= 0)
-		{
-			hpInforSO.OnChangeHPEvent?.Invoke(hpInforSO.maxHP); // Revive the player for tutorial
-			hpInforSO.OnEndChangeHPEvent?.Invoke();
-		}
 	}
 
 	public override void EndTurn()
