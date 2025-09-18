@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
 
     private CardBase _cardReward;
     private GameObject _cardRewardObj;
-    private void Awake()
+    protected virtual void Awake()
     {
         _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[0]);
         _cardRewardObj.SetActive(false);

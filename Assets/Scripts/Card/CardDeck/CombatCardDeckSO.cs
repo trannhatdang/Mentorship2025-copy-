@@ -60,6 +60,10 @@ public class CombatCardDeckSO : ScriptableObject
 	}
 	return retval;
     }
+    public int Count()
+    {
+	    return _combatCards.Count;
+    }
     void CheckDupe()
     {
 	Dictionary<CardBase, int> _duplicateDict = new Dictionary<CardBase, int>();

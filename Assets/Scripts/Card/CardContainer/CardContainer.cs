@@ -10,7 +10,6 @@ using UnityEngine.EventSystems;
 public class CardContainer : MonoBehaviour
 {
     [Header("User Card Management")]
-    [SerializeField] protected Image _fadeImage;
     [SerializeField] protected List<RectTransform> _cardSlots = new List<RectTransform>();
     [SerializeField] protected List<CardBase> _cardsInDeck = new List<CardBase>();
     [SerializeField] protected List<CardBase> _cardsInHand = new List<CardBase>();
@@ -62,12 +61,12 @@ public class CardContainer : MonoBehaviour
         {; }
     }
     public bool CanDrawCard = true;
-    void OnEnable()
+    protected virtual void OnEnable()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
         _onPlayerEndTurn.EventChannel += OnPlayerEndTurn;
     }
-    void OnDisable()
+    protected virtual void OnDisable()
     {
         _onPlayerBeginTurn.EventChannel -= OnPlayerBeginTurn;
         _onPlayerEndTurn.EventChannel -= OnPlayerEndTurn;
@@ -106,7 +105,7 @@ public class CardContainer : MonoBehaviour
         }
     }
 
-    protected async void InitHandCards()
+    protected virtual async void InitHandCards()
     {
         /*for (int i = 0; i < _maxActiveCards; i++)
         {

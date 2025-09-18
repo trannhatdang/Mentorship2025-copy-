@@ -32,18 +32,8 @@ public class EnemyTutorial : EnemyBase
             Debug.Log("EnemyTutorial: Stunned, skipping turn.");
             return;
         }
-        if (_isFirstTurn)
-        {
-            // Change the enemy's emotion to neutral for the first turn.
-            emotionHandler.ChangeEmotion(EmotionState.Neutral);
-            _isFirstTurn = false;
-        }
-        // For all other next turns, keep the emotion as anger.
-        else
-        {
-            // Change the enemy's emotion to angry for subsequent turns.
-            emotionHandler.ChangeEmotion(EmotionState.Anger);
-        }
+	emotionHandler.ChangeEmotion(EmotionState.Anger);
+	HandleAtkRequest();
     }
 
     public override void GetHit(float inDamage, EmotionState emotionState)

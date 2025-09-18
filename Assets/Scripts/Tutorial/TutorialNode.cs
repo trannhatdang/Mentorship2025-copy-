@@ -14,18 +14,17 @@ public class TutorialNode : MonoBehaviour
 {
 	[SerializeField] TutorialManager _manager;
 	[SerializeField] TutorialNode _next;
-	[SerializeField] EmotionState _enemyEmotionThisTurn;
+	[SerializeField] TutorialCardContainer _cardContainer;
 	[SerializeField] CombatCardDeckSO _activeDeck;
 	[SerializeField] List<DialogueSO> _dialogueToPlay;
-	[SerializeField] List<CardBase> _cardsForThisTurn;
 	[SerializeField] bool _immediatelyStartNextNode;
 	[SerializeField] int _playerFPThisTurn = 0;
+	[SerializeField] int _nextNodeDrawCount;
 
 	[SerializeField] InterruptTNEventChannelSO _onInterruptTN;
 
 	private InterruptTN _currInt = InterruptTN.NONE;
 	private PlayerTutorial _player;
-	private EnemyTutorial _enemy;
 
 	public async UniTask<TutorialNode> StartTutorialNode()
 	{
@@ -34,22 +33,11 @@ public class TutorialNode : MonoBehaviour
 			_player = _manager.GetPlayer() as PlayerTutorial;
 		}
 
-		if(!_enemy)
-		{
-			_enemy = _manager.GetEnemy() as EnemyTutorial;
-		}
-
 		this.gameObject.SetActive(true);
-		foreach(var card in _cardsForThisTurn)
-		{
-			Debug.Log(card.name);
-			_activeDeck.AddCard(card);
-		}
 		EmotionPointSO _emotionPointSO = _player.GetEmotionPointSO();
 		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn - _emotionPointSO.playerFPInforSO.currentFP);
 		_emotionPointSO.playerFPInforSO.OnEndChangeFPEvent?.Invoke();
 
-		_manager.GetEnemy().GetEmotionHandler().ChangeEmotion(_enemyEmotionThisTurn);
 		foreach(var _dialogue in _dialogueToPlay)
 		{
 			await DialogManager.instance.RequestPlayDialogue(_dialogue);
@@ -61,6 +49,10 @@ public class TutorialNode : MonoBehaviour
 		if(_immediatelyStartNextNode)
 		{
 			ret = await _next.StartTutorialNode();
+		}
+		else
+		{
+			_cardContainer.DrawCount = _nextNodeDrawCount; 
 		}
 		return ret;
 	}
