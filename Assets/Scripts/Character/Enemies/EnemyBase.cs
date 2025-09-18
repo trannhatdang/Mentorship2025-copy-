@@ -102,8 +102,9 @@ public class EnemyBase : CharacterBase
     }
     private void ReceiveBounceBackDamage(float damage)
     {
+        Debug.LogError("EnemyBase: Receiving bounce back damage: " + damage);
         animator.SetTrigger("Hit");
-        hpInforSO.OnChangeHPEvent?.Invoke(-damage);
+        hpInforSO.OnChangeHPEvent?.Invoke(damage);
         // if (hpInforSO.currentHP <= 0)
         // {
         //     Death();
