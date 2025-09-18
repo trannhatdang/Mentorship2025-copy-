@@ -814,7 +814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cards Remaining in Deck (are sorted by FP cost)
+  m_text: Cards Remaining in Deck (sorted by emotion type)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
   m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
@@ -2492,7 +2492,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e1c7fdbaf487e841993e3bec6367007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _fadeImage: {fileID: 0}
   _cardSlots:
   - {fileID: 4849996061636762246}
   - {fileID: 2657782587755007722}
@@ -2515,6 +2514,7 @@ MonoBehaviour:
   _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _onPlayerBeginTurn: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
   _onPlayerEndTurn: {fileID: 11400000, guid: 08bde13abb2863443aae023c495d5043, type: 2}
+  CanDrawCard: 1
 --- !u!1 &8852336945733828809
 GameObject:
   m_ObjectHideFlags: 0
@@ -2711,6 +2711,10 @@ PrefabInstance:
     - target: {fileID: 7365629460747964668, guid: 420c4765ffbbb494d98b5ac8071b7733, type: 3}
       propertyPath: m_Name
       value: MenuCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7365629460747964668, guid: 420c4765ffbbb494d98b5ac8071b7733, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
