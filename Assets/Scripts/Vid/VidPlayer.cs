@@ -5,17 +5,18 @@ public class VidPlayer : MonoBehaviour
 {
     private VideoPlayer _vid;
     [SerializeField] private string _vidFileName;
+    private string _url;
     private void Awake()
     {
         _vid = GetComponent<VideoPlayer>();
+        _url = System.IO.Path.Combine(Application.streamingAssetsPath, _vidFileName);
     }
     private void OnEnable() {
         PlayVideo();
     }
     public void PlayVideo()
     {
-        string url = System.IO.Path.Combine(Application.streamingAssetsPath, _vidFileName);
-        _vid.url = url;
+        _vid.url = _url;
         _vid.Play();
     }
 }

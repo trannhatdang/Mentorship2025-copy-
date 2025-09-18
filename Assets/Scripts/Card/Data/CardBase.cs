@@ -61,9 +61,10 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         setCardInteractableEventChannel.EventChannel -= SetInteractable;
     }
 
-    public void SetInteractable(bool val)
+    void SetInteractable(bool val)
     {
         Interactable = val;
+	Debug.Log(val);
     }
     public void SetCardContainer(CardContainer container)
     {
@@ -83,7 +84,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             return;
         }
 
-        setCardInteractableEventChannel.RaiseEvent(false);
+	Interactable = false;
         // Move anim.
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
 
@@ -102,12 +103,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         .OnComplete(() =>
         {
             rect.localRotation = Quaternion.Euler(0, 0, 0);
-            setCardInteractableEventChannel.RaiseEvent(true);
+	    Interactable = true;
         });
     }
     public void AlignToDeck(RectTransform deck)
     {
-        setCardInteractableEventChannel.RaiseEvent(false);
+	Interactable = false;
         RectTransform rect = transform as RectTransform;
         SetCardSlot(deck);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(deck.position), .15f).SetEase(Ease.InOutQuad);
@@ -141,11 +142,11 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
                         rect.localScale = Vector3.one;
                     });
             });
-        setCardInteractableEventChannel.RaiseEvent(true);
+	Interactable = true;
     }
     public void AlignToDiscard(RectTransform discard)
     {
-        setCardInteractableEventChannel.RaiseEvent(false);
+	Interactable = false;
         RectTransform rect = transform as RectTransform;
         SetCardSlot(discard);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(discard.position), .25f).SetEase(Ease.InOutQuad);
@@ -167,7 +168,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 rect.gameObject.SetActive(false);
                 rect.localScale = Vector3.one;
-                setCardInteractableEventChannel.RaiseEvent(true);
+		Interactable = true;
             });
 
     }
@@ -196,7 +197,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     // Method to handle mouse down events
     // This method applies the card's effect and deactivates the card
-    public bool OnUseCard()
+    public virtual bool OnUseCard()
     {
         if (!Interactable)
         {
@@ -213,6 +214,14 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             // GetCombatTextEffect("NOT ENOUGH FP", (transform as RectTransform).position, isWorldPos: false);
             ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to use card.");
             return false; // Not enough FP to apply the effect
+        }
+
+        // Check if the player is Disarmed and trying to use an Anger card
+        if (playableListInforSO.player.cardEffectController.ContainDisArmEffect() && cardInfo.emotionChange == EmotionState.Anger)
+        {
+            Debug.LogWarning("You are Disarmed! Cannot use Anger cards.");
+            ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("You are Disarmed! Cannot use Anger cards.");
+            return false; // Cannot use Anger cards when Disarmed
         }
 
         setCardInteractableEventChannel.RaiseEvent(false);
@@ -287,7 +296,6 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     public void OnPointerClick(PointerEventData eventData)
     {
-	// Debug.Log("hi");
 	if(!Interactable)
 	{
 		return;

@@ -19,6 +19,7 @@ public class CallATimeout : CardBase
         cardInfo.emotionChange = EmotionState.Neutral; // This card's emotion is always Neutral
 
         SynergyManager.Instance.RegisterCard(cardInfo);
+        if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
         return this.cardInfo;
     }
     

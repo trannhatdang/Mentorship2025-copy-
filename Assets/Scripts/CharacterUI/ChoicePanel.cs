@@ -22,14 +22,13 @@ public class ChoicePanel : MonoBehaviour
     }
     private void Start()
     {
-        SetActiveChoicePanel(false);
     }
     private async void SetActiveChoicePanel(bool val)
     {
-	if(!val)
+	/*if(!val)
 	{
 		await UniTask.Delay(TimeSpan.FromSeconds(.22f), ignoreTimeScale: false);
-	}
+	}*/
         _choiceContainer.SetActive(val);
         _cardContainer.ActivateCardsInHand(val);
     }

@@ -36,7 +36,7 @@ public class ResultCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
 	void updateResultCard()
 	{
-		_inActiveDeckText.text = "Deck: " + _activeDeck.GetCardCount(_card) + "/" + _activeDeck.DuplicateCardsLimit;
+		_inActiveDeckText.text = "Deck: " + _activeDeck.GetCardCount(_card) + "/" + CombatCardDeckSO.DuplicateCardsLimit;
 		_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(_card);
 	}
 

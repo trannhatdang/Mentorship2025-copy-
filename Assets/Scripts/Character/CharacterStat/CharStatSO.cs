@@ -82,7 +82,7 @@ public class CharStatSO : ScriptableObject
         try
         {
             processor.setLock = true;
-            await UniTask.WaitForEndOfFrame();
+            // await UniTask.WaitForEndOfFrame();
 
             while (processor.ValueQueue.TryDequeue(out float value))
             {
@@ -125,6 +125,7 @@ public class CharStatSO : ScriptableObject
         {
             // processor.Lock.Release();
             processor.setLock = false;
+            await UniTask.CompletedTask;
         }
     }
     public float GetStat(CharStat stat)

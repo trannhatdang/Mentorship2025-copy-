@@ -104,7 +104,7 @@ public class SynergyManager : MonoBehaviour
             if (cards.Count >= 3)
             {
                 isSpecialEmotion = true;
-                Debug.LogError("Special Emotion Synergy Activated!");
+                // Debug.LogError("Special Emotion Synergy Activated!");
                 switch (emotion)
                 {
                     case EmotionState.Anger:

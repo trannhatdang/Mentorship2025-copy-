@@ -17,21 +17,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1204553250470877625
-Transform:
+--- !u!224 &1204553250470877625
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4546447923944474353}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 960, y: 448, z: -4.1318493}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -4.1318493}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7020929593130068694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46,7 +50,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _dialogueThisScene:
   - {fileID: 11400000, guid: 58165c843ac1ccc4e93c88ff78186030, type: 2}
+  _upperDialogueBox: {fileID: 0}
+  _backgroundBox: {fileID: 0}
   _charactersParent: {fileID: 0}
   _imagePrefab: {fileID: 2670303436091470247, guid: 668f0c17ed1a63748ae0f44f3d390189, type: 3}
-  _dialogueBox: {fileID: 0}
-  _startDialogueEvent: {fileID: 11400000, guid: 923e4fe6846e0444c92a8b46318cd9d2, type: 2}
+  _lowerDialogueBox: {fileID: 0}

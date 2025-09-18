@@ -31,7 +31,7 @@ public class ActiveDeckView : MonoBehaviour
 	void initPanel()
 	{
 		_menuCards.Clear();
-		for(int i = 0; i < _activeDeck.MaxCardsInDeck; ++i)
+		for(int i = 0; i < CombatCardDeckSO.MaxCardsInDeck; ++i)
 		{
 			GameObject gb = Instantiate(_menuCard, this.transform);
 			_menuCards.Add(gb.GetComponent<MenuCard>());

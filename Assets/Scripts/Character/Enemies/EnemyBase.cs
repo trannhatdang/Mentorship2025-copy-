@@ -148,7 +148,7 @@ public class EnemyBase : CharacterBase
     #region Turn API
     public async override void BeginTurn()
     {
-
+        LoggedCharTurnEvent.RaiseEvent(this);
         // Use if to avoid the context that changing to anger then suddenly change to sorrow.
         // Check face anger enemy.
         // if (!EmotionManager.OnFaceAngerEvent(emotionHandler, playableListInforSO.enemy.GetEmotionHandler()))
@@ -161,6 +161,7 @@ public class EnemyBase : CharacterBase
         {
             Debug.Log("EnemyBase: Stunned, skipping attack.");
             // canATK = false;
+            await UniTask.Delay(1000);
             EndTurn();
             return;
         }
@@ -267,4 +268,7 @@ public class EnemyBase : CharacterBase
     }
     #endregion
 
+    #region
+    // protected virtual void GetPassiveEffect() 
+    #endregion
 }

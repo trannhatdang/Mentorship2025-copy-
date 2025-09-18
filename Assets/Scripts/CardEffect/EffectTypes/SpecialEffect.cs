@@ -50,9 +50,10 @@ public class SpecialEffect : ICardEffect
         isExpired = true;
         Debug.Log($"SpecialEffect: {effectType} has expired.");
     }
-    
+
     public string ToStringEffect()
     {
         return $"SpecialEffect: {effectType.ToString()}, Value: {value}, Remaining Rounds: {remainingRounds}, BoostType: {boostType}, IsAppliedEachRound: {isAppliedEachRound}";
     }
+    
 }

@@ -25,15 +25,15 @@ public class GameManager : MonoBehaviour
     - A total turn means both player and enemy have finished their turns.
     */
     // Ref in JoyEmotion.
-    [SerializeField] private VoidEventChannelSO _startTotalTurnEventSO;
-    [SerializeField] private VoidEventChannelSO _endTotalTurnEventSO;
+    [SerializeField] protected VoidEventChannelSO _onRoundStartEventChannelSO;
+    [SerializeField] protected VoidEventChannelSO _onRoundEndEventChannelSO;
 
-    // Ref in TurnCounterUI.
-    [SerializeField] private IntEventChannelSO _onTotalTurnChangeEventSO;
-    private int _currentTotalTurn = 0;
+    // Ref in RoundCounterUI.
+    [SerializeField] private IntEventChannelSO _onRoundChangeEventSO;
+    protected int _currentTotalTurn = 0;
 
     // Used to track when starting a new total turn.
-    private int _totalTurnMark = -1;
+    protected int _totalTurnMark = -1;
 
 
     [Header("Game State Events")]
@@ -60,10 +60,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private InventorySO _playerCurrentCards;
 
 
-
     private CardBase _cardReward;
     private GameObject _cardRewardObj;
-    private void Awake()
+    protected virtual void Awake()
     {
         _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[0]);
         _cardRewardObj.SetActive(false);
@@ -75,7 +74,7 @@ public class GameManager : MonoBehaviour
         _turnStartEventSO.EventChannel += OnTurnStart;
         _startGameEventSO.EventChannel += StartGame;
         _endGameEventSO.EventChannel += EndGame;
-        _startTotalTurnEventSO.EventChannel += IncreaseTotalTurn;
+        _onRoundStartEventChannelSO.EventChannel += IncreaseRound;
     }
 
     private void OnDisable()
@@ -84,7 +83,7 @@ public class GameManager : MonoBehaviour
         _turnStartEventSO.EventChannel -= OnTurnStart;
         _startGameEventSO.EventChannel -= StartGame;
         _endGameEventSO.EventChannel -= EndGame;
-        _startTotalTurnEventSO.EventChannel -= IncreaseTotalTurn;
+        _onRoundStartEventChannelSO.EventChannel -= IncreaseRound;
 
         // ObjectPoolManager.ClearAllPools();
     }
@@ -92,21 +91,21 @@ public class GameManager : MonoBehaviour
     {
 
     }
-    private async void Start()
+    protected virtual async void Start()
     {
-        await UniTask.Delay(1000); // Delay 1s for setup combat.
+        //await UniTask.Delay(1000); // Delay 1s for setup combat.
         _startGameEventSO.RaiseEvent();
     }
 
     #region Turn State
-    private void OnTurnStart()
+    protected virtual async void OnTurnStart()
     {
         _playableListInfor.GetNextPlayable().BeginTurn();
 
         // Check if the current playable is the start of a total turn.
         if (_totalTurnMark == _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable()))
         {
-            _startTotalTurnEventSO.RaiseEvent();
+            _onRoundStartEventChannelSO.RaiseEvent();
         }
     }
     private void OnTurnEnd()
@@ -119,8 +118,9 @@ public class GameManager : MonoBehaviour
     #region Game State
     private void StartGame()
     {
-        // Start a new total turn.
-        _startTotalTurnEventSO.RaiseEvent();
+	_playableListInfor.SetCurrentPlayableIndex(_playableListInfor.enemy);
+        // Start a new round.
+        _onRoundStartEventChannelSO.RaiseEvent();
 
         // Get next playable and begin its turn.
         _turnStartEventSO.RaiseEvent();
@@ -138,7 +138,7 @@ public class GameManager : MonoBehaviour
     Handle the end game logic, firing from gameEndEventSO.
     @param bool val: True if the player won, false if lost.
     */
-    private void EndGame(bool val)
+    protected virtual void EndGame(bool val)
     {
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
@@ -163,9 +163,11 @@ public class GameManager : MonoBehaviour
     }
     #endregion
 
-    private void IncreaseTotalTurn()
+    private void IncreaseRound()
     {
         _currentTotalTurn++;
-        _onTotalTurnChangeEventSO.RaiseEvent(_currentTotalTurn);
+        
+        // Update UI.
+        _onRoundChangeEventSO.RaiseEvent(_currentTotalTurn);
     }
 }

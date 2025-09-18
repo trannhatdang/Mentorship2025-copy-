@@ -14,14 +14,12 @@ public class AToyTrade : CardBase
         EmotionState playerEmotion = playableListInforSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
         EmotionState enemyEmotion = playableListInforSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
 
-        playableListInforSO.player.GetEmotionHandler().ChangeEmotion(enemyEmotion);
-        playableListInforSO.enemy.GetEmotionHandler().ChangeEmotion(playerEmotion);
-
-        Debug.Log("Mirror of Soul: Player and Enemy emotions have been swapped.");
-
-        cardInfo.emotionChange = playerEmotion; // This card's emotion is determined by the player's emotion after receiving the effect
+        cardInfo.emotionChange = enemyEmotion; // This card's emotion is determined by the player's emotion after receiving the effect
 
         SynergyManager.Instance.RegisterCard(cardInfo);
+
+        playableListInforSO.enemy.GetEmotionHandler().ChangeEmotion(playerEmotion);
+        if (!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().ChangeEmotion(enemyEmotion);
         return this.cardInfo;
-    }    
+    }
 }

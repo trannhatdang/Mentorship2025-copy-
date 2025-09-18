@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CustomObjectPool;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 
@@ -33,7 +34,7 @@ public class Player : CharacterBase
 
     // PRIVATE FIELD
     // Used to store player data logs
-    private Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
+    protected Dictionary<PlayerDataLog, float> _playerDataLog = new Dictionary<PlayerDataLog, float>()
     {
         { PlayerDataLog.HealthLastRound, 0 },
         { PlayerDataLog.DamageTakenLastRound, 0 }
@@ -209,11 +210,13 @@ public class Player : CharacterBase
     #endregion
 
     #region Turn API
-    public override void BeginTurn()
+    public async override void BeginTurn()
     {
         // Debug.Log("player turn");
+        LoggedCharTurnEvent.RaiseEvent(this);
         if (cardEffectController.CheckStun())
         {
+            await UniTask.Delay(1000);
             EndTurn();
             return;
         }

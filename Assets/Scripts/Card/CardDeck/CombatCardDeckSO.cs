@@ -8,8 +8,9 @@ public class CombatCardDeckSO : ScriptableObject
     [SerializeField] private InventorySO _inventory;
     [Header("EventChannels")]
     [SerializeField] private VoidEventChannelSO _onChangeCardsInDeck;
-    public int MaxCardsInDeck = 40;
-    public int DuplicateCardsLimit = 4;
+    public const int MaxCardsInDeck = 40;
+    public const int MinCardsInDeck = 15;
+    public const int DuplicateCardsLimit = 3;
 
     public void Copy(CombatCardDeckSO other)
     {
@@ -28,9 +29,9 @@ public class CombatCardDeckSO : ScriptableObject
     public bool AddCard(CardBase card)
     {
         if (_combatCards.Count >= MaxCardsInDeck || GetCardCount(card) >= _inventory.GetCardCount(card) || CheckDupe(card))
-		{
-			return false;
-		}
+	{
+		return false;
+	}
 
         _combatCards.Add(card);
 	_onChangeCardsInDeck?.RaiseEvent();
@@ -58,6 +59,10 @@ public class CombatCardDeckSO : ScriptableObject
 		}
 	}
 	return retval;
+    }
+    public int Count()
+    {
+	    return _combatCards.Count;
     }
     void CheckDupe()
     {

@@ -12,27 +12,25 @@ public enum InterruptTN
 }
 public class TutorialNode : MonoBehaviour
 {
+	[SerializeField] TutorialManager _manager;
 	[SerializeField] TutorialNode _next;
-	[SerializeField] EmotionState _enemyEmotionThisTurn;
+	[SerializeField] TutorialCardContainer _cardContainer;
+	[SerializeField] CombatCardDeckSO _activeDeck;
 	[SerializeField] List<DialogueSO> _dialogueToPlay;
 	[SerializeField] bool _immediatelyStartNextNode;
 	[SerializeField] int _playerFPThisTurn = 0;
+	[SerializeField] int _nextNodeDrawCount;
+
+	[SerializeField] InterruptTNEventChannelSO _onInterruptTN;
 
 	private InterruptTN _currInt = InterruptTN.NONE;
 	private PlayerTutorial _player;
-	private EnemyTutorial _enemy;
-	public bool EnableDrawThisTurn = false;
 
 	public async UniTask<TutorialNode> StartTutorialNode()
 	{
 		if(!_player)
 		{
-			_player = TutorialManager.instance.GetPlayer() as PlayerTutorial;
-		}
-
-		if(!_enemy)
-		{
-			_enemy = TutorialManager.instance.GetEnemy() as EnemyTutorial;
+			_player = _manager.GetPlayer() as PlayerTutorial;
 		}
 
 		this.gameObject.SetActive(true);
@@ -40,7 +38,6 @@ public class TutorialNode : MonoBehaviour
 		_emotionPointSO.playerFPInforSO.OnChangeFPEvent(_playerFPThisTurn - _emotionPointSO.playerFPInforSO.currentFP);
 		_emotionPointSO.playerFPInforSO.OnEndChangeFPEvent?.Invoke();
 
-		TutorialManager.instance.GetEnemy().GetEmotionHandler().ChangeEmotion(_enemyEmotionThisTurn);
 		foreach(var _dialogue in _dialogueToPlay)
 		{
 			await DialogManager.instance.RequestPlayDialogue(_dialogue);
@@ -53,6 +50,10 @@ public class TutorialNode : MonoBehaviour
 		{
 			ret = await _next.StartTutorialNode();
 		}
+		else
+		{
+			_cardContainer.DrawCount = _nextNodeDrawCount; 
+		}
 		return ret;
 	}
 
@@ -63,13 +64,15 @@ public class TutorialNode : MonoBehaviour
 			return;
 		}
 
+		_onInterruptTN.EventChannel += Interrupt;
 		while(_currInt != _interrupt)
 		{
 			await UniTask.NextFrame();
 		}
+		_onInterruptTN.EventChannel -= Interrupt;
 	}
 
-	public void Interrupt(InterruptTN _interrupt)
+	void Interrupt(InterruptTN _interrupt)
 	{
 		_currInt = _interrupt;
 	}

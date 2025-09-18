@@ -10,7 +10,7 @@ public class CardEffectController : MonoBehaviour
     public SpecialEffectEventChannel _specialEffectEventChannel;
 
     // Event channel fired when a round starts
-    public VoidEventChannelSO onTurnStartEventChannelSO;
+    public VoidEventChannelSO onRoundStartEventChannelSO;
 
     // charStatSO of the current playable (player, enemy)
     public CharStatSO charStatSO;
@@ -26,11 +26,11 @@ public class CardEffectController : MonoBehaviour
 
     protected void OnEnable()
     {
-        onTurnStartEventChannelSO.EventChannel += OnTurnStart;
+        onRoundStartEventChannelSO.EventChannel += OnTurnStart;
     }
     protected void OnDisable()
     {
-        onTurnStartEventChannelSO.EventChannel -= OnTurnStart;
+        onRoundStartEventChannelSO.EventChannel -= OnTurnStart;
     }
     public virtual void AddEffect(ICardEffect effect)
     {
