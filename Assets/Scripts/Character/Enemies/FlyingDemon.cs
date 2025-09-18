@@ -4,6 +4,8 @@ public class FlyingDemon : EnemyBase
     private bool _prepareFear = false;
     private bool _horrified = false;
     private float _modifier = 10f;
+    [SerializeField] private PlayableListInforSO _playableListInfoSO;
+    [SerializeField] private VoidEventChannelSO _onRoundStartEventSO;
 
     protected override void Awake()
     {
@@ -12,6 +14,16 @@ public class FlyingDemon : EnemyBase
         charStatSO.SetStat(CharStat.DEF, 20 * stageSlotInfoSO.scaleDam, init: true);
         charStatSO.SetStat(CharStat.Dodge, 15 * stageSlotInfoSO.scaleDam, init: true);
         charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
+    }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _onRoundStartEventSO.EventChannel += OnPassiveEffect;
+    }
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _onRoundStartEventSO.EventChannel -= OnPassiveEffect;
     }
     protected override void TurnBeginSkill()
     {
@@ -74,6 +86,26 @@ public class FlyingDemon : EnemyBase
             _passiveEventChannel.RaiseEvent("Horrified", false);
         }
     }
-    
+
+    protected void OnPassiveEffect()
+    {
+        EmotionState playerEmotion = _playableListInfoSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
+        EmotionState enemyEmotion = _playableListInfoSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
+
+        if (playerEmotion == EmotionState.Anger
+        || playerEmotion == EmotionState.Rage
+        && EmotionManager.OnFaceAnger())
+        {
+            Debug.LogWarning("passive change.");
+            emotionHandler.Change2FearEmotion();
+        }
+
+        if (enemyEmotion == EmotionState.Anger
+        && EmotionManager.OnFaceAnger())
+        {
+            Debug.LogWarning("passive change.");
+            _playableListInfoSO.player.GetEmotionHandler().Change2FearEmotion();
+        }
+    }
     
 }

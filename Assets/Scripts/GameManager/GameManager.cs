@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
     - Ref in 
     - Used to start the game -> raise turnStartEventSO.
     */
-    [SerializeField] private VoidEventChannelSO _startGameEventSO;
+    [SerializeField] protected VoidEventChannelSO _startGameEventSO;
 
     /*
     - Ref in
@@ -93,20 +93,22 @@ public class GameManager : MonoBehaviour
     }
     protected virtual async void Start()
     {
-        //await UniTask.Delay(1000); // Delay 1s for setup combat.
+        await UniTask.Delay(500); // Delay 1s for setup combat.
         _startGameEventSO.RaiseEvent();
     }
 
     #region Turn State
-    protected virtual async void OnTurnStart()
+    protected virtual void OnTurnStart()
     {
-        _playableListInfor.GetNextPlayable().BeginTurn();
+        IPlayable playable = _playableListInfor.GetNextPlayable();
 
         // Check if the current playable is the start of a total turn.
         if (_totalTurnMark == _playableListInfor.GetPlayableIndex(_playableListInfor.GetCurrentPlayable()))
         {
             _onRoundStartEventChannelSO.RaiseEvent();
         }
+
+        playable.BeginTurn();
     }
     private void OnTurnEnd()
     {

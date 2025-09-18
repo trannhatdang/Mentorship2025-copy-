@@ -25,6 +25,9 @@ public class ShopScreen : MonoBehaviour
     [SerializeField] private RectTransform _viewRatioContent;
     [SerializeField] private GameObject _viewRatioObj;
     private float _recallDuration = 3f;
+
+    [Header("Inventory")]
+    [SerializeField] private InventorySO _inventorySO;
     private void Awake()
     {
         _rewards.Init();
@@ -36,7 +39,7 @@ public class ShopScreen : MonoBehaviour
             GameObject newRe = rewardSO.GetReward();
             obj.Init(rewardSO.GetReward(), rewardSO.ratio);
         }
-        
+
     }
     private void OnEnable()
     {
@@ -81,6 +84,7 @@ public class ShopScreen : MonoBehaviour
             _fade.DOFade(0f, 0.01f);
 
             RewardEvent.RaiseEvent(_rewards.ReceiveReward(), isDisplayed: true);
+            _inventorySO.AddCard(_rewards.ReceiveReward().GetComponent<CardBase>());
         }
         catch (OperationCanceledException) { }
 
