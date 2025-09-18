@@ -26,4 +26,12 @@ public static class EmotionManager
     public const string SorrowInfoText = "Sorrow: shares 30% of in-damage with opponent when getting hit.";
     public const string DespairInfoText = "Despair: shares 50% of in-damage, cause blood loss effect when hit.\nTrade-off: -50% ATK in 3 rounds.";
 
+    // The percent that when character faces anger opponent.
+    public const float FearFaceAngerRatio = 20;
+    public static bool OnFaceAnger()
+    {
+        if (UnityEngine.Random.Range(0, 100) < FearFaceAngerRatio) return true;
+        return false;
+    }
+
 }

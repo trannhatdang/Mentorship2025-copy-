@@ -268,4 +268,7 @@ public class EnemyBase : CharacterBase
     }
     #endregion
 
+    #region
+    // protected virtual void GetPassiveEffect() 
+    #endregion
 }

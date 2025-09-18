@@ -10,7 +10,7 @@ public class AngerEmotion : EmotionBase
         await base.RegisterEffect();
         // _charStatSO.SetStat(CharStat.ATK, _atkAmount);
         emotionHandler.GetCharacter().Attack(); // Immediately attack when anger is registered.
-        Debug.LogError("Anger effect");
+        // Debug.LogError("Anger effect");
     }
     public async override UniTask UnregisterEffect()
     {
