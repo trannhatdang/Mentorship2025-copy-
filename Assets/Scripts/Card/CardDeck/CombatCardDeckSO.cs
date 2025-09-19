@@ -115,6 +115,7 @@ public class CombatCardDeckSO : ScriptableObject
 	temp = 0;
 	if(_duplicateDict.TryGetValue(card, out temp))
 	{
+		Debug.Log(temp);
 		if(temp >= 4)
 		{
 			return true;

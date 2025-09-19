@@ -8,6 +8,7 @@ public class CardInfo : MonoBehaviour
 	[Header("Event Channels")]
 	[SerializeField] CardBaseEventChannelSO _onMenuCardBaseChange;
 	[SerializeField] CardBaseEventChannelSO _onMenuCardClicked;
+	[SerializeField] VoidEventChannelSO _onActiveDeckChange;
 
 	private Sprite _icon;
 	private string _name = "";
@@ -19,6 +20,8 @@ public class CardInfo : MonoBehaviour
 	[Header("UI")]
 	[SerializeField] TMP_Text _cardDescriptionText;
 	[SerializeField] TMP_Text _cardEffectDescriptionText;
+	[SerializeField] TMP_Text _inActiveDeckText;
+	[SerializeField] TMP_Text _inInventoryText;
 	[SerializeField] MenuCard _menuCard;
 
 	[Header("Misc")]
@@ -30,12 +33,14 @@ public class CardInfo : MonoBehaviour
 	{
 		_onMenuCardBaseChange.EventChannel += updateCard;
 		_onMenuCardClicked.EventChannel += lockAndUpdateCard;
+		_onActiveDeckChange.EventChannel += updateCurrentCard;
 	}
 
 	void OnDisable()
 	{
 		_onMenuCardBaseChange.EventChannel -= updateCard;
 		_onMenuCardClicked.EventChannel -= lockAndUpdateCard;
+		_onActiveDeckChange.EventChannel -= updateCurrentCard;
 	}
 
 	void Start()
@@ -58,6 +63,8 @@ public class CardInfo : MonoBehaviour
 		_menuCard.SetParams(card);
 		_cardDescriptionText.text = _menuCard.Card.GetCardInfo().cardDescription;
 		_cardEffectDescriptionText.text = _menuCard.Card.GetCardInfo().cardEffectDescription;
+		_inActiveDeckText.text = _activeDeck.GetCardCount(card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
+		_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(card).ToString();
 
 		Show();
 	}
@@ -69,12 +76,21 @@ public class CardInfo : MonoBehaviour
 			return;
 		}
 
-
 		_menuCard.SetParams(card);
-		_cardDescriptionText.text = _menuCard.Card.GetCardInfo().cardDescription;
-		_cardEffectDescriptionText.text = _menuCard.Card.GetCardInfo().cardEffectDescription;
+		_cardDescriptionText.text = card.GetCardInfo().cardDescription;
+		_cardEffectDescriptionText.text = card.GetCardInfo().cardEffectDescription;
+		_inActiveDeckText.text = _activeDeck.GetCardCount(card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
+		_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(card).ToString();
 
 		Show();
+	}
+
+	void updateCurrentCard()
+	{
+		_cardDescriptionText.text = _menuCard.Card.GetCardInfo().cardDescription;
+		_cardEffectDescriptionText.text = _menuCard.Card.GetCardInfo().cardEffectDescription;
+		_inActiveDeckText.text = _activeDeck.GetCardCount(_menuCard.Card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
+		_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(_menuCard.Card).ToString();
 	}
 
 	void Show()

@@ -7,7 +7,6 @@ public class ChangeActiveDeckCardAmountButton : MonoBehaviour
 	[SerializeField] CombatCardDeckSO _activeDeck;
 	[Header("EventChannels")]
 	[SerializeField] CardBaseEventChannelSO _cardChangeEC;
-	[SerializeField] CardBaseEventChannelSO _onCardChangeCount;
 	private Button _btn;
 	private CardBase _card;
 
@@ -42,11 +41,13 @@ public class ChangeActiveDeckCardAmountButton : MonoBehaviour
 
 	void addCard()
 	{
-		_activeDeck.AddCard(_card);
+		Debug.Log(_card.name);
+		Debug.Log(_activeDeck.AddCard(_card));
 	}
 
 	void removeCard()
 	{
-		_activeDeck.AddCard(_card);
+		Debug.Log(_card.name);
+		Debug.Log(_activeDeck.RemoveCard(_card));
 	}
 }
