@@ -135,7 +135,7 @@ public class SynergyManager : MonoBehaviour
             {
                 totalFPCost += card.fpCost;
             }
-            // int reducedFPCost = totalFPCost / 2;
+            
             int reducedFPCost = (int)(playableListInforSO.player.fPInforSO.maxFP * 0.3);
 
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.
