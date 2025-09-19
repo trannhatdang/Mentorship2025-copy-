@@ -12,12 +12,12 @@ public class FearEmotion : EmotionBase
     {
         await base.RegisterEffect();
         _actualDodgeAmount = _dodgeAmount;
-        if(emotionHandler.previousEmotion != EmotionState.Fear)_charStatSO.SetStat(CharStat.Dodge, _actualDodgeAmount);
+        _charStatSO.SetStat(CharStat.Dodge, _actualDodgeAmount);
     }
     
     public async override UniTask UnregisterEffect()
     {
         await base.UnregisterEffect();
-       if(emotionHandler.previousEmotion != EmotionState.Fear) _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
+       _charStatSO.SetStat(CharStat.Dodge, -_actualDodgeAmount);
     }
 }

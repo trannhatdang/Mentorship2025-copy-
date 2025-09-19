@@ -53,7 +53,7 @@ public class EuphoriaEmotion : EmotionBase
         myselfChar.hpInforSO.OnChangeHPEvent(amount);
 
         CamShakeEvent.RaiseEvent(0.5f, 0.5f, true);
-
+        SynergyManager.Instance.isSpecialEmotion = false;
     }
 
 }
