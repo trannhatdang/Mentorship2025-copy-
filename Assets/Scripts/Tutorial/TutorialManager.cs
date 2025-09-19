@@ -25,7 +25,7 @@ public class TutorialManager : GameManager
         }
         playable.BeginTurn();
 
-        if (_playableListInfor.GetCurrentPlayable() is Player)
+        if (_playableListInfor.GetCurrentPlayable() is Player && _currNode)
         {
             _currNode = await _currNode.StartTutorialNode();
         }
