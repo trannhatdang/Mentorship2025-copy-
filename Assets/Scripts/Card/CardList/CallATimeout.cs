@@ -16,7 +16,7 @@ public class CallATimeout : CardBase
 
         _enemyCardEffectController.AddEffect(new SpecialEffect(SpecialEffectType.EnemyBackToNeutral));
 
-        cardInfo.emotionChange = EmotionState.Neutral; // This card's emotion is always Neutral
+        cardInfo.emotionChange = EmotionState.Joy;
 
         SynergyManager.Instance.RegisterCard(cardInfo);
         if(!SynergyManager.Instance.isSpecialEmotion) playableListInforSO.player.GetEmotionHandler().Change2JoyEmotion();
