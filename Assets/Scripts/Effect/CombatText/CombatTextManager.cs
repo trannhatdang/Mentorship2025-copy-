@@ -32,17 +32,13 @@ public class CombatTextManager : MonoBehaviour
             }
             else
             {
-                Debug.LogError("CombatTextManager không tìm thấy Canvas!", this);
+                Debug.LogError("CombatTextManager null", this);
             }
         }
     
         ObjectPoolManager.RegisterPool(this, _pool);
     }
 
-    private void Start()
-    {
-        // ObjectPoolManager.RegisterPool(this, _pool);
-    }
     private void OnDestroy()
     {
 
@@ -50,7 +46,7 @@ public class CombatTextManager : MonoBehaviour
         
     }
 
-    public void GetCombatTextEffect(string content, Vector3 position, bool isOpposed = false, bool isCrit = false, bool isWorldPos = true)
+    public void GetCombatTextEffect(string content, Vector3 position, bool isCrit = false, bool isWorldPos = true)
     {
         Vector2 actualPos = position;
         if (isWorldPos)

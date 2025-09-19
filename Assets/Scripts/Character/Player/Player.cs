@@ -116,7 +116,7 @@ public class Player : CharacterBase
         finalDamage = CalDamManager.CalDamAfterDEF(charStatSO.GetStat(CharStat.DEF), finalDamage);
 
         // Check crit.
-        if (Utils.GetPercent(charStatSO.GetStat(CharStat.Crit)))
+        if (Utils.GetPercent(playableListInforSO.enemy.charStatSO.GetStat(CharStat.Crit)))
         {
             // Increase damage by 25%.
             finalDamage += finalDamage * (GameConfig.CritIncDam / 100f);

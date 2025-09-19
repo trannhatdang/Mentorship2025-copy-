@@ -66,7 +66,7 @@ public class Health : MonoBehaviour
                 _hpInforSO.currentHP = (float)Math.Round(Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP), 1);
                 // Get combat text effect.
                 ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-                .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, _hpInforSO.isCrit);
+                .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, isCrit: _hpInforSO.isCrit);
                 if (_hpInforSO.currentHP <= 0)
                 {
                     // Handle death logic here if needed.
