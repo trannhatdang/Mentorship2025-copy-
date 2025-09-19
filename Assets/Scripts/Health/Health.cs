@@ -57,16 +57,21 @@ public class Health : MonoBehaviour
         try
         {
 
-            Vector3 offset = _character is Player? new Vector3(0.5f, 1f, 0) : new Vector3 (-1, 1, 0);
-            
+            Vector3 offset = _character is Player ? new Vector3(0.5f, 1f, 0) : new Vector3(-1, 1, 0);
+
             _setLock = true;
             while (_valueQueue.TryDequeue(out float value))
             {
                 // This is the "critical section" wanted to protect.
                 _hpInforSO.currentHP = (float)Math.Round(Mathf.Clamp(_hpInforSO.currentHP + value, 0, _hpInforSO.maxHP), 1);
-                // Get combat text effect.
-                ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
-                .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, isCrit: _hpInforSO.isCrit);
+
+                if (value < 0)
+                {
+                    // Get combat text effect.
+                    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+                    .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, isCrit: _hpInforSO.isCrit);
+                }
+
                 if (_hpInforSO.currentHP <= 0)
                 {
                     // Handle death logic here if needed.
