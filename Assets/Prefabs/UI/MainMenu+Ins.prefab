@@ -1079,6 +1079,7 @@ GameObject:
   - component: {fileID: 7577134269410756200}
   - component: {fileID: 8177843229056493328}
   - component: {fileID: 8820983542018968637}
+  - component: {fileID: 2700217222876872392}
   m_Layer: 0
   m_Name: ResultCard
   m_TagString: Untagged
@@ -1250,6 +1251,24 @@ MonoBehaviour:
     m_DisabledTrigger: Disabled
   m_Interactable: 1
   m_TargetGraphic: {fileID: 8177843229056493328}
+--- !u!114 &2700217222876872392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 220991865437369308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df7fc0f2056fa02449746e2858a41bc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _addition: 1
+  _floatingMenuCard: {fileID: 7008731474796282639}
+  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
+  _deactivateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
+  _canChangeCount: 0
 --- !u!1 &229639623026148442
 GameObject:
   m_ObjectHideFlags: 0
@@ -8287,6 +8306,7 @@ GameObject:
   - component: {fileID: 5773086434274221420}
   - component: {fileID: 5638396506956908415}
   - component: {fileID: 4844350005195248223}
+  - component: {fileID: 629292916338053675}
   m_Layer: 5
   m_Name: ActiveDeckShim
   m_TagString: Untagged
@@ -8308,10 +8328,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1450484338152605868}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 901.2, y: 855.35}
+  m_SizeDelta: {x: 901.19995, y: 855.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5099207212117248105
 MonoBehaviour:
@@ -8404,6 +8424,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &629292916338053675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595114160981229070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b32cd845f85dba44f898ff3a697ef53d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enterActiveDeckView: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
+  _exitActiveDeckView: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
+  _rectTransform: {fileID: 3452454065596271373}
 --- !u!1 &1615120357585158505
 GameObject:
   m_ObjectHideFlags: 0
@@ -12583,7 +12618,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 55.30495, y: -24.15}
+  m_AnchoredPosition: {x: 61.01869, y: -24.15}
   m_SizeDelta: {x: 74.9, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7218000019899953049
@@ -22614,7 +22649,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1872459255419654744
 RectTransform:
   m_ObjectHideFlags: 0
@@ -22648,7 +22683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _enterActiveDeckView: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _exitActiveDeckView: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
-  _activeDeckView: {fileID: 3452454065596271373}
+  _activeDeckView: {fileID: 1450484338152605868}
 --- !u!114 &8311121436953454665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28753,9 +28788,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4029192964151745266}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 5.7137375, y: -24.15}
   m_SizeDelta: {x: 10, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2495033116497485781
@@ -35019,7 +35054,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 7.6183167, y: -24.15}
+  m_AnchoredPosition: {x: 17.141212, y: -24.15}
   m_SizeDelta: {x: 10, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8856487307954566114
@@ -38153,7 +38188,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 102.991585, y: -24.15}
+  m_AnchoredPosition: {x: 104.896164, y: -24.15}
   m_SizeDelta: {x: 10, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1715874435391106361
@@ -43115,7 +43150,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: MenuCard
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1172366941587168946, guid: 420c4765ffbbb494d98b5ac8071b7733, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

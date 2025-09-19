@@ -32,8 +32,9 @@ public class EnterExitActiveDeckViewManager : MonoBehaviour
 	}
 	void Start()
 	{
-		_rect = new Rect(_activeDeckView.position.x - _activeDeckView.sizeDelta.x/2, 
-					_activeDeckView.position.y - _activeDeckView.sizeDelta.y/2, 
+		Debug.Log((_activeDeckView.position));
+		_rect = new Rect(Screen.width/2 - _activeDeckView.sizeDelta.x/2, 
+					Screen.height/2 - _activeDeckView.sizeDelta.y/2, 
 					_activeDeckView.sizeDelta.x, 
 					_activeDeckView.sizeDelta.y);
 		//Debug.Log(_activeDeckView.position);
@@ -62,11 +63,11 @@ public class EnterExitActiveDeckViewManager : MonoBehaviour
 		}
 	}
 
-	/*void OnGUI()
+	void OnGUI()
 	{
-		EditorGUI.DrawRect(new Rect(_activeDeckView.position.x - _activeDeckView.sizeDelta.x/2, 
-					_activeDeckView.position.y - _activeDeckView.sizeDelta.y/2, 
-					_activeDeckView.sizeDelta.x, 
-					_activeDeckView.sizeDelta.y), Color.green);
-	}*/
+		//EditorGUI.DrawRect(new Rect(_activeDeckView.position.x - _activeDeckView.sizeDelta.x/2, 
+		//			_activeDeckView.position.y - _activeDeckView.sizeDelta.y/2, 
+		//			_activeDeckView.sizeDelta.x, 
+		//			_activeDeckView.sizeDelta.y), Color.green);
+	}
 }

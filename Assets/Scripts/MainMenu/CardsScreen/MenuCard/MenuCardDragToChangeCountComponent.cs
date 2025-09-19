@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-[RequireComponent(typeof(MenuCard))]
-public class MenuCardDragToChangeCountComponent : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class MenuCardDragToChangeCountComponent : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IPointerUpHandler
 {
 	[SerializeField] bool _addition = false;
 	[SerializeField] FloatingMenuCard _floatingMenuCard;
@@ -29,20 +28,28 @@ public class MenuCardDragToChangeCountComponent : MonoBehaviour, IBeginDragHandl
 
 	void Start()
 	{
-		_menuCard = GetComponent<MenuCard>();
+		_menuCard = GetComponentInChildren<MenuCard>();
 		_rectTransform = GetComponent<RectTransform>();
 	}
 
 	void activate()
 	{
-		Debug.Log("activated");
 		_canChangeCount = true;
 	}
 
 	void deactivate()
 	{
-		Debug.Log("deacctivated");
 		_canChangeCount = false;
+	}
+
+	public void OnPointerDown(PointerEventData eventData)
+	{
+		_floatingMenuCard.BeginDrag(_menuCard.Card, eventData.position);
+	}
+
+	public void OnPointerUp(PointerEventData eventData)
+	{
+		_floatingMenuCard.EndDrag();
 	}
 
 	public void OnBeginDrag(PointerEventData eventData)
