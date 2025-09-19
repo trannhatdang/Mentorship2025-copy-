@@ -42,11 +42,13 @@ public class FlyingDemon : EnemyBase
 
         if (_horrified)
         {
-            charStatSO.SetStat(CharStat.ATK, 1.5f * stageSlotInfoSO.scaleDam * _modifier);
+            // charStatSO.SetStat(CharStat.ATK, 1.5f * stageSlotInfoSO.scaleDam * _modifier);
+            cardEffectController.AddEffect(new StatBoost(CharStat.ATK, 2f * stageSlotInfoSO.scaleDam * _modifier, BoostType.Percentage, 2));
         }
         else if (!_horrified)
         {
-            charStatSO.SetStat(CharStat.ATK, 1.5f * stageSlotInfoSO.scaleDam);
+            // charStatSO.SetStat(CharStat.ATK, 1.5f * stageSlotInfoSO.scaleDam);
+            cardEffectController.AddEffect(new StatBoost(CharStat.ATK, 2f * stageSlotInfoSO.scaleDam, BoostType.Percentage, 2));
         }
         Attack();
     }
@@ -89,23 +91,23 @@ public class FlyingDemon : EnemyBase
 
     protected void OnPassiveEffect()
     {
-        EmotionState playerEmotion = _playableListInfoSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
-        EmotionState enemyEmotion = _playableListInfoSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
+        // EmotionState playerEmotion = _playableListInfoSO.player.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
+        // EmotionState enemyEmotion = _playableListInfoSO.enemy.GetEmotionHandler().currentEmotion.GetCurrentEmotion();
 
-        if (playerEmotion == EmotionState.Anger
-        || playerEmotion == EmotionState.Rage
-        && EmotionManager.OnFaceAnger())
-        {
-            Debug.LogWarning("passive change.");
-            emotionHandler.Change2FearEmotion();
-        }
+        // if (playerEmotion == EmotionState.Anger
+        // || playerEmotion == EmotionState.Rage
+        // && EmotionManager.OnFaceAnger())
+        // {
+        //     Debug.LogWarning("passive change.");
+        //     emotionHandler.Change2FearEmotion();
+        // }
 
-        if (enemyEmotion == EmotionState.Anger
-        && EmotionManager.OnFaceAnger())
-        {
-            Debug.LogWarning("passive change.");
-            _playableListInfoSO.player.GetEmotionHandler().Change2FearEmotion();
-        }
+        // if (enemyEmotion == EmotionState.Anger
+        // && EmotionManager.OnFaceAnger())
+        // {
+        //     Debug.LogWarning("passive change.");
+        //     _playableListInfoSO.player.GetEmotionHandler().Change2FearEmotion();
+        // }
     }
     
 }

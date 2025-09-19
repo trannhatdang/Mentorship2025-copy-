@@ -89,6 +89,10 @@ public class CharStatSO : ScriptableObject
                 if (_stats.ContainsKey(stat))
                 {
                     // Check init = true -> set stat = value.
+                    if (stat == CharStat.Dodge)
+                    {
+                        Debug.Log("abc");
+                    }
                     if (init)
                     {
                         _stats[stat] = value;
