@@ -71,6 +71,12 @@ public class Health : MonoBehaviour
                     ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
                     .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, isCrit: _hpInforSO.isCrit);
                 }
+                else
+                {// Get combat text effect.
+                    ObjectPoolManager.GetPoolingObject<CombatTextManager>()?
+                    .GetCombatTextEffect(value.ToString("F1"), transform.position + offset * 3, isCrit: false);
+
+                }
 
                 if (_hpInforSO.currentHP <= 0)
                 {
