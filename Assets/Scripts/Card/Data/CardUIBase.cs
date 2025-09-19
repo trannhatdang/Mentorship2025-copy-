@@ -47,7 +47,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             // Show the not enough FP UI
             if (_notEnoughFPUI != null)
             {
-                _notEnoughFPUI.SetActive(true);
+                // _notEnoughFPUI.SetActive(true);
             }
             else
             {
@@ -59,7 +59,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             // Hide the not enough FP UI if it was previously shown
             if (_notEnoughFPUI != null)
             {
-                _notEnoughFPUI.SetActive(false);
+                // _notEnoughFPUI.SetActive(false);`
             }
         }
     }
