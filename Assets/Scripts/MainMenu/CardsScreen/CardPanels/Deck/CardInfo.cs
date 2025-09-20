@@ -60,7 +60,14 @@ public class CardInfo : MonoBehaviour
 	void lockAndUpdateCard(CardBase card)
 	{
 		_lock = true;
-		_menuCard.SetParams(card);
+		if(_menuCard.PlayerHasCard)
+		{
+			_menuCard.SetInvalid();
+		}
+		else
+		{
+			_menuCard.SetParams(card);
+		}
 		_cardDescriptionText.text = _menuCard.Card.GetCardInfo().cardDescription;
 		_cardEffectDescriptionText.text = _menuCard.Card.GetCardInfo().cardEffectDescription;
 		_inActiveDeckText.text = _activeDeck.GetCardCount(card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
@@ -76,11 +83,22 @@ public class CardInfo : MonoBehaviour
 			return;
 		}
 
-		_menuCard.SetParams(card);
-		_cardDescriptionText.text = card.GetCardInfo().cardDescription;
-		_cardEffectDescriptionText.text = card.GetCardInfo().cardEffectDescription;
-		_inActiveDeckText.text = _activeDeck.GetCardCount(card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
-		_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(card).ToString();
+		if(_menuCard.PlayerHasCard)
+		{
+			_menuCard.SetInvalid();
+			_cardDescriptionText.text = "Invalid";
+			_cardEffectDescriptionText.text = "Invalid";
+			_inActiveDeckText.text = "Invalid";
+			_inInventoryText.text = "Invalid";
+		}
+		else
+		{
+			_menuCard.SetParams(card);
+			_cardDescriptionText.text = card.GetCardInfo().cardDescription;
+			_cardEffectDescriptionText.text = card.GetCardInfo().cardEffectDescription;
+			_inActiveDeckText.text = _activeDeck.GetCardCount(card).ToString() + "/" + CombatCardDeckSO.DuplicateCardsLimit.ToString();
+			_inInventoryText.text = "Inventory: " + _inventory.GetCardCount(card).ToString();
+		}
 
 		Show();
 	}

@@ -60,6 +60,7 @@ public class InGameDeck : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 			if(i < remcards.Count)
 			{
 				_menuCards[i].SetParams(remcards[i]);
+				Debug.Log(_menuCards[i].Card.GetCardInfo().cardName);
 				_menuCards[i].gameObject.SetActive(true);
 			}
 			else

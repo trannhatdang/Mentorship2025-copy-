@@ -21,7 +21,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	[SerializeField] CardBaseEventChannelSO _menuCardClicked;
 
 	public CardBase Card {get; private set;}
-	public bool PlayerHasCard 
+	public bool PlayerHasCard
 	{
 		get
 		{
@@ -32,7 +32,6 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			;
 		}
 	}
-
 	private bool _initialized = false;
 	private CardInfoSO _cardInfo;
 	private Outline _outline;
@@ -67,18 +66,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			child.gameObject.SetActive(true);
 		}
 
-		if(!PlayerHasCard)
-		{
-			_img.color = new Color(1,1,1,0f);
-			_nameText.text = "Invalid";
-			_fpCostText.text = "Invalid";
-			_shortDescription.text = "Invalid";
-			_initialized = true;
-			return;
-		}
-
 		_img.sprite = _cardInfo.cardIcon;
-		_img.color = new Color(1,1,1,1f);
 		_nameText.text = _cardInfo.cardName;
 		_fpCostText.text = _cardInfo.fpCost.ToString();
 		_shortDescription.text = _cardInfo.shortDescription;
@@ -105,6 +93,13 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 
 	}
 
+	public void SetInvalid()
+	{
+		_img.color = new Color(1,1,1,0f);
+		_nameText.text = "Invalid";
+		_fpCostText.text = "Invalid";
+		_shortDescription.text = "Invalid";
+	}
 	public void OnPointerClick(PointerEventData eventData)
 	{
 		if(!_initialized) 
