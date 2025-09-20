@@ -104,7 +104,6 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	{
 		if(!_initialized) 
 		{
-			Debug.Log(Card.GetCardInfo().cardName + ": " + PlayerHasCard);
 			return;
 		}
 		//_menuCardEnterEC?.RaiseEvent(_cardInfo);

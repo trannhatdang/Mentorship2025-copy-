@@ -584,6 +584,7 @@ MonoBehaviour:
   _dialogueToPlay:
   - {fileID: 11400000, guid: ed1280d75bf996740b8e9fd86a2414d1, type: 2}
   _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 0
   _playerFPThisTurn: 7
   _nextNodeDrawCount: 4
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -709,6 +710,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8db8b9914fd99114a9b3ed6ad89e3476, type: 2}
   - {fileID: 11400000, guid: ba0bbc5a2b67a504cb6e4078aa2d13b4, type: 2}
   _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 0
   _playerFPThisTurn: 3
   _nextNodeDrawCount: 2
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -1488,6 +1490,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d384e85e8bd54f548a5de039fccfcd80, type: 2}
   - {fileID: 11400000, guid: 8c92b0a06828d9941bbb77ae4bb979c6, type: 2}
   _immediatelyStartNextNode: 1
+  _enableEndTurnThisNode: 0
   _playerFPThisTurn: 4
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -1517,13 +1520,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 414183753}
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 934464935}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -1176, y: -897}
@@ -2404,6 +2407,7 @@ MonoBehaviour:
   _dialogueToPlay:
   - {fileID: 11400000, guid: d67eb0ebbc4ab76438736851391dfdb7, type: 2}
   _immediatelyStartNextNode: 1
+  _enableEndTurnThisNode: 0
   _playerFPThisTurn: 10
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -2851,6 +2855,7 @@ MonoBehaviour:
   _playerCurrentCards: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _cardContainer: {fileID: 3507777942695419272}
   _currNode: {fileID: 407217023}
+  _drawButton: {fileID: 4725744796167600994}
 --- !u!4 &1049111875
 Transform:
   m_ObjectHideFlags: 0
@@ -3044,6 +3049,7 @@ MonoBehaviour:
   _dialogueToPlay:
   - {fileID: 11400000, guid: 319eb5a7808e93a449345dd3fb2851db, type: 2}
   _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 0
   _playerFPThisTurn: 10
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -5404,6 +5410,7 @@ MonoBehaviour:
   _dialogueToPlay:
   - {fileID: 11400000, guid: d17e0c1ef52f5bd42988a2bb73e69ea6, type: 2}
   _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 1
   _playerFPThisTurn: 3
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -8573,8 +8580,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 0}
-  _inventory: {fileID: 0}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2892177891336629040}
   _emotionLayer: {fileID: 8084956385543076985}
@@ -8781,7 +8788,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &4734875135307514429
 GameObject:
   m_ObjectHideFlags: 0
@@ -10516,8 +10523,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 0}
-  _inventory: {fileID: 0}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8405886165409255551}
   _emotionLayer: {fileID: 3222088491842094902}

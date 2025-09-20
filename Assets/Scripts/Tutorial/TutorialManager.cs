@@ -10,6 +10,7 @@ public class TutorialManager : GameManager
     [Header("Tutorial")]
     [SerializeField] TutorialCardContainer _cardContainer;
     [SerializeField] TutorialNode _currNode;
+    [SerializeField] GameObject _drawButton;
     protected override void Start()
     {
         _startGameEventSO.RaiseEvent();
@@ -29,8 +30,11 @@ public class TutorialManager : GameManager
         {
             _currNode = await _currNode.StartTutorialNode();
         }
+    }
 
-
+    public void EnableEnd()
+    {
+	    _drawButton.SetActive(true);
     }
 
     public EnemyBase GetEnemy()

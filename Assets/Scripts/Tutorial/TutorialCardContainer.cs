@@ -30,7 +30,6 @@ public class TutorialCardContainer : CardContainer
 
 	protected override async void OnPlayerBeginTurn()
 	{
-		Debug.Log(DrawCount);
 		ActivateCardsInHand(true);
 		for(int i = 0; i < DrawCount; ++i)
 		{
@@ -41,5 +40,10 @@ public class TutorialCardContainer : CardContainer
 	void onEndGame()
 	{
 		_activeDeck.SetRefDeck(_beginnerDeck);
+	}
+
+	public void SetBeginnerDeck()
+	{
+		onEndGame();
 	}
 }

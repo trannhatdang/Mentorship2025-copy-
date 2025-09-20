@@ -17,7 +17,8 @@ public class TutorialNode : MonoBehaviour
 	[SerializeField] TutorialCardContainer _cardContainer;
 	[SerializeField] CombatCardDeckSO _activeDeck;
 	[SerializeField] List<DialogueSO> _dialogueToPlay;
-	[SerializeField] bool _immediatelyStartNextNode;
+	[SerializeField] bool _immediatelyStartNextNode = false;
+	[SerializeField] bool _enableEndTurnThisNode = false;
 	[SerializeField] int _playerFPThisTurn = 0;
 	[SerializeField] int _nextNodeDrawCount;
 
@@ -31,6 +32,11 @@ public class TutorialNode : MonoBehaviour
 		if(!_player)
 		{
 			_player = _manager.GetPlayer() as PlayerTutorial;
+		}
+
+		if(_enableEndTurnThisNode)
+		{
+			_manager.EnableEnd();
 		}
 
 		this.gameObject.SetActive(true);
