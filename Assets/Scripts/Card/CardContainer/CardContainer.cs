@@ -26,6 +26,7 @@ public class CardContainer : MonoBehaviour
 
     protected int _fpDrawCost = 1; // FP cost to draw a card
     protected int _maxActiveCards = 4; // Maximum number of cards that can be active at once
+    public bool CanDrawCard = true;
     public List<CardBase> RemainingCardsInDeck
     {
         get
@@ -60,7 +61,6 @@ public class CardContainer : MonoBehaviour
         private set
         {; }
     }
-    public bool CanDrawCard = true;
     protected virtual void OnEnable()
     {
         _onPlayerBeginTurn.EventChannel += OnPlayerBeginTurn;
@@ -157,7 +157,11 @@ public class CardContainer : MonoBehaviour
                 ObjectPoolManager.GetPoolingObject<NotiPopup>()?.DisplayNoti("Not enough FP to draw a card!");
                 return;
             }*/
-        if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) return;
+        if (!CanDrawCard || _cardsInHand.Count >= _maxActiveCards) 
+	{
+		Debug.Log(CanDrawCard);
+		return;
+	}
 
         //_fpInforSO.OnChangeFPEvent(-_fpDrawCost);
 	
@@ -273,7 +277,6 @@ public class CardContainer : MonoBehaviour
         // Draw up to max hand size
         for (int i = 0; i < _maxActiveCards; i++)
         {
-            CanDrawCard = true;
             await DrawCard();
         }
         // Realign the remaining cards.

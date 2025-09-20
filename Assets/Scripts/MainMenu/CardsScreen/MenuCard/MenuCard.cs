@@ -8,6 +8,7 @@ using TMPro;
 public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler
 {
 	[SerializeField] ActiveMenuDeckSO _activeDeck;
+	[SerializeField] InventorySO _inventory;
 	[SerializeField] CardMaterialsSO _cardMaterials;
 	[SerializeField] Image _img;
 	[SerializeField] Image _emotionLayer;
@@ -20,6 +21,17 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	[SerializeField] CardBaseEventChannelSO _menuCardClicked;
 
 	public CardBase Card {get; private set;}
+	public bool PlayerHasCard 
+	{
+		get
+		{
+			return _inventory.Contains(Card);
+		}
+		private set
+		{
+			;
+		}
+	}
 
 	private bool _initialized = false;
 	private CardInfoSO _cardInfo;
@@ -47,7 +59,6 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			Card = _inCard;
 		}
 		_cardInfo = Card.GetCardInfo();
-
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
 
@@ -56,7 +67,18 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			child.gameObject.SetActive(true);
 		}
 
+		if(!PlayerHasCard)
+		{
+			_img.color = new Color(1,1,1,0f);
+			_nameText.text = "Invalid";
+			_fpCostText.text = "Invalid";
+			_shortDescription.text = "Invalid";
+			_initialized = true;
+			return;
+		}
+
 		_img.sprite = _cardInfo.cardIcon;
+		_img.color = new Color(1,1,1,1f);
 		_nameText.text = _cardInfo.cardName;
 		_fpCostText.text = _cardInfo.fpCost.ToString();
 		_shortDescription.text = _cardInfo.shortDescription;
@@ -78,16 +100,27 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			default:
 				break;
 		}
+
 		_initialized = true;
+
 	}
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		if(!_initialized) return;
+		if(!_initialized) 
+		{
+			Debug.Log(Card.GetCardInfo().cardName + ": " + PlayerHasCard);
+			return;
+		}
 		//_menuCardEnterEC?.RaiseEvent(_cardInfo);
 		_menuCardClicked.RaiseEvent(Card);
 
-		if(eventData.clickCount == 2)
+		if(eventData.button == PointerEventData.InputButton.Right)
+		{
+			_activeDeck.RemoveCard(Card);
+		}
+
+		if(eventData.clickCount == 2 && PlayerHasCard)
 		{
 			_activeDeck.AddCard(Card);
 		}

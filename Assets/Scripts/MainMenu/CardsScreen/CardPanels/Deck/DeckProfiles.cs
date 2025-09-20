@@ -29,14 +29,19 @@ public class DeckProfiles : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 		_rectTransform = transform as RectTransform;
 		_originalPosition = _rectTransform.localPosition;
 
+		ResetPosition(chosen);
+	}
+
+	public void ResetPosition(bool chosen = false)
+	{
+		_chosen = chosen;
 		if(chosen)
 		{
-			_chosen = true;
-			(transform as RectTransform).localPosition = ((transform as RectTransform).localPosition + new Vector3(0, 20, 0));
+			_rectTransform.localPosition = (_rectTransform.localPosition + new Vector3(0, 20, 0));
 		}
 		else
 		{
-			_chosen = false;
+			_rectTransform.localPosition = _originalPosition;
 		}
 	}
 

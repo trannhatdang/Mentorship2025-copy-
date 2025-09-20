@@ -64,6 +64,27 @@ public class CombatCardDeckSO : ScriptableObject
     {
 	    return _combatCards.Count;
     }
+    public CardBase CheckTooManyCards()
+    {
+	Dictionary<CardBase, int> _duplicateDict = new Dictionary<CardBase, int>();
+	for(int i = 0; i < _combatCards.Count; ++i)
+	{
+		int temp = 0;
+		if(_duplicateDict.TryGetValue(_combatCards[i], out temp))
+		{
+			if(temp >= DuplicateCardsLimit)
+			{
+				return _combatCards[i];
+			}
+		}
+		else
+		{
+			_duplicateDict.TryAdd(_combatCards[i], 1);
+		}
+	}
+
+	return null;
+    }
     void CheckDupe()
     {
 	Dictionary<CardBase, int> _duplicateDict = new Dictionary<CardBase, int>();

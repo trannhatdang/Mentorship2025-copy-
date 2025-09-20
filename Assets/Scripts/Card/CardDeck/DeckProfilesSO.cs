@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-
 [CreateAssetMenu(fileName = "AllCardsSO", menuName = "Card/DeckProfilesSO")]
 public class DeckProfilesSO : ScriptableObject
 {

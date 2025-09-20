@@ -6655,6 +6655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8718149660559551127}
   _emotionLayer: {fileID: 8057789307912555694}
@@ -7206,6 +7207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8272902235503196259}
   _emotionLayer: {fileID: 6442456707551791169}
@@ -7950,6 +7952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 1947832592095174239}
   _emotionLayer: {fileID: 6524791322952687961}
@@ -9570,6 +9573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 3816997078813841838}
   _emotionLayer: {fileID: 5063855181829498005}
@@ -13432,6 +13436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 6360311491472712253}
   _emotionLayer: {fileID: 2996138255142149096}
@@ -15387,6 +15392,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 4233619229464537859}
   _emotionLayer: {fileID: 6462679590988913594}
@@ -16826,6 +16832,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2466267064328474627}
   _emotionLayer: {fileID: 726466697814465074}
@@ -18690,6 +18697,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 7244510471308059288}
   _emotionLayer: {fileID: 1900591999901093245}
@@ -18811,6 +18819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 7293442981638858134}
   _emotionLayer: {fileID: 2063995287823292092}
@@ -19622,6 +19631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 297400687016799864}
   _emotionLayer: {fileID: 6642819201173977393}
@@ -19789,6 +19799,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5415339060515607200}
   _emotionLayer: {fileID: 8710561733368711424}
@@ -19910,6 +19921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8923029254142508976}
   _emotionLayer: {fileID: 3632060251976433188}
@@ -22423,7 +22435,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 0}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 6075436544899600538}
   _emotionLayer: {fileID: 1583706849197703352}
@@ -25783,6 +25796,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 4481176723354589656}
   _emotionLayer: {fileID: 3231555408570473850}
@@ -28307,6 +28321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5657273187324945661}
   _emotionLayer: {fileID: 2700505822178263814}
@@ -30488,6 +30503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8674093340847033478}
   _emotionLayer: {fileID: 2236385961264126403}
@@ -33756,6 +33772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 9090632068382398114}
   _emotionLayer: {fileID: 7126199676367444723}
@@ -35630,6 +35647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2979079173815180370}
   _emotionLayer: {fileID: 6585189949252885319}
@@ -40359,6 +40377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5573221562965212429}
   _emotionLayer: {fileID: 138737629414595789}

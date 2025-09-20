@@ -5,11 +5,25 @@ using UnityEngine.UI;
 
 public class ChangeActiveDeckProfileManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] DeckProfilesSO _deckProfilesSO;
-    [SerializeField] GameObject _deckProfilesPrefab;
-    private List<DeckProfiles> _deckProfiles = new List<DeckProfiles>();
-    private int _currMax;
+	// Start is called once before the first execution of Update after the MonoBehaviour is created
+	[SerializeField] DeckProfilesSO _deckProfilesSO;
+	[SerializeField] GameObject _deckProfilesPrefab;
+	private List<DeckProfiles> _deckProfiles = new List<DeckProfiles>();
+	private int _currMax;
+
+	void OnEnable()
+	{
+		if(_deckProfiles.Count < 9)
+		{
+			return;
+		}
+		for(int i = 0; i < _deckProfiles.Count; ++i)
+		{
+			_deckProfiles[i].ResetPosition(i == _deckProfilesSO.PlayerCurrentDeck);
+		}
+
+		ChangeViewingDeck(_deckProfilesSO.PlayerCurrentDeck);
+	}
 
 	void Start()
 	{

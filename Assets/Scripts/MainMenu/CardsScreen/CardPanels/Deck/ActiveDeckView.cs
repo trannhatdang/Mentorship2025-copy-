@@ -48,7 +48,7 @@ public class ActiveDeckView : MonoBehaviour
 
 	void updatePanel()
 	{
-		Debug.Log("updated");
+		//Debug.Log("updated");
 		List<CardBase> _deck = _activeDeck.GetCombatCards();
 
 		int i = 0;

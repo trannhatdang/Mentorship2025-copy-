@@ -434,14 +434,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 1833467675709709858}
   _emotionLayer: {fileID: 4711140848696232299}
   _nameText: {fileID: 5788554424148781308}
   _fpCostText: {fileID: 5164049659193414246}
   _shortDescription: {fileID: 609922898593061725}
-  _menuCardChangeEC: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
-  _menuCardClicked: {fileID: 11400000, guid: 7d6df27e26872c64f966865f8fc5568f, type: 2}
+  _menuCardChanged: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
+  _menuCardClicked: {fileID: 11400000, guid: 825fbfeab59fc3f4aa318a35000b09b4, type: 2}
 --- !u!222 &8328373278913587957
 CanvasRenderer:
   m_ObjectHideFlags: 0

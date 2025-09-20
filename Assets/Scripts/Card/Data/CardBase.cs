@@ -226,10 +226,6 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
         setCardInteractableEventChannel.RaiseEvent(false);
         // Prevent drawing new cards while this card is being used.
-        if (cardContainer != null)
-        {
-            cardContainer.CanDrawCard = false;
-        }
 
         UpdateCardUIEvent.ReduceCurNum();
 
@@ -242,10 +238,6 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 // After the click effect is done, apply the card effect
                 GetEffect();
-                if (cardContainer != null)
-                {
-                    cardContainer.CanDrawCard = true;
-                }
                 setCardInteractableEventChannel.RaiseEvent(true);
                 // Inactive card.
                 thisCardUI.OnUseCard();

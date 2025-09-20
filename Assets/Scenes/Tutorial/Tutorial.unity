@@ -1489,7 +1489,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c92b0a06828d9941bbb77ae4bb979c6, type: 2}
   _immediatelyStartNextNode: 1
   _playerFPThisTurn: 4
-  _nextNodeDrawCount: 0
+  _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
 --- !u!1 &414183753
 GameObject:
@@ -7708,11 +7708,11 @@ MonoBehaviour:
   _fpInforSO: {fileID: 11400000, guid: 980d72f4d88e8f64dbdfc2f67cf213eb, type: 2}
   _inGameDeck: {fileID: 5404846571837874839}
   _discardPile: {fileID: 947467406121170931}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 13cffaa00e43fcf4bb55cc17fb4b4a39, type: 2}
   _onPlayerBeginTurn: {fileID: 11400000, guid: db3507c5ef294684bafe3a889ce7a900, type: 2}
   _onPlayerEndTurn: {fileID: 11400000, guid: 08bde13abb2863443aae023c495d5043, type: 2}
   CanDrawCard: 1
-  _originalDeck: {fileID: 11400000, guid: 5c1a91c33d4c35d438753440de403f04, type: 2}
+  _beginnerDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _tutorialDeck: {fileID: 11400000, guid: 2789e571a8110d143a298163f398149b, type: 2}
   _endGameEvent: {fileID: 11400000, guid: ff9777e72da4ce949bccfd0b59850786, type: 2}
   DrawCount: 1
@@ -8573,7 +8573,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2892177891336629040}
   _emotionLayer: {fileID: 8084956385543076985}
@@ -10515,7 +10516,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
+  _inventory: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8405886165409255551}
   _emotionLayer: {fileID: 3222088491842094902}

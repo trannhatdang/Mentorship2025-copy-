@@ -30,6 +30,7 @@ public class TutorialCardContainer : CardContainer
 
 	protected override async void OnPlayerBeginTurn()
 	{
+		Debug.Log(DrawCount);
 		ActivateCardsInHand(true);
 		for(int i = 0; i < DrawCount; ++i)
 		{

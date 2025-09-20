@@ -6,6 +6,7 @@ public class ActiveCardDeckSO : ScriptableObject
 {
 	public CombatCardDeckSO ReferenceDeck {get; private set;}
 	[SerializeField] protected VoidEventChannelSO ReferenceDeckChanged;
+	[SerializeField] protected InventorySO _inventory;
 
 	public void SetRefDeck(CombatCardDeckSO referenceDeck)
 	{
@@ -37,5 +38,23 @@ public class ActiveCardDeckSO : ScriptableObject
 	{
 		return ReferenceDeck.Count();
 	}
-}
 
+	public bool HasInvalidCards()
+	{
+		List<CardBase> combatCards = GetCombatCards();
+
+		foreach(var card in combatCards)
+		{
+			if(_inventory.Contains(card))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public CardBase HasTooManyCards()
+	{
+		return ReferenceDeck.CheckTooManyCards();
+	}
+}
