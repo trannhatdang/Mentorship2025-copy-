@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d9440bc21fc99f46aadbf27351cc05c, type: 3}
   m_Name: ActiveMenuDeckSO
   m_EditorClassIdentifier: 
-  _refDeck: {fileID: 11400000, guid: 4d79623e98eb8e3409df1ac81151e6dd, type: 2}
-  _refDeckChanged: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
-  _activeMenuDeck: {fileID: 11400000, guid: 13cffaa00e43fcf4bb55cc17fb4b4a39, type: 2}
+  ReferenceDeckChanged: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
+  _activeCardDeck: {fileID: 11400000, guid: 13cffaa00e43fcf4bb55cc17fb4b4a39, type: 2}
+  _noticeChannel: {fileID: 11400000, guid: f2d3b8e3519512f4d89f0821d0404948, type: 2}

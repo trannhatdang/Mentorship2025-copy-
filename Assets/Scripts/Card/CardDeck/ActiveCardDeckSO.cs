@@ -4,38 +4,38 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ActiveCardDeckSO", menuName = "Card/ActiveCardDeckSO")]
 public class ActiveCardDeckSO : ScriptableObject
 {
-	[SerializeField] protected CombatCardDeckSO _refDeck;
-	[SerializeField] protected VoidEventChannelSO _refDeckChanged;
+	public CombatCardDeckSO ReferenceDeck {get; private set;}
+	[SerializeField] protected VoidEventChannelSO ReferenceDeckChanged;
 
-	public void SetRefDeck(CombatCardDeckSO _refDeck)
+	public void SetRefDeck(CombatCardDeckSO referenceDeck)
 	{
-		this._refDeck = _refDeck;
-		_refDeckChanged?.RaiseEvent();
+		this.ReferenceDeck = referenceDeck;
+		ReferenceDeckChanged?.RaiseEvent();
 	}
 
 	public List<CardBase> GetCombatCards()
 	{
-		return _refDeck.GetCombatCards();
+		return ReferenceDeck.GetCombatCards();
 	}
 	
 	public bool AddCard(CardBase card)
 	{
-		return _refDeck.AddCard(card);
+		return ReferenceDeck.AddCard(card);
 	}
 
 	public bool RemoveCard(CardBase card)
 	{
-		return _refDeck.RemoveCard(card);
+		return ReferenceDeck.RemoveCard(card);
 	}
 
 	public int GetCardCount(CardBase card)
 	{
-		return _refDeck.GetCardCount(card);
+		return ReferenceDeck.GetCardCount(card);
 	}
 
 	public int Count()
 	{
-		return _refDeck.Count();
+		return ReferenceDeck.Count();
 	}
 }
 

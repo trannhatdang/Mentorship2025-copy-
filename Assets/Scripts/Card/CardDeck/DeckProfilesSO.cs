@@ -9,10 +9,12 @@ public class DeckProfilesSO : ScriptableObject
 	[SerializeField] ActiveMenuDeckSO _menuDeck;
 	[SerializeField] List<CombatCardDeckSO> _deckProfiles;
 	[SerializeField] public int PlayerCurrentDeck {get; private set;} = 0;
+	public int PlayerViewingDeck {get; private set;} = 0;
 
 	void OnEnable()
 	{
 		PlayerCurrentDeck = 0;
+		PlayerViewingDeck = 0;
 		_activeDeck.SetRefDeck(_deckProfiles[0]);
 		_menuDeck.SetRefDeck(_deckProfiles[0]);
 	}
@@ -25,11 +27,14 @@ public class DeckProfilesSO : ScriptableObject
 		//_activeDeck.Copy(_deckProfiles[deckID]);
 
 		_menuDeck.SetRefDeck(_deckProfiles[deckID]);
-		PlayerCurrentDeck = deckID;
+		PlayerViewingDeck = deckID;
 	}
 
 	public void ConfirmDeck()
 	{
-		_menuDeck.ConfirmDeck();
+		if(_menuDeck.ConfirmDeck());
+		{
+			PlayerCurrentDeck = PlayerViewingDeck;
+		}
 	}
 }
