@@ -45,12 +45,12 @@ public class ActiveCardDeckSO : ScriptableObject
 
 		foreach(var card in combatCards)
 		{
-			if(_inventory.Contains(card))
+			if(!_inventory.Contains(card))
 			{
-				return false;
+				return true;
 			}
 		}
-		return true;
+		return false;
 	}
 
 	public CardBase HasTooManyCards()

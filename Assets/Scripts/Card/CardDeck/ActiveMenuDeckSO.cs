@@ -11,7 +11,7 @@ public class ActiveMenuDeckSO : ActiveCardDeckSO
 		CardBase cardThatIsTooMuch = _activeCardDeck.HasTooManyCards();
 		if(_activeCardDeck.HasInvalidCards())
 		{
-			_noticeChannel.RaiseEvent("Deck has cards you dont have yet!");
+			_noticeChannel.RaiseEvent("Deck has invalid cards!");
 			return false;
 		}
 		else if(cardThatIsTooMuch)

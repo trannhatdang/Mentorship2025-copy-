@@ -41,13 +41,10 @@ public class ActiveDeckView : MonoBehaviour
 		List<CardBase> _deck = _activeDeck.GetCombatCards();
 		for(int i = 0; i < _deck.Count; ++i)
 		{
-			if(_menuCards[i].PlayerHasCard)
+			_menuCards[i].SetParams(_deck[i]);
+			if(!_menuCards[i].PlayerHasCard)
 			{
 				_menuCards[i].SetInvalid();
-			}
-			else
-			{
-				_menuCards[i].SetParams(_deck[i]);
 			}
 			_menuCards[i].gameObject.SetActive(true);
 		}
@@ -61,13 +58,10 @@ public class ActiveDeckView : MonoBehaviour
 		int i = 0;
 		for(i = 0; i < _deck.Count; ++i)
 		{
-			if(_menuCards[i].PlayerHasCard)
+			_menuCards[i].SetParams(_deck[i]);
+			if(!_menuCards[i].PlayerHasCard)
 			{
 				_menuCards[i].SetInvalid();
-			}
-			else
-			{
-				_menuCards[i].SetParams(_deck[i]);
 			}
 			_menuCards[i].gameObject.SetActive(true);
 		}

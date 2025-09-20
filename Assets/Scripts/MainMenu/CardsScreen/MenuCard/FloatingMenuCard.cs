@@ -11,7 +11,7 @@ public class FloatingMenuCard : MonoBehaviour
 	public void BeginDrag(CardBase card, Vector2 pos)
 	{
 		_menuCard.SetParams(card);
-		if(_menuCard.PlayerHasCard)
+		if(!_menuCard.PlayerHasCard)
 		{
 			_menuCard.SetInvalid();
 		}

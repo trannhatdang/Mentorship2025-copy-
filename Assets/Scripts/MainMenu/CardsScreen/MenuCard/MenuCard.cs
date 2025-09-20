@@ -25,6 +25,20 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 	{
 		get
 		{
+			/*if(_inventory.Contains(Card))
+			{
+				Debug.Log("inven has " + Card.GetCardInfo().cardName);
+				return true;
+			}
+			else
+			{
+				Debug.Log("inven doesn't have " + Card.GetCardInfo().cardName);
+				return false;
+			}*/
+			if(!_initialized)
+			{
+				return true;
+			}
 			return _inventory.Contains(Card);
 		}
 		private set
@@ -57,7 +71,6 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		{
 			Card = _inCard;
 		}
-		_cardInfo = Card.GetCardInfo();
 		
 		List<Transform> children = GetComponentsInChildren<Transform>(true).ToList();
 
@@ -66,7 +79,9 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 			child.gameObject.SetActive(true);
 		}
 
+		_cardInfo = Card.GetCardInfo();
 		_img.sprite = _cardInfo.cardIcon;
+		_img.color = Color.white;
 		_nameText.text = _cardInfo.cardName;
 		_fpCostText.text = _cardInfo.fpCost.ToString();
 		_shortDescription.text = _cardInfo.shortDescription;
@@ -100,6 +115,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		_fpCostText.text = "Invalid";
 		_shortDescription.text = "Invalid";
 	}
+
 	public void OnPointerClick(PointerEventData eventData)
 	{
 		if(!_initialized) 
