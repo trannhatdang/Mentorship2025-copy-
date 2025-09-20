@@ -109,6 +109,10 @@ public class CardInfo : MonoBehaviour
 
 	void updateCurrentCard()
 	{
+		if(!_menuCard) 
+		{
+			return;
+		}
 		if(_menuCard.PlayerHasCard)
 		{
 			_cardDescriptionText.text = _menuCard.Card.GetCardInfo().cardDescription;

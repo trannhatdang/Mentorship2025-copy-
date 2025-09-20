@@ -9,7 +9,7 @@ public class ActiveMenuDeckSO : ActiveCardDeckSO
 	public bool ConfirmDeck()
 	{
 		CardBase cardThatIsTooMuch = _activeCardDeck.HasTooManyCards();
-		if(_activeCardDeck.HasInvalidCards())
+		if(HasInvalidCards())
 		{
 			_noticeChannel.RaiseEvent("Deck has invalid cards!");
 			return false;
@@ -19,7 +19,7 @@ public class ActiveMenuDeckSO : ActiveCardDeckSO
 			_noticeChannel.RaiseEvent("Deck has too many copies of " + cardThatIsTooMuch.GetCardInfo().cardName);
 			return false;
 		}
-		else if(_activeCardDeck.Count() < CombatCardDeckSO.MinCardsInDeck)
+		else if(ReferenceDeck.Count() < CombatCardDeckSO.MinCardsInDeck)
 		{
 			_noticeChannel.RaiseEvent("Deck not enough cards!");
 			return false;

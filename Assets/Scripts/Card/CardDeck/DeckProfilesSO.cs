@@ -7,7 +7,7 @@ public class DeckProfilesSO : ScriptableObject
 	[SerializeField] ActiveCardDeckSO _activeDeck;
 	[SerializeField] ActiveMenuDeckSO _menuDeck;
 	[SerializeField] List<CombatCardDeckSO> _deckProfiles;
-	[SerializeField] public int PlayerCurrentDeck {get; private set;} = 0;
+	public int PlayerCurrentDeck {get; private set;} = 0;
 	public int PlayerViewingDeck {get; private set;} = 0;
 
 	void OnEnable()
@@ -31,6 +31,7 @@ public class DeckProfilesSO : ScriptableObject
 
 	public void ConfirmDeck()
 	{
+		Debug.Log("Player Current Deck: " + PlayerCurrentDeck);
 		if(_menuDeck.ConfirmDeck());
 		{
 			PlayerCurrentDeck = PlayerViewingDeck;
