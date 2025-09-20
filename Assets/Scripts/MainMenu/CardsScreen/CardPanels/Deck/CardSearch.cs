@@ -11,7 +11,7 @@ public class CardSearch : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 	[SerializeField] ResultCard _resultCard;
 
 	[Header("Decks")]
-	[SerializeField] CombatCardDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeDeck;
 	[SerializeField] InventorySO _inventorySO;
 	[SerializeField] AllCardsSO _allCardsSO;
 

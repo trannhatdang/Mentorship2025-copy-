@@ -1127,7 +1127,7 @@ MonoBehaviour:
   _cardName: {fileID: 6583350435457137726}
   _inInventoryText: {fileID: 3233259552617854772}
   _inActiveDeckText: {fileID: 1195146499313052703}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _onResultCardClicked: {fileID: 11400000, guid: 7d6df27e26872c64f966865f8fc5568f, type: 2}
   _onResultCardDoubleClicked: {fileID: 11400000, guid: 86a35ec94759d29459a69b08fc08fa0d, type: 2}
@@ -1265,7 +1265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 1
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _activateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _canChangeCount: 0
@@ -1785,7 +1785,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _inputField: {fileID: 5176950325913912429}
   _resultCard: {fileID: 1557152880678139127}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _inventorySO: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
   _allCardsSO: {fileID: 11400000, guid: fbe4e4c9e2fe7c949b5914b26739a74d, type: 2}
   _enterExitCardInventory: {fileID: 11400000, guid: 4b792a942c6550c43bb7f924a60f6e09, type: 2}
@@ -5621,7 +5621,7 @@ MonoBehaviour:
   _inInventoryText: {fileID: 0}
   _menuCard: {fileID: 0}
   _infoPanel: {fileID: 5052833261121624334}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
 --- !u!114 &7525366699549931894
 MonoBehaviour:
@@ -6563,7 +6563,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8718149660559551127}
   _emotionLayer: {fileID: 8057789307912555694}
@@ -6624,7 +6624,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -7114,7 +7114,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8272902235503196259}
   _emotionLayer: {fileID: 6442456707551791169}
@@ -7175,7 +7175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -7858,7 +7858,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 1947832592095174239}
   _emotionLayer: {fileID: 6524791322952687961}
@@ -7919,7 +7919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -9478,7 +9478,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 3816997078813841838}
   _emotionLayer: {fileID: 5063855181829498005}
@@ -9539,7 +9539,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -11041,6 +11041,139 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &2070112922959805610
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5887428962626077003}
+  - component: {fileID: 2160426166389234847}
+  - component: {fileID: 1160369897575619543}
+  - component: {fileID: 7435924024122048477}
+  m_Layer: 5
+  m_Name: ConfirmDeck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5887428962626077003
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070112922959805610}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5913462696400466933}
+  m_Father: {fileID: 8693715141277890706}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 367.72, y: -427.01}
+  m_SizeDelta: {x: 165.7578, y: 74.7827}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2160426166389234847
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070112922959805610}
+  m_CullTransparentMesh: 1
+--- !u!114 &1160369897575619543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070112922959805610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1214794717364253743, guid: ac6f3997a2c4543b3926b7ecf9d30776, type: 3}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7435924024122048477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2070112922959805610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1160369897575619543}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: c32b68b58042fa549a5c3e456d588248, type: 2}
+        m_TargetAssemblyTypeName: DeckProfilesSO, Assembly-CSharp
+        m_MethodName: ConfirmDeck
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2075950855195462240
 GameObject:
   m_ObjectHideFlags: 0
@@ -13207,7 +13340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 6360311491472712253}
   _emotionLayer: {fileID: 2996138255142149096}
@@ -13268,7 +13401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -13378,9 +13511,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd7ef3bba44aa0d4a8efa7624516bc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _menuCard: {fileID: 4096548603258273927}
-  _onChangeCardInActiveDeck: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
+  _onRefDeckChanged: {fileID: 0}
 --- !u!1 &2591145525653021044
 GameObject:
   m_ObjectHideFlags: 0
@@ -13643,9 +13776,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd7ef3bba44aa0d4a8efa7624516bc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _menuCard: {fileID: 5585541539994841647}
-  _onChangeCardInActiveDeck: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
+  _onRefDeckChanged: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
 --- !u!1 &2657643635911524884
 GameObject:
   m_ObjectHideFlags: 0
@@ -15162,7 +15295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 4233619229464537859}
   _emotionLayer: {fileID: 6462679590988913594}
@@ -15223,7 +15356,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -16513,7 +16646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2466267064328474627}
   _emotionLayer: {fileID: 726466697814465074}
@@ -16574,7 +16707,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -18241,7 +18374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 7244510471308059288}
   _emotionLayer: {fileID: 1900591999901093245}
@@ -18302,7 +18435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -18362,7 +18495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 7293442981638858134}
   _emotionLayer: {fileID: 2063995287823292092}
@@ -18423,7 +18556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -19173,7 +19306,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 297400687016799864}
   _emotionLayer: {fileID: 6642819201173977393}
@@ -19234,7 +19367,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -19340,7 +19473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5415339060515607200}
   _emotionLayer: {fileID: 8710561733368711424}
@@ -19401,7 +19534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -19461,7 +19594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8923029254142508976}
   _emotionLayer: {fileID: 3632060251976433188}
@@ -19522,7 +19655,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -20068,6 +20201,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1450484338152605868}
+  - {fileID: 5887428962626077003}
   m_Father: {fileID: 3711242273113816648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -21747,7 +21881,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 6075436544899600538}
   _emotionLayer: {fileID: 1583706849197703352}
@@ -21770,7 +21904,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _activateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _canChangeCount: 0
@@ -25106,7 +25240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 4481176723354589656}
   _emotionLayer: {fileID: 3231555408570473850}
@@ -25167,7 +25301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -27630,7 +27764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5657273187324945661}
   _emotionLayer: {fileID: 2700505822178263814}
@@ -27691,7 +27825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -28844,7 +28978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _isAddition: 0
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardChangeEC: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
 --- !u!114 &2249338670091980168
 MonoBehaviour:
@@ -29810,7 +29944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 8674093340847033478}
   _emotionLayer: {fileID: 2236385961264126403}
@@ -29871,7 +30005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -33078,7 +33212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 9090632068382398114}
   _emotionLayer: {fileID: 7126199676367444723}
@@ -33139,7 +33273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -34952,7 +35086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 2979079173815180370}
   _emotionLayer: {fileID: 6585189949252885319}
@@ -35013,7 +35147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -35108,7 +35242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _isAddition: 0
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardChangeEC: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
 --- !u!114 &8880780511431047639
 MonoBehaviour:
@@ -37441,6 +37575,142 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!1 &8177841549726968276
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5913462696400466933}
+  - component: {fileID: 5631073941600300723}
+  - component: {fileID: 2159755645287694464}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5913462696400466933
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177841549726968276}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5887428962626077003}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5631073941600300723
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177841549726968276}
+  m_CullTransparentMesh: 1
+--- !u!114 &2159755645287694464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8177841549726968276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Confirm
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
+  m_sharedMaterial: {fileID: 151429694423666687, guid: a9501093d269f2041b86fa86f5abca6b, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &8191889111935285971
 GameObject:
   m_ObjectHideFlags: 0
@@ -38242,7 +38512,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _isAddition: 1
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardChangeEC: {fileID: 11400000, guid: 94453b8f455fda840b26266d95a9e1d3, type: 2}
 --- !u!114 &822736968207392906
 MonoBehaviour:
@@ -39545,7 +39815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe9d2b2efcf14b47bcc0541d3b61060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _cardMaterials: {fileID: 11400000, guid: 0021f7f1a84e5814596ab7854aa61a4f, type: 2}
   _img: {fileID: 5573221562965212429}
   _emotionLayer: {fileID: 138737629414595789}
@@ -39606,7 +39876,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 0}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0
@@ -39787,7 +40057,7 @@ MonoBehaviour:
   _inInventoryText: {fileID: 3766101853385263652}
   _menuCard: {fileID: 1922773967798238826}
   _infoPanel: {fileID: 1135536577641675594}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _inventory: {fileID: 11400000, guid: 05b0272ab0340f84b9480c89129995a1, type: 2}
 --- !u!114 &4510095907688303968
 MonoBehaviour:
@@ -42141,7 +42411,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _addition: 0
   _floatingMenuCard: {fileID: 7008731474796282639}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
+  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
   _activateEvent: {fileID: 11400000, guid: f32534728fee71245859d2d874b71767, type: 2}
   _deactivateEvent: {fileID: 11400000, guid: e2da953f4e36d0e48a57f8609ea1b356, type: 2}
   _canChangeCount: 0

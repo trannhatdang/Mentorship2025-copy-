@@ -9,7 +9,7 @@ public class ResultCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 	[SerializeField] private TMP_Text _cardName;
 	[SerializeField] private TMP_Text _inInventoryText;
 	[SerializeField] private TMP_Text _inActiveDeckText;
-	[SerializeField] private CombatCardDeckSO _activeDeck;
+	[SerializeField] private ActiveMenuDeckSO _activeDeck;
 	[SerializeField] private InventorySO _inventory;
 
 	[Header("EventChannels")]

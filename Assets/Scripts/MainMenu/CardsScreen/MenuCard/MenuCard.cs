@@ -7,7 +7,7 @@ using TMPro;
 
 public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler
 {
-	[SerializeField] CombatCardDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeDeck;
 	[SerializeField] CardMaterialsSO _cardMaterials;
 	[SerializeField] Image _img;
 	[SerializeField] Image _emotionLayer;

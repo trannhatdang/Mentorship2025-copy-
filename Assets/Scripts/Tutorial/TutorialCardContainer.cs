@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 
 public class TutorialCardContainer : CardContainer
 {
-	[SerializeField] CombatCardDeckSO _originalDeck;
+	[SerializeField] CombatCardDeckSO _beginnerDeck;
 	[SerializeField] CombatCardDeckSO _tutorialDeck;
 	[SerializeField] VoidEventChannelSO _endGameEvent;
 	public int DrawCount = 1;
@@ -20,8 +20,7 @@ public class TutorialCardContainer : CardContainer
 	}
 	protected override async void Awake()
 	{
-		_originalDeck.Copy(_activeDeck);
-		_activeDeck.Copy(_tutorialDeck);
+		_activeDeck.SetRefDeck(_tutorialDeck);
 		InitDeck();
 	}
 	protected override async void InitHandCards()
@@ -40,6 +39,6 @@ public class TutorialCardContainer : CardContainer
 
 	void onEndGame()
 	{
-		_activeDeck.Copy(_tutorialDeck);
+		_activeDeck.SetRefDeck(_beginnerDeck);
 	}
 }

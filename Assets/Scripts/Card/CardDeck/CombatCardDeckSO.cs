@@ -21,7 +21,7 @@ public class CombatCardDeckSO : ScriptableObject
 	}
 	_onChangeCardsInDeck?.RaiseEvent();
     }
-    public List<CardBase> GetCombatCards()
+    public virtual List<CardBase> GetCombatCards()
     {
 	CheckDupe();
         return _combatCards;
@@ -115,8 +115,7 @@ public class CombatCardDeckSO : ScriptableObject
 	temp = 0;
 	if(_duplicateDict.TryGetValue(card, out temp))
 	{
-		Debug.Log(temp);
-		if(temp >= 4)
+		if(temp >= DuplicateCardsLimit)
 		{
 			return true;
 		}

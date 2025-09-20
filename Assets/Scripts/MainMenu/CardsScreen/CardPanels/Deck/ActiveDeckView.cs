@@ -8,10 +8,10 @@ using UnityEngine.UI;
 
 public class ActiveDeckView : MonoBehaviour
 {
-	[SerializeField] CombatCardDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeDeck;
 	[SerializeField] private GameObject _menuCard;
 	[Header("EventChannels")]
-	[SerializeField] private VoidEventChannelSO _onChangeCardInActiveDeck;
+	[SerializeField] private VoidEventChannelSO _onRefDeckChanged;
 
 	private List<MenuCard> _menuCards = new List<MenuCard>();
 	void Start()
@@ -21,11 +21,11 @@ public class ActiveDeckView : MonoBehaviour
 
 	void OnEnable()
 	{
-		_onChangeCardInActiveDeck.EventChannel += updatePanel;
+		_onRefDeckChanged.EventChannel += updatePanel;
 	}
 	void OnDisable()
 	{
-		_onChangeCardInActiveDeck.EventChannel -= updatePanel;
+		_onRefDeckChanged.EventChannel -= updatePanel;
 	}
 
 	void initPanel()
@@ -48,6 +48,7 @@ public class ActiveDeckView : MonoBehaviour
 
 	void updatePanel()
 	{
+		Debug.Log("updated");
 		List<CardBase> _deck = _activeDeck.GetCombatCards();
 
 		int i = 0;

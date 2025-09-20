@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9440bc21fc99f46aadbf27351cc05c, type: 3}
+  m_Name: ActiveMenuDeckSO
+  m_EditorClassIdentifier: 
+  _refDeck: {fileID: 11400000, guid: 4d79623e98eb8e3409df1ac81151e6dd, type: 2}
+  _refDeckChanged: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
+  _activeMenuDeck: {fileID: 11400000, guid: 13cffaa00e43fcf4bb55cc17fb4b4a39, type: 2}

@@ -5,7 +5,7 @@ public class MenuCardDragToChangeCountComponent : MonoBehaviour, IBeginDragHandl
 {
 	[SerializeField] bool _addition = false;
 	[SerializeField] FloatingMenuCard _floatingMenuCard;
-	[SerializeField] CombatCardDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeDeck;
 	[Header("EventChannels")]
 	[SerializeField] VoidEventChannelSO _activateEvent;
 	[SerializeField] VoidEventChannelSO _deactivateEvent;

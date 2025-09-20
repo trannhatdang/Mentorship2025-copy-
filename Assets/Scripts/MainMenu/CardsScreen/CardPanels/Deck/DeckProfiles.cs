@@ -58,7 +58,7 @@ public class DeckProfiles : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 		}
 		_changeDeckProfile.RaiseEvent();
 		_chosen = true;
-		_manager.ChangeDeck(_id);
+		_manager.ChangeViewingDeck(_id);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)

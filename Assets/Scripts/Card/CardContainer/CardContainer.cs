@@ -18,7 +18,7 @@ public class CardContainer : MonoBehaviour
     [Header("Discard Pile & Deck")]
     [SerializeField] protected InGameDeck _inGameDeck;
     [SerializeField] protected DiscardPileUI _discardPile;
-    [SerializeField] protected CombatCardDeckSO _activeDeck;
+    [SerializeField] protected ActiveCardDeckSO _activeDeck;
 
     [Header("Event Channels")]
     [SerializeField] protected VoidEventChannelSO _onPlayerBeginTurn;

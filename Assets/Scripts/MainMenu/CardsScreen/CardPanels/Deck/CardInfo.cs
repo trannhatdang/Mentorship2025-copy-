@@ -26,7 +26,7 @@ public class CardInfo : MonoBehaviour
 
 	[Header("Misc")]
 	[SerializeField] GameObject _infoPanel;
-	[SerializeField] CombatCardDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeDeck;
 	[SerializeField] InventorySO _inventory;
 
 	void OnEnable()

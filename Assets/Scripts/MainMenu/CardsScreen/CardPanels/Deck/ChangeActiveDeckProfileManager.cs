@@ -20,8 +20,13 @@ public class ChangeActiveDeckProfileManager : MonoBehaviour
 		}
 	}
 
-	public void ChangeDeck(int id)
+	public void ChangeViewingDeck(int id)
 	{
-		_deckProfilesSO.ChangeDeck(id);
+		_deckProfilesSO.ChangeViewingDeck(id);
+	}
+
+	public void ConfirmDeck()
+	{
+		_deckProfilesSO.ConfirmDeck();
 	}
 }
