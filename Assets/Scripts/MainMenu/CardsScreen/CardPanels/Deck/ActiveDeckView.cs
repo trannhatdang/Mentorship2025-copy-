@@ -15,8 +15,10 @@ public class ActiveDeckView : MonoBehaviour
 	[SerializeField] private VoidEventChannelSO _onRefDeckChanged;
 
 	private List<MenuCard> _menuCards = new List<MenuCard>();
+	private bool _initialized = false;
 	void Start()
 	{
+		_initialized = false;
 		initPanel();
 	}
 
@@ -32,6 +34,10 @@ public class ActiveDeckView : MonoBehaviour
 
 	void reopenPanel()
 	{
+		if(!_initialized) 
+		{
+			return;
+		}
 		_deckProfiles.ResetToActive();
 		updatePanel();
 	}
@@ -56,6 +62,7 @@ public class ActiveDeckView : MonoBehaviour
 			}
 			_menuCards[i].gameObject.SetActive(true);
 		}
+		_initialized = true;
 	}
 
 	void updatePanel()

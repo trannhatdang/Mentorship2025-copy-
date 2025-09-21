@@ -29,7 +29,7 @@ public class DeckProfilesSO : ScriptableObject
 
 		_menuDeck.SetRefDeck(_deckProfiles[deckID]);
 		PlayerViewingDeck = deckID;
-		ViewingDeckChanged.Invoke();
+		ViewingDeckChanged?.Invoke();
 	}
 	public void ConfirmDeck()
 	{
