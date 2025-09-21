@@ -237,6 +237,9 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         playableListInforSO.player.fPInforSO.OnChangeFPEvent?.Invoke(-cardInfo.fpCost);
         playableListInforSO.player.fPInforSO.OnEndChangeFPEvent?.Invoke();
 
+        // Display card audio.
+        CardAudioEvent.RaiseEvent();
+
         ObjectPoolManager.GetPoolingObject<ClickedCardEffectManager>()?
             .GetClickEffect(transform as RectTransform, () =>
             {
