@@ -9,7 +9,7 @@ public class SynergyManager : MonoBehaviour
     [SerializeField] private StatBoostEventChannel _statBoostEventChannel;
     // Singleton instance for easy access
     public static SynergyManager Instance { get; private set; }
-    public bool isSpecialEmotion  = false;
+    public bool isSpecialEmotion = false;
     private void Awake()
     {
         if (Instance == null)
@@ -93,13 +93,18 @@ public class SynergyManager : MonoBehaviour
         }
     }
 
-    #region Special emotion
+    #region SpecialEmotion
     // Apply the synergy effect for the given emotion
     private async UniTask ApplyEmotionSynergy(EmotionState emotion, List<CardInfoSO> cards)
     {
         try
         {
             isSpecialEmotion = false;
+
+            // Display comboCard UI.
+            ComboCardEvent.RaiseEvent(cards.Count);
+
+            // COMBO 3.
             // Check if the total cards are greater than 3 to change to special emotion
             if (cards.Count >= 3)
             {
@@ -129,13 +134,17 @@ public class SynergyManager : MonoBehaviour
                 }
                 return;
             }
+
+
+
+            // COMBO 2.
             // For all emotion synergies, reduce FP cost by half of total FP cost of all cards
             int totalFPCost = 0;
             foreach (var card in cards)
             {
                 totalFPCost += card.fpCost;
             }
-            
+
             int reducedFPCost = (int)(playableListInforSO.player.fPInforSO.maxFP * 0.3);
 
             ObjectPoolManager.GetPoolingObject<CombatTextManager>()?.

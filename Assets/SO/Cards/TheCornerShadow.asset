@@ -16,9 +16,9 @@ MonoBehaviour:
   cardDescription: '"A shadow in the corner. I swear it''s watching me. Please let
     this be a dream."'
   cardEffectDescription: Choose 1 random card from the discard pile and return it
-    to your hand.
-  shortDescription: Get 1 random card from discard pile.
-  fpCost: 4
+    to your hand. Player's emotion changes to Fear.
+  shortDescription: Get 1 random card from discard pile. Player -> Fear.
+  fpCost: 3
   cardIcon: {fileID: -7586126106536403898, guid: 48f3feb302e1c3548b2efb0bd064fb99, type: 3}
   emotionChange: 4
   hpHeal:

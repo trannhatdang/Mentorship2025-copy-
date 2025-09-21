@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: 'Shattered Photo Frame '
   cardDescription: "\"We were smiling. Then we weren\u2019t. Then the glass broke.\""
-  cardEffectDescription: Both Player and Enemy change to Sorrow in 2 rounds.
-  shortDescription: "Player, Enemy \u2192 Sorrow (2R)"
-  fpCost: 4
+  cardEffectDescription: Both Player and Enemy's emotions change to Sorrow in 2 rounds.
+  shortDescription: Player, Enemy -> Sorrow (2R)
+  fpCost: 3
   cardIcon: {fileID: -3884963229374287524, guid: ea7e18e2b52119a44bf6c38471a01458, type: 3}
   emotionChange: 2
   hpHeal:
@@ -60,7 +60,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffectType: 6
-  specialEffectRounds: 1
+  specialEffectType: 7
+  specialEffectRounds: 2
   level: 0
   upgradedCard: {fileID: 0}

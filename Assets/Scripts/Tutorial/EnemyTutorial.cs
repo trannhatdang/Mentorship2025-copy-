@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyTutorial : EnemyBase
 {
     private bool _isFirstTurn = true;
+    private int _dieTrigger = Animator.StringToHash("Die");
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -42,6 +43,10 @@ public class EnemyTutorial : EnemyBase
         base.GetHit(inDamage, emotionState);
         Debug.LogWarning("Damage Taken: " + inDamage + ". Current HP: " + hpInforSO.currentHP);
         hpInforSO.OnEndChangeHPEvent?.Invoke();
+        if (hpInforSO.currentHP <= 0)
+        {
+            animator.SetTrigger(_dieTrigger);
+        }
     }
 
     public override void HandleAtkRequest()

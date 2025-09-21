@@ -15,10 +15,10 @@ MonoBehaviour:
   cardName: Shouting Louder
   cardDescription: "\u201CIt yelled at me. So I screamed back, loud enough to hurt
     my own ears.\u201D"
-  cardEffectDescription: "Double both Player and Enemy\u2019s damage until end of
-    next round. Player\u2019s emotion \u2192 Anger."
-  shortDescription: "2\xD7 Damage (All, 1R), Player -> Anger"
-  fpCost: 2
+  cardEffectDescription: "Double both Player and Enemy\u2019s DMG until the end of
+    next round. Player\u2019s emotion changes to Anger."
+  shortDescription: "2\xD7 DMG (All, 1R), Player -> Anger"
+  fpCost: 3
   cardIcon: {fileID: 5967831766891036476, guid: a4174a0cd678352408406398887c1b86, type: 3}
   emotionChange: 3
   hpHeal:

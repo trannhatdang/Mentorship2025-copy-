@@ -15,7 +15,7 @@ MonoBehaviour:
   cardName: Reunion Hug
   cardDescription: '"After all those years, we finally held each other again."'
   cardEffectDescription: Player stays Joy for 2 rounds.
-  shortDescription: Stay Joy for 2 rounds.
+  shortDescription: Player -> Joy (2R)
   fpCost: 2
   cardIcon: {fileID: -9125512701461285334, guid: b480efb32966a8d4dbcdcf61a71715a9, type: 3}
   emotionChange: 1
@@ -39,6 +39,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

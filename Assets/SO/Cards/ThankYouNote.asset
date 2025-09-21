@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Thank You Note
   cardDescription: '"They remembered my name and said they were proud."'
-  cardEffectDescription: "Player gains one of: Heal 10% Max HP OR +20% ATK this turn.
-    Emotion \u2192 Joy."
-  shortDescription: "+10% of Max HP/+20% ATK (This turn), \u2192 Joy"
+  cardEffectDescription: 'Player gains one of: Heal 10% Max HP OR +20% ATK this turn.
+    Player''s emotion changes to Joy.'
+  shortDescription: +10% of Max HP/+20% ATK (This turn), Player -> Joy
   fpCost: 1
   cardIcon: {fileID: 3623759633848183876, guid: 2dde514413d8de14e8b1bdaa1d9bea45, type: 3}
   emotionChange: 1
@@ -40,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

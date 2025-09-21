@@ -15,8 +15,9 @@ MonoBehaviour:
   cardName: TremblingArms
   cardDescription: "\u201CHe pushed me. I raised my arm. He fell by himself. I got
     so scared.\u201D"
-  cardEffectDescription: "Reflect the enemy\u2019s last attack. Emotion \u2192 Fear."
-  shortDescription: Bounce back the enemy's last attack, -> Fear
+  cardEffectDescription: "Reflect the enemy\u2019s last attack. Player's emotion
+    changes to Fear."
+  shortDescription: Bounce back the enemy's last attack, Player -> Fear
   fpCost: 5
   cardIcon: {fileID: 9186626338219653456, guid: 56a4de38e35549c478ce5eafbf61ade6, type: 3}
   emotionChange: 4

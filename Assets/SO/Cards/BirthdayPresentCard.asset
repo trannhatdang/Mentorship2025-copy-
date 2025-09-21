@@ -15,8 +15,8 @@ MonoBehaviour:
   cardName: Birthday Present
   cardDescription: '"My parents gave me a super cool present on my birthday."'
   cardEffectDescription: Players randomly gain either +25% ATK or +50% DEF for 1
-    round.
-  shortDescription: Joy + 25% ATK / 50% DEF (1R)
+    round. Player's emotion changes to Joy.
+  shortDescription: Player -> Joy, + 25% ATK / 50% DEF (1R)
   fpCost: 3
   cardIcon: {fileID: 7889630682203576722, guid: 9694df06ab4d68a44a305e953ffe1081, type: 3}
   emotionChange: 1
@@ -40,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0
