@@ -10,21 +10,24 @@ public class EndTurnButton : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _buttonText;
     [SerializeField] private FPInforSO _fpInforSO;
     private Button _btn;
-    private void Awake() {
-	_btn = GetComponent<Button>();
+    private void Awake()
+    {
+        _btn = GetComponent<Button>();
         _onEndTurnWithoutUseCardEventSO.EventChannel += DisplayTxtWithoutUseCard;
-	_onPlayerStartTurnEventSO.EventChannel += ActiveButton;
-	_onPlayerEndTurnEventSO.EventChannel += InactiveButton;
+        _onPlayerStartTurnEventSO.EventChannel += ActiveButton;
+        _onPlayerEndTurnEventSO.EventChannel += InactiveButton;
     }
-    private void OnDestroy() {
+    private void OnDestroy()
+    {
         _onEndTurnWithoutUseCardEventSO.EventChannel -= DisplayTxtWithoutUseCard;
-	_onPlayerStartTurnEventSO.EventChannel -= ActiveButton;
-	_onPlayerEndTurnEventSO.EventChannel -= InactiveButton;
+        _onPlayerStartTurnEventSO.EventChannel -= ActiveButton;
+        _onPlayerEndTurnEventSO.EventChannel -= InactiveButton;
     }
     private void DisplayTxtWithoutUseCard(bool val = true)
     {
         if (val)
         {
+            
             _buttonText.text = "End turn +" + ((int)_fpInforSO.healFPIfNoUseCardAmount).ToString() + "fp";
         }
         else
@@ -32,14 +35,16 @@ public class EndTurnButton : MonoBehaviour
             _buttonText.text = "End turn";
         }
 
-        EndTurnInfoEvent.RaiseEvent(val);
+        
     }
     private void ActiveButton()
     {
-	_btn.interactable = true;
+        _btn.interactable = true;
+
     }
     private void InactiveButton()
     {
-	_btn.interactable = false;
+        _btn.interactable = false;
+
     }
 }
