@@ -16,10 +16,10 @@ MonoBehaviour:
   cardDescription: "\u201CThe drawing got smudged. I tore the page out, so I could
     start over.\u201D"
   cardEffectDescription: "Revert Player\u2019s HP and emotion to the previous round."
-  shortDescription: "HP&Emotion \u2192 state 1 turn ago"
-  fpCost: 5
+  shortDescription: HP&Emotion -> state 1 turn ago
+  fpCost: 4
   cardIcon: {fileID: 8828420553230932339, guid: e2535d0548b8889408fde066f8eb084a, type: 3}
-  emotionChange: 2
+  emotionChange: 9
   hpHeal:
     percentAmount: 0
     flatAmount: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
-  specialEffectType: 5
+  specialEffectType: 6
   specialEffectRounds: 0
   level: 0
   upgradedCard: {fileID: 0}

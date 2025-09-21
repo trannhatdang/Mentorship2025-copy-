@@ -15,8 +15,8 @@ MonoBehaviour:
   cardName: Fallen Petal
   cardDescription: '"I watched the flower wilt, alone on the windowsill."'
   cardEffectDescription: "-25% Enemy\u2019s DEF for 2 rounds. Player\u2019s emotion
-    \u2192 Sorrow."
-  shortDescription: "-25% Enemy's DEF (2R), Player \u2192 Sorrow"
+    changes to Sorrow."
+  shortDescription: -25% Enemy's DEF (2R), Player -> Sorrow
   fpCost: 3
   cardIcon: {fileID: -3215475948626100416, guid: 7f0dbfdcae935704980d7495623e8200, type: 3}
   emotionChange: 2
@@ -40,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0

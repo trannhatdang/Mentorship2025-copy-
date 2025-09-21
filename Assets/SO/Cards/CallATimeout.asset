@@ -15,8 +15,9 @@ MonoBehaviour:
   cardName: Call a Timeout
   cardDescription: "\u201CWe were in a big fight. I made the \"timeout\" sign. The
     fight stopped thanks to our one shared rule. I breathed out, feeling so light.\u201D"
-  cardEffectDescription: "Change enemy\u2019s emotion to Neutral."
-  shortDescription: Enemy becomes Neutral
+  cardEffectDescription: "Change enemy\u2019s emotion to Neutral. Player's emotion
+    changes to Joy."
+  shortDescription: Enemy -> Neutral. Player -> Joy.
   fpCost: 4
   cardIcon: {fileID: 6180906431911244862, guid: 259949d16b6de9641bb3eba026275a9b, type: 3}
   emotionChange: 1

@@ -16,9 +16,9 @@ MonoBehaviour:
   cardDescription: "\u201CThe window was broken. Wrongfully blamed. So I gave them
     a reason.\u201D"
   cardEffectDescription: "Sacrifice 20% of Player\u2019s current HP to deal that
-    amount as damage. Player\u2019s emotion \u2192 Anger."
-  shortDescription: "Lose 20% Max HP \u2192 Deal lost HP dmg, \u2192 Anger"
-  fpCost: 5
+    amount as damage. Player\u2019s emotion changes to Anger."
+  shortDescription: Lose 20% Max HP and deal lost HP dmg, Player -> Anger
+  fpCost: 4
   cardIcon: {fileID: 7501914946298860365, guid: 75221f93cc976a4489e52b82f4e1a3f7, type: 3}
   emotionChange: 3
   hpHeal:

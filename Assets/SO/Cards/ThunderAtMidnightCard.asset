@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardName: Thunder at Midnight
   cardDescription: '"I pulled the covers over my head, hoping it couldn''t find me."'
-  cardEffectDescription: "Player gains one of: +20% DEF OR -10% ATK until end of
-    next turn. Emotion \u2192 Sorrow."
-  shortDescription: "+20% DEF/ -10% ATK (End Next Turn), \u2192 Sorrow"
+  cardEffectDescription: 'Player gains one of: +20% DEF OR -10% ATK until the end
+    of next turn. Player''s emotion changes to Sorrow.'
+  shortDescription: +20% DEF/ -10% ATK (End Next Turn), Player -> Sorrow.
   fpCost: 2
   cardIcon: {fileID: 3401151921400428872, guid: ed819da5ad7d0204fa308d0e5d2eca32, type: 3}
   emotionChange: 2
@@ -40,6 +40,7 @@ MonoBehaviour:
     percentAmount: 0
     flatAmount: 0
     numberOfRounds: 0
+  eEmotionChange: 0
   eHpHeal:
     percentAmount: 0
     flatAmount: 0
