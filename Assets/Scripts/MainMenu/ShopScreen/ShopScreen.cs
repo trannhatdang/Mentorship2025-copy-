@@ -37,7 +37,7 @@ public class ShopScreen : MonoBehaviour
             GameObject ratioObj = Instantiate(_viewRatioObj, _viewRatioContent);
             var obj = ratioObj.GetComponent<ViewRatioObj>();
             GameObject newRe = rewardSO.GetReward();
-            obj.Init(rewardSO.GetReward(), rewardSO.ratio);
+            obj.Init(newRe, rewardSO.ratio);
         }
 
     }

@@ -46,8 +46,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     protected virtual void Start()
     {
-        _playerCardEffectController = playableListInforSO.player.cardEffectController;
-        _enemyCardEffectController = playableListInforSO.enemy.cardEffectController;
+        if (playableListInforSO.player != null && playableListInforSO.enemy != null)
+        {
+            _playerCardEffectController = playableListInforSO.player.cardEffectController;
+            _enemyCardEffectController = playableListInforSO.enemy.cardEffectController;
+        }
+
     }
     protected virtual void OnEnable()
     {
@@ -64,7 +68,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     void SetInteractable(bool val)
     {
         Interactable = val;
-	Debug.Log(val);
+        Debug.Log(val);
     }
     public void SetCardContainer(CardContainer container)
     {
@@ -84,7 +88,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             return;
         }
 
-	Interactable = false;
+        Interactable = false;
         // Move anim.
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(cardSlot.position), 0.25f).SetEase(Ease.InOutQuad);
 
@@ -103,12 +107,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         .OnComplete(() =>
         {
             rect.localRotation = Quaternion.Euler(0, 0, 0);
-	    Interactable = true;
+            Interactable = true;
         });
     }
     public void AlignToDeck(RectTransform deck)
     {
-	Interactable = false;
+        Interactable = false;
         RectTransform rect = transform as RectTransform;
         SetCardSlot(deck);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(deck.position), .15f).SetEase(Ease.InOutQuad);
@@ -142,11 +146,11 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
                         rect.localScale = Vector3.one;
                     });
             });
-	Interactable = true;
+        Interactable = true;
     }
     public void AlignToDiscard(RectTransform discard)
     {
-	Interactable = false;
+        Interactable = false;
         RectTransform rect = transform as RectTransform;
         SetCardSlot(discard);
         rect.DOAnchorPos3D(rect.parent.InverseTransformPoint(discard.position), .25f).SetEase(Ease.InOutQuad);
@@ -168,7 +172,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
             {
                 rect.gameObject.SetActive(false);
                 rect.localScale = Vector3.one;
-		Interactable = true;
+                Interactable = true;
             });
 
     }
@@ -199,7 +203,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     // This method applies the card's effect and deactivates the card
     public virtual bool OnUseCard()
     {
-        if (!Interactable)
+        if (!Interactable || playableListInforSO.player == null)
         {
             return false;
         }
@@ -247,7 +251,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
         {
             setCardInteractableEventChannel.RaiseEvent(true);
         }
-	onUseCardEventChannel.RaiseEvent(this);
+        onUseCardEventChannel.RaiseEvent(this);
 
         // Inactive card.
         // thisCardUI.OnUseCard();
@@ -288,12 +292,12 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     public void OnPointerClick(PointerEventData eventData)
     {
-	if(!Interactable)
-	{
-		return;
-	}
+        if (!Interactable)
+        {
+            return;
+        }
 
-	OnUseCard();
+        OnUseCard();
     }
 
     // Method to apply a stat boost with rounds

@@ -21,10 +21,10 @@ public class RatioRewardListSO : ScriptableObject
         float sumRatio = 0f;
         for (int i = 0; i < rewardList.Count - 1; i++)
         {
-            rewardList[i].ratio = (float)Math.Round((double)rewardList[i].GetWeight() / _sumWeight, 2);
+            rewardList[i].ratio = (float)Math.Round((double)rewardList[i].GetWeight() / _sumWeight, 4) * 100f;
             sumRatio += rewardList[i].ratio;
         }
-        rewardList[rewardList.Count - 1].ratio = 1f - sumRatio;
+        rewardList[rewardList.Count - 1].ratio = (float)Math.Round((double)(100f - sumRatio), 2);
 
 
     }
