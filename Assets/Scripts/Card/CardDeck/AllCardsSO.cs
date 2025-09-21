@@ -35,7 +35,7 @@ public class AllCardsSO : ScriptableObject
 	{
 		for(int i = 0; i < _allCards.Count; ++i)
 		{
-			if(_allCards[i].GetCardInfo().cardName == card.GetCardInfo().cardName)
+			if(_allCards[i].GetCardInfo() == card.GetCardInfo())
 			{
 				return _allCards[i];
 			}
