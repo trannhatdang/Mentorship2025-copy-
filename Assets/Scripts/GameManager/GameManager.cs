@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using CustomObjectPool;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -64,7 +65,8 @@ public class GameManager : MonoBehaviour
     private GameObject _cardRewardObj;
     protected virtual void Awake()
     {
-        _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[0]);
+        int randomCard = UnityEngine.Random.Range(0, _cardStageHoldSO.cardHoldList.Count());
+        _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[randomCard]);
         _cardRewardObj.SetActive(false);
         _cardReward = _cardRewardObj.GetComponent<CardBase>();
     }
@@ -154,7 +156,8 @@ public class GameManager : MonoBehaviour
                 return;
             }
 
-            _cardStageHoldSO.cardHoldList = _cardStageHoldSO.cardHoldList[1..];
+            
+            // _cardStageHoldSO.cardHoldList = _cardStageHoldSO.cardHoldList[1..];
             RewardEvent.RaiseEvent(_cardRewardObj, true);
             _playerCurrentCards.AddCard(_cardReward);
         }
