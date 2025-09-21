@@ -88,7 +88,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
             cardNameText.text = cardInfo.cardName;
             // cardDescriptionText.text = cardInfo.cardDescription;
             // cardEffectText.text = cardInfo.cardEffectDescription;
-            cardFpText.text = "FP: " + cardInfo.fpCost.ToString();
+            cardFpText.text = "-" + cardInfo.fpCost.ToString() + " FP";
             cardShortDescriptionText.text = cardInfo.shortDescription;
         }
         _originalScale = transform.localScale;
