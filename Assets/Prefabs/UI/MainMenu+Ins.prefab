@@ -13953,7 +13953,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd7ef3bba44aa0d4a8efa7624516bc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 0}
+  _activeMenuDeck: {fileID: 0}
+  _deckProfiles: {fileID: 0}
   _menuCard: {fileID: 4096548603258273927}
   _onRefDeckChanged: {fileID: 0}
 --- !u!1 &2591145525653021044
@@ -14218,7 +14219,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd7ef3bba44aa0d4a8efa7624516bc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _activeDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _activeMenuDeck: {fileID: 11400000, guid: 7b17e6eb8bb21ff44aa96fb8b8c951db, type: 2}
+  _deckProfiles: {fileID: 11400000, guid: c32b68b58042fa549a5c3e456d588248, type: 2}
   _menuCard: {fileID: 5585541539994841647}
   _onRefDeckChanged: {fileID: 11400000, guid: 0927109d5e6a6cf40b1b281c1db65588, type: 2}
 --- !u!1 &2657643635911524884

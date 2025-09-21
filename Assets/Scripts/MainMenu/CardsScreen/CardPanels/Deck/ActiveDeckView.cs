@@ -8,7 +8,8 @@ using UnityEngine.UI;
 
 public class ActiveDeckView : MonoBehaviour
 {
-	[SerializeField] ActiveMenuDeckSO _activeDeck;
+	[SerializeField] ActiveMenuDeckSO _activeMenuDeck;
+	[SerializeField] DeckProfilesSO _deckProfiles;
 	[SerializeField] private GameObject _menuCard;
 	[Header("EventChannels")]
 	[SerializeField] private VoidEventChannelSO _onRefDeckChanged;
@@ -31,7 +32,8 @@ public class ActiveDeckView : MonoBehaviour
 
 	void reopenPanel()
 	{
-
+		_deckProfiles.ResetToActive();
+		updatePanel();
 	}
 
 	void initPanel()
@@ -44,7 +46,7 @@ public class ActiveDeckView : MonoBehaviour
 			gb.SetActive(false);
 		}
 
-		List<CardBase> _deck = _activeDeck.GetCombatCards();
+		List<CardBase> _deck = _activeMenuDeck.GetCombatCards();
 		for(int i = 0; i < _deck.Count; ++i)
 		{
 			_menuCards[i].SetParams(_deck[i]);
@@ -59,7 +61,7 @@ public class ActiveDeckView : MonoBehaviour
 	void updatePanel()
 	{
 		//Debug.Log("updated");
-		List<CardBase> _deck = _activeDeck.GetCombatCards();
+		List<CardBase> _deck = _activeMenuDeck.GetCombatCards();
 
 		int i = 0;
 		for(i = 0; i < _deck.Count; ++i)

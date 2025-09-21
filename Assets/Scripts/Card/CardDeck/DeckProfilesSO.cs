@@ -46,6 +46,7 @@ public class DeckProfilesSO : ScriptableObject
 
 	public void ResetToActive()
 	{
-
+		PlayerViewingDeck = PlayerCurrentDeck;
+		_menuDeck.SetRefDeck(_deckProfiles[PlayerViewingDeck]);
 	}
 }
