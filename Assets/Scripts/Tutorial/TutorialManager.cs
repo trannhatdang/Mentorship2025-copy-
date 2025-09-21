@@ -32,9 +32,9 @@ public class TutorialManager : GameManager
         }
     }
 
-    public void EnableEnd()
+    public void SetEnd(bool val)
     {
-	    _drawButton.SetActive(true);
+	    _drawButton.SetActive(val);
     }
 
     public EnemyBase GetEnemy()

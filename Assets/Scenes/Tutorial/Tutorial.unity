@@ -578,12 +578,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _manager: {fileID: 1049111874}
-  _next: {fileID: 934464937}
+  _next: {fileID: 1260276272}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: ed1280d75bf996740b8e9fd86a2414d1, type: 2}
-  _immediatelyStartNextNode: 0
+  _immediatelyStartNextNode: 1
   _enableEndTurnThisNode: 0
   _playerFPThisTurn: 7
   _nextNodeDrawCount: 4
@@ -703,13 +702,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _manager: {fileID: 1049111874}
-  _next: {fileID: 147575203}
+  _next: {fileID: 1048418866}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: 8db8b9914fd99114a9b3ed6ad89e3476, type: 2}
-  - {fileID: 11400000, guid: ba0bbc5a2b67a504cb6e4078aa2d13b4, type: 2}
-  _immediatelyStartNextNode: 0
+  _immediatelyStartNextNode: 1
   _enableEndTurnThisNode: 0
   _playerFPThisTurn: 3
   _nextNodeDrawCount: 2
@@ -881,7 +878,9 @@ RectTransform:
   - {fileID: 407217021}
   - {fileID: 2026187786}
   - {fileID: 179151448}
+  - {fileID: 1048418864}
   - {fileID: 147575201}
+  - {fileID: 1260276274}
   - {fileID: 934464935}
   - {fileID: 1194296738}
   m_Father: {fileID: 2102272629}
@@ -1689,7 +1688,6 @@ MonoBehaviour:
   _manager: {fileID: 1049111874}
   _next: {fileID: 2026187788}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: d384e85e8bd54f548a5de039fccfcd80, type: 2}
   - {fileID: 11400000, guid: 8c92b0a06828d9941bbb77ae4bb979c6, type: 2}
@@ -2709,11 +2707,10 @@ MonoBehaviour:
   _manager: {fileID: 1049111874}
   _next: {fileID: 1194296740}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: d67eb0ebbc4ab76438736851391dfdb7, type: 2}
   _immediatelyStartNextNode: 1
-  _enableEndTurnThisNode: 0
+  _enableEndTurnThisNode: 1
   _playerFPThisTurn: 10
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
@@ -3118,6 +3115,73 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 368277871280218184, guid: 4915237233c2ba740a70dd3b599a7240, type: 3}
   m_PrefabInstance: {fileID: 1047464418}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1048418863
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1048418864}
+  - component: {fileID: 1048418866}
+  - component: {fileID: 1048418865}
+  m_Layer: 5
+  m_Name: JoyCardTutorialNodeNext
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1048418864
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1048418863}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 200594868}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 389, y: 410}
+  m_SizeDelta: {x: 592.4242, y: 217.0857}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1048418865
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1048418863}
+  m_CullTransparentMesh: 1
+--- !u!114 &1048418866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1048418863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f397350eb6bec8499a89513aeb5cd48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _manager: {fileID: 1049111874}
+  _next: {fileID: 147575203}
+  _cardContainer: {fileID: 3507777942695419272}
+  _dialogueToPlay:
+  - {fileID: 11400000, guid: ba0bbc5a2b67a504cb6e4078aa2d13b4, type: 2}
+  _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 1
+  _playerFPThisTurn: 3
+  _nextNodeDrawCount: 2
+  _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
 --- !u!1 &1049111873
 GameObject:
   m_ObjectHideFlags: 0
@@ -3355,14 +3419,79 @@ MonoBehaviour:
   _manager: {fileID: 1049111874}
   _next: {fileID: 0}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: 319eb5a7808e93a449345dd3fb2851db, type: 2}
   _immediatelyStartNextNode: 0
-  _enableEndTurnThisNode: 0
+  _enableEndTurnThisNode: 1
   _playerFPThisTurn: 10
   _nextNodeDrawCount: 1
   _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
+--- !u!1 &1260276271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1260276274}
+  - component: {fileID: 1260276272}
+  - component: {fileID: 1260276273}
+  m_Layer: 5
+  m_Name: FPRecoveryTutorialNext
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1260276272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260276271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f397350eb6bec8499a89513aeb5cd48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _manager: {fileID: 1049111874}
+  _next: {fileID: 934464937}
+  _cardContainer: {fileID: 3507777942695419272}
+  _dialogueToPlay: []
+  _immediatelyStartNextNode: 0
+  _enableEndTurnThisNode: 1
+  _playerFPThisTurn: 5
+  _nextNodeDrawCount: 4
+  _onInterruptTN: {fileID: 11400000, guid: 88470657c9623a74381001a91b387f45, type: 2}
+--- !u!222 &1260276273
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260276271}
+  m_CullTransparentMesh: 1
+--- !u!224 &1260276274
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260276271}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 200594868}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 389, y: 410}
+  m_SizeDelta: {x: 592.4242, y: 217.0857}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1358135407
 GameObject:
   m_ObjectHideFlags: 0
@@ -5736,7 +5865,6 @@ MonoBehaviour:
   _manager: {fileID: 1049111874}
   _next: {fileID: 179151450}
   _cardContainer: {fileID: 3507777942695419272}
-  _activeDeck: {fileID: 11400000, guid: db8d892aa8937404e883f03d476babcc, type: 2}
   _dialogueToPlay:
   - {fileID: 11400000, guid: d17e0c1ef52f5bd42988a2bb73e69ea6, type: 2}
   _immediatelyStartNextNode: 0
