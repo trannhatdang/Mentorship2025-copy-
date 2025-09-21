@@ -4,18 +4,21 @@ using TMPro;
 public class DeckStats : MonoBehaviour
 {
 	[SerializeField] DeckProfilesSO _deckProfiles;
+	[SerializeField] VoidEventChannelSO _menuDeckChanged;
 
 	[SerializeField] TMP_Text _statsText;
 
 	void OnEnable()
 	{
 		_deckProfiles.ViewingDeckChanged += updateText;
+		_menuDeckChanged.EventChannel += updateText;
 		updateText();
 	}
 
 	void OnDisable()
 	{
-		_deckProfiles.ViewingDeckChanged += updateText;
+		_deckProfiles.ViewingDeckChanged -= updateText;
+		_menuDeckChanged.EventChannel -= updateText;
 	}
 
 	void updateText()
