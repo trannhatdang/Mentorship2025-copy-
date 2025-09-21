@@ -28,6 +28,7 @@ public class ShopScreen : MonoBehaviour
 
     [Header("Inventory")]
     [SerializeField] private InventorySO _inventorySO;
+    [SerializeField] private AllCardsSO _allCardsSO;
     private void Awake()
     {
         _rewards.Init();
@@ -84,7 +85,7 @@ public class ShopScreen : MonoBehaviour
             _fade.DOFade(0f, 0.01f);
 
             RewardEvent.RaiseEvent(_rewards.ReceiveReward(), isDisplayed: true);
-            _inventorySO.AddCard(_rewards.ReceiveReward().GetComponent<CardBase>());
+            _inventorySO.AddCard(_allCardsSO.GetCard(_rewards.ReceiveReward().GetComponent<CardBase>()));
         }
         catch (OperationCanceledException) { }
 

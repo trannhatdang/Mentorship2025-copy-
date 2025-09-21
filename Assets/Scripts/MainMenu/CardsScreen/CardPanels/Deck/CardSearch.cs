@@ -49,12 +49,17 @@ public class CardSearch : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 	void onValueChange(string input)
 	{
 		List<CardBase> cardsToDisplay = _allCardsSO.Search(input);
+		List<CardBase> inventory = _inventorySO.GetInventory();
 
 		if(cardsToDisplay == null) return;
 
 		int i = 0;
 		for(i = 0; i < cardsToDisplay.Count; ++i)
 		{
+			if(!inventory.Contains(cardsToDisplay[i]))
+			{
+				continue;
+			}
 			_cardsDisplaying[i].SetParams(cardsToDisplay[i]);
 			_cardsDisplaying[i].gameObject.GetComponentInChildren<TMP_Text>().text = cardsToDisplay[i].GetCardInfo().cardName;
 			_cardsDisplaying[i].gameObject.SetActive(true);

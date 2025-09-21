@@ -30,4 +30,16 @@ public class AllCardsSO : ScriptableObject
 		List<CardBase> retval = _cardBaseTrie.SearchPrefixResults(input.ToLower());
 		return retval;
 	}
+
+	public CardBase GetCard(CardBase card)
+	{
+		for(int i = 0; i < _allCards.Count; ++i)
+		{
+			if(_allCards[i].GetCardInfo().cardName == card.GetCardInfo().cardName)
+			{
+				return _allCards[i];
+			}
+		}
+		return null;
+	}
 }
