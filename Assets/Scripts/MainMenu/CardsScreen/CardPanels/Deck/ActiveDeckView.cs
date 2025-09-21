@@ -22,10 +22,16 @@ public class ActiveDeckView : MonoBehaviour
 	void OnEnable()
 	{
 		_onRefDeckChanged.EventChannel += updatePanel;
+		reopenPanel();
 	}
 	void OnDisable()
 	{
 		_onRefDeckChanged.EventChannel -= updatePanel;
+	}
+
+	void reopenPanel()
+	{
+
 	}
 
 	void initPanel()

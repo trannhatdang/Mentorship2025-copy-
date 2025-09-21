@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "AllCardsSO", menuName = "Card/DeckProfilesSO")]
@@ -10,6 +11,7 @@ public class DeckProfilesSO : ScriptableObject
 	public int PlayerCurrentDeck {get; private set;} = 0;
 	public int PlayerViewingDeck {get; private set;} = 0;
 
+	public event Action ViewingDeckChanged;
 	void OnEnable()
 	{
 		PlayerCurrentDeck = 0;
@@ -27,14 +29,23 @@ public class DeckProfilesSO : ScriptableObject
 
 		_menuDeck.SetRefDeck(_deckProfiles[deckID]);
 		PlayerViewingDeck = deckID;
+		ViewingDeckChanged.Invoke();
 	}
-
 	public void ConfirmDeck()
 	{
-		Debug.Log("Player Current Deck: " + PlayerCurrentDeck);
+		//Debug.Log("Player Current Deck: " + PlayerCurrentDeck);
 		if(_menuDeck.ConfirmDeck());
 		{
 			PlayerCurrentDeck = PlayerViewingDeck;
 		}
+	}
+	public int GetViewingDeckCount()
+	{
+		return _menuDeck.Count();
+	}
+
+	public void ResetToActive()
+	{
+
 	}
 }

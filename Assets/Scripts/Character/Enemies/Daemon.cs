@@ -40,7 +40,7 @@ public class Daemon : EnemyBase
 				break;
 		}
 		// if (_counter % 3 == 0)
-			Attack();
+		HandleAtkRequest();
 	}
 
 	protected override void TurnEndSkill()
