@@ -23,35 +23,40 @@ public class Mushroom : EnemyBase
 		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
 		_maxDef = 18 * stageSlotInfoSO.scaleDam;
 	}
-	protected override void TurnBeginSkill()
-	{
-		_damageThisTurn = 0;
-		if (charStatSO.GetStat(CharStat.DEF) >= _maxDef)
-		{
-			charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
-		}
+    protected override void TurnBeginSkill()
+    {
+        _damageThisTurn = 0;
+        if (charStatSO.GetStat(CharStat.DEF) >= _maxDef)
+        {
+            charStatSO.SetStat(CharStat.DEF, 15 * stageSlotInfoSO.scaleDam, init: true);
+        }
 
-		_currTurn++;
-		if (_currTurn == 1)
-		{
-			emotionHandler.ChangeEmotion(EmotionState.Sorrow);
-			_passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
-		}
+        _currTurn++;
+        if (_currTurn == 1)
+        {
+            emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+            _passiveEventChannel.RaiseEvent("SorrowCounter", true, 0);
+        }
 
-		if (hpInforSO.currentHP / hpInforSO.maxHP <= 0.35f && emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Sorrow)
-		{
-			emotionHandler.ChangeEmotion(EmotionState.Sorrow);
-		}
+        if (hpInforSO.currentHP / hpInforSO.maxHP <= 0.35f && emotionHandler.currentEmotion.GetCurrentEmotion() != EmotionState.Sorrow)
+        {
+            emotionHandler.ChangeEmotion(EmotionState.Sorrow);
+        }
 
-		if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
-		{
-			_startedTurnInSorrow = true;
-		}
-		
-		if(_deepInDespair)
-		{
-			Attack();
-		}
+        if (emotionHandler.currentEmotion.GetCurrentEmotion() == EmotionState.Sorrow)
+        {
+            _startedTurnInSorrow = true;
+        }
+
+        if (_deepInDespair)
+        {
+            Attack();
+            cardEffectController.AddEffect(new StatBoost(CharStat.ATK, 3f * stageSlotInfoSO.scaleDam, BoostType.Percentage, 2));
+        }
+        else
+        {
+            Attack();
+        }
 	}
 	protected override void TurnEndSkill()
 	{

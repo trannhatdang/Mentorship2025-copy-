@@ -6,13 +6,12 @@ public class Minotaur : EnemyBase
 {
 	private int _turnsInJoy = 0;
 	private int _currTurn = 0;
-	private int _tryndamereTurn = 0;
 	private bool _startedTurnInJoy = false;
 	private bool _seriousMode = false;
 	protected override void Awake()
 	{
 		base.Awake();
-		charStatSO.SetStat(CharStat.ATK, 1f * stageSlotInfoSO.scaleDam, init: true);
+		charStatSO.SetStat(CharStat.ATK, 10f * stageSlotInfoSO.scaleDam, init: true);
 		charStatSO.SetStat(CharStat.DEF, 10 * stageSlotInfoSO.scaleDam, init: true);
 		charStatSO.SetStat(CharStat.Dodge, 25 * stageSlotInfoSO.scaleDam, init: true);
 		charStatSO.SetStat(CharStat.Crit, 30 * stageSlotInfoSO.scaleDam, init: true);
