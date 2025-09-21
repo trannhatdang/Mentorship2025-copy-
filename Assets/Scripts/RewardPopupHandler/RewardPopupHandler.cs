@@ -34,6 +34,7 @@ public class RewardPopupHandler : MonoBehaviour
         }
         _rewardPanel.SetActive(isDisplayed);
         _rewardContent.ShowRewardContent(isDisplayed);
+        transform.SetAsLastSibling();
     }
 
     // Used thru button of rewardPanel.
