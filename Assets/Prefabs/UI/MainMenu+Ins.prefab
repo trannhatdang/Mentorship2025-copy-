@@ -8457,7 +8457,7 @@ GameObject:
   - component: {fileID: 7922346301299892912}
   - component: {fileID: 3401792136175336876}
   m_Layer: 5
-  m_Name: DeckTabChange
+  m_Name: CodecTabChange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8590,7 +8590,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35de2669a806f73488176624dc5abb81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  message: test
+  message: Inventory
   _manager: {fileID: 116012269035461048}
 --- !u!1 &1595114160981229070
 GameObject:
@@ -30142,7 +30142,7 @@ GameObject:
   - component: {fileID: 4654546511283636571}
   - component: {fileID: 8323955233662313988}
   m_Layer: 5
-  m_Name: CodecTabChange
+  m_Name: DeckTabChange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30273,7 +30273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35de2669a806f73488176624dc5abb81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  message: testst
+  message: Decks
   _manager: {fileID: 116012269035461048}
 --- !u!1 &6194784033980047256
 GameObject:

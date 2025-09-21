@@ -32,9 +32,9 @@ public class DeckStats : MonoBehaviour
 		_statsText.text = _statsText.text + "/" + maxCards.ToString();
 
 		_statsText.ForceMeshUpdate();
+		Debug.Log(currCount);
 		if(currCount < minCards)
 		{
-			Debug.Log(currCount);
 			for(int i = 0; i < currCount.ToString().Length; ++i)
 			{
 				int meshIndex = _statsText.textInfo.characterInfo[i].materialReferenceIndex;

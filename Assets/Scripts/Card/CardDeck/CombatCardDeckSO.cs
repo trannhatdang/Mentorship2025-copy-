@@ -9,7 +9,7 @@ public class CombatCardDeckSO : ScriptableObject
     [Header("EventChannels")]
     [SerializeField] private VoidEventChannelSO _onChangeCardsInDeck;
     public const int MaxCardsInDeck = 40;
-    public const int MinCardsInDeck = 10;
+    public const int MinCardsInDeck = 20;
     public const int DuplicateCardsLimit = 3;
 
     public void Copy(CombatCardDeckSO other)

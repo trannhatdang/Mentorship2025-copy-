@@ -59,6 +59,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CardStageHoldSO _cardStageHoldSO;
     [Header("Player Current Cards")]
     [SerializeField] private InventorySO _playerCurrentCards;
+    [SerializeField] private AllCardsSO _allCards;
 
 
     private CardBase _cardReward;
@@ -159,7 +160,7 @@ public class GameManager : MonoBehaviour
             
             // _cardStageHoldSO.cardHoldList = _cardStageHoldSO.cardHoldList[1..];
             RewardEvent.RaiseEvent(_cardRewardObj, true);
-            _playerCurrentCards.AddCard(_cardReward);
+            _playerCurrentCards.AddCard(_allCards.GetCard(_cardReward));
         }
         else
         {

@@ -75,6 +75,7 @@ public class FlyingDemon : EnemyBase
         else
         {
             _prepareFear = false;
+            _passiveEventChannel.RaiseEvent("Horrified", false);
             _passiveEventChannel.RaiseEvent("PrepareFear", false);
         }
     }
