@@ -10,7 +10,7 @@ public class ShopScreen : MonoBehaviour
     [Header("Point")]
     [SerializeField] private InsightSO _pointSO;
     [SerializeField] private TextMeshProUGUI _curPointTxt;
-    private int _needPoint = 1000;
+    private int _needPoint = 1;
 
     [Header("Anim")]
     [SerializeField] private Animator _magicBallAnim;
