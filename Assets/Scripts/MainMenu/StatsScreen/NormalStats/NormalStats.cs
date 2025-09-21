@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using TMPro;
+using System;
 
 
 enum NormalStat
@@ -98,7 +99,7 @@ public class NormalStats : MonoBehaviour
 		string ans = TempStat.ToString();
 		if(TempStat > GetStat())
 		{
-			ans = ans + " (" + (TempStat - GetStat()).ToString() + ")";
+			ans = ans + " (" + (Math.Round((double)TempStat - GetStat(),1)).ToString() + ")";
 		}
 
 		_tempStatText.text = ans;

@@ -31,21 +31,31 @@ public class MainMenu : MonoBehaviour
 		_tempEmotionPointSO.Copy(_currEmotionPointSO);
 	}
 
+    private int CalculateCostForLevel(int level)
+    {
+        if (level < 4) return 100; // Base cost before the formula gets weird
+        return 100 + (level - 4) + (int)(Mathf.Pow(2, level - 4) - 1);
+    }
+
+
 	//register stuff
-	public void RegisterUpgradableStat(UpgradableStats input)
-	{
-		_upgradableStatsList.Add(input);
-	}
+    public void RegisterUpgradableStat(UpgradableStats input)
+    {
+        _upgradableStatsList.Add(input);
+    }
 
 	//NeededPointsStuff
 	public int GetNeededPoints()
 	{
-		return 100 + (_tempEmotionPointSO.CurrLevel - 4) + (int)(Mathf.Pow(2, _tempEmotionPointSO.CurrLevel - 4) - 1);
+		// Cost to go from the current level to the next
+		return CalculateCostForLevel(_tempEmotionPointSO.CurrLevel);
 	}
 
 	public int GetBeforeNeededPoints()
 	{
-		return 100 + (_tempEmotionPointSO.CurrLevel - 4) + (int)Mathf.Pow(2, _tempEmotionPointSO.CurrLevel - 1 - 4);
+		// The cost that was paid to reach the current level
+		// (i.e., the cost to go from the previous level to this one)
+		return CalculateCostForLevel(_tempEmotionPointSO.CurrLevel - 1);
 	}
 
 	//confirmupgrade
