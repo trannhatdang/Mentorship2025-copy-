@@ -69,6 +69,10 @@ namespace CustomTrie
 			TrieNode curr = root;
 			foreach(char c in prefix)
 			{
+			    if(c - 'a' < 0 || c - 'a' >= 26) 
+			    {
+				    continue;
+			    }
 			    if(curr.children[c - 'a'] == null)
 			    {
 				return null;
