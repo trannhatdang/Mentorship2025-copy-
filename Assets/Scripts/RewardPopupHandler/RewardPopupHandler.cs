@@ -27,7 +27,7 @@ public class RewardPopupHandler : MonoBehaviour
         if (reward != null)
         {
             reward.transform.SetParent(_rewardContent.transform);
-            reward.transform.SetAsFirstSibling();
+            reward.transform.SetAsLastSibling();
             (reward.transform as RectTransform).localScale = Vector3.one;
             (reward.transform as RectTransform).localPosition = Vector3.zero;
             reward.SetActive(true);

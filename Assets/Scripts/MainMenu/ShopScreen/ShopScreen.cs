@@ -84,8 +84,10 @@ public class ShopScreen : MonoBehaviour
             _magicBallAnim.SetTrigger(_unusedMagicBallTrigger);
             _fade.DOFade(0f, 0.01f);
 
-            RewardEvent.RaiseEvent(_rewards.ReceiveReward(), isDisplayed: true);
-            _inventorySO.AddCard(_allCardsSO.GetCard(_rewards.ReceiveReward().GetComponent<CardBase>()));
+	    var rewards = _rewards.ReceiveReward();
+
+            RewardEvent.RaiseEvent(rewards, isDisplayed: true);
+            _inventorySO.AddCard(_allCardsSO.GetCard(rewards.GetComponent<CardBase>()));
         }
         catch (OperationCanceledException) { }
 
