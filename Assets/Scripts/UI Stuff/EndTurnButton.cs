@@ -31,6 +31,8 @@ public class EndTurnButton : MonoBehaviour
         {
             _buttonText.text = "End turn";
         }
+
+        EndTurnInfoEvent.RaiseEvent(val);
     }
     private void ActiveButton()
     {
