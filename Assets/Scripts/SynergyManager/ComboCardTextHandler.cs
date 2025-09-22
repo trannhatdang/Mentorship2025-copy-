@@ -39,7 +39,7 @@ public class ComboCardTextHandler : MonoBehaviour
         _comboCardTxt.rectTransform.position = _startPosRect.position;
 
         // Set combo text.
-        _comboCardTxt.text = "COMBO X" + num.ToString() + " CARDS";
+        if(num == 2 || num == 3) _comboCardTxt.text = "COMBO X" + num.ToString() + " CARDS";
 
         // Anim effect.
         Sequence seq = DOTween.Sequence();

@@ -34,7 +34,7 @@ public class DeckProfilesSO : ScriptableObject
 	public void ConfirmDeck()
 	{
 		//Debug.Log("Player Current Deck: " + PlayerCurrentDeck);
-		if(_menuDeck.ConfirmDeck());
+		if(_menuDeck.ConfirmDeck())
 		{
 			PlayerCurrentDeck = PlayerViewingDeck;
 		}
