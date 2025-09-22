@@ -50,8 +50,9 @@ public class Mushroom : EnemyBase
 
         if (_deepInDespair)
         {
-            Attack();
             cardEffectController.AddEffect(new StatBoost(CharStat.ATK, 3f * stageSlotInfoSO.scaleDam, BoostType.Percentage, 2));
+            cardEffectController.AddEffect(new StatBoost(CharStat.DEF, 3f * stageSlotInfoSO.scaleDam, BoostType.Percentage, 2));
+            Attack();
         }
         else
         {

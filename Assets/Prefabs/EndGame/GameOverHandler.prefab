@@ -821,6 +821,41 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &4126658490857710865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7245004342365656145}
+  m_Layer: 0
+  m_Name: ViewPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7245004342365656145
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4126658490857710865}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8031059650797934434}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -997}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4335525660189710466
 GameObject:
   m_ObjectHideFlags: 0
@@ -1066,6 +1101,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5143623089882128012}
+  - {fileID: 7245004342365656145}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1086,13 +1122,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _gameOver: {fileID: 11400000, guid: 409b70fdee937c5468a5875916d16852, type: 2}
-  _panel: {fileID: 6294971070691579429}
+  _panel: {fileID: 1278732134273388235}
   _gameoverTMP: {fileID: 7120701786495279622}
   _amountInsightPlus: {fileID: 766440060052802461}
   _lossTips: {fileID: 8772868984554229729}
+  _viewPosRect: {fileID: 7245004342365656145}
   _retry: {fileID: 190987204279968219}
   _nextstage: {fileID: 1840652727618561003}
   _stageSlotInfoSO: {fileID: 0}
+  _winAudioClipSO: {fileID: 11400000, guid: 2b0b015fdf3c05844bfac840f0fe8658, type: 2}
+  _loseAudioClipSO: {fileID: 11400000, guid: 8a590724586ce3244917107c1b74036e, type: 2}
+  _playAudioEventSO: {fileID: 11400000, guid: 6716007f486343c44a07e5590d00ff90, type: 2}
 --- !u!1 &6854167406430192254
 GameObject:
   m_ObjectHideFlags: 0

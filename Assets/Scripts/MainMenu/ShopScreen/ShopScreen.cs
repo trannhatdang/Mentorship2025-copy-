@@ -29,6 +29,10 @@ public class ShopScreen : MonoBehaviour
     [Header("Inventory")]
     [SerializeField] private InventorySO _inventorySO;
     [SerializeField] private AllCardsSO _allCardsSO;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClipSO _recallAudioClipSO;
+    [SerializeField] private PlayAudioEventSO _playAudioEventSO;
     private void Awake()
     {
         _rewards.Init();
@@ -72,6 +76,9 @@ public class ShopScreen : MonoBehaviour
             _pointSO.currentInsight -= _needPoint;
             UpdateCurPoint();
 
+            // Play recall audio.
+            _playAudioEventSO.RaiseEvent(_recallAudioClipSO);
+            
             // Fade anim.
             float fadeDur = 1f;
             _fade.DOFade(0.85f, fadeDur);
