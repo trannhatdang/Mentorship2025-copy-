@@ -27,27 +27,14 @@ public class DeckStats : MonoBehaviour
 		int minCards = CombatCardDeckSO.MinCardsInDeck;
 		int maxCards = CombatCardDeckSO.MaxCardsInDeck;
 
-		_statsText.text = currCount.ToString();
-		_statsText.color = Color.white;
-		_statsText.text = _statsText.text + "/" + maxCards.ToString();
 
-		_statsText.ForceMeshUpdate();
-		Debug.Log(currCount);
+		_statsText.text = currCount.ToString();
+		_statsText.color = Color.white; 	
 		if(currCount < minCards)
 		{
-			for(int i = 0; i < currCount.ToString().Length; ++i)
-			{
-				int meshIndex = _statsText.textInfo.characterInfo[i].materialReferenceIndex;
-				int vertexIndex = _statsText.textInfo.characterInfo[i].vertexIndex;
-				Color32[] vertexColors = _statsText.textInfo.meshInfo[meshIndex].colors32;
-
-				for(int j = 0; j < 4; ++j)
-				{
-					vertexColors[vertexIndex + j] = Color.red;
-				}
-				_statsText.UpdateVertexData(TMP_VertexDataUpdateFlags.All);
-			}
+			_statsText.color = Color.red; 
 		}
+
 		_statsText.UpdateVertexData(TMP_VertexDataUpdateFlags.All);
 	}
 }
