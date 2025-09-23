@@ -36,6 +36,7 @@ public class GameManager : MonoBehaviour
     // Used to track when starting a new total turn.
     protected int _totalTurnMark = -1;
 
+    public static bool ENDGAME = false;
 
     [Header("Game State Events")]
     /*
@@ -66,6 +67,7 @@ public class GameManager : MonoBehaviour
     private GameObject _cardRewardObj;
     protected virtual void Awake()
     {
+        ENDGAME = false;
         int randomCard = UnityEngine.Random.Range(0, _cardStageHoldSO.cardHoldList.Count());
         _cardRewardObj = Instantiate(_cardStageHoldSO.cardHoldList[randomCard]);
         _cardRewardObj.SetActive(false);
@@ -141,10 +143,11 @@ public class GameManager : MonoBehaviour
     }
     /*
     Handle the end game logic, firing from gameEndEventSO.
-    @param bool val: True if the player won, false if lost.
+    @param bool val: True if the player won, false if lose.
     */
     protected virtual void EndGame(bool val)
     {
+        ENDGAME = true;
         // Handle game end logic, such as displaying win/lose UI.
         _currentTotalTurn = 0;
         if (val)

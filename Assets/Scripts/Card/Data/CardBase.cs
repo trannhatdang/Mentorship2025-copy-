@@ -203,7 +203,7 @@ public abstract class CardBase : MonoBehaviour, IBeginDragHandler, IDragHandler,
     // This method applies the card's effect and deactivates the card
     public virtual bool OnUseCard()
     {
-        if (!Interactable || playableListInforSO.player == null)
+        if (!Interactable || playableListInforSO.player == null || GameManager.ENDGAME)
         {
             return false;
         }
