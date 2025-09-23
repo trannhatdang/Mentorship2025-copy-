@@ -32,7 +32,7 @@ public class CardUIBase : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     protected virtual void Start()
     {
         // CheckFPStatus(); // Check the FP status when the card UI is enabled
-        playableListInforSO.player.fPInforSO.OnEndChangeFPEvent += CheckFPStatus;
+        // playableListInforSO.player.fPInforSO.OnEndChangeFPEvent += CheckFPStatus;
         _cardBase = this.gameObject.GetComponent<CardBase>();
     }
     protected virtual void OnDestroy()

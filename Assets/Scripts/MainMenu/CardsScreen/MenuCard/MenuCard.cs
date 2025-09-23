@@ -83,7 +83,7 @@ public class MenuCard : MonoBehaviour, IPointerClickHandler, IPointerExitHandler
 		_img.sprite = _cardInfo.cardIcon;
 		_img.color = Color.white;
 		_nameText.text = _cardInfo.cardName;
-		_fpCostText.text = _cardInfo.fpCost.ToString();
+		_fpCostText.text = "-"+_cardInfo.fpCost.ToString() + " fp";
 		_shortDescription.text = _cardInfo.shortDescription;
 		
 		switch(_cardInfo.emotionChange)
