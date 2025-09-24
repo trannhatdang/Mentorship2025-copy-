@@ -1703,6 +1703,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 765764803995756057, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.099975586
+      objectReference: {fileID: 0}
     - target: {fileID: 1027129676860017324, guid: 6757d10bb8d89cb43953d0cc58036a3f, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2493,7 +2497,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playAudioEventSO: {fileID: 11400000, guid: 7e7fdebd6cef3b84783117c2ee3a040c, type: 2}
-  audioVolume: 0
+  audioVolume: 1
 --- !u!82 &1036907689
 AudioSource:
   m_ObjectHideFlags: 0
